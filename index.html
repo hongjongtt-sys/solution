@@ -130,6 +130,75 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);
 .fn-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--acc);font-weight:700;flex-shrink:0;padding-top:1px;min-width:14px}
 .fn-t{font-size:11px;color:var(--t3);line-height:1.6;white-space:pre-wrap}
 
+/* ── 새 해설(v2) ── */
+details.fold{border:1px solid var(--b1);border-radius:10px;background:var(--s1)}
+details.fold>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12px;line-height:1.7}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-h{font-weight:700;color:var(--t2);margin-right:6px}
+details.fold>summary .fold-hint{float:right;font-size:10.5px;color:var(--t4)}
+details.fold[open]>summary .fold-hint::after{content:' ▲'}
+details.fold:not([open])>summary .fold-hint::after{content:' ▼'}
+details.fold>.fold-body{padding:2px 12px 12px}
+.list-box details.fold{border:none;background:none}
+.list-box details.fold>summary{padding:0}
+.list-box details.fold>.fold-body{padding:6px 0 0}
+.hdr-row{align-items:center}
+.hdr-title{white-space:nowrap}
+.hdr-cnt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mode-btn{white-space:nowrap;flex-shrink:0;margin-left:auto;padding:5px 11px;border-radius:16px;border:1px solid var(--b2);background:var(--s1);font-family:inherit;font-size:11.5px;font-weight:600;color:var(--t2);cursor:pointer}
+.mode-btn.rv{background:#1a6b40;color:#fff;border-color:#1a6b40}
+.rv-note{font-size:11.5px;color:#1a6b40;background:#edf7f1;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+
+.t-kind-g{background:#e8eefc;color:#1a4a9f}
+.t-kind-s{background:#fbeee0;color:#9a4a0c}
+.t-new{background:#1a6b40;color:#fff}
+.v2-sec{padding:13px 14px;border-bottom:1px solid var(--b1)}
+.v2-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--t3);margin-bottom:8px}
+.idea{background:#fffaf0;border:1px solid var(--acc-bd);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.9;white-space:pre-wrap}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.fnode{border-radius:9px;padding:8px 12px;border:1px solid var(--b2);background:var(--s1)}
+.fnode .ft{font-size:12.5px;font-weight:700}
+.fnode .fd{font-size:11.5px;color:var(--t2);margin-top:2px}
+.fnode.thm{background:#edf7f1;border-color:rgba(26,107,64,.3)}
+.fnode.thm .fk{color:#1a6b40}
+.fnode.calc{background:#eef3fd;border-color:rgba(26,74,159,.3)}
+.fnode.calc .fk{color:#1a4a9f}
+.fnode.goal{background:var(--acc-bg);border-color:var(--acc-bd)}
+.fnode.goal .fk{color:var(--acc)}
+.fk{font-size:9px;font-weight:700;letter-spacing:.05em;margin-right:6px}
+.farrow{text-align:center;color:var(--t4);font-size:13px;line-height:1.3}
+details.cc{border:1px solid var(--b1);border-radius:9px;margin-bottom:6px;background:var(--s1)}
+details.cc>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+details.cc>summary::-webkit-details-marker{display:none}
+details.cc>summary::before{content:'＋';font-size:11px;color:var(--acc);font-weight:700}
+details.cc[open]>summary::before{content:'－'}
+.cc-body{padding:2px 13px 12px;font-size:12.5px;line-height:1.9}
+.cc-row{margin-top:7px;white-space:pre-wrap}
+.cc-k{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.cc-k.e{background:#fff1d6;color:#8a5a00}
+.cc-k.f{background:#e9e9f5;color:#3d3d7a}
+.cc-k.x{background:#e4f3ea;color:#1a6b40}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mtab{padding:6px 12px;border-radius:18px;border:1px solid var(--b2);background:none;font-family:inherit;font-size:12px;color:var(--t2);cursor:pointer}
+.mtab.on{background:var(--t1);color:#fff;border-color:var(--t1)}
+.mpanel{display:none}.mpanel.on{display:block}
+details.why{margin-top:8px;border-left:3px solid var(--acc);background:#fffaf0;border-radius:0 8px 8px 0}
+details.why>summary{cursor:pointer;padding:6px 10px;font-size:11.5px;font-weight:600;color:var(--acc)}
+details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-space:pre-wrap}
+.list-box{border-radius:10px;padding:10px 13px;margin-top:10px}
+.list-box ul{margin:0;padding-left:18px}
+.list-box li{font-size:12.5px;line-height:1.85;margin:3px 0;white-space:pre-wrap}
+.lb-half{background:#edf7f1;border:1px solid rgba(26,107,64,.25)}
+.lb-half .v2-lbl{color:#1a6b40}
+.lb-check{background:#eef3fd;border:1px solid rgba(26,74,159,.25)}
+.lb-check .v2-lbl{color:#1a4a9f}
+.lb-trap{background:#fceef3;border:1px solid rgba(159,26,80,.22)}
+.lb-trap .v2-lbl{color:#9f1a50}
+.rel{display:flex;flex-wrap:wrap;gap:5px}
+.rel button{padding:4px 10px;border-radius:14px;border:1px solid var(--b2);background:var(--s1);font-family:'DM Mono',monospace;font-size:11px;color:var(--t2);cursor:pointer}
+.v2-only{display:flex;align-items:center;gap:6px;padding:6px 14px 0;font-size:11px;color:var(--t2)}
+.v2-only input{accent-color:#1a6b40}
+
 .empty{text-align:center;padding:48px 20px;color:var(--t3);font-size:13px}
 
 @media(max-width:480px){
@@ -145,6 +214,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);
     <div class="hdr-row">
       <span class="hdr-title">임용수학 기출풀이</span>
       <span class="hdr-cnt" id="hdr-cnt"></span>
+      <button class="mode-btn" id="mode-btn" onclick="toggleReview()">📖 학습 모드</button>
     </div>
   </div>
   <div class="subj-bar"><div class="subj-inner" id="subj-tabs"></div></div>
@@ -172,11 +242,20 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);
 <script src="data-위상수학.js"></script>
 <script src="data-교육학.js"></script>
 <script src="data-수학교육론.js"></script>
+<script src="v2-현대대수학.js"></script>
+<script src="v2-확률과통계.js"></script>
+<script src="v2-소단원.js"></script>
 <script>
 // ── state ──
+let V2_ONLY = false;
+let CUR_SUB = null;
+let REVIEW = false;
+try { REVIEW = localStorage.getItem('sol_review')==='1'; } catch(e){}
 let CUR_SUBJ = null, CUR_VIEW = 'year', CUR_YEAR = null, CUR_CAT = null, CUR_FCAT = null;
 
-const YEARS = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+// 최신순(연도 내림차순 → 같은 해는 전공A·B, 번호순)
+function newestFirst(a,b){ return b.year-a.year || String(a.type).localeCompare(String(b.type)) || (parseInt(a.id.replace(/^\d{4}[ab]/,''))||0)-(parseInt(b.id.replace(/^\d{4}[ab]/,''))||0); }
+const YEARS = [2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027];
 
 // 현재 과목의 카테고리 정보를 id로 조회 (색상은 각 data-XX.js의 categories/freqGroups에서 가져옴)
 function getCatInfo(catId) {
@@ -197,7 +276,40 @@ function renderMath(el) {
 }
 
 // ── init ──
+// 새 해설(v2)을 원본 문항에 덮어쓰기
+function mergeV2() {
+  const V = window.V2 || {};
+  Object.keys(V).forEach(subj => {
+    const S = (window.SUBJECTS||{})[subj]; if (!S) return;
+    Object.keys(V[subj]).forEach(id => {
+      const d = V[subj][id];
+      let p = (S.problems||[]).find(q=>q.id===id);
+      if (p) { Object.assign(p, d, {v2:true}); return; }
+      if (!d.isNew) return;
+      // 앱에 없던 새 문항(2012·2013·2027 등) 추가
+      p = Object.assign({id}, d, {v2:true});
+      S.problems = S.problems || []; S.problems.push(p);
+      const g = (S.freqGroups||[]).find(g=>g.id===p.cat);
+      if (g && !g.problems.includes(id)) { g.problems.push(id); g.count = g.problems.length; }
+    });
+  });
+}
+function applySubs() {
+  const U = window.V2SUBS || {};
+  Object.keys(U).forEach(subj => {
+    const S = (window.SUBJECTS||{})[subj]; if (!S) return;
+    S.subs = U[subj];
+    Object.keys(U[subj]).forEach(cat => U[subj][cat].forEach(([sid,name,ids]) => ids.forEach(id => {
+      const p = (S.problems||[]).find(q=>q.id===id); if (p) { p.sub = sid; p.subName = name; }
+    })));
+  });
+}
+function subList(cat) { const S = window.SUBJECTS[CUR_SUBJ]; return (S.subs && S.subs[cat]) || []; }
+function setSub(sid) { CUR_SUB = sid; renderNav(); renderContent(); setTimeout(()=>renderMath(),80); }
 document.addEventListener('DOMContentLoaded', () => {
+  mergeV2();
+  applySubs();
+  updateModeBtn();
   const keys = Object.keys(window.SUBJECTS || {});
   // subject tabs
   document.getElementById('subj-tabs').innerHTML = keys.map((k,i) =>
@@ -208,10 +320,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function selSubj(key, btn) {
   CUR_SUBJ = key;
-  CUR_YEAR = null; CUR_CAT = null;
+  CUR_YEAR = null; CUR_CAT = null; CUR_SUB = null;
   const s = window.SUBJECTS[key];
   CUR_FCAT = s.freqGroups?.[0]?.id || null;
-  document.getElementById('hdr-cnt').textContent = `2014~2026 · ${(s.problems||[]).length}문제`;
+  const nV2 = (s.problems||[]).filter(p=>p.v2).length;
+  const ys=(s.problems||[]).map(p=>p.year);
+  document.getElementById('hdr-cnt').textContent = `${ys.length?Math.min(...ys)+'~'+Math.max(...ys):''} · ${(s.problems||[]).length}문제 · 새 해설 ${nV2}`;
   document.querySelectorAll('.subj-btn').forEach(b=>b.classList.remove('on'));
   (btn || document.querySelector('.subj-btn'))?.classList.add('on');
   render();
@@ -237,13 +351,14 @@ function renderNav() {
   const s = window.SUBJECTS[CUR_SUBJ];
   const cats = s.categories || [];
 
+  const v2t = `<label class="v2-only"><input type="checkbox" ${V2_ONLY?'checked':''} onchange="V2_ONLY=this.checked;renderContent();setTimeout(()=>renderMath(),80)"> 새 해설만 보기</label>`;
   if (CUR_VIEW === 'year') {
     const hasYear = y => (s.problems||[]).some(p=>p.year===y);
     el.innerHTML = `
       <div class="yr-bar">
         <div class="yr-inner">
           <button class="yr-pill${CUR_YEAR===null?' on':''}" onclick="setYear(null,this)">전체</button>
-          ${YEARS.filter(hasYear).map(y=>`<button class="yr-pill${CUR_YEAR===y?' on':''}" onclick="setYear(${y},this)">'${String(y).slice(2)}</button>`).join('')}
+          ${YEARS.filter(hasYear).slice().reverse().map(y=>`<button class="yr-pill${CUR_YEAR===y?' on':''}" onclick="setYear(${y},this)">'${String(y).slice(2)}</button>`).join('')}
         </div>
       </div>
       <div class="cat-bar">
@@ -251,7 +366,7 @@ function renderNav() {
           <button class="cb${CUR_CAT===null?' on-all':''}" onclick="setCat(null,this)">전체</button>
           ${cats.map(c=>`<button class="cb" style="${CUR_CAT===c.id?`background:${c.light};color:${c.color};border-color:${c.color}55`:''}" onclick="setCat('${c.id}',this)">${esc(c.name)}</button>`).join('')}
         </div>
-      </div>`;
+      </div>${v2t}`;
   } else {
     const groups = s.freqGroups || [];
     el.innerHTML = `
@@ -263,8 +378,20 @@ function renderNav() {
             <span class="fc-cnt">${g.count}회 출제</span>
           </button>`).join('')}
         </div>
-      </div>`;
+      </div>${subChips()}${v2t}`;
   }
+}
+function subChips() {
+  const subs = subList(CUR_FCAT); if (!subs.length) return '';
+  const info = getCatInfo(CUR_FCAT) || {color:'#555', light:'#eee'};
+  const S = window.SUBJECTS[CUR_SUBJ];
+  const cnt = ids => ids.filter(id=>(S.problems||[]).some(p=>p.id===id)).length;
+  const done = ids => ids.filter(id=>(S.problems||[]).some(p=>p.id===id&&p.v2)).length;
+  const chip = (sid,label,on) => `<button class="cb" style="${on?`background:${info.light};color:${info.color};border-color:${info.color}55;font-weight:700`:''}" onclick="setSub(${sid?`'${sid}'`:'null'})">${label}</button>`;
+  return `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">
+    ${chip(null,'전체',CUR_SUB===null)}
+    ${subs.map(([sid,name,ids])=>chip(sid,`${esc(name)} <span style="opacity:.7">${cnt(ids)}회 · 새해설 ${done(ids)}</span>`,CUR_SUB===sid)).join('')}
+  </div></div>`;
 }
 
 function setYear(y, btn) {
@@ -288,12 +415,9 @@ function setCat(c, btn) {
 }
 
 function setFcat(c, btn) {
-  CUR_FCAT = c;
+  CUR_FCAT = c; CUR_SUB = null;
   document.querySelectorAll('.fcat-btn').forEach(b=>{b.className='fcat-btn';b.removeAttribute('style');});
-  const info = getCatInfo(c);
-  btn.className = 'fcat-btn';
-  if (info) btn.style.cssText = `background:${info.color}18;color:${info.color};border-color:${info.color}55`;
-  renderContent(); setTimeout(()=>renderMath(),80);
+  renderNav(); renderContent(); setTimeout(()=>renderMath(),80);
 }
 
 // ── content ──
@@ -307,14 +431,15 @@ function renderContent() {
 function buildYear(s) {
   let probs = s.problems || [];
   if (CUR_CAT) probs = probs.filter(p=>p.cat===CUR_CAT);
+  if (V2_ONLY) probs = probs.filter(p=>p.v2);
   if (CUR_YEAR !== null) {
-    const yp = probs.filter(p=>p.year===CUR_YEAR);
+    const yp = probs.filter(p=>p.year===CUR_YEAR).sort(newestFirst);
     return yp.length ? yp.map(p=>cardHtml(p)).join('') : '<div class="empty">해당 연도 문제가 없어요</div>';
   }
-  const years = [...new Set(probs.map(p=>p.year))].sort();
+  const years = [...new Set(probs.map(p=>p.year))].sort((a,b)=>b-a);
   if (!years.length) return '<div class="empty">해당하는 문제가 없어요</div>';
   return years.map(y=>{
-    const yp = probs.filter(p=>p.year===y);
+    const yp = probs.filter(p=>p.year===y).sort(newestFirst);
     return `<div class="yr-sec">
       <span class="yr-sec-yr">${y}</span>
       <span class="yr-sec-line"></span>
@@ -327,8 +452,8 @@ function buildFreq(s) {
   if (!CUR_FCAT) return '<div class="empty">카테고리를 선택해주세요</div>';
   const g = (s.freqGroups||[]).find(g=>g.id===CUR_FCAT);
   if (!g) return '';
-  const probs = (g.problems||[]).map(id=>(s.problems||[]).find(p=>p.id===id)).filter(Boolean)
-    .sort((a,b)=>b.pts-a.pts||b.year-a.year);
+  const probs = (g.problems||[]).map(id=>(s.problems||[]).find(p=>p.id===id)).filter(Boolean).filter(p=>!V2_ONLY||p.v2).filter(p=>!CUR_SUB||p.sub===CUR_SUB)
+    .sort(newestFirst);
   return probs.length ? probs.map(p=>cardHtml(p)).join('') : '<div class="empty">문제가 없어요</div>';
 }
 
@@ -352,8 +477,10 @@ function cardHtml(p) {
       <div class="tags">
         <span class="tag t-yr">${p.year}</span>
         <span class="tag ${p.type==='전공A'?'t-a':'t-b'}">${p.type}</span>
-        <span class="tag" style="background:${catLight};color:${catColor}">${esc(catName(p.cat))}</span>
+        <span class="tag" style="background:${catLight};color:${catColor}">${esc(catName(p.cat))}${p.subName?' › '+esc(p.subName):''}</span>
         <span class="tag t-pts">${p.pts}점</span>
+        <span class="tag ${kindOf(p)==='기입형'?'t-kind-g':'t-kind-s'}">${kindOf(p)}</span>
+        ${p.v2?'<span class="tag t-new">새 해설</span>':''}
       </div>
       <div class="card-title">${esc(p.title)}</div>
     </div>
@@ -365,7 +492,7 @@ function cardHtml(p) {
       <div class="prob-text">${esc(p.problem)}</div>
     </div>
     ${p.diagram ? `<div class="diagram-box">${p.diagram}</div>` : ''}
-    <div class="sol">
+    ${p.v2 ? v2Body(p, catColor, catLight) : `<div class="sol">
       ${(p.steps||[]).map((st,i)=>`<div class="step">
         <div class="step-hd">
           <span class="step-num" style="background:${catLight};color:${catColor}">STEP ${i+1}</span>
@@ -381,9 +508,83 @@ function cardHtml(p) {
         <div class="fn-hd">개념 각주</div>
         ${p.footnotes.map(f=>`<div class="fn-row"><span class="fn-n">${esc(f.n)}</span><span class="fn-t">${esc(f.text)}</span></div>`).join('')}
       </div>`:''}
-    </div>
+    </div>`}
   </div>
 </div>`;
+}
+
+
+// ── 새 해설(v2) 렌더링 ──
+function kindOf(p){ return p.kind || (p.pts<=2 ? '기입형' : '서술형'); }
+function fmt(str){ return esc(str).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'); }
+function v2Body(p, cc, cl) {
+  const flow = (p.flow||[]).map((n,i)=>`${i?'<div class="farrow">▼</div>':''}<div class="fnode ${n.k||''}"><div class="ft"><span class="fk">${n.k==='thm'?'이론':n.k==='calc'?'계산':n.k==='goal'?'결론':''}</span>${fmt(n.t)}</div>${n.d?`<div class="fd">${fmt(n.d)}</div>`:''}</div>`).join('');
+  const concepts = (p.concepts||[]).map(c=>`<details class="cc"><summary>${fmt(c.name)}</summary><div class="cc-body">
+      ${c.easy?`<div class="cc-row"><span class="cc-k e">쉽게</span>${fmt(c.easy)}</div>`:''}
+      ${c.formal?`<div class="cc-row"><span class="cc-k f">정확히</span>${fmt(c.formal)}</div>`:''}
+      ${c.ex?`<div class="cc-row"><span class="cc-k x">예시</span>${fmt(c.ex)}</div>`:''}
+    </div></details>`).join('');
+  const ms = p.methods||[];
+  const tabs = ms.length>1 ? `<div class="mtabs">${ms.map((m,i)=>`<button class="mtab${i?'':' on'}" onclick="selMethod('${p.id}',${i})">풀이 ${i+1} · ${esc(m.name)}</button>`).join('')}</div>` : (ms[0]?`<div class="v2-lbl">${esc(ms[0].name)}</div>`:'');
+  const panels = ms.map((m,i)=>`<div class="mpanel${i?'':' on'}" data-pm="${p.id}">${(m.steps||[]).map((st,j)=>`<div class="step">
+      <div class="step-hd"><span class="step-num" style="background:${cl};color:${cc}">STEP ${j+1}</span><span class="step-ttl">${fmt(st.t)}</span></div>
+      <div class="step-body">${fmt(st.b)}</div>
+      ${st.why?`<details class="why"><summary>왜 이렇게 하지?</summary><div class="why-b">${fmt(st.why)}</div></details>`:''}
+    </div>`).join('')}</div>`).join('');
+  const lst = (arr,cls,lbl,open)=> arr&&arr.length ? `<div class="list-box ${cls}"><details class="fold"${open?' open':''}><summary><span class="v2-lbl" style="display:inline">${lbl}</span><span class="fold-hint">${arr.length}개</span></summary><div class="fold-body"><ul>${arr.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></div></details></div>` : '';
+  const S = window.SUBJECTS[CUR_SUBJ];
+  const rel = (S.problems||[]).filter(q=>q.cat===p.cat && q.id!==p.id).sort((a,b)=>((b.sub===p.sub)-(a.sub===p.sub))||newestFirst(a,b));
+  if (REVIEW) return `
+    <div class="v2-sec"><div class="rv-note">🔁 복습 모드: 전략 · 정답 · 핵심 포인트만 보여요. 위의 버튼으로 학습 모드로 바꾸면 전체 해설이 보여요.</div>
+      ${p.idea?`<div class="v2-lbl">💡 한눈에 보는 전략</div><div class="idea">${fmt(p.idea)}</div>`:''}</div>
+    <div class="sol">
+      <div class="ans-box" style="margin-top:0"><div class="ans-lbl">정답</div><div class="ans-val">${fmt(p.answer)}</div></div>
+      ${lst(p.half,'lb-half','✅ 절반 확보 포인트',true)}
+      ${lst(p.check,'lb-check','✔ 기입형 실수 방지 체크',true)}
+      ${lst(p.traps,'lb-trap','⚠ 함정',false)}
+    </div>`;
+  return `
+    ${p.idea?`<div class="v2-sec"><div class="v2-lbl">💡 한눈에 보는 전략</div><div class="idea">${fmt(p.idea)}</div></div>`:''}
+    ${flow?`<div class="v2-sec"><details class="fold"><summary><span class="fold-h">🗺 이론 지도</span>${(p.flow||[]).map(n=>fmt(n.t)).join(' → ')}<span class="fold-hint">흐름도</span></summary><div class="fold-body"><div class="flow">${flow}</div></div></details></div>`:''}
+    ${concepts?`<div class="v2-sec"><div class="v2-lbl">📘 기초 개념 카드 (눌러서 펼치기)</div>${concepts}</div>`:''}
+    <div class="sol">
+      ${tabs}${panels}
+      <div class="ans-box"><div class="ans-lbl">정답</div><div class="ans-val">${fmt(p.answer)}</div></div>
+      ${lst(p.half,'lb-half','✅ 절반 확보 포인트 (서술형 채점 핵심)',REVIEW)}
+      ${lst(p.check,'lb-check','✔ 기입형 실수 방지 체크',REVIEW)}
+      ${lst(p.traps,'lb-trap','⚠ 함정',false)}
+      ${rel.length?`<div class="list-box" style="padding:10px 0 0"><div class="v2-lbl">🔗 같은 유형 기출</div><div class="rel">${rel.map(q=>`<button onclick="jumpTo('${q.id}')">${q.year} ${q.type.slice(2)}${q.id.replace(/^\d{4}[ab]/,'')}번${q.v2?' ✨':''}</button>`).join('')}</div></div>`:''}
+    </div>`;
+}
+function updateModeBtn() {
+  const b = document.getElementById('mode-btn'); if (!b) return;
+  b.textContent = REVIEW ? '🔁 복습 모드' : '📖 학습 모드';
+  b.classList.toggle('rv', REVIEW);
+}
+function toggleReview() {
+  REVIEW = !REVIEW;
+  try { localStorage.setItem('sol_review', REVIEW?'1':'0'); } catch(e){}
+  updateModeBtn();
+  const opened = [...document.querySelectorAll('.card.open')].map(c=>c.id.slice(2));
+  renderContent();
+  opened.forEach(id=>{ const c=document.getElementById('c-'+id); if(c) c.classList.add('open'); });
+  setTimeout(()=>renderMath(),80);
+}
+function selMethod(pid, i) {
+  const card = document.getElementById('c-'+pid);
+  card.querySelectorAll('.mtab').forEach((b,j)=>b.classList.toggle('on', j===i));
+  card.querySelectorAll('.mpanel').forEach((b,j)=>b.classList.toggle('on', j===i));
+}
+function jumpTo(id) {
+  let el = document.getElementById('c-'+id);
+  if (!el) {
+    CUR_YEAR = null; CUR_CAT = null; V2_ONLY = false;
+    if (CUR_VIEW !== 'year') { CUR_VIEW='year'; document.querySelectorAll('.view-btn').forEach((b,i)=>b.classList.toggle('on', i===0)); }
+    render(); el = document.getElementById('c-'+id);
+  }
+  if (!el) return;
+  if (!el.classList.contains('open')) toggleCard(id);
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth', block:'start'}), 120);
 }
 
 function toggleCard(id) {

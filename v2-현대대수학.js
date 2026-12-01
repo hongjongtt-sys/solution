@@ -1,0 +1,773 @@
+// 새 해설(v2) — 현대대수학
+// 기존 data-현대대수학.js의 같은 id 문항에 덮어써서 보여 준다(원본 데이터는 그대로 둠).
+window.V2 = window.V2 || {};
+(function(){
+const R = String.raw;
+// ── 개념 카드 사전: 여러 문항에서 같은 카드를 그대로 다시 씀 ──
+const C = {
+  field:{name:'체 (field)',
+    easy:R`덧셈·뺄셈·곱셈·나눗셈(0으로 나누기 빼고)을 마음껏 해도 바깥으로 나가지 않는 수의 모임이에요. $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$가 대표적이에요.`,
+    formal:R`$\mathbb{Q}(\alpha)$: $\mathbb{Q}$와 $\alpha$를 포함하는 가장 작은 체. 유리수와 $\alpha$로 사칙연산을 해서 만들 수 있는 수 전부.`,
+    ex:R`$\mathbb{Q}(\sqrt2)=\{a+b\sqrt2\mid a,b\in\mathbb{Q}\}$.`},
+  degree:{name:'확대차수 $[K:F]$ = 벡터공간의 차원',
+    easy:R`큰 체 $K$의 모든 수를 작은 체 $F$의 수를 계수로 써서 만들 때 필요한 "재료"의 개수예요. 그래서 "$F$ 위에서 벡터공간 $K$의 차원"과 똑같은 말이에요.`,
+    formal:R`$[K:F]=\dim_F K$. 탑 법칙: $F\subseteq E\subseteq K$이면 $[K:F]=[K:E]\,[E:F]$.`,
+    ex:R`$\mathbb{Q}(\sqrt2)$: 재료 $\{1,\sqrt2\}$ → 차수 2.`},
+  minpoly:{name:'기약다항식과 최소다항식',
+    easy:R`$\alpha$가 최고차 계수 1인 기약다항식 $f$의 근이면 $f$가 $\alpha$의 최소다항식이고, $\mathbb{Q}(\alpha)$의 재료는 $1,\alpha,\dots,\alpha^{n-1}$ ($n=\deg f$)이에요. 또, $\alpha$가 $E$ 계수의 **어떤** $m$차 다항식의 근이면 $[E(\alpha):E]\le m$이에요.`,
+    formal:R`$[F(\alpha):F]=\deg\mathrm{irr}(\alpha,F)$, $\ \alpha$가 $g\in F[x]$의 근이면 $\mathrm{irr}(\alpha,F)\mid g$.`,
+    ex:R`$x^2-2$ 기약 → $[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$.`},
+  eisen:{name:'아이젠슈타인 판정법',
+    easy:R`소수 $p$가 **최고차 계수만 빼고** 모든 계수를 나누고, **상수항은 $p^2$으로 안 나누어지면** 그 다항식은 기약이에요.`,
+    formal:R`$p\nmid a_n$, $p\mid a_i\ (i<n)$, $p^2\nmid a_0$ ⟹ $f$는 $\mathbb{Q}$ 위 기약.`,
+    ex:R`$x^3-5$: $p=5$ → $5\nmid1$, $5\mid0,0,-5$, $25\nmid5$ → 기약.`},
+  splitting:{name:'분해체 (splitting field)',
+    easy:R`다항식의 근을 **전부** 유리수에 붙여서 만든 가장 작은 체예요.`,
+    formal:R`근이 $\alpha_1,\dots,\alpha_n$이면 분해체 $K=\mathbb{Q}(\alpha_1,\dots,\alpha_n)$.`,
+    ex:R`$x^3-2$의 분해체는 $\mathbb{Q}(\sqrt[3]2,\omega)$, 차수 6.`},
+  galois:{name:'갈루아군 — 근을 "섞는" 방법들',
+    easy:R`갈루아군 $G(K/\mathbb{Q})$는 $K$의 수들을 섞는 함수(덧셈·곱셈 구조를 지키고 유리수는 그대로 두는 함수)들의 모임이에요. 이런 함수는 **근을 근으로** 보내고, 근 몇 개의 행선지만 정하면 전체가 결정돼요. 갈루아 확대이면 섞는 방법의 개수 = 확대차수.`,
+    formal:R`$\sigma\in G(K/\mathbb{Q})$이면 $f(\alpha)=0\Rightarrow f(\sigma(\alpha))=0$. $K=\mathbb{Q}(\alpha_1,\dots)$이면 $\sigma$는 $\sigma(\alpha_i)$로 결정. 갈루아 확대이면 $|G(K/\mathbb{Q})|=[K:\mathbb{Q}]$.`,
+    ex:R`$\mathbb{Q}(\sqrt2)$: "그대로"와 "$\sqrt2\mapsto-\sqrt2$" 두 개 → $|G|=2$.`},
+  ftgt:{name:'갈루아 기본정리 (대응 정리)',
+    easy:R`중간 체와 갈루아군의 부분군이 1:1로 짝을 지어요. 체 $E$의 짝은 "$E$의 수를 하나도 안 움직이는 섞기"들 $G(K/E)$. 체가 클수록 짝 부분군은 작아져요(포함 관계가 뒤집힘). 부분군 $H$의 짝은 $H$가 안 움직이는 수들의 모임(고정체) $K^H$예요.`,
+    formal:R`$E\leftrightarrow G(K/E)$, $H\leftrightarrow K^H$ 전단사, $|G(K/E)|=[K:E]$, $[K:K^H]=|H|$, $[K^H:\mathbb{Q}]=\frac{|G|}{|H|}$.`,
+    ex:R`$E=\mathbb{Q}\leftrightarrow G$, $E=K\leftrightarrow\{e\}$.`},
+  fixed:{name:'고정체 (fixed field)',
+    easy:R`부분군 $H$의 모든 섞기가 **하나도 못 움직이는** 수들의 모임이에요. 이 모임도 체가 돼요.`,
+    formal:R`$K^H=\{x\in K\mid \tau(x)=x\ \ \forall\tau\in H\}$, $[K:K^H]=|H|$.`,
+    ex:R`$\mathbb{Q}(\sqrt2)$에서 $H=\{\text{id},\ \sqrt2\mapsto-\sqrt2\}$이면 $K^H=\mathbb{Q}$.`},
+  tower:{name:'탑 법칙',
+    easy:R`체를 계단처럼 쌓으면 차수는 곱해져요.`,
+    formal:R`$[K:\mathbb{Q}]=[K:E]\,[E:\mathbb{Q}]$`,
+    ex:R`$[\mathbb{Q}(\sqrt[3]5,\omega):\mathbb{Q}]=2\times3=6$.`},
+  roots1:{name:R`1의 거듭제곱근 $\omega$`,
+    easy:R`$x^3=1$의 근은 $1,\omega,\omega^2$이고 $\omega=\frac{-1+\sqrt3 i}{2}$예요. $\omega^3=1$, $\omega^2+\omega+1=0$. 복소평면에서 $120^\circ$씩 돌린 점이에요.`,
+    formal:R`$x^3-1=(x-1)(x^2+x+1)$, $\omega$의 최소다항식은 $x^2+x+1$ → $[\mathbb{Q}(\omega):\mathbb{Q}]=2$, $\mathbb{Q}(\omega)=\mathbb{Q}(\sqrt{-3})$.`,
+    ex:R`$x^3=5$의 근: $\sqrt[3]5,\ \sqrt[3]5\,\omega,\ \sqrt[3]5\,\omega^2$.`},
+  charpoly:{name:'선형변환의 고유다항식',
+    easy:R`선형변환 $T$를 기저로 행렬 $A$로 쓰면 고유다항식은 $\det(xI-A)$예요. 근이 고윳값이고, 고윳값 $\lambda$의 개수(중복 포함)가 차수를 채워요.`,
+    formal:R`$\chi_T(x)=\det(xI-A)$, 기저를 바꿔도 같음. $T^m=I$이면 고윳값은 모두 $\lambda^m=1$을 만족하고, $x^m-1$이 중근이 없으므로 $T$는 ($\mathbb{C}$ 위에서) 대각화 가능.`,
+    ex:R`$\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$의 고유다항식은 $x^2+x+1$.`},
+  ring:{name:'환과 아이디얼',
+    easy:R`환은 덧셈·뺄셈·곱셈이 되는 모임이에요(나눗셈은 안 될 수도 있음). 아이디얼은 환의 "0처럼 취급할 것들의 모임"이에요. 아무 원소를 곱해도 밖으로 안 나가요.`,
+    formal:R`$I\subseteq R$가 덧셈부분군이고 $rI\subseteq I$. 주 아이디얼 $\langle f\rangle=\{fg\mid g\in R\}$.`,
+    ex:R`$\mathbb{Z}$에서 $\langle 6\rangle$ = 6의 배수 전체.`},
+  quotient:{name:R`잉여환 $F[x]/\langle f\rangle$`,
+    easy:R`$f(x)=0$이라고 "약속"하고 계산하는 세계예요. 예를 들어 $\mathbb{Q}[x]/\langle x^3-1\rangle$에서는 $x^3$을 만나면 $1$로 바꿔요. 원소는 $f$로 나눈 나머지(차수 $<\deg f$)로 대표돼요.`,
+    formal:R`$F[x]/\langle f\rangle=\{\overline{r(x)}\mid \deg r<\deg f\}$. $f$가 기약 ⟺ 체.`,
+    ex:R`$\mathbb{R}[x]/\langle x^2+1\rangle\cong\mathbb{C}$ ($\bar x$가 $i$ 역할).`},
+  maximal:{name:'극대 아이디얼',
+    easy:R`자기 자신(전체)을 빼면 더 이상 키울 수 없는 아이디얼이에요. $R/M$이 체가 되는 것과 같아요.`,
+    formal:R`$M$ 극대 ⟺ $R/M$ 체. 대응정리: $R/I$의 아이디얼 ↔ $I$를 포함하는 $R$의 아이디얼. $F[x]$에서 극대 아이디얼 = $\langle$기약다항식$\rangle$.`,
+    ex:R`$\mathbb{Q}[x]$에서 $\langle x-1\rangle$, $\langle x^2+x+1\rangle$은 극대.`},
+  crt:{name:'중국인의 나머지 정리 (환 버전)',
+    easy:R`서로 "겹치지 않는" 두 조건($I+J=$ 전체)으로 나누면, 큰 잉여환을 두 작은 잉여환의 **짝(순서쌍)**으로 쪼갤 수 있어요.`,
+    formal:R`$I+J=S$ ⟹ $S/(I\cap J)\cong S/I\times S/J$. $F[x]$에서 $\gcd(f,g)=1$ ⟹ $F[x]/\langle fg\rangle\cong F[x]/\langle f\rangle\times F[x]/\langle g\rangle$.`,
+    ex:R`$\mathbb{Z}_6\cong\mathbb{Z}_2\times\mathbb{Z}_3$.`},
+  product:{name:'직적(직접곱)에서의 계산',
+    easy:R`순서쌍 $(a,b)$끼리 성분별로 계산해요. $(a,b)^{12}=(a^{12},b^{12})$이고, 단위원은 $(1,1)$이에요. 그래서 "$r^{12}=1$"은 두 성분에서 **각각** 따로 풀면 돼요.`,
+    formal:R`$R_1\times R_2$의 극대 아이디얼은 $M_1\times R_2$ 또는 $R_1\times M_2$ 꼴.`,
+    ex:R`체$\times$체의 극대 아이디얼은 $\{0\}\times F_2$, $F_1\times\{0\}$ 두 개.`},
+  rootsInField:{name:'체 안의 1의 거듭제곱근',
+    easy:R`"$r^{12}=1$인 $r$"은 1의 12제곱근이에요. 그중 어떤 것이 체 안에 들어 있는지는 그 근의 차수로 판정해요. $\mathbb{Q}$에는 $\pm1$뿐이고, $\mathbb{Q}(\omega)=\mathbb{Q}(\sqrt{-3})$에는 $\pm1,\pm\omega,\pm\omega^2$의 6개가 있어요.`,
+    formal:R`원시 $n$제곱근 $\zeta_n$의 차수는 $\varphi(n)$. $\zeta_n\in\mathbb{Q}(\sqrt{-3})$ (차수 2) ⟹ $\varphi(n)\le2$ ⟹ $n\in\{1,2,3,4,6\}$, 그런데 $i\notin\mathbb{Q}(\sqrt{-3})$.`,
+    ex:R`$\varphi(12)=4>2$ → 원시 12제곱근은 $\mathbb{Q}(\omega)$에 없음.`},
+  cyclo:{name:R`원분다항식 $\Phi_n(x)$과 오일러 함수 $\varphi(n)$`,
+    easy:R`$x^n=1$의 근 중에서 "정확히 $n$번 돌아야 처음으로 1이 되는" 근(원시 $n$제곱근)만 모은 다항식이 원분다항식이에요. 그 개수는 $1\sim n$ 중 $n$과 서로소인 수의 개수 $\varphi(n)$이고, $\Phi_n$은 **항상 기약**이에요.`,
+    formal:R`$\Phi_n(x)=\prod_{\gcd(k,n)=1}(x-\zeta_n^k)$, $\deg\Phi_n=\varphi(n)$, $\mathrm{irr}(\zeta_n,\mathbb{Q})=\Phi_n$, $x^n-1=\prod_{d\mid n}\Phi_d(x)$. $n$이 짝수이면 $\Phi_{2n}(x)=\Phi_n(x^2)$.`,
+    ex:R`$\Phi_4=x^2+1$, $\Phi_6=x^2-x+1$, $\Phi_{12}=x^4-x^2+1$, $\varphi(24)=8$.`},
+  galcyc:{name:R`원분체의 갈루아군 $\cong\mathbb{Z}_n^{*}$`,
+    easy:R`$\mathbb{Q}(\zeta_n)$의 섞기는 $\zeta_n$을 다른 원시 $n$제곱근 $\zeta_n^k$로 보내는 것뿐이에요. 그래서 섞기 하나하나가 "$n$과 서로소인 $k$" 하나와 짝지어지고, 두 섞기를 이어 하면 $k$끼리 곱해져요.`,
+    formal:R`$\sigma_k(\zeta_n)=\zeta_n^k$ $(\gcd(k,n)=1)$, $\sigma_a\sigma_b=\sigma_{ab}$, $G(\mathbb{Q}(\zeta_n)/\mathbb{Q})\cong\mathbb{Z}_n^{*}$, 위수 $\varphi(n)$. $p$가 소수이면 $\mathbb{Z}_p^{*}$는 위수 $p-1$인 순환군.`,
+    ex:R`$G(\mathbb{Q}(\zeta_{13})/\mathbb{Q})\cong\mathbb{Z}_{13}^{*}\cong\mathbb{Z}_{12}$.`},
+  primroot:{name:'원시근 (생성원)',
+    easy:R`법 $p$에서 거듭제곱하면 $1,\dots,p-1$을 **전부** 한 번씩 만드는 수예요. 즉 $\mathbb{Z}_p^{*}$의 생성원이에요. 위수가 $p-1$인 수를 찾으면 돼요.`,
+    formal:R`$g$가 원시근 ⟺ $\mathrm{ord}_p(g)=p-1$. 위수 $m$인 순환군의 생성원은 $\varphi(m)$개이고, $g$가 하나의 생성원이면 나머지는 $g^k$ ($\gcd(k,m)=1$).`,
+    ex:R`법 13: $2^1,\dots,2^{12}\equiv2,4,8,3,6,12,11,9,5,10,7,1$ → 2는 원시근. 생성원은 $2^1,2^5,2^7,2^{11}\equiv2,6,11,7$.`},
+  qr:{name:'이차잉여 (제곱수 나머지)',
+    easy:R`법 $p$에서 어떤 수의 제곱으로 나오는 나머지예요. $1\sim p-1$의 딱 절반이 이차잉여예요.`,
+    formal:R`$p$ 홀수 소수: 이차잉여는 $\frac{p-1}{2}$개이고, 원시근 $g$에 대해 $g^{\text{짝수}}$ 꼴. 이들은 $\mathbb{Z}_p^{*}$의 지수 2 부분군.`,
+    ex:R`법 13: $1^2,2^2,\dots,6^2\equiv1,4,9,3,12,10$ → $\{1,3,4,9,10,12\}$.`},
+  zbasis:{name:R`$\zeta,\zeta^2,\dots,\zeta^{p-1}$은 기저`,
+    easy:R`$\zeta=\zeta_p$ ($p$ 소수)이면 $1+\zeta+\dots+\zeta^{p-1}=0$이라서 $1$을 나머지로 바꿔 쓸 수 있어요. 그래서 $\zeta,\zeta^2,\dots,\zeta^{p-1}$이 재료(기저)가 되고, 계수를 비교할 수 있어요.`,
+    formal:R`$\{\zeta^k\}_{k=1}^{p-1}$은 $\mathbb{Q}(\zeta_p)$의 $\mathbb{Q}$-기저, $\sum_{k=1}^{p-1}\zeta^k=-1$.`,
+    ex:R`$\zeta+\zeta^4$와 $\zeta^2+\zeta^3$은 계수가 달라 서로 다른 수.`},
+  sylow:{name:'실로우 정리',
+    easy:R`군의 위수에 들어 있는 소수 $p$의 최대 거듭제곱 크기의 부분군(실로우 $p$-부분군)이 반드시 있고, 그 개수에 강한 제약이 있어요. 개수가 1이면 그 부분군은 유일해요.`,
+    formal:R`$|G|=p^am$ ($p\nmid m$)일 때 실로우 $p$-부분군의 개수 $n_p$는 $n_p\equiv1\pmod p$, $n_p\mid m$.`,
+    ex:R`$|G|=506=23\cdot22$: $n_{23}\mid22$, $n_{23}\equiv1\pmod{23}$ → $n_{23}=1$.`},
+  trigc:{name:'복소수의 극형식 계산',
+    easy:R`$e^{i\theta}=\cos\theta+i\sin\theta$예요. 각도를 $\pi$만큼 더하면 부호가 바뀌어요: $e^{i(\theta+\pi)}=-e^{i\theta}$. 켤레는 각도의 부호만 바꿔요: $\overline{e^{i\theta}}=e^{-i\theta}$.`,
+    formal:R`$e^{i\theta}e^{i\phi}=e^{i(\theta+\phi)}$, $e^{i\pi}=-1$, $\cos\frac{2\pi}5=\frac{\sqrt5-1}4$, $\cos\frac{4\pi}5=\frac{-1-\sqrt5}4$.`,
+    ex:R`$e^{3\pi i/5}=e^{-2\pi i/5}\cdot e^{\pi i}=-\zeta^{-1}=-\zeta^4$ ($\zeta=e^{2\pi i/5}$).`},
+  sqrt5:{name:R`$\sqrt5\in\mathbb{Q}(\zeta_5)$`,
+    easy:R`정오각형과 황금비에서 $\sqrt5$가 나오는 것과 같은 이유예요. $\zeta=e^{2\pi i/5}$로 만든 $\zeta+\zeta^4=2\cos72^\circ$와 $\zeta^2+\zeta^3=2\cos144^\circ$의 차가 $\sqrt5$예요.`,
+    formal:R`$(\zeta+\zeta^4)-(\zeta^2+\zeta^3)=\sqrt5$, $(\zeta+\zeta^4)+(\zeta^2+\zeta^3)=-1$.`,
+    ex:R`$2\cos72^\circ=\frac{\sqrt5-1}2\approx0.618$, $2\cos144^\circ=\frac{-1-\sqrt5}2$.`}
+};
+window.V2['현대대수학'] = {
+
+// ═══════════════════════════════════════
+'2014b2': {
+  kind:'서술형',
+  idea: R`분해체 $K$는 원래 "근 6개를 전부 붙인 체"라서 커 보이지만, 사실은 **근 하나 $\alpha$만 붙인 $\mathbb{Q}(\alpha)$와 똑같다**는 것을 보이는 문제예요. 그러면 $|G(K/\mathbb{Q})|=[K:\mathbb{Q}]=[\mathbb{Q}(\alpha):\mathbb{Q}]=6$으로 한 줄에 끝나요.`,
+  flow:[
+    {k:'thm',  t:'아이젠슈타인 판정법 ($p=3$)', d:'x⁶+3 이 ℚ 위에서 기약'},
+    {k:'thm',  t:'기약 → 최소다항식', d:'[ℚ(α):ℚ] = 차수 = 6'},
+    {k:'calc', t:'α³ = i√3 계산', d:'1의 6제곱근 ω = (1+i√3)/2 가 ℚ(α) 안에 있음'},
+    {k:'calc', t:'모든 근 αωᵏ ∈ ℚ(α)', d:'그래서 분해체 K = ℚ(α)'},
+    {k:'thm',  t:'갈루아 기본정리', d:'분해체(표수 0)는 갈루아 확대 → |G| = [K:ℚ]'},
+    {k:'goal', t:'|G(K/ℚ)| = 6', d:''}
+  ],
+  concepts:[
+    {name:'체 (field)',
+     easy:R`덧셈·뺄셈·곱셈·나눗셈(0으로 나누기 빼고)을 마음껏 해도 바깥으로 나가지 않는 수의 모임이에요. 유리수 $\mathbb{Q}$, 실수 $\mathbb{R}$, 복소수 $\mathbb{C}$가 대표적이에요. 정수 $\mathbb{Z}$는 $1\div2$가 정수가 아니니까 체가 아니에요.`,
+     formal:R`$\mathbb{Q}(\alpha)$: $\mathbb{Q}$와 $\alpha$를 포함하는 가장 작은 체. 즉 유리수와 $\alpha$로 사칙연산을 해서 만들 수 있는 수 전부.`,
+     ex:R`$\mathbb{Q}(\sqrt2)=\{a+b\sqrt2 \mid a,b\in\mathbb{Q}\}$. 예를 들어 $\frac{1}{1+\sqrt2}=\sqrt2-1$도 이 모양이라 안에 들어 있어요.`},
+    {name:'확대차수 $[K:F]$',
+     easy:R`큰 체 $K$의 모든 수를 만들려면 작은 체 $F$의 수를 계수로 해서 "재료"가 몇 개 필요한지를 센 값이에요. 벡터의 차원과 같은 개념이에요.`,
+     formal:R`$[K:F]=\dim_F K$. 탑 법칙: $F\subseteq E\subseteq K$이면 $[K:F]=[K:E]\,[E:F]$.`,
+     ex:R`$\mathbb{Q}(\sqrt2)$의 수는 모두 $a\cdot1+b\cdot\sqrt2$ → 재료 $\{1,\sqrt2\}$ 두 개 → $[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$.`},
+    {name:'기약다항식과 최소다항식',
+     easy:R`기약다항식은 유리수 계수로는 더 이상 인수분해가 안 되는 다항식이에요. $\alpha$가 최고차 계수 1인 기약다항식 $f$의 근이면, $f$가 $\alpha$의 최소다항식이고 $\mathbb{Q}(\alpha)$의 재료 개수(확대차수)는 $f$의 차수와 같아요.`,
+     formal:R`$f=\mathrm{irr}(\alpha,\mathbb{Q})$이면 $[\mathbb{Q}(\alpha):\mathbb{Q}]=\deg f$이고, 기저는 $\{1,\alpha,\dots,\alpha^{\deg f-1}\}$.`,
+     ex:R`$x^2-2$는 기약 → $[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$. 반면 $x^2-4=(x-2)(x+2)$는 기약이 아니에요.`},
+    {name:'아이젠슈타인 판정법',
+     easy:R`다항식이 기약인지 빠르게 판정하는 도구예요. 어떤 소수 $p$가 **최고차 계수만 빼고** 모든 계수를 나누고, **상수항은 $p^2$으로는 안 나누어지면** 기약이에요.`,
+     formal:R`$f(x)=a_nx^n+\dots+a_0\in\mathbb{Z}[x]$, 소수 $p$가 $p\nmid a_n$, $p\mid a_i\ (i<n)$, $p^2\nmid a_0$를 만족하면 $f$는 $\mathbb{Q}$ 위에서 기약.`,
+     ex:R`$x^6+3$: $p=3$이면 최고차 계수 $1$은 $3$으로 안 나눠지고, 중간 계수 $0$들과 상수항 $3$은 $3$의 배수, $3$은 $9$로 안 나눠짐 → 기약.`},
+    {name:'분해체 (splitting field)',
+     easy:R`다항식의 근을 **전부** 유리수에 붙여서 만든 가장 작은 체예요. 근이 여러 개면 보통 하나만 붙인 것보다 커져요.`,
+     formal:R`$f$의 근이 $\alpha_1,\dots,\alpha_n$이면 분해체는 $K=\mathbb{Q}(\alpha_1,\dots,\alpha_n)$.`,
+     ex:R`$x^3-2$: 근 하나 붙인 $\mathbb{Q}(\sqrt[3]2)$는 실수만 있어서 허근이 없음 → 분해체는 $\mathbb{Q}(\sqrt[3]2,\omega)$로 차수 6. **이번 문제는 근 하나만 붙여도 다 들어오는 특별한 경우**예요.`},
+    {name:'갈루아군과 기본정리',
+     easy:R`갈루아군 $G(K/\mathbb{Q})$는 $K$의 수들을 "섞는" 방법(덧셈·곱셈 구조는 지키고, 유리수는 그대로 두는 함수)들의 모임이에요. $K$가 갈루아 확대이면 섞는 방법의 개수가 확대차수와 정확히 같아요.`,
+     formal:R`$K/\mathbb{Q}$가 갈루아 확대(정규+분리가능)이면 $|G(K/\mathbb{Q})|=[K:\mathbb{Q}]$. 표수 0에서 어떤 다항식의 분해체는 항상 갈루아 확대.`,
+     ex:R`$\mathbb{Q}(\sqrt2)$: 섞는 방법은 "그대로 두기"와 "$\sqrt2\mapsto-\sqrt2$" 두 개 → $|G|=2=[\mathbb{Q}(\sqrt2):\mathbb{Q}]$.`},
+    {name:'1의 거듭제곱근과 극형식',
+     easy:R`복소수를 "크기와 각도"로 쓰면 $re^{i\theta}$예요. 곱하면 크기는 곱하고 각도는 더해져요. $x^6=1$의 근은 각도를 $60^\circ$씩 돌린 6개 점이에요.`,
+     formal:R`$\omega=e^{i\pi/3}=\cos60^\circ+i\sin60^\circ=\frac{1+i\sqrt3}{2}$, $x^6=1$의 근은 $\omega^k\ (k=0,\dots,5)$.`,
+     ex:R`$e^{i\pi}=-1$, $e^{i\pi/2}=i$. 그래서 $-3=3e^{i\pi}$로 쓸 수 있어요.`}
+  ],
+  methods:[
+    {name:'근 하나로 분해체 만들기', steps:[
+      {t:'$x^6+3$이 기약임을 보인다',
+       b:R`아이젠슈타인 판정법을 $p=3$으로 써요.
+• 최고차 계수 $1$: $3\nmid1$ ✓
+• 나머지 계수 $0,0,0,0,0,3$: 모두 $3$의 배수 ✓
+• 상수항 $3$: $3^2=9\nmid3$ ✓
+따라서 $x^6+3$은 $\mathbb{Q}$ 위에서 기약이에요.`,
+       why:R`기약이어야 "근 하나를 붙이면 차수가 정확히 6"이라는 사실을 쓸 수 있어요. 기약이 아니면 차수가 6보다 작아질 수 있어요.`},
+      {t:'근을 모두 구한다',
+       b:R`$x^6=-3=3e^{i\pi}$이므로 크기는 $3^{1/6}$, 각도는 $\frac{\pi}{6}$에서 시작해요.
+$$\alpha=3^{1/6}e^{i\pi/6}$$
+나머지 근은 여기에 $\omega=e^{i\pi/3}$을 계속 곱한 것이에요.
+$$\text{근}:\ \alpha,\ \alpha\omega,\ \alpha\omega^2,\ \dots,\ \alpha\omega^5$$
+검산: $(\alpha\omega^k)^6=\alpha^6(\omega^6)^k=-3\cdot1=-3$ ✓`,
+       why:R`$x^6=-3$에는 **실근이 없어요**(실수의 6제곱은 음수가 될 수 없으니까). 그래서 $\sqrt[6]{3}$ 같은 실수로 시작할 수 없고, 복소수 극형식으로 근을 잡아야 해요.`},
+      {t:R`$[\mathbb{Q}(\alpha):\mathbb{Q}]=6$`,
+       b:R`$\alpha$는 최고차 계수가 1인 기약다항식 $x^6+3$의 근이므로 이것이 $\alpha$의 최소다항식이에요.
+$$[\mathbb{Q}(\alpha):\mathbb{Q}]=\deg(x^6+3)=6$$`},
+      {t:R`핵심: $\omega$가 $\mathbb{Q}(\alpha)$ 안에 있다`,
+       b:R`$\alpha$를 세제곱하면 각도가 3배가 돼요.
+$$\alpha^3=(3^{1/6})^3e^{i\pi/2}=\sqrt3\cdot i=i\sqrt3$$
+그러면
+$$\omega=\frac{1+i\sqrt3}{2}=\frac{1+\alpha^3}{2}\in\mathbb{Q}(\alpha)$$`,
+       why:R`체는 사칙연산에 닫혀 있어요. $\alpha$가 들어 있으면 $\alpha^3$, $1+\alpha^3$, $\frac{1+\alpha^3}{2}$도 전부 들어 있어요. 이 한 줄이 이 문제의 핵심이에요.`},
+      {t:R`$K=\mathbb{Q}(\alpha)$`,
+       b:R`• $\alpha,\omega\in\mathbb{Q}(\alpha)$이므로 모든 근 $\alpha\omega^k\in\mathbb{Q}(\alpha)$ → $K\subseteq\mathbb{Q}(\alpha)$
+• $\alpha$는 근이므로 $\alpha\in K$ → $\mathbb{Q}(\alpha)\subseteq K$
+따라서 $K=\mathbb{Q}(\alpha)$이고 $[K:\mathbb{Q}]=6$이에요.`,
+       why:R`두 집합이 같다는 걸 보일 때는 "$\subseteq$ 양쪽"을 다 써야 증명이 완성돼요.`},
+      {t:'갈루아군의 위수',
+       b:R`$K$는 $\mathbb{Q}$ 위에서 $x^6+3$의 분해체이고, 표수가 0이라 분리가능하므로 $K/\mathbb{Q}$는 갈루아 확대예요. 갈루아 기본정리에 의해
+$$|G(K/\mathbb{Q})|=[K:\mathbb{Q}]=6\qquad\blacksquare$$`}
+    ]}
+  ],
+  answer:R`$|G(K/\mathbb{Q})|=6$ (증명)`,
+  half:[
+    R`**아이젠슈타인($p=3$)으로 기약 → $[\mathbb{Q}(\alpha):\mathbb{Q}]=6$**: 여기까지만 정확히 써도 부분점수의 핵심이에요.`,
+    R`**$\alpha^3=i\sqrt3$ → $\omega\in\mathbb{Q}(\alpha)$ → $K=\mathbb{Q}(\alpha)$**: 이 문제를 가르는 부분이에요.`,
+    R`**마지막 문장**: "분해체이고 표수 0이므로 갈루아 확대, 따라서 $|G|=[K:\mathbb{Q}]$". 근거를 꼭 써야 감점이 없어요.`
+  ],
+  traps:[
+    R`$x^6+3$의 근을 "실수 근 $\alpha$"라고 쓰면 틀려요. 실근은 없어요. (예전 앱 해설에 이 실수가 있었어요.)`,
+    R`"분해체니까 위수=차수"라고만 쓰지 말고 **갈루아 확대인 이유**(표수 0, 분해체)를 함께 써요.`,
+    R`일반적으로 분해체 차수는 근 하나의 차수보다 커요($x^3-2$는 3이 아니라 6). "근 하나로 충분하다"는 건 반드시 계산으로 보여야 해요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2016b6': {
+  kind:'서술형',
+  idea: R`갈루아군이 **순환군**이면 부분군이 "약수마다 딱 하나"씩 있어요. 갈루아 기본정리로 부분체와 부분군이 1:1로 대응하니까, 부분체 세기가 **약수 세기**로 바뀌어요.`,
+  flow:[
+    {k:'thm',  t:'갈루아 기본정리', d:'부분체 E ↔ 부분군 G(K/E), 포함 관계는 뒤집힘'},
+    {k:'calc', t:'탑 법칙', d:'[K:ℚ(√2)] = 270 ÷ 2 = 135'},
+    {k:'thm',  t:'√2 ∈ E ⇔ ℚ(√2) ⊆ E', d:'⇔ G(K/E) ⊆ H = G(K/ℚ(√2)), |H| = 135'},
+    {k:'thm',  t:'순환군의 부분군 정리', d:'위수 n 순환군의 부분군 = n의 약수마다 하나'},
+    {k:'goal', t:'135 = 3³·5 의 약수 개수 = 8', d:''}
+  ],
+  concepts:[
+    {name:'갈루아 기본정리 (대응 정리)',
+     easy:R`갈루아 확대 $K$ 안의 "중간 체"와 갈루아군 $G$의 "부분군"이 짝을 지어 1:1로 대응해요. 체 $E$에는 "$E$의 수를 하나도 안 움직이는 섞기"들의 모임 $G(K/E)$가 짝이에요. **체가 클수록 안 움직여야 할 수가 많아서 짝 부분군은 작아져요(포함 관계가 뒤집힘).**`,
+     formal:R`$E\mapsto G(K/E)$는 중간체와 부분군 사이의 전단사이고, $E_1\subseteq E_2\iff G(K/E_1)\supseteq G(K/E_2)$, $|G(K/E)|=[K:E]$.`,
+     ex:R`$E=\mathbb{Q}$ ↔ $G$ 전체, $E=K$ ↔ $\{e\}$(항등만).`},
+    {name:'탑 법칙',
+     easy:R`체를 계단처럼 쌓으면 차수는 곱해져요. $\mathbb{Q}\subseteq E\subseteq K$이면 $[K:\mathbb{Q}]=[K:E]\times[E:\mathbb{Q}]$.`,
+     formal:R`$[K:F]=[K:E][E:F]$`,
+     ex:R`$[K:\mathbb{Q}]=270$, $[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$ → $[K:\mathbb{Q}(\sqrt2)]=135$.`},
+    {name:'순환군과 그 부분군',
+     easy:R`원소 하나 $g$를 계속 거듭해서 $g, g^2, g^3,\dots$로 전부 만들 수 있는 군이 순환군이에요. 시계의 "1시간씩 돌리기"를 생각하면 돼요. 위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
+     formal:R`$G=\langle g\rangle$, $|G|=n$이면 각 $d\mid n$에 대해 유일한 부분군 $\langle g^{n/d}\rangle$이 존재. 순환군의 부분군도 순환군.`,
+     ex:R`$\mathbb{Z}_{12}$의 부분군은 약수 $1,2,3,4,6,12$에 하나씩 → 6개.`},
+    {name:'약수 개수 공식',
+     easy:R`$n=p^a q^b$이면 약수는 $p$를 $0\sim a$번, $q$를 $0\sim b$번 고르는 경우의 수라서 $(a+1)(b+1)$개예요.`,
+     formal:R`$n=\prod p_i^{a_i}$ → $d(n)=\prod(a_i+1)$`,
+     ex:R`$135=3^3\cdot5$ → $(3+1)(1+1)=8$. $270=2\cdot3^3\cdot5$ → $2\cdot4\cdot2=16$.`},
+    {name:R`$\mathbb{Q}(\sqrt2)$의 차수`,
+     easy:R`$\sqrt2$는 $x^2-2$의 근이고, $x^2-2$는 유리수 범위에서 인수분해가 안 돼요($\sqrt2$가 무리수). 그래서 차수는 2예요.`,
+     formal:R`$\mathrm{irr}(\sqrt2,\mathbb{Q})=x^2-2$ → $[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$`,
+     ex:''}
+  ],
+  methods:[
+    {name:'부분군으로 세기', steps:[
+      {t:'상황 정리',
+       b:R`$G=G(K/\mathbb{Q})$는 위수 $270=2\times3^3\times5$인 순환군이에요.`},
+      {t:R`$\sqrt2$를 담은 체의 "바닥" 찾기`,
+       b:R`$\sqrt2\in E \iff \mathbb{Q}(\sqrt2)\subseteq E$ 예요.
+탑 법칙으로
+$$[K:\mathbb{Q}(\sqrt2)]=\frac{[K:\mathbb{Q}]}{[\mathbb{Q}(\sqrt2):\mathbb{Q}]}=\frac{270}{2}=135$$
+$H=G(K/\mathbb{Q}(\sqrt2))$라 하면 $|H|=135$예요.`,
+       why:R`"$\sqrt2$를 포함하는 체"는 곧 "$\mathbb{Q}(\sqrt2)$ 위에 쌓인 체"예요. $\mathbb{Q}(\sqrt2)$는 $\sqrt2$를 포함하는 가장 작은 체이기 때문이에요.`},
+      {t:'갈루아 대응으로 바꾸기',
+       b:R`포함 관계가 뒤집히므로
+$$\mathbb{Q}(\sqrt2)\subseteq E\subseteq K \iff \{e\}\subseteq G(K/E)\subseteq H$$
+즉 구하는 부분체의 개수 = $H$의 부분군의 개수예요.`,
+       why:R`체가 커질수록 "안 움직여야 할 수"가 많아져서 부분군은 작아져요. 그래서 $E\supseteq\mathbb{Q}(\sqrt2)$이면 $G(K/E)\subseteq H$가 돼요.`},
+      {t:'$H$의 부분군 세기',
+       b:R`순환군의 부분군은 순환군이므로 $H$는 위수 135인 순환군이에요. 부분군은 약수마다 하나씩이므로
+$$d(135)=d(3^3\cdot5)=(3+1)(1+1)=8$$`}
+    ]},
+    {name:'차수로 세기', steps:[
+      {t:'순환군 → 차수마다 부분체가 하나',
+       b:R`$G$가 순환군이므로 각 약수 $d\mid270$마다 위수 $\frac{270}{d}$인 부분군이 하나뿐이고, 대응하는 부분체 $E$는 $[E:\mathbb{Q}]=d$인 것이 **딱 하나**예요.`},
+      {t:R`차수 2인 부분체는 $\mathbb{Q}(\sqrt2)$뿐`,
+       b:R`$[\mathbb{Q}(\sqrt2):\mathbb{Q}]=2$이고 차수 2인 부분체는 하나뿐이므로, 차수 2인 부분체가 곧 $\mathbb{Q}(\sqrt2)$예요.`},
+      {t:R`$\sqrt2\in E \iff [E:\mathbb{Q}]$가 짝수`,
+       b:R`• $\mathbb{Q}(\sqrt2)\subseteq E$이면 탑 법칙으로 $2\mid[E:\mathbb{Q}]$.
+• 반대로 $[E:\mathbb{Q}]$가 짝수이면 $|G(K/E)|=\frac{270}{[E:\mathbb{Q}]}$는 $135$의 약수예요. 순환군에서 위수가 135의 약수인 부분군은 모두 유일한 위수 135 부분군 $H$ 안에 있으므로 $G(K/E)\subseteq H$, 즉 $E\supseteq\mathbb{Q}(\sqrt2)$.`,
+       why:R`순환군 $\langle g\rangle$(위수 270)에서 위수 135인 부분군은 $\langle g^2\rangle$이고, 위수가 135의 약수인 부분군 $\langle g^{270/d}\rangle$은 지수 $270/d$가 짝수라서 전부 $\langle g^2\rangle$ 안에 들어가요.`},
+      {t:'짝수 약수 세기',
+       b:R`$270=2\times135$의 짝수 약수는 $2\times(135\text{의 약수})$ 꼴이므로 $d(135)=8$개예요.`}
+    ]}
+  ],
+  answer:'8',
+  half:[
+    R`**갈루아 대응 + 포함 관계 반전**을 식으로 써 두기: $\mathbb{Q}(\sqrt2)\subseteq E \iff G(K/E)\subseteq G(K/\mathbb{Q}(\sqrt2))$.`,
+    R`**$[K:\mathbb{Q}(\sqrt2)]=135$**를 탑 법칙으로 구하기.`,
+    R`**순환군의 부분군 개수 = 위수의 약수 개수**를 정리 이름과 함께 쓰기.`
+  ],
+  traps:[
+    R`270의 약수 개수 16을 답으로 쓰면 "모든 부분체"를 센 거예요. $\sqrt2$를 포함하는 것만 세야 해요.`,
+    R`$E=\mathbb{Q}(\sqrt2)$ 자신과 $E=K$도 개수에 포함돼요(각각 $H$와 $\{e\}$에 대응).`,
+    R`포함 관계를 뒤집지 않고 "$G(K/E)\supseteq H$"로 쓰면 전부 틀려요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2017b6': {
+  kind:'서술형',
+  idea: R`$\sigma$가 $\alpha$와 $\alpha^{-1}$을 **맞바꾸는** 섞기라서, 둘을 더한 $\alpha+\alpha^{-1}$은 $\sigma$가 못 움직여요. 그래서 $F$는 $\sigma$가 만드는 위수 2 부분군의 **고정체**와 같고, 기본정리로 $[F:\mathbb{Q}]=100\div2=50$이에요. 핵심은 "$[K:F]$가 정확히 2"임을 양쪽 부등식으로 보이는 것이에요.`,
+  flow:[
+    {k:'calc', t:'σ² = id, σ ≠ id', d:'σ의 위수 = 2, H = ⟨σ⟩'},
+    {k:'thm',  t:'고정체', d:'σ(α+α⁻¹) = α+α⁻¹ → F ⊆ K^H, [K:K^H] = 2'},
+    {k:'thm',  t:'최소다항식 차수 부등식', d:'α는 t² − (α+α⁻¹)t + 1 ∈ F[t]의 근 → [K:F] ≤ 2'},
+    {k:'calc', t:'두 부등식 합치기', d:'2 = [K:K^H] ≤ [K:F] ≤ 2 → F = K^H'},
+    {k:'goal', t:'[F:ℚ] = 100 ÷ 2 = 50', d:''}
+  ],
+  concepts:[C.field, C.degree, C.galois, C.fixed, C.ftgt, C.minpoly, C.tower],
+  methods:[
+    {name:'고정체와 차수 부등식', steps:[
+      {t:R`$\sigma$의 위수는 2`,
+       b:R`$\sigma$는 곱셈을 보존하므로 $\sigma(\alpha^{-1})=\sigma(\alpha)^{-1}$이에요.
+$$\sigma^2(\alpha)=\sigma(\alpha^{-1})=\sigma(\alpha)^{-1}=(\alpha^{-1})^{-1}=\alpha$$
+$K=\mathbb{Q}(\alpha)$이므로 $\alpha$의 행선지가 같으면 같은 함수예요. 따라서 $\sigma^2=\mathrm{id}$.
+또 $\sigma=\mathrm{id}$라면 $\alpha=\alpha^{-1}$, 즉 $\alpha^2=1$, $\alpha=\pm1\in\mathbb{Q}$가 되어 $[K:\mathbb{Q}]=1$이 돼요. $100$과 모순이므로 $\sigma\ne\mathrm{id}$.
+따라서 $H=\langle\sigma\rangle=\{\mathrm{id},\sigma\}$, $|H|=2$.`,
+       why:R`"$\sigma\ne\mathrm{id}$"를 빠뜨리면 위수가 1일 수도 있어서 논리가 비어요. 예전 앱 해설도 "$[K:F]=2$이면"이라고 가정만 하고 넘어갔던 부분이에요.`},
+      {t:R`$F\subseteq K^H$ 그리고 $[K:K^H]=2$`,
+       b:R`$$\sigma(\alpha+\alpha^{-1})=\alpha^{-1}+\alpha$$
+이므로 $\alpha+\alpha^{-1}$은 $H$의 고정체 $K^H$에 들어 있고, $K^H$는 체이므로 $F=\mathbb{Q}(\alpha+\alpha^{-1})\subseteq K^H$.
+갈루아 기본정리: $[K:K^H]=|H|=2$.`},
+      {t:R`$[K:F]\le2$`,
+       b:R`$\beta=\alpha+\alpha^{-1}$라 하면
+$$\alpha^2-\beta\alpha+1=\alpha^2-(\alpha+\alpha^{-1})\alpha+1=0$$
+즉 $\alpha$는 $F$ 계수 2차식 $t^2-\beta t+1$의 근이에요. $K=F(\alpha)$이므로 $[K:F]\le2$.`,
+       why:R`"$\alpha$가 $F$ 위 $m$차식의 근이면 $[F(\alpha):F]\le m$"은 최소다항식이 그 식을 나누기 때문이에요. $K=\mathbb{Q}(\alpha)\subseteq F(\alpha)\subseteq K$라서 $K=F(\alpha)$예요.`},
+      {t:'두 부등식을 합쳐 $F=K^H$',
+       b:R`$F\subseteq K^H\subseteq K$이므로 탑 법칙으로
+$$[K:F]=[K:K^H]\,[K^H:F]=2\,[K^H:F]\ \ge 2$$
+앞에서 $[K:F]\le2$였으므로 $[K:F]=2$, $[K^H:F]=1$, 즉 $F=K^H$.`},
+      {t:'답',
+       b:R`$$[F:\mathbb{Q}]=\frac{[K:\mathbb{Q}]}{[K:F]}=\frac{100}{2}=50$$`}
+    ]},
+    {name:'부분군 쪽에서 보기', steps:[
+      {t:'$G(K/F)$에 들어 있는 원소',
+       b:R`$G(K/F)$는 $F$의 원소(특히 $\beta=\alpha+\alpha^{-1}$)를 고정하는 섞기들이에요. $\mathrm{id}$와 $\sigma$는 $\beta$를 고정하므로 $\{\mathrm{id},\sigma\}\subseteq G(K/F)$, 그래서 $|G(K/F)|\ge2$.`},
+      {t:R`$|G(K/F)|=[K:F]\le2$`,
+       b:R`$K/F$도 갈루아 확대이므로 $|G(K/F)|=[K:F]$이고, $\alpha$가 $t^2-\beta t+1\in F[t]$의 근이라 $[K:F]\le2$.
+따라서 $G(K/F)=\{\mathrm{id},\sigma\}$, $[K:F]=2$, $[F:\mathbb{Q}]=50$.`,
+       why:R`$K$가 $\mathbb{Q}$ 위 갈루아이면 중간체 $F$ 위에서도 갈루아예요(같은 다항식의 분해체). 그래서 $|G(K/F)|=[K:F]$를 쓸 수 있어요.`}
+    ]}
+  ],
+  answer:R`$[F:\mathbb{Q}]=50$`,
+  half:[
+    R`**$\sigma^2=\mathrm{id}$, $\sigma\ne\mathrm{id}$ → $|H|=2$** 와 **$\sigma(\alpha+\alpha^{-1})=\alpha+\alpha^{-1}$** 두 줄이 기본 점수예요.`,
+    R`**$\alpha$가 $t^2-(\alpha+\alpha^{-1})t+1$의 근 → $[K:F]\le2$** 를 쓰면 핵심 논리 완성이에요.`,
+    R`마지막에 **탑 법칙으로 $100/2=50$**.`
+  ],
+  traps:[
+    R`$F\subseteq K^H$만 보이고 바로 $F=K^H$라고 쓰면 감점이에요. 반대 방향($[K:F]\le2$)이 꼭 필요해요.`,
+    R`$\sigma\ne\mathrm{id}$의 근거($\alpha\ne\pm1$, 차수가 100이니까)를 빠뜨리지 않기.`,
+    R`답을 $[K:F]=2$로 쓰는 실수 주의. 묻는 것은 $[F:\mathbb{Q}]$예요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2027a12': {
+  isNew:true, year:2027, type:'전공A', cat:'galois', pts:4,
+  title:R`$x^3-5$의 분해체 $K$의 차원, 위수 3인 $\sigma$의 고유다항식`,
+  problem:R`유리수체 $\mathbb{Q}$ 위에서 다항식 $x^3-5$의 분해체(splitting field)를 $K$라 하자. $\mathbb{Q}$ 위에서의 벡터공간 $K$의 차원을 구하시오. 또한 갈루아 군(Galois group) $G(K/\mathbb{Q})$에서 위수(order)가 $3$인 원소 $\sigma$에 대하여 $\sigma: K\to K$를 선형변환(linear transformation)으로 보았을 때, $\sigma$의 고유다항식(characteristic polynomial)을 풀이 과정과 함께 쓰시오. [4점]`,
+  kind:'서술형',
+  idea: R`(1) 차원 = 확대차수예요. 실수 $\sqrt[3]5$를 붙이면 3, 허수 $\omega$를 더 붙이면 2배 → **6**. (2) $\sigma^3=\mathrm{id}$라서 고윳값은 $1,\omega,\omega^2$뿐이고, 고윳값 1의 개수 = **$\sigma$가 못 움직이는 수들(고정체)의 차원 = 2**. 그러면 남은 4칸을 $\omega,\omega^2$가 2개씩 나눠 가져요. 외울 공식 없이 행렬을 직접 써서 확인할 수도 있어요.`,
+  diagram:`<svg viewBox="0 0 320 210" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="13">
+<g stroke="#a89e94" stroke-width="1.5"><line x1="160" y1="40" x2="70" y2="105"/><line x1="160" y1="40" x2="250" y2="105"/><line x1="70" y1="125" x2="160" y2="180"/><line x1="250" y1="125" x2="160" y2="180"/></g>
+<g font-size="11" fill="#b5730c"><text x="98" y="68">2</text><text x="212" y="68">3</text><text x="102" y="160">3</text><text x="210" y="160">2</text></g>
+<g text-anchor="middle"><rect x="95" y="20" width="130" height="26" rx="7" fill="#fef8ec" stroke="#b5730c"/><text x="160" y="38" font-weight="700">K = ℚ(∛5, ω)  [6]</text>
+<rect x="15" y="103" width="110" height="24" rx="7" fill="#eef3fd" stroke="#1a4a9f"/><text x="70" y="120">ℚ(∛5)  실수만</text>
+<rect x="195" y="103" width="110" height="24" rx="7" fill="#edf7f1" stroke="#1a6b40"/><text x="250" y="120">ℚ(ω) = K^⟨σ⟩</text>
+<rect x="130" y="172" width="60" height="24" rx="7" fill="#f5f0e8" stroke="#a89e94"/><text x="160" y="189">ℚ</text></g>
+<text x="160" y="207" text-anchor="middle" font-size="10.5" fill="#7a6e63">선 옆 숫자 = 그 계단의 차수 · σ가 고정하는 체는 ℚ(ω)</text></svg>`,
+  flow:[
+    {k:'thm',  t:'아이젠슈타인 ($p=5$)', d:'x³−5 기약 → [ℚ(∛5):ℚ] = 3'},
+    {k:'calc', t:'근 = ∛5, ∛5ω, ∛5ω²', d:'K = ℚ(∛5, ω), ω는 실수가 아님 → [K:ℚ(∛5)] = 2'},
+    {k:'thm',  t:'탑 법칙', d:'dim K = [K:ℚ] = 6'},
+    {k:'thm',  t:'위수 3인 σ', d:'σ(∛5) = ∛5ω, σ(ω) = ω, σ³ = id'},
+    {k:'thm',  t:'고윳값 = 1, ω, ω² + 대각화 가능', d:'고윳값 1의 중복도 = dim(고정체) = dim ℚ(ω) = 2'},
+    {k:'goal', t:'(x−1)²(x²+x+1)²', d:''}
+  ],
+  concepts:[C.field, C.degree, C.eisen, C.splitting, C.roots1, C.tower, C.galois, C.fixed, C.ftgt, C.charpoly],
+  methods:[
+    {name:'고정체로 고윳값 세기', steps:[
+      {t:R`$[\mathbb{Q}(\sqrt[3]5):\mathbb{Q}]=3$`,
+       b:R`$x^3-5$는 $p=5$에 대한 아이젠슈타인 판정법으로 기약이에요. 따라서 $a=\sqrt[3]5$의 최소다항식이고 $[\mathbb{Q}(a):\mathbb{Q}]=3$.`},
+      {t:'분해체와 차원',
+       b:R`$x^3-5=0$의 근은 $a,\ a\omega,\ a\omega^2$ ($\omega=\frac{-1+\sqrt3i}2$)이므로
+$$K=\mathbb{Q}(a,a\omega,a\omega^2)=\mathbb{Q}(a,\omega)$$
+$\mathbb{Q}(a)\subseteq\mathbb{R}$인데 $\omega\notin\mathbb{R}$이고, $\omega$는 $x^2+x+1$의 근이므로 $[K:\mathbb{Q}(a)]=2$.
+$$\dim_{\mathbb{Q}}K=[K:\mathbb{Q}]=[K:\mathbb{Q}(a)][\mathbb{Q}(a):\mathbb{Q}]=2\times3=6$$`,
+       why:R`$K=\mathbb{Q}(a,\omega)$인 이유: $a$와 $a\omega$가 들어 있으면 $\omega=\frac{a\omega}{a}$도 들어 있어요. 반대로 $a,\omega$가 있으면 세 근이 모두 만들어져요.`},
+      {t:R`위수 3인 $\sigma$는 어떤 섞기인가`,
+       b:R`$|G|=6$이고 $\sigma$는 세 근을 섞어요. 위수 3이면 세 근을 한 바퀴 돌리는 것이므로(예: $a\to a\omega\to a\omega^2\to a$)
+$$\sigma(a)=a\omega,\qquad \sigma(\omega)=\frac{\sigma(a\omega)}{\sigma(a)}=\frac{a\omega^2}{a\omega}=\omega$$
+즉 $\sigma$는 $\omega$를 고정해요. (반대 방향으로 도는 $\sigma^2$도 위수 3이고 같은 결론이 나와요.)`,
+       why:R`갈루아군은 세 근의 순열로 볼 수 있고 $|G|=6$이므로 $G\cong S_3$이에요. $S_3$에서 위수 3인 원소는 세 개를 한 바퀴 돌리는 순환뿐이에요.`},
+      {t:'고윳값 후보',
+       b:R`$\sigma^3=\mathrm{id}$이므로 고윳값 $\lambda$는 $\lambda^3=1$, 즉 $1,\omega,\omega^2$ 중 하나예요. $x^3-1$은 중근이 없으므로 $\sigma$는 $\mathbb{C}$ 위에서 대각화 가능하고, 각 고윳값의 중복도 = 그 고유공간의 차원이에요.
+또 고유다항식은 유리수 계수이므로 $\omega$와 $\omega^2$는 **같은 횟수**만큼 나와요.`,
+       why:R`실수(유리수) 계수 다항식의 허근은 켤레끼리 짝지어 나오기 때문이에요. $\omega$의 켤레가 $\omega^2$예요.`},
+      {t:'고윳값 1의 개수 = 고정체의 차원',
+       b:R`고윳값 1의 고유공간은 $\{x\in K\mid\sigma(x)=x\}=K^{\langle\sigma\rangle}$, 즉 고정체예요. 기본정리로
+$$[K^{\langle\sigma\rangle}:\mathbb{Q}]=\frac{|G|}{|\langle\sigma\rangle|}=\frac63=2$$
+실제로 $\sigma(\omega)=\omega$이므로 $K^{\langle\sigma\rangle}=\mathbb{Q}(\omega)$이고 차원은 2예요.`},
+      {t:'고유다항식',
+       b:R`고윳값 1이 2개, 나머지 $6-2=4$개를 $\omega,\omega^2$가 2개씩 나눠요.
+$$\chi_\sigma(x)=(x-1)^2(x-\omega)^2(x-\omega^2)^2=(x-1)^2(x^2+x+1)^2$$`}
+    ]},
+    {name:'기저로 행렬 직접 쓰기', steps:[
+      {t:'기저 정하기',
+       b:R`$a=\sqrt[3]5$라 하면 $\{1,\omega\}$ (ℚ(a) 위)와 $\{1,a,a^2\}$ (ℚ 위)를 곱한
+$$\{1,\ a,\ a^2,\ \omega,\ a\omega,\ a^2\omega\}$$
+가 $K$의 $\mathbb{Q}$-기저예요.`},
+      {t:'각 기저의 행선지',
+       b:R`$\sigma(a)=a\omega$, $\sigma(\omega)=\omega$, 그리고 $\omega^2=-1-\omega$, $\omega^3=1$을 쓰면
+• $\sigma(1)=1$
+• $\sigma(a)=a\omega$
+• $\sigma(a^2)=a^2\omega^2=-a^2-a^2\omega$
+• $\sigma(\omega)=\omega$
+• $\sigma(a\omega)=a\omega^2=-a-a\omega$
+• $\sigma(a^2\omega)=a^2\omega^3=a^2$`},
+      {t:'두 덩어리로 나누기',
+       b:R`$\{1,\omega\}$은 그대로 → 고윳값 1이 2개, 고유다항식 $(x-1)^2$.
+$\{a,a\omega\}$: $a\mapsto a\omega$, $a\omega\mapsto -a-a\omega$ → 행렬 $\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$, 고유다항식 $x^2+x+1$.
+$\{a^2,a^2\omega\}$: $a^2\mapsto -a^2-a^2\omega$, $a^2\omega\mapsto a^2$ → 행렬 $\begin{pmatrix}-1&1\\-1&0\end{pmatrix}$, 고유다항식 $x^2+x+1$.`,
+       why:R`기저를 잘 묶으면 6×6 행렬이 2×2 블록 세 개로 쪼개져서, 블록마다 고유다항식을 구해 곱하면 돼요.`},
+      {t:'곱하기',
+       b:R`$$\chi_\sigma(x)=(x-1)^2(x^2+x+1)^2$$
+검산: 차수 $2+2+2=6=\dim K$ ✓, $\sigma^3=\mathrm{id}$와 맞게 근이 모두 1의 세제곱근 ✓`}
+    ]}
+  ],
+  answer:R`$\dim_{\mathbb{Q}}K=6$, $\ \chi_\sigma(x)=(x-1)^2(x^2+x+1)^2$`,
+  half:[
+    R`**차원 6**: 아이젠슈타인 → 3, $\omega\notin\mathbb{R}$ → 2, 탑 법칙 → 6. 이것만으로 소문항 하나 확보.`,
+    R`**$\sigma(a)=a\omega,\ \sigma(\omega)=\omega$** 를 명시하기.`,
+    R`고유다항식은 **기저 6개의 행선지 표**(풀이 2)를 쓰면 실수 없이 확실하게 나와요.`
+  ],
+  traps:[
+    R`"위수 3이니까 $x^3-1$"이라고 쓰면 틀려요. 그건 최소다항식 후보이고, 고유다항식은 차수가 6이어야 해요.`,
+    R`$(x^2+x+1)^3$이나 $(x-1)^4(x^2+x+1)$처럼 중복도를 잘못 나누지 않기. 고윳값 1의 개수는 고정체의 차원(2)이에요.`,
+    R`$\sigma(\omega)=\omega^2$로 착각하면 위수 2인 원소(켤레)가 돼요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2027b6': {
+  isNew:true, year:2027, type:'전공B', cat:'ring', pts:4,
+  title:R`$\mathbb{Q}[x]/\langle x^3-1\rangle$의 극대 아이디얼 개수, $r^{12}=\bar1$인 원소 개수`,
+  problem:R`다항식환(polynomial ring) $\mathbb{Q}[x]$의 주 아이디얼(principal ideal) $I=\langle x^3-1\rangle$에 대하여 잉여환(상환, factor ring, quotient ring) $\mathbb{Q}[x]/I$를 $R$이라 하자. $R$의 극대 아이디얼(maximal ideal)의 개수와 집합 $\{r\in R\mid r^{12}=\bar{1}\}$의 원소의 개수를 각각 풀이 과정과 함께 구하시오. (단, $\mathbb{Q}$는 유리수체이고, $\bar1$은 $R$의 단위원(곱셈항등원, unity)이다.) [4점]
+
+※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
+단위원을 가지는 가환환(commutative ring) $S$의 두 아이디얼 $I$와 $J$가 $I+J=S$를 만족시킬 때, 잉여환 $S/(I\cap J)$는 $S/I$와 $S/J$의 직적(직접곱, direct product) $S/I\times S/J$와 동형(isomorphic)이다.`,
+  kind:'서술형',
+  idea: R`$x^3-1=(x-1)(x^2+x+1)$로 쪼개지고 두 인수는 공통인수가 없어요. 주어진 정리(중국인의 나머지 정리)로 $R\cong\mathbb{Q}\times\mathbb{Q}(\omega)$, 즉 **체 두 개의 순서쌍**이 돼요. 그러면 극대 아이디얼은 2개, $r^{12}=1$은 성분별로 풀어서 $2\times6=12$개예요.`,
+  flow:[
+    {k:'calc', t:'인수분해', d:'x³−1 = (x−1)(x²+x+1), 서로소'},
+    {k:'thm',  t:'주어진 정리 (CRT)', d:'R ≅ ℚ[x]/⟨x−1⟩ × ℚ[x]/⟨x²+x+1⟩ ≅ ℚ × ℚ(ω)'},
+    {k:'thm',  t:'체 × 체의 극대 아이디얼', d:'{0}×ℚ(ω), ℚ×{0} → 2개'},
+    {k:'calc', t:'r¹² = 1을 성분별로', d:'ℚ에서 ±1 (2개), ℚ(ω)에서 ±1, ±ω, ±ω² (6개)'},
+    {k:'goal', t:'극대 아이디얼 2개, 원소 12개', d:''}
+  ],
+  concepts:[C.ring, C.quotient, C.maximal, C.crt, C.product, C.roots1, C.rootsInField],
+  methods:[
+    {name:'중국인의 나머지 정리로 쪼개기', steps:[
+      {t:'인수분해와 서로소',
+       b:R`$$x^3-1=(x-1)(x^2+x+1)$$
+$x^2+x+1$은 실근이 없어(판별식 $-3<0$) $\mathbb{Q}$ 위 기약이고, $x=1$을 넣으면 $3\ne0$이라 $x-1$로 나누어지지 않아요. 두 인수는 서로소예요.`},
+      {t:'정리의 조건 $I+J=S$ 확인',
+       b:R`$S=\mathbb{Q}[x]$, $J_1=\langle x-1\rangle$, $J_2=\langle x^2+x+1\rangle$라 해요.
+$$x^2+x+1=(x-1)(x+2)+3$$
+이므로 $3=(x^2+x+1)-(x-1)(x+2)\in J_1+J_2$이고, $\frac13$을 곱하면 $1\in J_1+J_2$. 따라서 $J_1+J_2=S$.
+또 서로소이므로 $J_1\cap J_2=\langle (x-1)(x^2+x+1)\rangle=I$.`,
+       why:R`정리를 "증명 없이 사용"하려면 조건 $I+J=S$를 **직접 확인**해야 해요. $1$을 두 다항식의 조합으로 만들어 보이는 것이 가장 깔끔해요.`},
+      {t:'$R$의 정체',
+       b:R`$$R=\mathbb{Q}[x]/I\cong\mathbb{Q}[x]/\langle x-1\rangle\times\mathbb{Q}[x]/\langle x^2+x+1\rangle\cong\mathbb{Q}\times\mathbb{Q}(\omega)$$
+($x-1=0$인 세계는 $x=1$이라 그냥 $\mathbb{Q}$, $x^2+x+1=0$인 세계는 $x$가 $\omega$ 역할이라 $\mathbb{Q}(\omega)$.)`},
+      {t:'극대 아이디얼의 개수',
+       b:R`체 $F_1\times F_2$의 아이디얼은 $\{0\}\times\{0\}$, $F_1\times\{0\}$, $\{0\}\times F_2$, $F_1\times F_2$ 넷뿐이고, 이 중 극대인 것은 $F_1\times\{0\}$, $\{0\}\times F_2$예요.
+따라서 극대 아이디얼은 **2개**.`,
+       why:R`체의 아이디얼은 $\{0\}$과 전체뿐이에요. 직적의 아이디얼은 성분별 아이디얼의 곱이라서 $2\times2=4$개 후보가 생겨요.`},
+      {t:R`$r^{12}=\bar1$ 풀기`,
+       b:R`$r\leftrightarrow(a,b)$라 하면 $r^{12}=\bar1\iff a^{12}=1$ 그리고 $b^{12}=1$.
+• $a\in\mathbb{Q}$: $a^{12}=1$인 유리수는 $\pm1$ → **2개**
+• $b\in\mathbb{Q}(\omega)$: 1의 12제곱근 중 $\mathbb{Q}(\omega)$에 있는 것은 $\pm1,\pm\omega,\pm\omega^2$ → **6개**
+따라서 $2\times6=$ **12개**.`,
+       why:R`1의 12제곱근은 12개($\zeta_{12}^k$)인데, $\pm i$는 $\mathbb{Q}(\sqrt{-3})$에 없고, 원시 12제곱근은 차수가 $\varphi(12)=4$라 차수 2인 체에 못 들어가요. 남는 것이 위수 1, 2, 3, 6짜리 6개예요.`}
+    ]},
+    {name:'대응정리로 극대 아이디얼 세기', steps:[
+      {t:'대응정리',
+       b:R`$R=\mathbb{Q}[x]/I$의 극대 아이디얼은 $I$를 포함하는 $\mathbb{Q}[x]$의 극대 아이디얼 $M$에 대해 $M/I$ 꼴이에요.`},
+      {t:R`$I\subseteq\langle p\rangle$ ⟺ $p\mid x^3-1$`,
+       b:R`$\mathbb{Q}[x]$의 극대 아이디얼은 $\langle p\rangle$ ($p$ 기약)이고, $\langle x^3-1\rangle\subseteq\langle p\rangle\iff p\mid x^3-1$.
+$x^3-1$의 기약인수는 $x-1$, $x^2+x+1$ 두 개뿐 → 극대 아이디얼 **2개**:
+$$\langle x-1\rangle/I,\qquad\langle x^2+x+1\rangle/I$$`,
+       why:R`이 방법은 정리 없이 바로 세는 길이라, 극대 아이디얼 부분만큼은 더 빠르고 안전해요.`}
+    ]}
+  ],
+  answer:R`극대 아이디얼 $2$개, $\{r\in R\mid r^{12}=\bar1\}$의 원소 $12$개`,
+  half:[
+    R`**극대 아이디얼 2개**: 대응정리 + $x^3-1$의 기약인수 2개. 짧고 확실하게 먼저 확보해요.`,
+    R`**$R\cong\mathbb{Q}\times\mathbb{Q}(\omega)$** 와 정리의 조건($1\in J_1+J_2$) 확인.`,
+    R`**성분별로 $2\times6$**: 각 성분의 개수 근거 한 줄씩.`
+  ],
+  traps:[
+    R`$x^{12}-1$의 근 개수 12를 "$R$ 안에도 12개"라고 바로 쓰면 근거가 틀린 거예요(우연히 답이 같아도 감점). 성분별 개수 $2\times6$이 근거예요.`,
+    R`$R$은 체가 아니에요(영인자 $(1,0)(0,1)=0$이 있음). "체니까 근은 최대 12개"라는 논리는 쓸 수 없어요.`,
+    R`$\mathbb{Q}(\omega)$에 $\pm i$가 있다고 착각하지 않기. $\mathbb{Q}(\omega)=\mathbb{Q}(\sqrt{-3})$예요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2024a12': {
+  kind:'서술형',
+  title:R`$x^{23}-88$의 분해체 $[K:\mathbb{Q}]$, $[K:E]-[E:\mathbb{Q}]$가 1010의 약수인 체 $E$의 개수`,
+  problem:R`체(field) $K$를 유리수체 $\mathbb{Q}$ 위에서 $x^{23}-88$의 분해체(splitting field)라 하자. $K$의 $\mathbb{Q}$ 위에서의 차수(degree) $[K:\mathbb{Q}]$의 값을 풀이 과정과 함께 쓰시오. 또한, $[K:E]-[E:\mathbb{Q}]$가 $1010$의 양의 약수이고 $\mathbb{Q}\le E\le K$를 만족시키는 체 $E$의 개수를 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`분해체는 "실수 근 $\rho=\sqrt[23]{88}$"과 "1의 23제곱근 $\zeta$"를 붙인 체예요. 차수는 $23$과 $22$가 서로소라 곱해져서 $506$. 그다음은 $[E:\mathbb{Q}]=d$로 두고 $\frac{506}{d}-d$가 1010의 약수인 $d$를 **표로 전부 확인**하면 $d=1, 22$만 남아요. 차수 22인 체가 몇 개인지는 실로우 정리로 1개 → 답 2개.`,
+  diagram:`<svg viewBox="0 0 320 210" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="13">
+<g stroke="#a89e94" stroke-width="1.5"><line x1="160" y1="40" x2="70" y2="105"/><line x1="160" y1="40" x2="250" y2="105"/><line x1="70" y1="125" x2="160" y2="180"/><line x1="250" y1="125" x2="160" y2="180"/></g>
+<g font-size="11" fill="#b5730c"><text x="96" y="68">22</text><text x="212" y="68">23</text><text x="100" y="160">23</text><text x="210" y="160">22</text></g>
+<g text-anchor="middle"><rect x="85" y="20" width="150" height="26" rx="7" fill="#fef8ec" stroke="#b5730c"/><text x="160" y="38" font-weight="700">K = ℚ(ρ, ζ)  [506]</text>
+<rect x="15" y="103" width="110" height="24" rx="7" fill="#eef3fd" stroke="#1a4a9f"/><text x="70" y="120">ℚ(ρ)  ρ=²³√88</text>
+<rect x="190" y="103" width="120" height="24" rx="7" fill="#edf7f1" stroke="#1a6b40"/><text x="250" y="120">ℚ(ζ)  ζ=e^(2πi/23)</text>
+<rect x="130" y="172" width="60" height="24" rx="7" fill="#f5f0e8" stroke="#a89e94"/><text x="160" y="189">ℚ</text></g>
+<text x="160" y="207" text-anchor="middle" font-size="10.5" fill="#7a6e63">답이 되는 E: ℚ (차이 505) 와 ℚ(ζ) (차이 1)</text></svg>`,
+  flow:[
+    {k:'thm',  t:'아이젠슈타인 ($p=11$)', d:'x²³−88 기약 → [ℚ(ρ):ℚ] = 23'},
+    {k:'thm',  t:'원분다항식', d:'[ℚ(ζ₂₃):ℚ] = φ(23) = 22'},
+    {k:'calc', t:'23, 22가 [K:ℚ]를 나누고 서로소', d:'[K:ℚ] ≤ 23·22 → [K:ℚ] = 506'},
+    {k:'calc', t:'d = [E:ℚ] 로 두고 506/d − d 표', d:'1010의 약수가 되는 것: d = 1 (505), d = 22 (1)'},
+    {k:'thm',  t:'갈루아 대응 + 실로우', d:'차수 22인 E ↔ 위수 23 부분군, n₂₃ = 1'},
+    {k:'goal', t:'[K:ℚ] = 506, E는 2개 (ℚ, ℚ(ζ))', d:''}
+  ],
+  concepts:[C.field, C.degree, C.eisen, C.splitting, C.cyclo, C.tower, C.galois, C.ftgt, C.sylow],
+  methods:[
+    {name:'차수 표 + 실로우', steps:[
+      {t:'근과 분해체',
+       b:R`$\rho=\sqrt[23]{88}$ (양의 실수), $\zeta=e^{2\pi i/23}$라 하면 근은 $\rho\zeta^k$ $(k=0,\dots,22)$이고
+$$K=\mathbb{Q}(\rho,\zeta)$$`,
+       why:R`$\rho$와 $\rho\zeta$가 있으면 $\zeta=\frac{\rho\zeta}{\rho}$도 있어요. 거꾸로 $\rho,\zeta$가 있으면 모든 근이 만들어져요.`},
+      {t:'두 기둥의 차수',
+       b:R`• $88=2^3\cdot11$이므로 $p=11$로 아이젠슈타인: $11\mid88$, $121\nmid88$ → $x^{23}-88$ 기약 → $[\mathbb{Q}(\rho):\mathbb{Q}]=23$.
+• $\mathrm{irr}(\zeta,\mathbb{Q})=\Phi_{23}(x)=x^{22}+\dots+x+1$ → $[\mathbb{Q}(\zeta):\mathbb{Q}]=22$.`},
+      {t:R`$[K:\mathbb{Q}]=506$`,
+       b:R`탑 법칙으로 $23\mid[K:\mathbb{Q}]$, $22\mid[K:\mathbb{Q}]$이고 $\gcd(23,22)=1$이므로 $506\mid[K:\mathbb{Q}]$.
+한편 $[K:\mathbb{Q}(\rho)]\le22$ ($\zeta$는 $\Phi_{23}$의 근)이므로 $[K:\mathbb{Q}]\le23\cdot22=506$.
+$$[K:\mathbb{Q}]=506$$`,
+       why:R`"나누어떨어진다(아래로 막기)"와 "최대 몇(위로 막기)"을 함께 쓰는 것이 차수를 확정하는 표준 방법이에요.`},
+      {t:R`$d=[E:\mathbb{Q}]$로 표 만들기`,
+       b:R`$d\mid506=2\cdot11\cdot23$이고 $[K:E]=\frac{506}{d}$.
+$$\begin{array}{c|cccccccc} d&1&2&11&22&23&46&253&506\\ \hline \frac{506}{d}-d&505&251&35&1&-1&-35&-251&-505\end{array}$$
+$1010=2\cdot5\cdot101$의 양의 약수는 $1,2,5,10,101,202,505,1010$.
+조건을 만족하는 것은 $d=1$ (차이 $505$)과 $d=22$ (차이 $1$)뿐이에요.`},
+      {t:'$d=1$인 체',
+       b:R`$[E:\mathbb{Q}]=1$이면 $E=\mathbb{Q}$ → 1개.`},
+      {t:'$d=22$인 체의 개수',
+       b:R`갈루아 대응: $[E:\mathbb{Q}]=22$ ⟺ $|G(K/E)|=[K:E]=23$.
+$|G|=506=23\cdot22$에서 실로우 정리로 위수 23 부분군의 개수 $n_{23}$은
+$$n_{23}\mid22,\qquad n_{23}\equiv1\pmod{23}\ \Rightarrow\ n_{23}=1$$
+따라서 차수 22인 중간체는 1개뿐이고, 그것은 $\mathbb{Q}(\zeta)$예요.
+**답: 체 $E$는 $\mathbb{Q}$와 $\mathbb{Q}(\zeta)$의 2개.**`,
+       why:R`$\mathbb{Q}(\zeta)$가 차수 22인 체라는 건 이미 알고 있으니, "그 외에는 없다"를 보이는 것이 핵심이에요. 실로우 정리가 그걸 한 줄로 해 줘요.`}
+    ]},
+    {name:'갈루아군을 직접 보기', steps:[
+      {t:'섞기의 모양',
+       b:R`섞기 $\sigma$는 $\rho\mapsto\rho\zeta^b$, $\zeta\mapsto\zeta^a$ ($a\in\mathbb{Z}_{23}^{*}$, $b\in\mathbb{Z}_{23}$)로 정해지고 $22\times23=506$개 모두 실제로 있어요.`},
+      {t:'위수 23인 부분군',
+       b:R`위수 23인 원소는 $\zeta$를 고정하고 $\rho$만 돌리는 $\tau_b:\rho\mapsto\rho\zeta^b$ $(b\ne0)$ 꼴뿐이에요. ($a\ne1$이면 거듭제곱해도 위수가 22의 약수가 섞여 23이 될 수 없음.)
+따라서 위수 23 부분군은 $N=\{\tau_b\}$ 하나이고, 고정체는 $\mathbb{Q}(\zeta)$ → 차수 22인 $E$는 1개.`}
+    ]}
+  ],
+  answer:R`$[K:\mathbb{Q}]=506$, 체 $E$의 개수 $2$ ($E=\mathbb{Q}$, $E=\mathbb{Q}(e^{2\pi i/23})$)`,
+  half:[
+    R`**$[K:\mathbb{Q}]=506$**: 아이젠슈타인($p=11$) → 23, 원분 → 22, 서로소 → 506. 소문항 하나 확보.`,
+    R`**$d$와 $\frac{506}{d}-d$ 표**를 그대로 써서 $d=1,22$만 남기기.`,
+    R`**실로우로 $n_{23}=1$** 한 줄.`
+  ],
+  traps:[
+    R`$E=\mathbb{Q}$를 빠뜨리기 쉬워요. $d=1$도 조건($505\mid1010$)을 만족해요.`,
+    R`아이젠슈타인을 $p=2$로 쓰면 안 돼요($4\mid88$). $p=11$이에요.`,
+    R`$d=23$은 차이가 $-1$로 음수라 "양의 약수"가 아니에요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2023a12': {
+  kind:'서술형',
+  title:R`$x^{13}-1$ 분해체, 고정체가 $\mathbb{Q}$인 $\sigma$의 개수와 상, $\mathrm{irr}(\beta,\mathbb{Q})$`,
+  problem:R`$K$는 유리수체 $\mathbb{Q}$ 위에서 다항식 $x^{13}-1$의 분해체(splitting field)이다. 갈루아군(Galois group) $G(K/\mathbb{Q})$에 대하여 집합 $X$를
+$$X=\{\sigma\in G(K/\mathbb{Q})\mid K_{\langle\sigma\rangle}=\mathbb{Q}\}$$
+라 하자. $X$의 원소 개수를 구하고 $X$의 원소 각각에 대하여 $\zeta=e^{\frac{2\pi i}{13}}$의 상(image)을 $\zeta$의 거듭제곱으로 나타내시오. 또한 $K$의 원소
+$$\beta=\zeta+\zeta^3+\zeta^4+\zeta^9+\zeta^{10}+\zeta^{12}$$
+의 $\mathbb{Q}$ 위에서의 기약다항식(최소다항식, irreducible polynomial) $\mathrm{irr}(\beta,\mathbb{Q})$를 풀이 과정과 함께 쓰시오. (단, $K_{\langle\sigma\rangle}$는 $\sigma$로 생성되는 순환군(cyclic group) $\langle\sigma\rangle$의 고정체(fixed field)이고, $i=\sqrt{-1}$이다.) [4점]`,
+  idea: R`"고정체가 $\mathbb{Q}$" ⟺ "$\langle\sigma\rangle$가 $G$ 전체" ⟺ **$\sigma$가 생성원**. 갈루아군은 $\mathbb{Z}_{13}^{*}$(위수 12 순환군)이라 생성원은 원시근 $2,6,7,11$에 대응하는 4개예요. $\beta$의 지수 $\{1,3,4,9,10,12\}$는 **이차잉여(제곱수 나머지)**라서, 제곱으로 섞는 섞기가 $\beta$를 못 움직여요 → $\beta$는 차수 2.`,
+  diagram:`<svg viewBox="0 0 320 200" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="12">
+<text x="80" y="16" text-anchor="middle" font-weight="700" fill="#1a4a9f">부분군 (위수)</text><text x="240" y="16" text-anchor="middle" font-weight="700" fill="#1a6b40">고정체 (차수)</text>
+<g text-anchor="middle">
+<rect x="20" y="28" width="120" height="24" rx="6" fill="#eef3fd" stroke="#1a4a9f"/><text x="80" y="45">G = ⟨σ₂⟩ (12)</text>
+<rect x="20" y="88" width="120" height="24" rx="6" fill="#eef3fd" stroke="#1a4a9f"/><text x="80" y="105">⟨σ₄⟩ 제곱들 (6)</text>
+<rect x="20" y="148" width="120" height="24" rx="6" fill="#eef3fd" stroke="#1a4a9f"/><text x="80" y="165">{id} (1)</text>
+<rect x="180" y="28" width="120" height="24" rx="6" fill="#edf7f1" stroke="#1a6b40"/><text x="240" y="45">ℚ (1)</text>
+<rect x="180" y="88" width="120" height="24" rx="6" fill="#fef8ec" stroke="#b5730c"/><text x="240" y="105">ℚ(β) = ℚ(√13) (2)</text>
+<rect x="180" y="148" width="120" height="24" rx="6" fill="#edf7f1" stroke="#1a6b40"/><text x="240" y="165">K = ℚ(ζ) (12)</text></g>
+<g stroke="#a89e94" stroke-dasharray="3 3"><line x1="140" y1="40" x2="180" y2="40"/><line x1="140" y1="100" x2="180" y2="100"/><line x1="140" y1="160" x2="180" y2="160"/></g>
+<g stroke="#a89e94"><line x1="80" y1="52" x2="80" y2="88"/><line x1="80" y1="112" x2="80" y2="148"/><line x1="240" y1="52" x2="240" y2="88"/><line x1="240" y1="112" x2="240" y2="148"/></g>
+<text x="160" y="192" text-anchor="middle" font-size="10.5" fill="#7a6e63">점선으로 짝 · 왼쪽은 아래로 갈수록 작아지고 오른쪽은 커져요 (포함 반전)</text></svg>`,
+  flow:[
+    {k:'thm',  t:'원분체의 갈루아군', d:'G ≅ ℤ₁₃* (위수 12 순환군), σₖ(ζ) = ζᵏ'},
+    {k:'thm',  t:'고정체 = ℚ ⟺ ⟨σ⟩ = G', d:'X = G의 생성원 = 원시근'},
+    {k:'calc', t:'법 13의 원시근', d:'2, 6, 7, 11 → |X| = 4'},
+    {k:'thm',  t:'β = 이차잉여 지수의 합', d:'σ₄(제곱 섞기)가 β 고정 → β는 차수 2 체에 속함'},
+    {k:'calc', t:'β + β′ = −1, ββ′ = −3', d:'β′ = 나머지 지수의 합'},
+    {k:'goal', t:'|X| = 4, irr(β) = x² + x − 3', d:''}
+  ],
+  concepts:[C.field, C.galois, C.galcyc, C.cyclo, C.ftgt, C.fixed, C.primroot, C.qr, C.zbasis, C.minpoly],
+  methods:[
+    {name:'생성원 + 짝의 합과 곱', steps:[
+      {t:'갈루아군',
+       b:R`$K=\mathbb{Q}(\zeta)$, $[K:\mathbb{Q}]=\varphi(13)=12$. 섞기는 $\sigma_k(\zeta)=\zeta^k$ $(k=1,\dots,12)$이고 $\sigma_a\sigma_b=\sigma_{ab}$이므로
+$$G\cong\mathbb{Z}_{13}^{*},\ \text{위수 12인 순환군}$$`},
+      {t:'$X$ = 생성원',
+       b:R`기본정리로 $[K:K_{\langle\sigma\rangle}]=|\langle\sigma\rangle|$이므로
+$$K_{\langle\sigma\rangle}=\mathbb{Q}\iff|\langle\sigma\rangle|=12\iff\sigma\text{가 }G\text{의 생성원}$$`,
+       why:R`고정체가 $\mathbb{Q}$(가장 작은 체)이려면 짝 부분군이 가장 커야(=$G$ 전체) 해요. 포함 관계가 뒤집히니까요.`},
+      {t:'원시근 찾기',
+       b:R`$2$의 거듭제곱(법 13): $2,4,8,3,6,12,11,9,5,10,7,1$ → 12번째에 처음 1 → 2는 원시근.
+생성원은 $2^k$ $(\gcd(k,12)=1,\ k=1,5,7,11)$: $2^1=2$, $2^5\equiv6$, $2^7\equiv11$, $2^{11}\equiv7$.
+$$|X|=\varphi(12)=4,\qquad \sigma(\zeta)=\zeta^2,\ \zeta^6,\ \zeta^7,\ \zeta^{11}$$`},
+      {t:R`$\beta$를 고정하는 섞기`,
+       b:R`지수 집합 $Q=\{1,3,4,9,10,12\}$는 법 13의 제곱수(이차잉여)예요: $1^2,4^2,2^2,3^2,5^2,6^2$ 순.
+$\sigma_4$는 $Q$의 원소에 4(=제곱수)를 곱하므로 $Q$를 $Q$로 섞어요 ($4Q=\{4,12,3,10,1,9\}=Q$). 따라서 $\sigma_4(\beta)=\beta$.
+$\sigma_4$의 위수는 6($4^6\equiv1$)이므로 $\beta\in K_{\langle\sigma_4\rangle}$, 이 체의 차수는 $12/6=2$ → $\beta$의 차수는 $1$ 또는 $2$.`},
+      {t:R`$\beta\notin\mathbb{Q}$`,
+       b:R`$\sigma_2(\beta)=\zeta^2+\zeta^6+\zeta^8+\zeta^{5}+\zeta^{7}+\zeta^{11}=:\beta'$ (나머지 지수의 합).
+$\zeta,\dots,\zeta^{12}$은 기저이므로 $\beta\ne\beta'$ → $\beta$는 $\sigma_2$가 움직이니 $\mathbb{Q}$에 없어요. 차수는 정확히 2.`},
+      {t:'합과 곱으로 이차식',
+       b:R`합: $\beta+\beta'=\zeta+\zeta^2+\dots+\zeta^{12}=-1$.
+곱: $\beta\beta'$는 $6\times6=36$개 항 $\zeta^{q+n}$ ($q\in Q$, $n\notin Q$)의 합이에요. $q+n\equiv0$인 경우는 $n=13-q$인데 $-1\equiv12\in Q$라 $-q\in Q$ → **0이 되는 항이 없어요**. 남은 36개 항은 대칭성 때문에 $\zeta^1,\dots,\zeta^{12}$에 똑같이 3번씩 → $\beta\beta'=3(-1)=-3$.
+$$\mathrm{irr}(\beta,\mathbb{Q})=x^2-(\beta+\beta')x+\beta\beta'=x^2+x-3$$`,
+       why:R`곱의 각 지수가 몇 번씩 나오는지 직접 세어도 돼요(예: $\zeta^1$은 $(q,n)=(3,11),(4,10)\dots$에서). 36개가 12개 지수에 고르게 나뉘는 건 $\sigma_4$가 $Q$와 $Q^c$를 각각 보존하기 때문이에요.`}
+    ]},
+    {name:R`가우스 합 $\sqrt{13}$`, steps:[
+      {t:R`$(\beta-\beta')^2$ 계산`,
+       b:R`$\beta-\beta'=\sum_{k=1}^{12}\left(\tfrac{k}{13}\right)\zeta^k$ (르장드르 기호의 가우스 합)이고, $13\equiv1\pmod4$이므로
+$$(\beta-\beta')^2=13,\quad \beta-\beta'=\sqrt{13}$$`},
+      {t:R`$\beta$ 구하기`,
+       b:R`$\beta+\beta'=-1$과 연립하면
+$$\beta=\frac{-1+\sqrt{13}}2\approx1.3028$$
+이것은 $x^2+x-3=0$의 근이고 무리수이므로 $\mathrm{irr}(\beta,\mathbb{Q})=x^2+x-3$.`,
+       why:R`가우스 합 공식을 외우고 있다면 가장 빠른 풀이예요. 모르면 풀이 1의 합·곱 방법이 안전해요. (검산: $\beta\approx1.3028$는 수치 계산과 일치)`}
+    ]}
+  ],
+  answer:R`$|X|=4$, $\sigma(\zeta)=\zeta^2,\zeta^6,\zeta^7,\zeta^{11}$, $\ \mathrm{irr}(\beta,\mathbb{Q})=x^2+x-3$`,
+  half:[
+    R`**$|X|=4$와 상 $\zeta^2,\zeta^6,\zeta^7,\zeta^{11}$**: "고정체 $\mathbb{Q}$ ⟺ 생성원" 한 줄 + 원시근 계산.`,
+    R`**$\beta$가 차수 2 체에 속함**: 지수가 이차잉여, $\sigma_4$가 고정.`,
+    R`**합 $-1$, 곱 $-3$** → $x^2+x-3$.`
+  ],
+  traps:[
+    R`$X$를 "고정체가 $K$"로 착각하면 $\{\mathrm{id}\}$가 돼요. 고정체가 가장 작은 $\mathbb{Q}$ ⟺ 부분군이 가장 큼.`,
+    R`생성원을 $\mathbb{Z}_{12}$의 생성원 $1,5,7,11$로 쓰면 틀려요. $\zeta$의 지수는 원시근 $2,6,7,11$이에요.`,
+    R`곱 계산에서 $\zeta^{13}=1$이 되는 항이 있다고 착각하지 않기($-1$이 이차잉여라 없음).`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2021b11': {
+  kind:'서술형',
+  title:R`$x^5+5$ 분해체, $\mathbb{Q}(\sqrt[10]5)\subseteq K$ 증명, $\mathrm{irr}(\alpha,\mathbb{Q})$`,
+  problem:R`유리수체 $\mathbb{Q}$ 위에서 다항식 $x^5+5$의 분해체(splitting field)를 $K$라 하자. 체 $\mathbb{Q}(\sqrt[10]{5})$가 $K$의 부분체임을 증명하고, $K$의 원소
+$$\alpha=e^{\frac{2\pi}{5}i}+e^{\frac{3\pi}{5}i}$$
+의 $\mathbb{Q}$ 위에서의 기약다항식(irreducible polynomial) $\mathrm{irr}(\alpha,\mathbb{Q})$를 풀이 과정과 함께 쓰시오. (단, $i=\sqrt{-1}$) [4점]`,
+  idea: R`(1) $\sqrt[10]5$를 **이미 $K$에 있는 재료**로 만들면 돼요: $5^{\frac1{10}}=\dfrac{5^{3/5}}{5^{1/2}}=\dfrac{(\sqrt[5]5)^3}{\sqrt5}$. $\sqrt[5]5$는 근에서, $\sqrt5$는 정오각형($\zeta_5$)에서 나와요. (2) $e^{3\pi i/5}=-\zeta^{4}$이라서 $\alpha=\zeta-\zeta^4$이에요. 제곱하면 $\sqrt5$가 나오고, 한 번 더 정리하면 $x^4+5x^2+5$.`,
+  flow:[
+    {k:'calc', t:'근 = −⁵√5 · ζᵏ', d:'K = ℚ(⁵√5, ζ), ζ = e^(2πi/5)'},
+    {k:'thm',  t:'√5 ∈ ℚ(ζ)', d:'(ζ+ζ⁴) − (ζ²+ζ³) = √5'},
+    {k:'calc', t:'¹⁰√5 = (⁵√5)³ / √5 ∈ K', d:'→ ℚ(¹⁰√5) ⊆ K'},
+    {k:'calc', t:'α = ζ − ζ⁴, α² = (−5−√5)/2', d:'(2α²+5)² = 5'},
+    {k:'thm',  t:'아이젠슈타인 ($p=5$)', d:'x⁴+5x²+5 기약'},
+    {k:'goal', t:'irr(α, ℚ) = x⁴ + 5x² + 5', d:''}
+  ],
+  concepts:[C.field, C.splitting, C.trigc, C.sqrt5, C.cyclo, C.minpoly, C.eisen],
+  methods:[
+    {name:'재료로 만들기 + 제곱해서 정리', steps:[
+      {t:'분해체 $K$',
+       b:R`$x^5=-5$의 근은 $-\sqrt[5]5\,\zeta^k$ ($\zeta=e^{2\pi i/5}$, $k=0,\dots,4$). 검산: $(-\sqrt[5]5)^5=-5$ ✓.
+$$K=\mathbb{Q}(\sqrt[5]5,\ \zeta)$$
+($-\sqrt[5]5$와 $-\sqrt[5]5\zeta$가 있으면 그 비 $\zeta$도 있음.)`},
+      {t:R`$\sqrt5\in K$`,
+       b:R`$\zeta+\zeta^4=2\cos72^\circ=\frac{\sqrt5-1}2$, $\zeta^2+\zeta^3=2\cos144^\circ=\frac{-1-\sqrt5}2$이므로
+$$\sqrt5=(\zeta+\zeta^4)-(\zeta^2+\zeta^3)\in\mathbb{Q}(\zeta)\subseteq K$$`,
+       why:R`$\zeta^4=\bar\zeta$이므로 $\zeta+\zeta^4=2\cos\frac{2\pi}5$예요. $\cos72^\circ=\frac{\sqrt5-1}4$는 정오각형(황금비)에서 나오는 값이에요.`},
+      {t:R`$\sqrt[10]5\in K$`,
+       b:R`$\frac35-\frac12=\frac1{10}$이므로
+$$\sqrt[10]5=\frac{5^{3/5}}{5^{1/2}}=\frac{(\sqrt[5]5)^3}{\sqrt5}\in K$$
+($K$는 체라서 곱셈·나눗셈에 닫혀 있음.) 따라서 $\mathbb{Q}(\sqrt[10]5)\subseteq K$. $\blacksquare$`,
+       why:R`"$K$에 있는 수들의 사칙연산으로 만들 수 있다"를 보이면 부분체 증명이 끝나요. 지수 계산 $\frac1{10}=\frac35-\frac12$를 떠올리는 것이 포인트예요.`},
+      {t:R`$\alpha$를 $\zeta$로 쓰기`,
+       b:R`$e^{3\pi i/5}=e^{\pi i}\cdot e^{-2\pi i/5}=-\zeta^{-1}=-\zeta^4$이므로
+$$\alpha=\zeta-\zeta^4$$`},
+      {t:'제곱하기',
+       b:R`$$\alpha^2=\zeta^2-2\zeta^5+\zeta^8=\zeta^2+\zeta^3-2=\frac{-1-\sqrt5}2-2=\frac{-5-\sqrt5}2$$
+정리하면 $2\alpha^2+5=-\sqrt5$, 한 번 더 제곱하면
+$$4\alpha^4+20\alpha^2+25=5\ \Rightarrow\ \alpha^4+5\alpha^2+5=0$$`},
+      {t:'기약 판정',
+       b:R`$x^4+5x^2+5$는 $p=5$로 아이젠슈타인($5\mid5,5$, $25\nmid5$) → 기약.
+$$\mathrm{irr}(\alpha,\mathbb{Q})=x^4+5x^2+5$$`}
+    ]},
+    {name:'켤레들의 곱으로', steps:[
+      {t:R`$\alpha$의 켤레`,
+       b:R`$\alpha=\zeta-\zeta^{-1}$. 섞기 $\zeta\mapsto\zeta^k$ ($k=1,2,3,4$)로 옮기면
+$$\zeta-\zeta^4,\quad \zeta^2-\zeta^3,\quad \zeta^3-\zeta^2,\quad \zeta^4-\zeta$$
+즉 $\pm(\zeta-\zeta^4)$, $\pm(\zeta^2-\zeta^3)$ 네 개.`},
+      {t:'곱하기',
+       b:R`$(\zeta-\zeta^4)^2=\frac{-5-\sqrt5}2$, $(\zeta^2-\zeta^3)^2=\zeta^4+\zeta-2=\frac{-5+\sqrt5}2$이므로
+$$(x^2-\tfrac{-5-\sqrt5}2)(x^2-\tfrac{-5+\sqrt5}2)=x^4+5x^2+\tfrac{25-5}{4}=x^4+5x^2+5$$`,
+       why:R`켤레 네 개가 모두 서로 다르면 그 곱이 곧 최소다항식이에요. 기약 판정을 따로 안 해도 돼요.`}
+    ]}
+  ],
+  answer:R`$\mathbb{Q}(\sqrt[10]5)\subseteq K$ (증명: $\sqrt[10]5=(\sqrt[5]5)^3/\sqrt5$), $\ \mathrm{irr}(\alpha,\mathbb{Q})=x^4+5x^2+5$`,
+  half:[
+    R`**$\sqrt[10]5=(\sqrt[5]5)^3/\sqrt5$** 한 줄과 $\sqrt5\in\mathbb{Q}(\zeta)$ 근거.`,
+    R`**$\alpha=\zeta-\zeta^4$** 로 바꾸기 → $\alpha^2=\frac{-5-\sqrt5}2$.`,
+    R`**$x^4+5x^2+5$ + 아이젠슈타인 $p=5$**.`
+  ],
+  traps:[
+    R`문제는 $\sqrt[10]5$예요($\sqrt[5]5$가 아님). 예전 앱에 $\sqrt[5]5$로 잘못 입력돼 있었어요.`,
+    R`$e^{3\pi i/5}$를 $\zeta^{3/2}$나 $\zeta^3$으로 착각하지 않기. $e^{3\pi i/5}=-\zeta^4$.`,
+    R`$\alpha^2$만 구하고 멈추면 안 돼요. $\sqrt5$가 남아 있으니 한 번 더 제곱해야 유리수 계수가 돼요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2020b11': {
+  kind:'서술형',
+  title:R`$x^{24}-1$의 분해체, $|G(K/\mathbb{Q})|$와 $\mathrm{irr}(e^{\pi i/12},\mathbb{Q})$`,
+  problem:R`유리수체 $\mathbb{Q}$ 위에서 다항식 $x^{24}-1$의 분해체(splitting field)를 $K$라 하자. 갈루아군(Galois group) $G(K/\mathbb{Q})$의 위수(order)와 복소수 $\zeta=e^{\frac{\pi}{12}i}$의 $\mathbb{Q}$ 위에서의 기약다항식(irreducible polynomial) $\mathrm{irr}(\zeta,\mathbb{Q})$를 각각 풀이 과정과 함께 쓰시오. (단, $i=\sqrt{-1}$) [4점]`,
+  idea: R`$\zeta=e^{\pi i/12}=e^{2\pi i/24}$는 **원시 24제곱근**이라 혼자서 모든 근을 만들어요($K=\mathbb{Q}(\zeta)$). 위수 $=\varphi(24)=8$. 기약다항식은 원분다항식 $\Phi_{24}$인데, $\zeta^4=e^{\pi i/3}$이 $y^2-y+1=0$의 근이라는 데서 바로 $x^8-x^4+1$이 나와요.`,
+  flow:[
+    {k:'calc', t:'ζ = e^(2πi/24) 원시 24제곱근', d:'모든 근 = ζᵏ → K = ℚ(ζ)'},
+    {k:'thm',  t:'원분다항식', d:'[K:ℚ] = φ(24) = 8 = |G|'},
+    {k:'calc', t:'ζ⁴ = e^(πi/3) 은 y² − y + 1 = 0 의 근', d:'→ ζ⁸ − ζ⁴ + 1 = 0'},
+    {k:'thm',  t:'차수 8 = 다항식 차수 8', d:'→ 기약 = 최소다항식'},
+    {k:'goal', t:'|G| = 8, irr = x⁸ − x⁴ + 1', d:''}
+  ],
+  concepts:[C.field, C.splitting, C.cyclo, C.galcyc, C.trigc, C.minpoly, C.galois],
+  methods:[
+    {name:R`$\zeta^4$의 방정식에서 출발`, steps:[
+      {t:R`$K=\mathbb{Q}(\zeta)$`,
+       b:R`$x^{24}=1$의 근은 $\zeta^k$ ($k=0,\dots,23$)이고 $\zeta=e^{2\pi i/24}$는 원시 24제곱근이에요. 모든 근이 $\zeta$의 거듭제곱이므로 $K=\mathbb{Q}(\zeta)$.`},
+      {t:'$|G|=8$',
+       b:R`$[\mathbb{Q}(\zeta):\mathbb{Q}]=\varphi(24)=24\cdot\left(1-\tfrac12\right)\left(1-\tfrac13\right)=8$이고, 분해체이므로 갈루아 확대:
+$$|G(K/\mathbb{Q})|=[K:\mathbb{Q}]=8$$
+($24$와 서로소인 $1,5,7,11,13,17,19,23$의 8개.)`},
+      {t:R`$\zeta$가 만족하는 8차식`,
+       b:R`$\zeta^4=e^{\pi i/3}=\frac12+\frac{\sqrt3}2i$이고, 이 수는 $y^2-y+1=0$의 근이에요($\Phi_6$).
+$$(\zeta^4)^2-\zeta^4+1=0\ \Rightarrow\ \zeta^8-\zeta^4+1=0$$`,
+       why:R`$e^{\pi i/3}+e^{-\pi i/3}=2\cos60^\circ=1$, $e^{\pi i/3}\cdot e^{-\pi i/3}=1$이므로 합 1, 곱 1인 이차식 $y^2-y+1$의 근이에요.`},
+      {t:'기약인 이유',
+       b:R`$\mathrm{irr}(\zeta,\mathbb{Q})$는 $x^8-x^4+1$을 나누고, 차수는 $[\mathbb{Q}(\zeta):\mathbb{Q}]=8$이에요. 차수가 같고 둘 다 최고차 계수 1이므로
+$$\mathrm{irr}(\zeta,\mathbb{Q})=x^8-x^4+1$$`}
+    ]},
+    {name:'원분다항식 공식', steps:[
+      {t:R`$\Phi_{24}(x)=\Phi_{12}(x^2)$`,
+       b:R`$n$이 짝수이면 $\Phi_{2n}(x)=\Phi_n(x^2)$이고, $\Phi_{12}(x)=x^4-x^2+1$이므로
+$$\Phi_{24}(x)=(x^2)^4-(x^2)^2+1=x^8-x^4+1$$`},
+      {t:R`$\Phi_{12}$는 어떻게?`,
+       b:R`$\Phi_{12}(x)=\Phi_6(x^2)=(x^2)^2-x^2+1$ ($\Phi_6=x^2-x+1$). 같은 공식을 한 번 더 쓴 거예요.`,
+       why:R`$\Phi_n$ 몇 개($\Phi_3,\Phi_4,\Phi_6,\Phi_8,\Phi_{12}$)는 외워 두면 기입형에서 시간을 크게 줄여요.`}
+    ]},
+    {name:'중간체로 차수 확인', steps:[
+      {t:R`$\zeta$를 근호로`,
+       b:R`$\zeta=\cos15^\circ+i\sin15^\circ=\frac{\sqrt6+\sqrt2}4+\frac{\sqrt6-\sqrt2}4i$`},
+      {t:R`$K=\mathbb{Q}(\sqrt2,\sqrt3,i)$`,
+       b:R`$\zeta^3=e^{\pi i/4}=\frac{1+i}{\sqrt2}$, $\zeta^6=i$, $\zeta^2=e^{\pi i/6}=\frac{\sqrt3+i}2$에서 $i,\sqrt2,\sqrt3\in K$. 반대로 위 근호식으로 $\zeta\in\mathbb{Q}(\sqrt2,\sqrt3,i)$.
+$\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt2,\sqrt3)\subset\mathbb{Q}(\sqrt2,\sqrt3,i)$ 각 단계 차수 2 → 8.`,
+       why:R`원분다항식 정리를 안 쓰고 "$\sqrt2,\sqrt3,i$를 하나씩 붙이는 탑"으로 차수 8을 확인하는 방법이에요. 이해용으로 좋아요.`}
+    ]}
+  ],
+  answer:R`$|G(K/\mathbb{Q})|=8$, $\ \mathrm{irr}(\zeta,\mathbb{Q})=x^8-x^4+1$`,
+  half:[
+    R`**$K=\mathbb{Q}(\zeta)$, $|G|=\varphi(24)=8$**: 소문항 하나.`,
+    R`**$\zeta^4$가 $y^2-y+1$의 근 → $x^8-x^4+1$**, 그리고 "차수 8이 같으므로 기약" 한 줄.`
+  ],
+  traps:[
+    R`$|G|=24$로 쓰는 실수. 근의 개수가 아니라 $\varphi(24)=8$이에요.`,
+    R`$x^{24}-1$이나 $x^{12}+1$을 기약다항식으로 쓰면 틀려요(인수분해됨).`,
+    R`$\zeta=e^{\pi i/12}$를 원시 12제곱근으로 착각하지 않기. $e^{\pi i/12}=e^{2\pi i/24}$.`
+  ]
+}
+
+
+};
+})();
