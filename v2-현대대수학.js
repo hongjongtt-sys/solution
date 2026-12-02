@@ -200,6 +200,31 @@ const C = {
     formal:R`$\{b\in\mathbb{C}^{*}\mid b^n=1\}=\mu_n\cong\mathbb{Z}_n$. 위수 $n$인 원소 $\varphi(n)$개. 유한 부분군은 모두 순환군.`,
     ex:R`위수 18인 원소 $\varphi(18)=6$개, 위수 9인 원소 $\varphi(9)=6$개.`}
 ,
+  hom:{name:'준동형사상, 핵, 상',
+    easy:R`준동형사상은 연산 구조를 지키는 함수예요: $f(a+b)=f(a)+f(b)$. **핵**은 0으로 가는 것들, **상**은 실제로 도착한 값들이에요.`,
+    formal:R`$\ker f=\{g\mid f(g)=e\}$ (정규부분군), $\mathrm{Im}\,f$는 부분군. 순환군 $\mathbb{Z}_m\to\mathbb{Z}_n$ 준동형은 $1$의 상 $a$로 결정되고 $ma\equiv0\pmod n$이어야 함.`,
+    ex:R`$f(x)=9x:\mathbb{Z}_{12}\to\mathbb{Z}_{12}$의 상은 $\langle9\rangle=\langle3\rangle$.`},
+  iso1:{name:'제1 동형정리',
+    easy:R`핵으로 묶어 버린 잉여군은 상과 똑같은 모양이에요. 그래서 **크기: $|G/\ker f|=|\mathrm{Im}\,f|$**, 즉 $|G|=|\ker f|\cdot|\mathrm{Im}\,f|$.`,
+    formal:R`$G/\ker f\cong\mathrm{Im}\,f$.`,
+    ex:R`$|\ker f|=\frac{|G|}{|\mathrm{Im}\,f|}$.`},
+  lagrange:{name:'라그랑주 정리',
+    easy:R`부분군의 크기는 항상 전체 크기의 약수예요. 원소의 위수도 마찬가지예요.`,
+    formal:R`$H\le G$ ⟹ $|H|\mid|G|$. $\mathrm{ord}(g)\mid|G|$.`,
+    ex:R`위수 150인 군의 부분군 위수는 150의 약수.`},
+  hnsub:{name:R`$HN$이 부분군이 될 조건과 크기`,
+    easy:R`둘 중 하나가 정규부분군이면 곱집합 $HN$도 부분군이 돼요. 크기는 $\frac{|H||N|}{|H\cap N|}$.`,
+    formal:R`$N\trianglelefteq G$ ⟹ $HN\le G$, 제2 동형정리 $HN/N\cong H/(H\cap N)$.`,
+    ex:''},
+  uniqnormal:{name:'유일한 부분군은 정규부분군',
+    easy:R`$H$를 $g$로 "켤레"한 $gHg^{-1}$도 같은 크기의 부분군이에요. 그 크기의 부분군이 하나뿐이면 결국 $H$ 자신 → 정규.`,
+    formal:R`위수 $m$인 부분군이 $H$뿐이면 $gHg^{-1}=H$ ($\forall g$) → $H\trianglelefteq G$.`,
+    ex:''},
+  pgroup:{name:R`$p$-군과 실로우 정리(존재)`,
+    easy:R`$|G|$에 $p^a$가 들어 있으면 위수 $p^a$인 부분군(실로우 부분군)이 있고, 그 안에는 $p,p^2,\dots$ 크기의 부분군이 차례로 다 있어요.`,
+    formal:R`실로우 제1정리: 위수 $p^a$ 부분군 존재. $|P|=p^a$인 $p$-군은 $p^k$ ($k\le a$) 위수 부분군을 가짐. (코시: $p\mid|G|$면 위수 $p$ 원소 존재)`,
+    ex:R`$|G|=150=6\cdot5^2$ → 위수 25, 위수 5 부분군 존재.`}
+,
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -1456,6 +1481,134 @@ $k=3$에서 $(15,15)=(3,3)$.`},
   answer:'$1$',
   check:[R`$(3,3)$이 $H$에 있는지부터 확인하는 습관.`],
   traps:[R`$(3,3)$의 $G$에서의 위수 $\mathrm{lcm}(4,2)=4$를 답으로 쓰는 실수.`]
+},
+
+// ═══════════════════════════════════════
+'2026a11': {
+  kind:'서술형',
+  title:R`$\phi:\mathbb{Z}_{20}\times\mathbb{Z}_{26}\to\mathbb{Z}_{200}$, $\mathrm{Im}(\phi)$의 부분군이 6개일 때 $|\mathrm{Im}\phi|$, $|\ker\phi|$`,
+  problem:R`덧셈군 $\mathbb{Z}_{20}$, $\mathbb{Z}_{26}$, $\mathbb{Z}_{200}$에 대하여 군 준동형사상(group homomorphism) $\phi:\mathbb{Z}_{20}\times\mathbb{Z}_{26}\to\mathbb{Z}_{200}$의 상(치역, image) $\mathrm{Im}(\phi)$가 $6$개의 부분군을 가질 때, $\mathrm{Im}(\phi)$의 위수(order)를 풀이 과정과 함께 쓰시오. 또한 $\phi$의 핵(kernel) $\mathrm{Ker}(\phi)$의 위수를 구하시오. (단, $\mathbb{Z}_{20}\times\mathbb{Z}_{26}$은 $\mathbb{Z}_{20}$과 $\mathbb{Z}_{26}$의 직접곱(직적, direct product)이다.) [4점]`,
+  idea: R`상은 $\mathbb{Z}_{200}$의 부분군이라 **순환군**, 위수 $d$면 부분군 개수는 $d$의 약수 개수. 그리고 $d$는 **두 군 모두의 크기 조건**을 받아요: $d\mid200$ (도착), $d\mid\mathrm{lcm}(20,26)=260$ (출발의 원소 위수 한계) → $d\mid20$. 20의 약수 중 약수가 6개인 건 **20뿐**. 핵은 $520\div20=26$.`,
+  flow:[
+    {k:'thm',  t:'Im φ ≤ ℤ₂₀₀ → 순환군', d:'위수 d면 부분군 개수 = d의 약수 개수'},
+    {k:'thm',  t:'원소 위수 한계', d:'출발 원소 위수 | lcm(20,26)=260, 상의 위수도 그 이하 → d | gcd(200,260) = 20'},
+    {k:'calc', t:'20의 약수 중 약수 6개: 20', d:'1,2,4,5,10,20 → 20만 (2²·5 → 3·2=6)'},
+    {k:'thm',  t:'제1 동형정리', d:'|Ker| = 520 / 20 = 26'},
+    {k:'goal', t:'|Im φ| = 20, |Ker φ| = 26', d:''}
+  ],
+  concepts:[C.hom, C.iso1, C.cyclicsub, C.dirprod, C.lagrange],
+  methods:[
+    {name:'위수 제한 + 약수 개수', steps:[
+      {t:'상은 순환군',
+       b:R`$\mathrm{Im}(\phi)\le\mathbb{Z}_{200}$이고 순환군의 부분군은 순환군 → $\mathrm{Im}(\phi)\cong\mathbb{Z}_d$, $d\mid200$이고, 부분군 개수 $=$ ($d$의 약수 개수) $=6$.`},
+      {t:R`$d$의 범위 좁히기`,
+       b:R`$\mathrm{Im}(\phi)$는 $\phi(1,0)$과 $\phi(0,1)$로 생성되는 순환군인데, 이들의 위수는 각각 20, 26의 약수예요. 그래서 상의 모든 원소의 위수는 $\mathrm{lcm}(20,26)=260$의 약수이고, 순환군 $\mathbb{Z}_d$의 생성원 위수는 $d$ → $d\mid260$.
+$d\mid\gcd(200,260)=20$.`,
+       why:R`출발군 $\mathbb{Z}_{20}\times\mathbb{Z}_{26}$의 어떤 원소도 260번 더하면 0이 돼요. 준동형사상은 이 성질을 그대로 옮기니까 상의 원소도 260번이면 0이에요.`},
+      {t:'약수 6개인 $d$',
+       b:R`$20$의 약수 $1,2,4,5,10,20$의 약수 개수: $1,2,3,2,4,6$ → $d=20$ 하나뿐.`},
+      {t:'실제로 가능',
+       b:R`$\phi(x,y)=10x$로 두면 ($20\cdot10=200\equiv0$이라 잘 정의됨) 상이 $\langle10\rangle$, 위수 20 ✓.`,
+       why:R`"그런 $\phi$가 존재한다"를 한 줄 보여 주면 답이 더 단단해져요.`},
+      {t:'핵',
+       b:R`제1 동형정리: $|\mathrm{Ker}(\phi)|=\dfrac{|\mathbb{Z}_{20}\times\mathbb{Z}_{26}|}{|\mathrm{Im}(\phi)|}=\dfrac{520}{20}=26$.`}
+    ]}
+  ],
+  answer:R`$|\mathrm{Im}(\phi)|=20$, $|\mathrm{Ker}(\phi)|=26$`,
+  half:[R`**상은 순환군, 부분군 수 = 약수 개수** + **$d\mid\gcd(200,260)=20$**.`, R`**$d=20$** 결정과 **$520/20=26$**.`],
+  traps:[R`200의 약수 중 약수가 6개인 것은 $20$과 $50$ 두 개라서, 도착군만 보면 $d=50$도 후보처럼 보여요. 출발군 조건 $d\mid260$으로 50을 걸러야 해요.`, R`$|\ker|$를 $200/20$으로 계산하지 않기. 출발군 크기 520으로 나눠요.`]
+},
+
+// ═══════════════════════════════════════
+'2016a2': {
+  kind:'기입형',
+  title:R`$f(x,y)=9x:\mathbb{Z}_{12}\times\mathbb{Z}_6\to\mathbb{Z}_{12}$, $(\mathbb{Z}_{12}\times\mathbb{Z}_6)/K$의 위수`,
+  problem:R`군 준동형사상(group homomorphism) $f:\mathbb{Z}_{12}\times\mathbb{Z}_6\to\mathbb{Z}_{12}$를 $f(x,y)=9x$로 정의하자. $f$의 핵(kernel)을 $K$라 할 때, 잉여군(상군, factor group, quotient group) $(\mathbb{Z}_{12}\times\mathbb{Z}_6)/K$의 위수(order)를 구하시오. (단, 양의 정수 $n$에 대하여 $\mathbb{Z}_n$은 위수가 $n$인 덧셈 순환군(additive cyclic group)이다.) [2점]`,
+  idea: R`제1 동형정리로 잉여군 = 상. 상은 $\{9x\}=\langle9\rangle=\langle\gcd(9,12)\rangle=\langle3\rangle=\{0,3,6,9\}$ → **4**.`,
+  flow:[
+    {k:'thm',  t:'제1 동형정리', d:'(ℤ₁₂×ℤ₆)/K ≅ Im f'},
+    {k:'calc', t:'Im f = ⟨9⟩ = ⟨3⟩ = {0,3,6,9}', d:''},
+    {k:'goal', t:'4', d:''}
+  ],
+  concepts:[C.hom, C.iso1, C.cycgen],
+  methods:[
+    {name:'상의 크기', steps:[
+      {t:'상', b:R`$9x$ ($x=0,\dots,11$) mod 12: $0,9,6,3,0,\dots$ → $\{0,3,6,9\}$. 위수 $\frac{12}{\gcd(9,12)}=4$.`},
+      {t:'답', b:R`$|(\mathbb{Z}_{12}\times\mathbb{Z}_6)/K|=|\mathrm{Im}f|=4$.`}
+    ]},
+    {name:'핵을 직접 세기', steps:[
+      {t:'핵', b:R`$9x\equiv0\pmod{12}$ ⟺ $x\equiv0\pmod4$ → $x\in\{0,4,8\}$, $y$는 아무거나 6개 → $|K|=18$, $\frac{72}{18}=4$ ✓`}
+    ]}
+  ],
+  answer:'$4$',
+  check:[R`$|K|\cdot|\mathrm{Im}|=18\times4=72=|G|$ ✓`],
+  traps:[R`$y$를 무시하는 함수라서 핵에 $y$가 전부 들어가요. 핵 크기를 3으로 세지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2019a14': {
+  kind:'서술형',
+  title:R`위수 150인 군, 위수 6 부분군이 유일할 때 위수 30 부분군의 존재`,
+  problem:R`$G$는 위수(order)가 $150$인 군(group)이다. 위수가 $6$인 $G$의 부분군(subgroup)이 유일하게 존재할 때, 위수가 $30$인 $G$의 부분군이 존재함을 보이시오. [4점]`,
+  idea: R`$30=6\times5$. 위수 6인 $H$는 **유일하니까 정규**. 위수 5인 부분군 $Q$는 실로우(또는 코시)로 존재. $H$가 정규라 $HQ$는 부분군이고, 겹치는 건 항등원뿐이라 크기 $6\times5=30$.`,
+  flow:[
+    {k:'thm',  t:'유일한 부분군 → 정규', d:'H ⊴ G, |H| = 6'},
+    {k:'thm',  t:'코시/실로우', d:'5 | 150 → 위수 5 부분군 Q 존재'},
+    {k:'thm',  t:'H 정규 → HQ 부분군', d:'|H∩Q| | gcd(6,5) = 1'},
+    {k:'calc', t:'|HQ| = 6·5/1 = 30', d:''},
+    {k:'goal', t:'위수 30 부분군 HQ 존재', d:''}
+  ],
+  concepts:[C.uniqnormal, C.pgroup, C.hnsub, C.lagrange],
+  methods:[
+    {name:'$HQ$ 만들기', steps:[
+      {t:R`$H$는 정규`,
+       b:R`임의의 $g\in G$에 대해 $gHg^{-1}$도 위수 6인 부분군이에요. 위수 6 부분군은 $H$뿐이므로 $gHg^{-1}=H$ → $H\trianglelefteq G$.`},
+      {t:'위수 5인 부분군',
+       b:R`$5\mid150$이므로 코시 정리로 위수 5인 원소 $a$가 있고 $Q=\langle a\rangle$는 위수 5인 부분군.`,
+       why:R`실로우 정리로 위수 25인 부분군 $P$를 먼저 잡고 그 안의 위수 5 부분군을 써도 돼요. 코시 정리가 더 짧아요.`},
+      {t:R`$HQ$는 위수 30인 부분군`,
+       b:R`$H$가 정규이므로 $HQ$는 $G$의 부분군. $|H\cap Q|$는 6과 5의 공약수 → $H\cap Q=\{e\}$.
+$$|HQ|=\frac{|H||Q|}{|H\cap Q|}=\frac{6\cdot5}1=30\qquad\blacksquare$$`}
+    ]}
+  ],
+  answer:R`$H$(위수 6, 유일 → 정규)와 위수 5 부분군 $Q$로 만든 $HQ$가 위수 30인 부분군`,
+  half:[R`**유일 → 정규** 한 줄.`, R`**위수 5 부분군 존재**(코시/실로우) + **$HQ$ 부분군, 크기 30**.`],
+  traps:[R`$HQ$가 부분군이 되려면 둘 중 하나가 **정규**여야 해요. 그 근거가 "유일성"이에요.`, R`"150의 약수니까 위수 30 부분군이 있다"는 틀린 논리(라그랑주의 역은 일반적으로 성립하지 않음).`]
+},
+
+// ═══════════════════════════════════════
+'2017b2': {
+  kind:'서술형',
+  title:R`위수 200인 군, $|H|=8$, $|N|=40$ (정규) → $H\le N$ 증명`,
+  problem:R`위수(order)가 $200$인 군 $G$가 부분군 $H$와 정규 부분군(normal subgroup) $N$을 가진다. $H$와 $N$의 위수가 각각 $8$과 $40$일 때, $H$가 $N$의 부분군임을 보이시오. [4점]`,
+  idea: R`잉여군 $G/N$의 크기는 $200/40=5$. $H$를 $G/N$으로 보내면 그 상의 크기는 $|H|=8$의 약수이면서 $5$의 약수 → **1**. 즉 $H$의 모든 원소가 $N$ 안에 있어요.`,
+  flow:[
+    {k:'calc', t:'|G/N| = 200/40 = 5', d:''},
+    {k:'thm',  t:'제2 동형정리', d:'HN/N ≅ H/(H∩N)'},
+    {k:'thm',  t:'라그랑주', d:'|HN/N|은 8의 약수이자 5의 약수 → 1'},
+    {k:'goal', t:'HN = N → H ⊆ N', d:''}
+  ],
+  concepts:[C.normal, C.hnsub, C.lagrange, C.hk],
+  methods:[
+    {name:'잉여군으로 보내기', steps:[
+      {t:R`$HN/N$의 크기`,
+       b:R`$N$이 정규이므로 $HN$은 부분군이고, 제2 동형정리로 $HN/N\cong H/(H\cap N)$.
+• $|H/(H\cap N)|$은 $|H|=8$의 약수
+• $HN/N\le G/N$이고 $|G/N|=5$ → $|HN/N|$은 5의 약수
+따라서 $|HN/N|=1$.`},
+      {t:'결론',
+       b:R`$HN=N$ → $H\subseteq HN=N$ → $H$는 $N$의 부분군. $\blacksquare$`}
+    ]},
+    {name:R`$|HN|$ 크기로`, steps:[
+      {t:R`$|HN|$ 후보`,
+       b:R`$|HN|=\frac{8\cdot40}{|H\cap N|}$, $|H\cap N|\in\{1,2,4,8\}$ → $320,160,80,40$.
+$HN\le G$이므로 $|HN|\mid200$: 가능한 건 $40$뿐 → $|H\cap N|=8=|H|$ → $H\cap N=H$ → $H\subseteq N$.`,
+       why:R`$320>200$, $160\nmid200$, $80\nmid200$이라 다 탈락해요. 계산형으로 깔끔한 방법이에요.`}
+    ]}
+  ],
+  answer:R`$|HN/N|$이 8과 5의 공약수 → 1 → $H\subseteq N$`,
+  half:[R`**$N$ 정규 → $HN$ 부분군** 명시.`, R`**8과 5의 공약수 1** 또는 **$|HN|$ 후보 중 40만 가능**.`],
+  traps:[R`$N$이 정규라는 조건을 안 쓰면 $HN$이 부분군이라는 근거가 없어요.`]
 }
 
 

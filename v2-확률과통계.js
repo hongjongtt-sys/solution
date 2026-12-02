@@ -76,6 +76,19 @@ const C = {
     formal:R`$S(t)=P(X>t)=1-F(t)$. 지수분포(평균 $\theta$): $S(t)=e^{-t/\theta}$.`,
     ex:R`평균 5: $P(X>10)=e^{-2}$.`}
 ,
+  pit:{name:R`확률적분변환 $F(X)\sim U(0,1)$`,
+    easy:R`어떤 연속확률변수든 자기 누적분포함수에 넣으면 $0$과 $1$ 사이에 **고르게** 퍼져요. "$X$가 하위 몇 %에 있나"를 나타내는 값이라, 하위 30% 이하일 확률은 정확히 0.3이니까요.`,
+    formal:R`$F$가 연속·순증가이면 $U=F(X)$에 대해 $P(U\le u)=P(X\le F^{-1}(u))=u$ ($0<u<1$) → $U\sim U(0,1)$.`,
+    ex:R`$P(\ln F(X)<-2)=P(F(X)<e^{-2})=e^{-2}$.`},
+  monotr:{name:'단조함수로 변환한 분포',
+    easy:R`$Y=g(X)$에서 $g$가 증가함수면 "$Y\le y$" ⟺ "$X\le g^{-1}(y)$"로 바로 바꿀 수 있어요. 그다음은 $X$의 누적분포에 넣기만 하면 돼요.`,
+    formal:R`$g$ 증가: $F_Y(y)=F_X(g^{-1}(y))$, $f_Y(y)=f_X(g^{-1}(y))\left|\frac{d}{dy}g^{-1}(y)\right|$.`,
+    ex:R`$Y=-2\ln(1-U)$ ($U\sim U(0,1)$)는 평균 2인 지수분포.`},
+  floor:{name:'최대정수(가우스) 기호가 든 사건',
+    easy:R`$[a]=2$ ⟺ $2\le a<3$. 이렇게 **부등식으로 풀어서** 영역으로 바꾸면 돼요.`,
+    formal:R`$[a]=n$ ⟺ $n\le a<n+1$.`,
+    ex:R`$\left[\frac XY\right]=2$ ⟺ $\frac X3<Y\le\frac X2$ ($Y>0$).`}
+,
   conv:{name:'합성곱 (합의 밀도)',
     easy:R`$Z=X+Y=z$가 되려면 $X=x$, $Y=z-x$인 모든 경우를 더해야 해요. 연속이라 적분해요. **적분 범위는 두 밀도가 동시에 0이 아닌 구간**이고, $z$에 따라 바뀌어서 경우가 나뉘어요.`,
     formal:R`$X,Y$ 독립: $f_Z(z)=\int f_X(x)f_Y(z-x)\,dx$.`,
@@ -754,6 +767,96 @@ $$f_X(x)=\frac29x-\frac29\quad(1<x<4)$$
   answer:R`$\dfrac7{16}$`,
   check:[R`$F(4)=1$인지로 밀도 확인: $\frac{9}{9}=1$ ✓`],
   traps:[R`$P(Y<\frac52)=P(X<\frac52)^2=\frac1{16}$로 쓰면 틀려요. 그건 최댓값의 경우예요.`]
+},
+
+// ═══════════════════════════════════════
+'2024a11': {
+  kind:'서술형',
+  title:R`확률적분변환: $F(X)$의 밀도와 $P(-2<\ln F(X)<1)$`,
+  problem:R`연속확률변수 $X$의 누적분포함수(cumulative distribution function) $F(x)$가 연속인 순증가함수(strictly increasing function)라 하자. 확률변수 $F(X)$의 확률밀도함수(probability density function)를 풀이 과정과 함께 쓰시오. 또한, $P(-2<\ln F(X)<1)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$U=F(X)$라 두면 $P(U\le u)=P(X\le F^{-1}(u))=F(F^{-1}(u))=u$ → **$U(0,1)$ 균등분포**, 밀도 1. 그러면 $-2<\ln U<1$ ⟺ $e^{-2}<U<e$인데 $U<1$이라 위쪽은 자동 → $1-e^{-2}$.`,
+  flow:[
+    {k:'thm',  t:'F 순증가·연속 → 역함수 F⁻¹', d:'U ≤ u ⟺ X ≤ F⁻¹(u)'},
+    {k:'calc', t:'P(U ≤ u) = u (0<u<1)', d:'→ U ~ U(0,1), 밀도 1'},
+    {k:'calc', t:'−2 < ln U < 1 ⟺ e⁻² < U < e', d:'U < 1이라 e는 의미 없음'},
+    {k:'goal', t:'1 − e⁻²', d:''}
+  ],
+  concepts:[C.pit, C.monotr, C.unif],
+  methods:[
+    {name:'누적분포법', steps:[
+      {t:R`$U=F(X)$의 누적분포`,
+       b:R`$0<u<1$에서 $F$가 순증가·연속이므로 역함수가 있고
+$$P(U\le u)=P(F(X)\le u)=P(X\le F^{-1}(u))=F(F^{-1}(u))=u$$
+$u\le0$이면 0, $u\ge1$이면 1.`},
+      {t:'밀도',
+       b:R`미분하면 $f_U(u)=1$ ($0<u<1$), 그 외 0. 즉 $F(X)\sim U(0,1)$.`},
+      {t:'확률',
+       b:R`$$P(-2<\ln U<1)=P(e^{-2}<U<e)=P(e^{-2}<U<1)=1-e^{-2}$$`,
+       why:R`$\ln$은 증가함수라 부등호 방향이 그대로예요. $U$는 항상 1보다 작으니 $U<e$는 언제나 참이에요.`}
+    ]}
+  ],
+  answer:R`$f_{F(X)}(u)=1\ (0<u<1)$, 그 외 $0$; $\ P(-2<\ln F(X)<1)=1-e^{-2}$`,
+  half:[R`**$P(F(X)\le u)=u$** 전개(역함수 사용 근거 포함).`, R`**$e^{-2}<U<1$로 바꾸기 → $1-e^{-2}$**.`],
+  traps:[R`$P(e^{-2}<U<e)=e-e^{-2}$로 쓰면 1보다 커져요. $U$의 범위가 $(0,1)$이에요.`, R`"순증가·연속"을 역함수 존재 근거로 꼭 언급.`]
+},
+
+// ═══════════════════════════════════════
+'2020b7': {
+  kind:'서술형',
+  title:R`$X\sim U(0,3)$, $Y=2\ln\frac3{3-X}$의 누적분포·밀도와 $P(|Y-2|>2)$`,
+  problem:R`확률변수 $X$가 구간 $(0,3)$에서 균등분포(uniform distribution)를 따른다. 확률변수 $Y$를 $Y=2\ln\left(\dfrac{3}{3-X}\right)$이라 할 때, $Y$의 누적분포함수(cumulative distribution function) $F_Y(y)=P(Y\le y)$를 풀이 과정과 함께 쓰시오. 또한 $Y$의 확률밀도함수와 $P(|Y-2|>2)$의 값을 각각 구하시오. [4점]`,
+  idea: R`$Y\le y$를 $X$에 대한 부등식으로 풀면 $X\le3-3e^{-y/2}$ → $F_Y(y)=1-e^{-y/2}$: **평균 2인 지수분포**. $|Y-2|>2$ ⟺ $Y>4$ 또는 $Y<0$, $Y>0$이라 $P(Y>4)=e^{-2}$.`,
+  flow:[
+    {k:'calc', t:'Y의 범위: 3/(3−X) ∈ (1, ∞) → Y > 0', d:''},
+    {k:'thm',  t:'증가함수 변환 → 부등식 풀기', d:'Y ≤ y ⟺ X ≤ 3 − 3e^(−y/2)'},
+    {k:'calc', t:'F_Y(y) = 1 − e^(−y/2) (y>0)', d:'f_Y = ½e^(−y/2): 평균 2 지수분포'},
+    {k:'calc', t:'|Y−2| > 2 ⟺ Y > 4 (Y>0)', d:''},
+    {k:'goal', t:'e⁻²', d:''}
+  ],
+  concepts:[C.unif, C.monotr, C.expo, C.survival],
+  methods:[
+    {name:'부등식 풀기', steps:[
+      {t:'범위',
+       b:R`$0<X<3$ → $0<3-X<3$ → $\frac3{3-X}>1$ → $Y>0$. 그래서 $y\le0$이면 $F_Y(y)=0$.`},
+      {t:R`$y>0$에서 $F_Y$`,
+       b:R`$$Y\le y\iff\ln\frac3{3-X}\le\frac y2\iff\frac3{3-X}\le e^{y/2}\iff3-X\ge3e^{-y/2}\iff X\le3-3e^{-y/2}$$
+$$F_Y(y)=\frac{3-3e^{-y/2}}3=1-e^{-y/2}$$`,
+       why:R`$\ln$, 지수함수는 증가함수라 부등호 방향이 그대로. $\frac3{3-X}$는 $X$가 커질수록 커지는 함수예요.`},
+      {t:'밀도와 확률',
+       b:R`$f_Y(y)=\frac12e^{-y/2}$ ($y>0$) → 평균 2인 지수분포.
+$|Y-2|>2$ ⟺ $Y>4$ 또는 $Y<0$. $P(Y<0)=0$이므로 $P(Y>4)=e^{-4/2}=e^{-2}$.`}
+    ]}
+  ],
+  answer:R`$F_Y(y)=1-e^{-y/2}\ (y>0)$, $0\ (y\le0)$; $f_Y(y)=\frac12e^{-y/2}\ (y>0)$; $P(|Y-2|>2)=e^{-2}$`,
+  half:[R`**$Y\le y\iff X\le3-3e^{-y/2}$** 변형과 $F_Y$ 식(범위 포함).`, R`**밀도 미분 + $P(Y>4)=e^{-2}$**.`],
+  traps:[R`$|Y-2|>2$에서 $Y<0$ 쪽을 계산하려다 헷갈리지 않기. $Y>0$이라 확률 0.`, R`$y\le0$ 범위를 빠뜨리지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2015a6': {
+  kind:'기입형',
+  title:R`$f_X=2x$, $Y\sim U(0,1)$ 독립, $M=\left[\frac XY\right]$: $P(M=2)$`,
+  problem:R`두 연속확률변수 $X$와 $Y$는 독립이고, $X$와 $Y$의 확률밀도함수(probability density function)를 각각 $f_X(x)=2x\ (0<x<1)$, $f_Y(y)=1\ (0<y<1)$이라고 하자. $M=\left[\dfrac XY\right]$라 할 때, 확률 $P(M=2)$를 구하시오. (단, $[a]$는 $a$보다 크지 않은 최대정수이다.) [2점]`,
+  idea: R`$[X/Y]=2$ ⟺ $2\le\frac XY<3$ ⟺ $\frac X3<Y\le\frac X2$. $X=x$로 고정하면 $Y$가 그 구간에 있을 확률은 길이 $\frac x2-\frac x3=\frac x6$. 이걸 $2x$로 가중평균: $\int_0^12x\cdot\frac x6dx=\frac19$.`,
+  flow:[
+    {k:'thm',  t:'[a] = 2 ⟺ 2 ≤ a < 3', d:'→ X/3 < Y ≤ X/2'},
+    {k:'calc', t:'X=x 고정: P = x/2 − x/3 = x/6', d:'Y ~ U(0,1)'},
+    {k:'calc', t:'∫₀¹ 2x · x/6 dx = 1/9', d:''},
+    {k:'goal', t:'1/9', d:''}
+  ],
+  concepts:[C.floor, C.jpdf, C.unif],
+  methods:[
+    {name:'조건부로 적분', steps:[
+      {t:'사건 바꾸기', b:R`$M=2\iff2\le\frac XY<3\iff\frac X3<Y\le\frac X2$ ($Y>0$).`},
+      {t:'적분',
+       b:R`독립이므로 결합밀도 $2x\cdot1$.
+$$P(M=2)=\int_0^1\int_{x/3}^{x/2}2x\,dy\,dx=\int_0^12x\cdot\frac x6dx=\frac13\int_0^1x^2dx=\frac19$$`,
+       why:R`$x/2<1$이라 $Y$의 범위가 $(0,1)$을 벗어나지 않아요. 그래서 경우를 나눌 필요가 없어요.`}
+    ]}
+  ],
+  answer:R`$\dfrac19$`,
+  check:[R`구간 $\frac x3<y\le\frac x2$의 위·아래를 바꾸지 않았는지.`],
+  traps:[R`$[a]=2$를 $2<a\le3$으로 쓰면 범위가 틀려요(결과는 같지만 습관 주의).`]
 }
 
 
