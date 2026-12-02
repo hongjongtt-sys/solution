@@ -187,6 +187,19 @@ const C = {
     formal:R`$\mathrm{char}F=\min\{n\ge1\mid n\cdot1=0\}$ (없으면 0). 유한체의 표수 $p$이면 $|F|=p^k$.`,
     ex:R`$\mathbb{Z}_7$의 표수 7, $\mathbb{F}_{16}$의 표수 2.`}
 ,
+  cycdec:{name:'치환의 순환 분해와 위수',
+    easy:R`치환을 "누가 누구 자리로 가는지" 화살표로 따라가면 몇 개의 고리(순환)로 쪼개져요. 고리 길이들의 **최소공배수**가 위수예요(모든 고리가 동시에 제자리로 오는 때).`,
+    formal:R`$\sigma=c_1c_2\cdots c_r$ (서로소 순환), $\mathrm{ord}\,\sigma=\mathrm{lcm}(|c_1|,\dots,|c_r|)$.`,
+    ex:R`$(1\,2\,4)(3\,5)$의 위수는 $\mathrm{lcm}(3,2)=6$.`},
+  quotord:{name:'잉여군 원소의 위수',
+    easy:R`$G/H$에서 $g+H$의 위수는 "$g$를 몇 번 더해야 처음으로 $H$ 안에 들어가는가"예요. $H$ 안에 들어가면 잉여군에서는 0으로 취급되니까요. $g$가 처음부터 $H$에 있으면 위수 1.`,
+    formal:R`$\mathrm{ord}(g+H)=\min\{m\ge1\mid mg\in H\}$, $\mathrm{ord}(g+H)\mid\mathrm{ord}(g)$.`,
+    ex:R`$\mathbb{Z}_6/\langle2\rangle$에서 $1+H$의 위수 2.`},
+  rootsC:{name:R`$\mathbb{C}^{*}$ 안의 유한 위수 원소 = 1의 거듭제곱근`,
+    easy:R`$\mathbb{C}^{*}$에서 위수가 유한한 원소는 1의 거듭제곱근뿐이에요. 위수가 정확히 $n$인 것은 원시 $n$제곱근으로 $\varphi(n)$개, $b^n=1$인 것은 $n$개예요.`,
+    formal:R`$\{b\in\mathbb{C}^{*}\mid b^n=1\}=\mu_n\cong\mathbb{Z}_n$. 위수 $n$인 원소 $\varphi(n)$개. 유한 부분군은 모두 순환군.`,
+    ex:R`위수 18인 원소 $\varphi(18)=6$개, 위수 9인 원소 $\varphi(9)=6$개.`}
+,
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -1332,6 +1345,117 @@ $d=5m$, $m\mid104$ → $d(104)=(3+1)(1+1)=8$개.`,
   answer:'$26$',
   check:[R`2014 기입형 6번(정수론 아님, 이산수학 서술형 6번과도 다름)인지 확인.`],
   traps:[R`위수 38인 원소를 "부분군 1개"로 세어 $n=1$로 쓰는 실수.`, R`$\varphi(38)$을 $37$로 쓰지 않기(38은 소수가 아님).`]
+},
+
+// ═══════════════════════════════════════
+'2021a10': {
+  kind:'서술형',
+  title:R`$G=\mathbb{Z}_{13}^{*}\times\mathbb{C}^{*}$: 위수 18인 원소 개수, $\mathbb{Z}_{18}$과 동형인 부분군 개수`,
+  problem:R`군 $G$는 직접곱(직적, direct product) $\mathbb{Z}_{13}^{*}\times\mathbb{C}^{*}$이다. 위수(order)가 $18$인 $G$의 원소의 개수를 풀이 과정과 함께 쓰고, 덧셈군 $\mathbb{Z}_{18}$과 군동형(group isomorphic)이 되는 $G$의 부분군의 개수를 구하시오. (단, $\mathbb{Z}_{13}^{*}$과 $\mathbb{C}^{*}$은 각각 유한체 $\mathbb{Z}_{13}$과 복소수체 $\mathbb{C}$의 영이 아닌 원소들의 곱셈군이다.) [4점]`,
+  idea: R`$(a,b)$의 위수 $=\mathrm{lcm}(\mathrm{ord}\,a,\mathrm{ord}\,b)=18$. $a$는 위수 12 순환군에 있으니 $\mathrm{ord}\,a\mid12$, 그리고 18도 나눠야 해서 $\{1,2,3,6\}$. 그러면 9의 인수 $3^2$은 **$b$가 혼자 책임**져야 해요: $\mathrm{ord}\,b\in\{9,18\}$. 경우를 나눠 세면 **54개**. 위수 18 순환 부분군 하나에 생성원이 $\varphi(18)=6$개씩 들어 있으니 부분군은 $54\div6=$ **9개**.`,
+  flow:[
+    {k:'thm',  t:'ord(a,b) = lcm(ord a, ord b)', d:'직적의 원소 위수'},
+    {k:'thm',  t:'ℤ₁₃* ≅ ℤ₁₂ → ord a ∈ {1,2,3,6}', d:'12와 18의 공약수'},
+    {k:'thm',  t:'3²은 b가 책임 → ord b ∈ {9, 18}', d:'ℂ*의 위수 n 원소 = φ(n)개'},
+    {k:'calc', t:'ord b = 18: a 6개 × 6 = 36', d:'ord b = 9: a는 위수 2·6 (3개) × 6 = 18'},
+    {k:'calc', t:'합 54, 부분군 = 54 / φ(18) = 9', d:''},
+    {k:'goal', t:'54개, 9개', d:''}
+  ],
+  concepts:[C.dirprod, C.unitgrp, C.rootsC, C.cycgen, C.cyclicsub],
+  methods:[
+    {name:'위수 조합으로 세기', steps:[
+      {t:'두 성분의 정체',
+       b:R`$\mathbb{Z}_{13}^{*}$은 위수 12인 순환군 → 위수 $d$인 원소 $\varphi(d)$개 ($d\mid12$).
+$\mathbb{C}^{*}$에서 위수가 유한한 원소는 1의 거듭제곱근 → 위수 $n$인 원소 $\varphi(n)$개.`},
+      {t:'가능한 위수 조합',
+       b:R`$\mathrm{lcm}(\mathrm{ord}\,a,\mathrm{ord}\,b)=18$이려면 둘 다 18의 약수.
+$\mathrm{ord}\,a\mid\gcd(12,18)=6$ → $\mathrm{ord}\,a\in\{1,2,3,6\}$ (원소 수 $1+1+2+2=6$개).
+$18=2\cdot3^2$의 $3^2$은 $a$가 못 가지므로 $\mathrm{ord}\,b\in\{9,18\}$.`},
+      {t:'경우별 개수',
+       b:R`• $\mathrm{ord}\,b=18$ ($\varphi(18)=6$개): $a$는 아무거나 6개 → $6\times6=36$
+• $\mathrm{ord}\,b=9$ ($\varphi(9)=6$개): 2가 필요하므로 $\mathrm{ord}\,a\in\{2,6\}$ ($1+2=3$개) → $3\times6=18$
+합계 **54개**.`,
+       why:R`$\mathrm{ord}\,b=9$이고 $\mathrm{ord}\,a=1$ 또는 3이면 lcm이 9라서 제외돼요. "부족한 소인수를 누가 채우나"로 생각하면 경우가 깔끔하게 나뉘어요.`},
+      {t:R`$\mathbb{Z}_{18}$과 동형인 부분군`,
+       b:R`$\mathbb{Z}_{18}$과 동형 = 위수 18인 **순환** 부분군. 이런 부분군 하나에는 위수 18인 원소(생성원)가 $\varphi(18)=6$개 있고, 위수 18인 원소는 각각 정확히 하나의 그런 부분군을 생성해요.
+$$\frac{54}{6}=9\text{개}$$`}
+    ]},
+    {name:'포함배제(뫼비우스)로 검산', steps:[
+      {t:R`$N(d)=\#\{x\in G\mid x^d=1\}$`,
+       b:R`$N(d)=\gcd(12,d)\cdot d$ ($\mathbb{Z}_{13}^{*}$에서 $\gcd(12,d)$개, $\mathbb{C}^{*}$에서 $d$개).
+위수가 정확히 18 = $N(18)-N(9)-N(6)+N(3)=108-27-36+9=54$ ✓`,
+       why:R`"$x^{18}=1$인 것"에서 위수가 9의 약수인 것과 6의 약수인 것을 빼고, 두 번 빠진 3의 약수를 더해요.`}
+    ]}
+  ],
+  answer:R`위수 18인 원소 $54$개, $\mathbb{Z}_{18}$과 동형인 부분군 $9$개`,
+  half:[
+    R`**$\mathrm{ord}\,a\in\{1,2,3,6\}$, $\mathrm{ord}\,b\in\{9,18\}$** 로 경우를 나누는 근거.`,
+    R`**$36+18=54$** 계산과 **$54/\varphi(18)=9$**.`
+  ],
+  traps:[
+    R`예전 앱 해설은 72개·12개로 **틀려** 있었어요. 컴퓨터로 모든 원소를 세어 54개·9개임을 확인했어요.`,
+    R`$\mathrm{ord}\,b=9$일 때 $a$를 아무거나 세면 안 돼요. 2를 채우는 $a$(위수 2, 6)만 가능.`,
+    R`부분군 개수를 원소 개수(54)로 답하지 않기. 생성원 수 $\varphi(18)$로 나눠야 해요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2020a4': {
+  kind:'기입형',
+  title:R`$S_5$의 원소 $\sigma$의 위수와 $S_5\times\mathbb{Z}_{12}$의 원소 $(\sigma,9)$의 위수`,
+  problem:R`대칭군(symmetric group) $S_5$와 덧셈 순환군(additive cyclic group) $\mathbb{Z}_{12}$의 직접곱(직적, direct product) $S_5\times\mathbb{Z}_{12}$에 대하여, $S_5$의 원소 $\sigma=\begin{pmatrix}1&2&3&4&5\\2&4&5&1&3\end{pmatrix}$의 위수(order)와 $S_5\times\mathbb{Z}_{12}$의 원소 $(\sigma,9)$의 위수를 각각 구하시오. [2점]`,
+  idea: R`화살표를 따라가면 $1\to2\to4\to1$, $3\to5\to3$ → $(1\,2\,4)(3\,5)$, 위수 $\mathrm{lcm}(3,2)=6$. $\mathbb{Z}_{12}$에서 9의 위수는 $\frac{12}{\gcd(9,12)}=4$. 직적에서는 lcm → $\mathrm{lcm}(6,4)=12$.`,
+  flow:[
+    {k:'calc', t:'순환 분해 (1 2 4)(3 5)', d:'위수 lcm(3,2) = 6'},
+    {k:'calc', t:'ℤ₁₂에서 9의 위수 = 12/gcd(9,12) = 4', d:''},
+    {k:'thm',  t:'직적의 위수 = lcm', d:'lcm(6,4) = 12'},
+    {k:'goal', t:'6, 12', d:''}
+  ],
+  concepts:[C.cycdec, C.cycgen, C.dirprod],
+  methods:[
+    {name:'순환 분해', steps:[
+      {t:'화살표 따라가기',
+       b:R`$1\mapsto2\mapsto4\mapsto1$, $3\mapsto5\mapsto3$ → $\sigma=(1\,2\,4)(3\,5)$.
+위수 $=\mathrm{lcm}(3,2)=6$.`},
+      {t:R`$(\sigma,9)$`,
+       b:R`$9$의 위수(덧셈): $\frac{12}{\gcd(9,12)}=\frac{12}3=4$ (실제로 $9\cdot4=36\equiv0$).
+$\mathrm{ord}(\sigma,9)=\mathrm{lcm}(6,4)=12$.`}
+    ]}
+  ],
+  answer:R`$6,\ 12$`,
+  check:[R`$\sigma$의 아래 줄을 "1이 2로"처럼 위→아래로 읽었는지 확인.`],
+  traps:[R`$\mathbb{Z}_{12}$의 9를 위수 9로 착각하지 않기.`, R`직적 위수를 곱($6\times4=24$)으로 쓰지 않기. lcm이에요.`]
+},
+
+// ═══════════════════════════════════════
+'2015a8': {
+  kind:'기입형',
+  title:R`$\mathbb{Z}_{12}\times\mathbb{Z}_6/\langle(5,5)\rangle$에서 $(3,3)+H$의 위수`,
+  problem:R`덧셈군 $G=\mathbb{Z}_{12}\times\mathbb{Z}_6$에서 $(5,5)\in G$로 생성된 부분군을 $H$라 하자. 잉여군(quotient group, factor group) $G/H$에서 원소 $(3,3)+H$의 위수(order)를 구하시오. [2점]`,
+  idea: R`"$(3,3)$을 몇 번 더해야 $H$에 들어가나"를 보면 돼요. $(5,5)$를 3번 더하면 $(15,15)=(3,3)$ — **이미 $H$ 안**에 있어요. 그래서 잉여군에서는 0과 같고 위수는 **1**.`,
+  flow:[
+    {k:'thm',  t:'잉여군 원소의 위수 = 처음 H에 들어가는 배수', d:''},
+    {k:'calc', t:'3·(5,5) = (15,15) = (3,3) ∈ H', d:''},
+    {k:'goal', t:'위수 1', d:''}
+  ],
+  concepts:[C.quotord, C.dirprod, C.cycgen],
+  methods:[
+    {name:'$H$의 원소 나열', steps:[
+      {t:R`$H=\langle(5,5)\rangle$`,
+       b:R`$k(5,5)=(5k \bmod 12,\ 5k \bmod 6)$, $k=0,\dots,11$: $(0,0),(5,5),(10,4),(3,3),(8,2),\dots$
+$k=3$에서 $(15,15)=(3,3)$.`},
+      {t:'결론',
+       b:R`$(3,3)\in H$ → $(3,3)+H=H$ (잉여군의 항등원) → 위수 **1**.`,
+       why:R`잉여군의 항등원은 $0+H=H$ 자신이에요. 원소가 $H$ 안에 있으면 그 잉여류는 항등원이라 위수가 1이에요.`}
+    ]},
+    {name:'합동식으로', steps:[
+      {t:R`$m(3,3)=k(5,5)$ 풀기`,
+       b:R`$3m\equiv5k\pmod{12}$이고 $5^{-1}\equiv5\pmod{12}$이므로 $k\equiv15m\equiv3m$. 이때 둘째 성분 $5k\equiv15m\equiv3m\pmod6$도 자동 성립 → $m=1$부터 가능 → 위수 1.`}
+    ]}
+  ],
+  answer:'$1$',
+  check:[R`$(3,3)$이 $H$에 있는지부터 확인하는 습관.`],
+  traps:[R`$(3,3)$의 $G$에서의 위수 $\mathrm{lcm}(4,2)=4$를 답으로 쓰는 실수.`]
 }
 
 
