@@ -104,7 +104,35 @@ const C = {
   sqrt5:{name:R`$\sqrt5\in\mathbb{Q}(\zeta_5)$`,
     easy:R`정오각형과 황금비에서 $\sqrt5$가 나오는 것과 같은 이유예요. $\zeta=e^{2\pi i/5}$로 만든 $\zeta+\zeta^4=2\cos72^\circ$와 $\zeta^2+\zeta^3=2\cos144^\circ$의 차가 $\sqrt5$예요.`,
     formal:R`$(\zeta+\zeta^4)-(\zeta^2+\zeta^3)=\sqrt5$, $(\zeta+\zeta^4)+(\zeta^2+\zeta^3)=-1$.`,
-    ex:R`$2\cos72^\circ=\frac{\sqrt5-1}2\approx0.618$, $2\cos144^\circ=\frac{-1-\sqrt5}2$.`}
+    ex:R`$2\cos72^\circ=\frac{\sqrt5-1}2\approx0.618$, $2\cos144^\circ=\frac{-1-\sqrt5}2$.`},
+  s3:{name:'대칭군 $S_3$',
+    easy:R`물건 3개를 섞는 방법 $3!=6$가지의 모임이에요. "둘만 맞바꾸기"(호환) 3개, "셋을 한 바퀴 돌리기" 2개, "그대로" 1개. 곱하는 순서에 따라 결과가 달라서 아벨군이 아니에요.`,
+    formal:R`$|S_3|=6$, 위수 2인 원소 3개(호환), 위수 3인 원소 2개. 정규부분군은 $\{e\}$, $A_3$, $S_3$뿐.`,
+    ex:R`$x^3-2$의 갈루아군은 세 근을 섞으므로 $S_3$.`},
+  dirprod:{name:R`직적 $A\times B$와 원소의 위수`,
+    easy:R`두 군의 원소를 순서쌍으로 묶고 성분끼리 계산해요. 순서쌍 $(a,b)$를 몇 번 해야 처음으로 $(e,e)$가 되는지가 위수이고, 그건 두 성분 위수의 **최소공배수**예요.`,
+    formal:R`$\mathrm{ord}(a,b)=\mathrm{lcm}(\mathrm{ord}\,a,\mathrm{ord}\,b)$, $|A\times B|=|A||B|$. $A\times\{e\}$와 $\{e\}\times B$는 정규부분군.`,
+    ex:R`$\mathbb{Z}_2\times S_3$에서 $(1,\text{호환})$의 위수는 $\mathrm{lcm}(2,2)=2$.`},
+  normal:{name:'정규부분군과 잉여군',
+    easy:R`부분군 $N$을 "같은 것으로 취급"해서 묶어도 계산이 깨지지 않으면 정규부분군이에요. 그때 묶은 덩어리들의 군 $G/N$(잉여군)이 생기고 크기는 $|G|/|N|$이에요. 아벨군에서는 모든 부분군이 정규예요.`,
+    formal:R`$N\trianglelefteq G$ ⟺ $gNg^{-1}=N$ ($\forall g$). $|G/N|=|G|/|N|$. 직적 $A\times B$에서 $(A\times B)/(A\times\{e\})\cong B$.`,
+    ex:R`$(\mathbb{Z}_2\times S_3)/(\mathbb{Z}_2\times\{e\})\cong S_3$.`},
+  galnormal:{name:'정규부분군 ↔ 갈루아인 중간체',
+    easy:R`중간 체 $E$가 그 자체로 "근을 전부 가진 체"(갈루아 확대)인 것은, 짝 부분군 $G(K/E)$가 정규부분군인 것과 같아요. 그때 $E$의 갈루아군은 잉여군 $G/G(K/E)$예요.`,
+    formal:R`$E/\mathbb{Q}$ 갈루아 ⟺ $G(K/E)\trianglelefteq G$, 이때 $G(E/\mathbb{Q})\cong G/G(K/E)$.`,
+    ex:R`$\mathbb{Q}(\omega)\subseteq\mathbb{Q}(\sqrt[3]2,\omega)$는 갈루아, $\mathbb{Q}(\sqrt[3]2)$는 갈루아 아님.`},
+  hk:{name:'곱집합 $HK$의 크기',
+    easy:R`두 부분군에서 하나씩 뽑아 곱한 것들의 모임 $HK$의 크기는 "곱 − 겹치는 만큼"이에요. 겹치는 게 항등원뿐이면 $|H||K|$개가 전부 달라요.`,
+    formal:R`$|HK|=\dfrac{|H||K|}{|H\cap K|}$. 둘 중 하나가 정규이면 $HK$는 부분군.`,
+    ex:R`$|H_1|=20$, $|H_2|=6$, $H_1\cap H_2=\{e\}$ → $|H_1H_2|=120$.`},
+  sqfree:{name:'위수가 서로 다른 소수의 곱인 아벨군은 순환군',
+    easy:R`아벨군의 위수가 $2\times1009$처럼 같은 소수가 두 번 들어가지 않으면, 쪼갤 방법이 하나뿐이라 순환군이 돼요. 그러면 부분군은 약수마다 딱 하나예요.`,
+    formal:R`유한 아벨군 기본정리: $|G|=n$ 제곱인수 없음 ⟹ $G\cong\mathbb{Z}_n$. 순환군 $\mathbb{Z}_n$의 부분군 개수 $=d(n)$.`,
+    ex:R`$|G|=2018=2\cdot1009$ → $G\cong\mathbb{Z}_{2018}$, 부분군 4개.`},
+  cyclicsub:{name:'순환군과 그 부분군',
+    easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
+    formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
+    ex:R`$\mathbb{Z}_{12}$의 부분군은 6개.`}
 };
 window.V2['현대대수학'] = {
 
@@ -765,6 +793,169 @@ $\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt2,\sqrt3)\subset\math
     R`$|G|=24$로 쓰는 실수. 근의 개수가 아니라 $\varphi(24)=8$이에요.`,
     R`$x^{24}-1$이나 $x^{12}+1$을 기약다항식으로 쓰면 틀려요(인수분해됨).`,
     R`$\zeta=e^{\pi i/12}$를 원시 12제곱근으로 착각하지 않기. $e^{\pi i/12}=e^{2\pi i/24}$.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2025b8': {
+  kind:'서술형',
+  title:R`$G(K/\mathbb{Q})\cong\mathbb{Z}_2\times S_3$: $[E:\mathbb{Q}]=6$인 부분체 개수, $G(F/\mathbb{Q})\cong S_3$인 $F$의 존재`,
+  problem:R`$K$는 유리수체 $\mathbb{Q}$ 위의 갈루아 확대체(정규 확대체, Galois extension field, normal extension field)이고, 갈루아군(Galois group) $G(K/\mathbb{Q})$는 덧셈 순환군(additive cyclic group) $\mathbb{Z}_2$와 대칭군(symmetric group) $S_3$의 직접곱(직적, direct product) $\mathbb{Z}_2\times S_3$과 동형이다. $\mathbb{Q}$ 위의 차수(degree) $[E:\mathbb{Q}]=6$인 $K$의 부분체 $E$의 개수를 풀이 과정과 함께 쓰시오.
+또한 $K$의 부분체 $F$에 대하여, $F$가 $\mathbb{Q}$ 위의 갈루아 확대체이고 갈루아군 $G(F/\mathbb{Q})$가 $S_3$과 동형이 되도록 하는 체 $F$가 존재함을 보이시오. [4점]`,
+  idea: R`체 문제를 **군 문제로 번역**하면 끝나요. (1) 차수 6인 체 ↔ 위수 $12/6=2$인 부분군 ↔ 위수 2인 원소 → 개수 세기(7개). (2) "갈루아이고 갈루아군이 $S_3$" ↔ "정규부분군 $N$이고 $G/N\cong S_3$" → $N=\mathbb{Z}_2\times\{e\}$를 쓰면 돼요.`,
+  flow:[
+    {k:'thm',  t:'갈루아 기본정리', d:'[E:ℚ] = 6 ⟺ |G(K/E)| = 12/6 = 2'},
+    {k:'calc', t:'위수 2인 원소 세기', d:'ord(a,b) = lcm → (1,e) 1개 + (0,호환) 3개 + (1,호환) 3개 = 7'},
+    {k:'thm',  t:'위수 2 부분군 = 위수 2 원소 하나씩', d:'→ E는 7개'},
+    {k:'thm',  t:'정규부분군 ↔ 갈루아 중간체', d:'N = ℤ₂×{e} 정규, G/N ≅ S₃'},
+    {k:'goal', t:'7개, F = K^N 존재', d:''}
+  ],
+  concepts:[C.galois, C.ftgt, C.fixed, C.s3, C.dirprod, C.normal, C.galnormal],
+  methods:[
+    {name:'군으로 번역해서 세기', steps:[
+      {t:R`$[E:\mathbb{Q}]=6$ ⟺ 위수 2인 부분군`,
+       b:R`$|G|=|\mathbb{Z}_2|\cdot|S_3|=12$. 기본정리로 $|G(K/E)|=[K:E]=\dfrac{12}{6}=2$.
+따라서 구하는 체의 개수 = $G$의 위수 2인 부분군의 개수.`},
+      {t:'위수 2인 원소 세기',
+       b:R`$(a,b)\in\mathbb{Z}_2\times S_3$의 위수는 $\mathrm{lcm}(\mathrm{ord}\,a,\mathrm{ord}\,b)$. 이것이 2가 되는 경우:
+• $a=1$, $b=e$: $\mathrm{lcm}(2,1)=2$ → 1개
+• $a=0$, $b$=호환: $\mathrm{lcm}(1,2)=2$ → 3개
+• $a=1$, $b$=호환: $\mathrm{lcm}(2,2)=2$ → 3개
+($b$가 위수 3이면 위수가 3 또는 6이 되어 제외)
+합계 **7개**.`,
+       why:R`$S_3$의 원소: 항등 1개(위수 1), 호환 $(12),(13),(23)$ 3개(위수 2), 순환 $(123),(132)$ 2개(위수 3).`},
+      {t:'부분군 개수 = 원소 개수',
+       b:R`위수 2인 부분군은 $\{e,g\}$ ($g$는 위수 2) 꼴이고, 서로 다른 $g$는 서로 다른 부분군을 만들어요. 따라서 위수 2 부분군 7개 → **$E$는 7개**.`},
+      {t:R`$G(F/\mathbb{Q})\cong S_3$인 $F$ 만들기`,
+       b:R`$N=\mathbb{Z}_2\times\{e\}$는 직적의 한쪽 성분이라 정규부분군이고
+$$G/N=(\mathbb{Z}_2\times S_3)/(\mathbb{Z}_2\times\{e\})\cong S_3$$
+$F=K^N$(고정체)라 하면 $N$이 정규이므로 $F/\mathbb{Q}$는 갈루아이고
+$$G(F/\mathbb{Q})\cong G/G(K/F)=G/N\cong S_3\qquad\blacksquare$$`,
+       why:R`$N$이 정규인 이유: $(x,y)(a,e)(x,y)^{-1}=(x+a-x,\ yey^{-1})=(a,e)\in N$. $\mathbb{Z}_2$가 아벨이라 첫 성분도 그대로예요. 참고로 $[F:\mathbb{Q}]=12/2=6$이므로 이 $F$도 7개 중 하나예요.`}
+    ]}
+  ],
+  answer:R`$[E:\mathbb{Q}]=6$인 $E$는 $7$개. $N=\mathbb{Z}_2\times\{e\}$의 고정체 $F=K^N$이 $G(F/\mathbb{Q})\cong S_3$인 갈루아 확대체.`,
+  half:[
+    R`**차수 6 ⟺ 위수 2 부분군**(기본정리) + **위수 2 원소 7개** 표.`,
+    R`**$N=\mathbb{Z}_2\times\{e\}$ 정규, $G/N\cong S_3$, $F=K^N$** 세 줄.`
+  ],
+  traps:[
+    R`호환 3개만 세서 3개라고 하면 틀려요. $(1,e)$와 $(1,\text{호환})$도 위수 2예요.`,
+    R`$F$의 존재에서 "정규부분군이라서 $F$가 갈루아"라는 근거를 빠뜨리지 않기.`,
+    R`$\{0\}\times S_3$을 $N$으로 쓰면 $G/N\cong\mathbb{Z}_2$가 돼요. 반대예요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2022a12': {
+  kind:'서술형',
+  title:R`$K=\mathbb{Q}(\sqrt[3]2,e^{2\pi i/75})$의 갈루아군 위수, $H_1H_2=G$인 정규부분군의 존재`,
+  problem:R`$K=\mathbb{Q}\left(\sqrt[3]{2},e^{\frac{2\pi}{75}i}\right)$는 유리수체 $\mathbb{Q}$ 위에서 다항식 $(x^3-2)(x^{25}-1)$의 분해체(splitting field)이다. 갈루아군(Galois group) $G(K/\mathbb{Q})$의 위수(order)를 쓰시오. 또한, 다음 <조건>을 모두 만족하는 $G(K/\mathbb{Q})$의 부분군(subgroup) $H_1$과 $H_2$가 존재함을 보이시오. (단, $i=\sqrt{-1}$이다.) [4점]
+<조건>
+(가) $H_1$과 $H_2$는 $G(K/\mathbb{Q})$의 정규 부분군(normal subgroup)이다.
+(나) $H_1$의 위수는 $20$이고 $H_2$의 위수는 $6$이다.
+(다) $G(K/\mathbb{Q})=H_1H_2$이다.`,
+  idea: R`$K$를 **두 갈루아 체의 합**으로 보면 돼요: $F=\mathbb{Q}(\sqrt[3]2,\omega)$ (차수 6, $x^3-2$의 분해체)와 $L=\mathbb{Q}(\zeta_{25})$ (차수 20). 갈루아인 체의 짝 부분군은 정규이므로 $H_1=G(K/F)$ (위수 20), $H_2=G(K/L)$ (위수 6). 둘이 겹치는 건 항등원뿐이라 곱집합 크기가 $20\times6=120=|G|$.`,
+  diagram:`<svg viewBox="0 0 320 210" width="320" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="12">
+<g stroke="#a89e94" stroke-width="1.5"><line x1="160" y1="40" x2="70" y2="105"/><line x1="160" y1="40" x2="250" y2="105"/><line x1="70" y1="125" x2="160" y2="180"/><line x1="250" y1="125" x2="160" y2="180"/></g>
+<g font-size="11" fill="#b5730c"><text x="92" y="68">20</text><text x="212" y="68">6</text><text x="102" y="160">6</text><text x="208" y="160">20</text></g>
+<g text-anchor="middle"><rect x="70" y="20" width="180" height="26" rx="7" fill="#fef8ec" stroke="#b5730c"/><text x="160" y="38" font-weight="700">K = ℚ(∛2, ζ₇₅)  [120]</text>
+<rect x="8" y="103" width="130" height="24" rx="7" fill="#eef3fd" stroke="#1a4a9f"/><text x="73" y="120">F = ℚ(∛2, ω)  ↔ H₁</text>
+<rect x="185" y="103" width="130" height="24" rx="7" fill="#edf7f1" stroke="#1a6b40"/><text x="250" y="120">L = ℚ(ζ₂₅)  ↔ H₂</text>
+<rect x="130" y="172" width="60" height="24" rx="7" fill="#f5f0e8" stroke="#a89e94"/><text x="160" y="189">ℚ</text></g>
+<text x="160" y="207" text-anchor="middle" font-size="10.5" fill="#7a6e63">F, L 모두 갈루아 → H₁ = G(K/F), H₂ = G(K/L) 정규</text></svg>`,
+  flow:[
+    {k:'calc', t:'K = ℚ(∛2, ζ₇₅) = ℚ(∛2, ω, ζ₂₅)', d:'ζ₇₅ ↔ (ζ₃, ζ₂₅), 3과 25는 서로소'},
+    {k:'thm',  t:'원분체 + 비아벨 확대', d:'[ℚ(ζ₇₅):ℚ] = φ(75) = 40, ∛2를 붙이면 ×3 → |G| = 120'},
+    {k:'thm',  t:'갈루아 중간체 ↔ 정규부분군', d:'F = ℚ(∛2,ω) (6), L = ℚ(ζ₂₅) (20) 모두 갈루아'},
+    {k:'calc', t:'H₁ = G(K/F) (위수 20), H₂ = G(K/L) (위수 6)', d:''},
+    {k:'thm',  t:'H₁ ∩ H₂ = G(K/FL) = {e}', d:'|H₁H₂| = 20·6/1 = 120 → H₁H₂ = G'},
+    {k:'goal', t:'|G| = 120, H₁·H₂ 존재', d:''}
+  ],
+  concepts:[C.field, C.degree, C.splitting, C.cyclo, C.roots1, C.tower, C.galois, C.ftgt, C.galnormal, C.hk],
+  methods:[
+    {name:'두 갈루아 체로 나누기', steps:[
+      {t:'$K$의 다른 모습',
+       b:R`$\zeta_{75}=e^{2\pi i/75}$에서 $\zeta_{75}^{25}=\omega$ ($=\zeta_3$), $\zeta_{75}^{3}=\zeta_{25}$. 반대로 $25\cdot1+3\cdot(-8)=1$이므로
+$$\zeta_{75}=\zeta_{75}^{25-24}=\omega\cdot\zeta_{25}^{-8}$$
+즉 $\omega$와 $\zeta_{25}$만 있으면 $\zeta_{75}$를 만들 수 있어요.
+$$K=\mathbb{Q}(\sqrt[3]2,\zeta_{75})=\mathbb{Q}(\sqrt[3]2,\omega,\zeta_{25})$$`,
+       why:R`$\mathbb{Q}(\zeta_{75})=\mathbb{Q}(\zeta_3,\zeta_{25})$는 "서로소인 두 원분체의 합"이라는 표준 사실이에요. 문제에서도 분해체가 $(x^3-2)(x^{25}-1)$이라고 알려 줘요.`},
+      {t:'$|G|=120$',
+       b:R`$[\mathbb{Q}(\zeta_{75}):\mathbb{Q}]=\varphi(75)=75\cdot\frac23\cdot\frac45=40$.
+$\sqrt[3]2$를 더 붙이면: $x^3-2$는 $\mathbb{Q}(\zeta_{75})$ 위에서도 기약이에요. (만약 $\sqrt[3]2$의 차수가 1이면 $\mathbb{Q}(\sqrt[3]2)\subseteq\mathbb{Q}(\zeta_{75})$인데, 원분체의 모든 중간체는 갈루아(갈루아군이 아벨)인 반면 $\mathbb{Q}(\sqrt[3]2)$는 갈루아가 아니라 모순. 차수는 3의 약수이므로 3.)
+$$|G|=[K:\mathbb{Q}]=3\cdot40=120$$`},
+      {t:'정규부분군 $H_1,H_2$ 정하기',
+       b:R`• $F=\mathbb{Q}(\sqrt[3]2,\omega)$: $x^3-2$의 분해체 → 갈루아, $[F:\mathbb{Q}]=6$.
+• $L=\mathbb{Q}(\zeta_{25})$: $x^{25}-1$의 분해체 → 갈루아, $[L:\mathbb{Q}]=\varphi(25)=20$.
+$$H_1=G(K/F):\ |H_1|=\frac{120}6=20,\qquad H_2=G(K/L):\ |H_2|=\frac{120}{20}=6$$
+갈루아인 중간체의 짝이므로 둘 다 **정규부분군** → (가)(나) 만족.`},
+      {t:'$H_1H_2=G$',
+       b:R`$H_1\cap H_2$는 $F$와 $L$을 모두 고정하는 섞기, 즉 $FL=\mathbb{Q}(\sqrt[3]2,\omega,\zeta_{25})=K$를 고정 → $H_1\cap H_2=\{e\}$.
+$$|H_1H_2|=\frac{|H_1||H_2|}{|H_1\cap H_2|}=\frac{20\cdot6}{1}=120=|G|$$
+$H_1H_2\subseteq G$이고 크기가 같으므로 $G=H_1H_2$. $\blacksquare$`}
+    ]}
+  ],
+  answer:R`$|G(K/\mathbb{Q})|=120$, $H_1=G(K/\mathbb{Q}(\sqrt[3]2,\omega))$, $H_2=G(K/\mathbb{Q}(\zeta_{25}))$`,
+  half:[
+    R`**$|G|=120$**: $\varphi(75)=40$, $\sqrt[3]2$로 ×3.`,
+    R`**$H_1,H_2$를 갈루아 중간체 $F$, $L$의 짝으로 정의** → 정규, 위수 20·6.`,
+    R`**$H_1\cap H_2=\{e\}$ → $|H_1H_2|=120$**.`
+  ],
+  traps:[
+    R`$|G|=\varphi(75)=40$으로 끝내면 틀려요. $\sqrt[3]2$ 때문에 3배.`,
+    R`$H_2$의 짝 체를 $\mathbb{Q}(\sqrt[3]2)$로 잡으면 정규가 아니에요(갈루아가 아님).`,
+    R`(다)는 $|H_1||H_2|=120$만으로는 부족하고 $H_1\cap H_2=\{e\}$를 꼭 보여야 해요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2018b6': {
+  kind:'서술형',
+  title:R`갈루아군이 아벨군이면 $|G|=\deg f$, $\deg f=2018$일 때 부분체 개수`,
+  problem:R`유리수체 $\mathbb{Q}$ 위의 기약다항식(irreducible polynomial) $f(x)$의 $\mathbb{Q}$ 위의 분해체(splitting field) $K$에 대하여 갈루아 군(Galois group) $G(K/\mathbb{Q})$가 아벨군(abelian group)이다.
+이때 $G(K/\mathbb{Q})$의 위수(order)가 $f(x)$의 차수 $\deg(f(x))$와 같음을 보이시오. 또 $\deg(f(x))=2018$일 때 $K$의 모든 부분체(subfield)의 개수를 풀이 과정과 함께 쓰시오. (참고: $2018=2\times1009$이고 $1009$는 소수이다.) [5점]`,
+  idea: R`아벨군은 **모든 부분군이 정규** → 모든 중간체가 갈루아 → 근 하나 $\alpha$로 만든 $\mathbb{Q}(\alpha)$도 갈루아라서 **나머지 근이 전부 들어와** $K=\mathbb{Q}(\alpha)$. 그래서 $|G|=[\mathbb{Q}(\alpha):\mathbb{Q}]=\deg f$. 위수 $2018=2\cdot1009$인 아벨군은 순환군이라 부분군(=부분체)은 약수 개수 $4$개.`,
+  flow:[
+    {k:'thm',  t:'아벨군 → 모든 부분군이 정규', d:'H = G(K/ℚ(α))도 정규'},
+    {k:'thm',  t:'정규 ↔ 갈루아 중간체', d:'ℚ(α)/ℚ 갈루아 → f의 모든 근 ∈ ℚ(α)'},
+    {k:'calc', t:'K = ℚ(α)', d:'|G| = [ℚ(α):ℚ] = deg f'},
+    {k:'thm',  t:'제곱인수 없는 위수의 아벨군 = 순환군', d:'G ≅ ℤ₂₀₁₈'},
+    {k:'goal', t:'부분체 = d(2018) = 4개', d:''}
+  ],
+  concepts:[C.galois, C.ftgt, C.normal, C.galnormal, C.minpoly, C.splitting, C.sqfree, C.cyclicsub],
+  methods:[
+    {name:R`정규성으로 $K=\mathbb{Q}(\alpha)$`, steps:[
+      {t:'근 하나로 만든 체',
+       b:R`$f$의 근 $\alpha$ 하나를 잡으면 $\mathbb{Q}\subseteq\mathbb{Q}(\alpha)\subseteq K$이고, $f$가 기약이므로 $[\mathbb{Q}(\alpha):\mathbb{Q}]=\deg f$.`},
+      {t:R`$\mathbb{Q}(\alpha)$는 갈루아`,
+       b:R`$G$가 아벨군이므로 모든 부분군이 정규 → $H=G(K/\mathbb{Q}(\alpha))$도 정규 → 기본정리로 $\mathbb{Q}(\alpha)/\mathbb{Q}$는 갈루아(정규) 확대.`,
+       why:R`아벨군에서는 $gHg^{-1}=\{ghg^{-1}\}=\{h\}=H$라서 모든 부분군이 자동으로 정규예요.`},
+      {t:R`$K=\mathbb{Q}(\alpha)$`,
+       b:R`정규 확대는 "기약다항식의 근 하나를 가지면 나머지 근도 모두 가진다"는 성질이 있어요. $\alpha\in\mathbb{Q}(\alpha)$이므로 $f$의 모든 근 $\in\mathbb{Q}(\alpha)$ → $K\subseteq\mathbb{Q}(\alpha)$. 따라서 $K=\mathbb{Q}(\alpha)$.
+$$|G(K/\mathbb{Q})|=[K:\mathbb{Q}]=[\mathbb{Q}(\alpha):\mathbb{Q}]=\deg f\qquad\blacksquare$$`},
+      {t:R`$\deg f=2018$일 때 $G$의 구조`,
+       b:R`$|G|=2018=2\cdot1009$ (서로 다른 소수의 곱)인 아벨군 → 유한 아벨군 기본정리로 $G\cong\mathbb{Z}_2\times\mathbb{Z}_{1009}\cong\mathbb{Z}_{2018}$ (순환군).`},
+      {t:'부분체 개수',
+       b:R`기본정리로 부분체 ↔ 부분군. 순환군 $\mathbb{Z}_{2018}$의 부분군은 약수마다 하나:
+$$d(2018)=(1+1)(1+1)=4\quad(\text{위수 }1,2,1009,2018)$$
+따라서 $K$의 부분체는 **4개** ($\mathbb{Q}$와 $K$ 포함).`}
+    ]},
+    {name:'세기로 보기 (부분체 개수만)', steps:[
+      {t:'코시 정리로',
+       b:R`아벨군 $G$ ($|G|=2018$)에는 위수 2인 원소 $a$와 위수 1009인 원소 $b$가 있고(코시 정리), $ab$의 위수는 $\mathrm{lcm}(2,1009)=2018$ → $G$는 순환군. 이후는 같아요.`,
+       why:R`"제곱인수 없는 위수의 아벨군은 순환군"을 증명 없이 쓰기 불안하면 이 두 줄로 보이면 돼요.`}
+    ]}
+  ],
+  answer:R`$|G(K/\mathbb{Q})|=\deg f$ (증명), $\deg f=2018$이면 부분체 $4$개`,
+  half:[
+    R`**아벨 → 정규 → $\mathbb{Q}(\alpha)$ 갈루아 → $K=\mathbb{Q}(\alpha)$** 흐름을 문장으로.`,
+    R`**$G\cong\mathbb{Z}_{2018}$, 부분군 $d(2018)=4$** → 부분체 4개.`
+  ],
+  traps:[
+    R`부분체 개수에서 $\mathbb{Q}$와 $K$를 빼고 2개라고 쓰지 않기. "모든 부분체"예요.`,
+    R`"분해체니까 $|G|=[K:\mathbb{Q}]$"까지만 쓰고 $[K:\mathbb{Q}]=\deg f$의 이유(정규성)를 빼면 핵심이 빠져요.`,
+    R`$G$가 순환군인 근거(2018이 제곱인수 없음)를 한 줄 꼭 쓰기.`
   ]
 }
 

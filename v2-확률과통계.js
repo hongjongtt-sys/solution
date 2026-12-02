@@ -30,7 +30,27 @@ const C = {
   indepdef:{name:'독립의 정의와 판정',
     easy:R`모든 칸에서 "함께 일어날 확률 = 각각의 확률의 곱"이어야 독립이에요. **한 칸이라도** 어긋나면 독립이 아니에요.`,
     formal:R`$X,Y$ 독립 ⟺ 모든 $x,y$에 대해 $P(X=x,Y=y)=P(X=x)P(Y=y)$. 독립 ⟹ $\mathrm{Cov}=0$, 하지만 **역은 거짓**.`,
-    ex:R`$Y=X^2$, $X=\pm1$ (반반)이면 $\mathrm{Cov}=0$인데 $Y$는 $X$로 결정되니 종속.`}
+    ex:R`$Y=X^2$, $X=\pm1$ (반반)이면 $\mathrm{Cov}=0$인데 $Y$는 $X$로 결정되니 종속.`},
+  jpmf:{name:'결합확률질량함수 (표)',
+    easy:R`$X$와 $Y$가 **동시에** 어떤 값을 가질 확률을 표로 정리한 거예요. 표 전체의 합은 1이고, 한 행을 더하면 $X$만의 확률(주변확률)이 나와요.`,
+    formal:R`$p(x,y)=P(X=x,Y=y)$, $\sum_{x,y}p=1$, $P(X=x)=\sum_y p(x,y)$.`,
+    ex:R`$X=0$ 행을 더하면 $P(X=0)$.`},
+  condp:{name:'조건부확률',
+    easy:R`"$B$가 일어났다고 할 때" $A$의 확률은, $B$ 안에서 $A$가 차지하는 비율이에요. 고등학교 공식 그대로예요.`,
+    formal:R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$`,
+    ex:R`표에서 조건에 맞는 칸만 모아 분모로, 그중 $A$도 만족하는 칸을 분자로.`},
+  jpdf:{name:'결합확률밀도함수',
+    easy:R`연속확률변수 두 개의 "넓이 대신 부피"로 확률을 재는 함수예요. 영역 위에서 이중적분한 값이 확률이에요.`,
+    formal:R`$P((X,Y)\in A)=\iint_A f(x,y)\,dx\,dy$, $f_X(x)=\int f(x,y)\,dy$.`,
+    ex:''},
+  factor:{name:'독립 판정: 곱으로 쪼개지는가',
+    easy:R`결합밀도가 "$x$만의 함수 × $y$만의 함수"로 쪼개지고, 0이 아닌 영역이 **직사각형 모양**($x$의 범위와 $y$의 범위가 서로 상관없음)이면 독립이에요.`,
+    formal:R`$f(x,y)=g(x)h(y)$ 이고 지지집합이 $A\times B$ 꼴 ⟺ $X,Y$ 독립. 이때 $f_X\propto g$, $f_Y\propto h$.`,
+    ex:R`$x>0,\ y>0$ (사분면)은 직사각형 모양, $0<x<y$는 아님.`},
+  halfnorm:{name:'반쪽 정규분포 넓이',
+    easy:R`표준정규분포 곡선 $\frac1{\sqrt{2\pi}}e^{-t^2/2}$ 아래 전체 넓이가 1이고 좌우 대칭이라, 오른쪽 절반($t>0$)의 넓이는 $\frac12$이에요.`,
+    formal:R`$\displaystyle\frac1{\sqrt{2\pi}}\int_0^\infty e^{-t^2/2}dt=\frac12$`,
+    ex:''}
 };
 window.V2['확률과 통계'] = {
 
@@ -325,6 +345,110 @@ $$\mathrm{Cov}=\frac15(8-1+0+1-8)=0$$`},
     R`"Cov = 0 ⟹ 독립"은 거짓이에요. 이 문제가 노리는 함정이에요.`,
     R`$X\in\{4,5\}$일 때 $Y=30-5X$를 $5X$로 계산하지 않기.`,
     R`독립이 아님을 "$Y$가 $X$의 함수니까"라고만 쓰면 근거가 약해요. 확률 식으로 반례를 보이세요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2022a4': {
+  kind:'기입형',
+  title:R`결합확률질량함수 표에서 $p\times\frac1q$와 $P(X+Y\le4\mid Y-X=2)$`,
+  problem:R`두 확률변수 $X$와 $Y$의 결합확률질량함수(joint probability mass function)가 다음과 같다.
+$$\begin{array}{c|cccc} X\backslash Y & 1 & 2 & 3 & 4\\ \hline 0 & p & \frac1{24} & \frac1{12} & \frac18\\ 1 & 0 & \frac1{12} & \frac18 & \frac1{24}\\ 2 & \frac1{12} & \frac18 & \frac1{12} & q\end{array}$$
+$X$의 기댓값이 $E(X)=\dfrac{11}{12}$일 때, $p\times\dfrac1q$의 값과 조건부확률 $P(X+Y\le4\mid Y-X=2)$의 값을 순서대로 쓰시오. [2점]`,
+  idea: R`모르는 수가 $p,q$ 두 개 → 식 두 개: **표 전체 합 = 1**, **$E(X)=\frac{11}{12}$**. 분모를 24로 통일하면 계산이 쉬워요. 조건부확률은 "$Y-X=2$인 칸"만 골라서 그 안의 비율을 재요.`,
+  flow:[
+    {k:'calc', t:'분모 24로 통일, 행별 합', d:'X=0: p+6/24, X=1: 6/24, X=2: 7/24+q'},
+    {k:'thm',  t:'전체 합 = 1', d:'p + q = 5/24'},
+    {k:'thm',  t:'E(X) = 11/12', d:'6/24 + 2(7/24+q) = 22/24 → q = 1/24, p = 4/24'},
+    {k:'calc', t:'Y−X=2인 칸: (0,2),(1,3),(2,4)', d:'1/24, 3/24, 1/24'},
+    {k:'goal', t:'p/q = 4, 조건부확률 = 4/5', d:''}
+  ],
+  concepts:[C.jpmf, C.discrete, C.condp],
+  methods:[
+    {name:'분모 24로 통일', steps:[
+      {t:'표를 24분의 몇으로',
+       b:R`$$\begin{array}{c|cccc|c} X\backslash Y&1&2&3&4&\text{행 합}\\ \hline 0&24p&1&2&3&24p+6\\ 1&0&2&3&1&6\\ 2&2&3&2&24q&24q+7\end{array}\quad(\times\tfrac1{24})$$`},
+      {t:'두 식 세우기',
+       b:R`전체 합: $\frac{24p+6+6+24q+7}{24}=1\Rightarrow p+q=\frac5{24}$
+$E(X)=0\cdot P(X=0)+1\cdot\frac6{24}+2\cdot\frac{24q+7}{24}=\frac{11}{12}=\frac{22}{24}$
+$\Rightarrow 6+48q+14=22\Rightarrow q=\frac1{24}$, $p=\frac4{24}=\frac16$`},
+      {t:R`$p\times\frac1q$`,
+       b:R`$$p\times\frac1q=\frac16\times24=4$$`},
+      {t:'조건부확률',
+       b:R`$Y-X=2$인 칸: $(0,2)=\frac1{24}$, $(1,3)=\frac3{24}$, $(2,4)=q=\frac1{24}$ → 합 $\frac5{24}$.
+그중 $X+Y\le4$: $(0,2)$ 합 2 ✓, $(1,3)$ 합 4 ✓, $(2,4)$ 합 6 ✗ → $\frac4{24}$.
+$$P(X+Y\le4\mid Y-X=2)=\frac{4/24}{5/24}=\frac45$$`,
+       why:R`조건이 주어지면 표 전체가 아니라 **조건에 맞는 칸들만의 세계**에서 비율을 재면 돼요. 분모 24는 약분되어 사라져요.`}
+    ]}
+  ],
+  answer:R`$4,\ \dfrac45$`,
+  check:[
+    R`$q=\frac1{24}$를 넣고 표 전체 합이 1인지 다시 확인.`,
+    R`$E(X)$ 계산에서 $X=0$ 행은 0이 곱해져 사라짐(그래서 $p$가 안 나옴).`,
+    R`"순서대로": $p\times\frac1q$ 먼저.`
+  ],
+  traps:[
+    R`$E(X)$를 열($Y$) 방향으로 더하는 실수. $X$는 행이에요.`,
+    R`조건부확률에서 분모를 전체(1)로 두면 틀려요.`,
+    R`$(2,4)$ 칸이 $q$라는 걸 놓치기 쉬워요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2025b6': {
+  kind:'서술형',
+  title:R`결합밀도 $\frac1{\sqrt{2\pi}}e^{-\frac12(x+y^2)}$의 독립성 판정과 $P(X\le2\mid Y\le2)$`,
+  problem:R`두 확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function)가
+$$f(x,y)=\begin{cases}\dfrac{1}{\sqrt{2\pi}}e^{-\frac12(x+y^2)}, & x>0,\ y>0\\[4pt] 0, & \text{그 외의 경우}\end{cases}$$
+일 때, 확률변수 $X$와 $Y$가 서로 독립인지를 판별하고 그 이유를 쓰시오.
+또한 조건부확률 $P(X\le2\mid Y\le2)$의 값을 풀이 과정과 함께 쓰시오. [4점]
+※ 다음은 필요하면 사용할 수 있다.
+$$\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-\frac{t^2}{2}}dt=1$$`,
+  idea: R`지수법칙으로 $e^{-\frac12(x+y^2)}=e^{-x/2}\cdot e^{-y^2/2}$ → **$x$ 부분 × $y$ 부분**으로 쪼개지고, 범위도 $x>0$, $y>0$이 따로따로 → 독립. 독립이면 "$Y\le2$라는 조건"은 $X$에 아무 영향이 없으니 $P(X\le2\mid Y\le2)=P(X\le2)=1-e^{-1}$.`,
+  flow:[
+    {k:'calc', t:'지수 쪼개기', d:'f = [½e^(−x/2)] · [2·(1/√2π)e^(−y²/2)]'},
+    {k:'thm',  t:'곱 + 직사각형 지지집합 → 독립', d:'f_X = ½e^(−x/2), f_Y = √(2/π)e^(−y²/2)'},
+    {k:'thm',  t:'독립이면 조건은 무관', d:'P(X≤2 | Y≤2) = P(X≤2)'},
+    {k:'calc', t:'지수분포 누적', d:'1 − e^(−2/2) = 1 − e^(−1)'},
+    {k:'goal', t:'독립, 1 − 1/e', d:''}
+  ],
+  concepts:[C.jpdf, C.factor, C.expo, C.halfnorm, C.condp, C.indepdef],
+  methods:[
+    {name:'주변밀도 구하고 곱 확인', steps:[
+      {t:'$X$의 주변밀도',
+       b:R`$x>0$에서
+$$f_X(x)=\int_0^\infty\frac1{\sqrt{2\pi}}e^{-\frac x2}e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac1{\sqrt{2\pi}}\int_0^\infty e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac12$$
+($\frac1{\sqrt{2\pi}}\int_0^\infty e^{-y^2/2}dy=\frac12$: 주어진 식의 절반, 대칭이니까)`},
+      {t:'$Y$의 주변밀도',
+       b:R`$y>0$에서
+$$f_Y(y)=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\int_0^\infty e^{-\frac x2}dx=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\cdot2=\sqrt{\frac2\pi}\,e^{-\frac{y^2}2}$$`},
+      {t:'독립 판정',
+       b:R`$x>0,y>0$에서
+$$f_X(x)f_Y(y)=\frac12e^{-\frac x2}\cdot\frac2{\sqrt{2\pi}}e^{-\frac{y^2}2}=\frac1{\sqrt{2\pi}}e^{-\frac12(x+y^2)}=f(x,y)$$
+그 외 영역에서도 양쪽 모두 0이므로 모든 $(x,y)$에서 $f=f_Xf_Y$ → **독립**.`,
+       why:R`"모든 점에서" 같아야 해요. 범위가 $x>0,\ y>0$처럼 서로 얽혀 있지 않은(직사각형) 덕분에 영역 밖에서도 성립해요. 만약 범위가 $0<x<y$였다면 독립이 아니에요.`},
+      {t:'조건부확률',
+       b:R`독립이므로
+$$P(X\le2\mid Y\le2)=\frac{P(X\le2,\ Y\le2)}{P(Y\le2)}=\frac{P(X\le2)P(Y\le2)}{P(Y\le2)}=P(X\le2)$$
+$X$는 평균 2인 지수분포이므로
+$$P(X\le2)=\int_0^2\tfrac12e^{-x/2}dx=1-e^{-1}$$`}
+    ]},
+    {name:'바로 적분', steps:[
+      {t:'분자·분모 직접 계산',
+       b:R`$$\frac{\int_0^2\!\int_0^2 f\,dx\,dy}{\int_0^2\!\int_0^\infty f\,dx\,dy}=\frac{(1-e^{-1})\cdot\Phi_+}{1\cdot\Phi_+}=1-e^{-1}$$
+여기서 $\Phi_+=\int_0^2\sqrt{\frac2\pi}e^{-y^2/2}dy$는 계산하지 않아도 약분돼요.`,
+       why:R`독립을 모를 때도 이렇게 직접 쓰면 $y$ 부분이 분자·분모에서 똑같이 나와서 지워져요. 독립의 의미를 계산으로 확인하는 셈이에요.`}
+    ]}
+  ],
+  answer:R`독립($f(x,y)=f_X(x)f_Y(y)$), $\ P(X\le2\mid Y\le2)=1-e^{-1}$`,
+  half:[
+    R`**독립**: 주변밀도 두 개 구하고 곱이 $f$와 같음을 보이기(또는 인수분해 + 직사각형 범위). 이유까지 써야 점수.`,
+    R`**조건부확률**: 독립 → $P(X\le2)=1-e^{-1}$.`
+  ],
+  traps:[
+    R`$f_Y$의 계수를 $\frac1{\sqrt{2\pi}}$로 두면 적분이 $\frac12$이 되어 밀도가 아니에요. $y>0$만이라 2배($\sqrt{2/\pi}$).`,
+    R`"$e^{-\frac12(x+y^2)}$가 곱으로 쪼개진다"만 쓰고 범위 조건을 언급하지 않으면 근거가 부족할 수 있어요.`,
+    R`$P(X\le2)$를 $1-e^{-2}$로 계산하는 실수. 평균이 2라서 $e^{-2/2}$.`
   ]
 }
 
