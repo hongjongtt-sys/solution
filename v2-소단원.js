@@ -164,6 +164,26 @@ window.V2SUBS = {
 const R = String.raw;
 window.V2ALGO = window.V2ALGO || {};
 window.V2ALGO['현대대수학'] = {
+  quot:{
+    when:R`$F[x]/\langle f\rangle$의 단원 개수, 역원, 구조, 극대 아이디얼 개수, 상(image)의 단원`,
+    steps:[
+      R`**$f$를 인수분해**: 서로소 인수로 나뉘면 중국인의 나머지 정리로 $F[x]/\langle f\rangle\cong\prod F[x]/\langle f_i\rangle$.`,
+      R`**각 조각의 정체**: 1차 인수 → $F$ (대입), 기약 $k$차 → 체 $F(\alpha)$, $(x-a)^2$ 같은 거듭제곱 → 체 아님(영인자 있음).`,
+      R`**단원 개수 = 조각별 단원 수의 곱**. 직접 세기: $h$가 단원 ⟺ $\gcd(h,f)=1$.`,
+      R`**역원**: $f=(x-a)q+f(a)$ 나눗셈 → $(x-a)\cdot\left(-\frac q{f(a)}\right)\equiv1$. 반드시 곱해서 1인지 검산.`,
+      R`**극대 아이디얼 개수 = 서로 다른 기약인수 개수**.`
+    ]
+  },
+  ideal:{
+    when:R`아이디얼 개수 세기, 특정 원소를 포함하는 최소 아이디얼, 조건을 만족하는 잉여환 분류`,
+    steps:[
+      R`**아이디얼의 모양 확정**: $F[x]$·$\mathbb{Z}$는 주 아이디얼($\langle f\rangle$), 직적은 $I_1\times I_2$, $\mathbb{Z}_n$은 $\langle d\rangle$ ($d\mid n$).`,
+      R`**크기 조건 → 차수/약수 조건**: $|F[x]/\langle f\rangle|=|F|^{\deg f}$.`,
+      R`**극대·소 아이디얼 조건 → 인수분해 유형**으로 분류해서 세기(서로 다른 근, 중근, 기약).`,
+      R`**전사 준동형 $\phi:R\to S$** 는 $S\cong R/\ker\phi$, 핵이 주어진 원소를 포함하는 아이디얼들을 나열.`
+    ],
+    tip:R`단원이 들어간 아이디얼은 전체! ($\mathbb{Z}_{10}$에서 $\langle3\rangle=\mathbb{Z}_{10}$)`
+  },
   hom:{
     when:R`준동형사상의 핵·상의 위수, 잉여군 $G/\ker$의 위수`,
     steps:[
@@ -249,6 +269,15 @@ window.V2ALGO['현대대수학'] = {
   }
 };
 window.V2ALGO['확률과 통계'] = {
+  basic:{
+    when:R`밀도의 상수 결정, 조각별 밀도, 생성함수로 만든 밀도의 기댓값`,
+    steps:[
+      R`**넓이 = 1**로 상수 결정(조각마다 따로 적분해서 합).`,
+      R`**확률 = 해당 구간 넓이**, 여러 개 뽑으면 이항분포로 연결.`,
+      R`**기댓값 적분**은 부분분수·치환으로 쪼개기, 결과가 범위 안에 있는지 검산.`,
+      R`생성함수가 나오면 점화식에 $x^n$ 곱해 더하기 → 닫힌 꼴 → 첫 몇 항 검산.`
+    ]
+  },
   func:{
     when:R`$Y=g(X)$의 분포, $F(X)$, $[X/Y]$처럼 변환된 확률변수`,
     steps:[

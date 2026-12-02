@@ -89,6 +89,15 @@ const C = {
     formal:R`$[a]=n$ ⟺ $n\le a<n+1$.`,
     ex:R`$\left[\frac XY\right]=2$ ⟺ $\frac X3<Y\le\frac X2$ ($Y>0$).`}
 ,
+  gf:{name:'생성함수',
+    easy:R`수열 $a_0,a_1,a_2,\dots$를 계수로 하는 멱급수 $g(x)=\sum a_nx^n$이에요. 점화식에 $x^n$을 곱해 모두 더하면 $g$에 대한 방정식이 돼요.`,
+    formal:R`$\sum_{n\ge1}a_{n-1}x^n=xg(x)$, $\sum_{n\ge0}(-x)^n=\frac1{1+x}$ ($|x|<1$), $\frac1{(1+x)^2}=\sum(-1)^n(n+1)x^n$.`,
+    ex:''},
+  pdfnorm:{name:'확률밀도함수의 조건',
+    easy:R`밀도는 음수가 아니고, 전체 넓이(적분)가 1이어야 해요. 모르는 상수가 있으면 "넓이 = 1"로 정해요. 구간별로 나뉘어 있으면 각 조각을 따로 적분해 더해요.`,
+    formal:R`$f\ge0$, $\int_{-\infty}^\infty f=1$, $E[X]=\int xf(x)dx$.`,
+    ex:''}
+,
   conv:{name:'합성곱 (합의 밀도)',
     easy:R`$Z=X+Y=z$가 되려면 $X=x$, $Y=z-x$인 모든 경우를 더해야 해요. 연속이라 적분해요. **적분 범위는 두 밀도가 동시에 0이 아닌 구간**이고, $z$에 따라 바뀌어서 경우가 나뉘어요.`,
     formal:R`$X,Y$ 독립: $f_Z(z)=\int f_X(x)f_Y(z-x)\,dx$.`,
@@ -857,6 +866,78 @@ $$P(M=2)=\int_0^1\int_{x/3}^{x/2}2x\,dy\,dx=\int_0^12x\cdot\frac x6dx=\frac13\in
   answer:R`$\dfrac19$`,
   check:[R`구간 $\frac x3<y\le\frac x2$의 위·아래를 바꾸지 않았는지.`],
   traps:[R`$[a]=2$를 $2<a\le3$으로 쓰면 범위가 틀려요(결과는 같지만 습관 주의).`]
+},
+
+// ═══════════════════════════════════════
+'2026b6': {
+  kind:'서술형',
+  title:R`조각별 밀도의 상수 $c$, $P(X\ge4)$, 4개 중 우수 제품이 더 많을 확률`,
+  problem:R`어떤 공장에서 생산하는 제품의 수명 $X$의 확률밀도함수(probability density function)가 다음과 같다.
+$$f(x)=\begin{cases}\dfrac{c}{x^3}, & x>2\\[4pt] \dfrac{c}{16}x, & 0\le x\le2\\[4pt] 0, & x<0\end{cases}$$
+이 공장에서 생산하는 제품은 수명이 $4$ 이상인 경우 우수 제품으로 분류되고, $4$ 미만인 경우 일반 제품으로 분류된다. 상수 $c$의 값과 임의로 선택한 제품이 우수 제품일 확률 $P(X\ge4)$의 값을 순서대로 구하시오.
+또한 임의로 4개의 제품을 선택했을 때, 우수 제품이 일반 제품보다 더 많이 포함되어 있을 확률을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`두 조각의 넓이가 각각 $\frac c8$로 같아서 합 $\frac c4=1$ → $c=4$. $P(X\ge4)=\int_4^\infty\frac4{x^3}=\frac18$. 4개 중 우수가 더 많다 = 우수 3개 또는 4개 → 이항분포 $B(4,\frac18)$.`,
+  flow:[
+    {k:'calc', t:'∫₀² (c/16)x dx = c/8, ∫₂^∞ c/x³ dx = c/8', d:'합 c/4 = 1 → c = 4'},
+    {k:'calc', t:'P(X ≥ 4) = ∫₄^∞ 4/x³ dx = 1/8', d:''},
+    {k:'thm',  t:'우수 개수 ~ B(4, 1/8)', d:'더 많다 ⟺ 3개 또는 4개'},
+    {k:'calc', t:'4·(1/8)³(7/8) + (1/8)⁴ = 28/4096 + 1/4096', d:''},
+    {k:'goal', t:'c = 4, 1/8, 29/4096', d:''}
+  ],
+  concepts:[C.pdfnorm, C.binom],
+  methods:[
+    {name:'넓이 → 이항분포', steps:[
+      {t:R`$c$`,
+       b:R`$\int_0^2\frac c{16}x\,dx=\frac c{16}\cdot2=\frac c8$, $\int_2^\infty\frac c{x^3}dx=\frac c{2\cdot2^2}=\frac c8$. 합 $\frac c4=1$ → $c=4$.`},
+      {t:R`$P(X\ge4)$`,
+       b:R`$\int_4^\infty\frac4{x^3}dx=\frac4{2\cdot16}=\frac18$.`},
+      {t:'4개 중 우수가 더 많을 확률',
+       b:R`우수 제품 수 $N\sim B\left(4,\frac18\right)$. "우수 > 일반" ⟺ $N\ge3$.
+$$P(N=3)+P(N=4)=\binom43\left(\tfrac18\right)^3\tfrac78+\left(\tfrac18\right)^4=\frac{28+1}{4096}=\frac{29}{4096}$$`,
+       why:R`4개를 나눠 갖는 경우라 $N=2$이면 "같다"예요. 더 많으려면 3개 이상.`}
+    ]}
+  ],
+  answer:R`$c=4$, $P(X\ge4)=\dfrac18$, 확률 $\dfrac{29}{4096}$`,
+  half:[R`**$c=4$와 $\frac18$**(두 조각 적분).`, R`**$B(4,\frac18)$에서 $N\ge3$** → $\frac{29}{4096}$.`],
+  traps:[R`$\int_2^\infty\frac c{x^3}dx=\frac c{2x^2}\Big|$에서 $\frac c8$을 $\frac c4$로 계산하는 실수.`, R`$N=2$(동수)를 포함하지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2020a8': {
+  kind:'서술형',
+  title:R`점화식 $a_n+a_{n-1}=(-1)^n$의 생성함수 $g$, 밀도 $f=g$ on $(-\frac13,1)$의 기댓값`,
+  problem:R`점화식
+$$a_0=1,\quad a_n+a_{n-1}=(-1)^n\ (n\ge1)$$
+을 만족하는 수열 $\{a_n\}$의 생성함수(generating function) $g(x)$를 풀이 과정과 함께 쓰시오. 또한 함수
+$$f(x)=\begin{cases}g(x), & -\frac13<x<1\\ 0, & \text{그 외의 경우}\end{cases}$$
+가 연속확률변수 $X$의 확률밀도함수일 때, 확률변수 $X$의 기댓값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`점화식에 $x^n$을 곱해 $n\ge1$까지 더하면 $(g-1)+xg=\frac1{1+x}-1$ → $g=\frac1{(1+x)^2}$. 그다음은 $E[X]=\int_{-1/3}^1\frac x{(1+x)^2}dx$를 $\frac1{1+x}-\frac1{(1+x)^2}$로 쪼개 적분 → $\ln3-1$.`,
+  flow:[
+    {k:'calc', t:'Σ(aₙ + aₙ₋₁)xⁿ = Σ(−x)ⁿ (n≥1)', d:'(g − 1) + xg = 1/(1+x) − 1'},
+    {k:'calc', t:'g(1+x) = 1/(1+x)', d:'g = 1/(1+x)²'},
+    {k:'thm',  t:'밀도 확인: ∫ = 1', d:'[−1/(1+x)] from −1/3 to 1 = −1/2 + 3/2'},
+    {k:'calc', t:'x/(1+x)² = 1/(1+x) − 1/(1+x)²', d:''},
+    {k:'goal', t:'E[X] = ln 3 − 1', d:''}
+  ],
+  concepts:[C.gf, C.pdfnorm],
+  methods:[
+    {name:'생성함수 방정식', steps:[
+      {t:R`$g$에 대한 식`,
+       b:R`$g(x)=\sum_{n\ge0}a_nx^n$. 점화식에 $x^n$을 곱해 $n=1$부터 더하면
+$$\sum_{n\ge1}a_nx^n+\sum_{n\ge1}a_{n-1}x^n=\sum_{n\ge1}(-x)^n$$
+$$(g-1)+xg=\frac1{1+x}-1$$
+$$g(1+x)=\frac1{1+x}\ \Rightarrow\ g(x)=\frac1{(1+x)^2}$$`,
+       why:R`검산: $a_1=(-1)-a_0=-2$, $a_2=1-(-2)=3$. $\frac1{(1+x)^2}=1-2x+3x^2-\cdots$ ✓ (일반항 $a_n=(-1)^n(n+1)$)`},
+      {t:'밀도 확인',
+       b:R`$\int_{-1/3}^1\frac{dx}{(1+x)^2}=\left[-\frac1{1+x}\right]_{-1/3}^1=-\frac12+\frac32=1$ ✓`},
+      {t:'기댓값',
+       b:R`$\frac x{(1+x)^2}=\frac{(1+x)-1}{(1+x)^2}=\frac1{1+x}-\frac1{(1+x)^2}$이므로
+$$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\left(\ln\tfrac23+\tfrac32\right)=\ln3-1$$`}
+    ]}
+  ],
+  answer:R`$g(x)=\dfrac1{(1+x)^2}$, $\ E[X]=\ln3-1$`,
+  half:[R`**$(g-1)+xg=\frac1{1+x}-1$ → $g=\frac1{(1+x)^2}$**.`, R`**부분분수 분해 후 적분 → $\ln3-1$**.`],
+  traps:[R`$\sum_{n\ge1}(-x)^n$을 $\frac1{1+x}$로 쓰면 1이 남아요. $n=0$항을 빼야 해요.`, R`$\ln\frac23$의 부호 처리: $\ln2-\ln\frac23=\ln3$.`]
 }
 
 

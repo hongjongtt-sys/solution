@@ -225,6 +225,23 @@ const C = {
     formal:R`실로우 제1정리: 위수 $p^a$ 부분군 존재. $|P|=p^a$인 $p$-군은 $p^k$ ($k\le a$) 위수 부분군을 가짐. (코시: $p\mid|G|$면 위수 $p$ 원소 존재)`,
     ex:R`$|G|=150=6\cdot5^2$ → 위수 25, 위수 5 부분군 존재.`}
 ,
+  ringhom:{name:'환 준동형사상과 동형정리',
+    easy:R`덧셈과 곱셈을 모두 지키는 함수예요. 핵(0으로 가는 것들)은 아이디얼이 되고, 핵으로 묶은 잉여환은 상과 같은 모양이에요. **전사**면 상 = 도착 환 전체.`,
+    formal:R`$\phi:R\to S$ 전사 ⟹ $R/\ker\phi\cong S$. $\ker\phi$는 아이디얼. 대입 사상 $f(x)\mapsto f(\alpha)$의 핵 $=\langle\mathrm{irr}(\alpha)\rangle$.`,
+    ex:R`$\mathbb{Q}[x]\to\mathbb{R},\ f\mapsto f(\sqrt2)$의 핵은 $\langle x^2-2\rangle$.`},
+  prodideal:{name:'직적 환의 아이디얼과 단원',
+    easy:R`$R_1\times R_2$의 아이디얼은 각 성분 아이디얼의 곱 $I_1\times I_2$뿐이에요. 단원은 **두 성분이 모두 단원**인 순서쌍이라 개수는 곱이에요.`,
+    formal:R`아이디얼 $=I_1\times I_2$, $(R_1\times R_2)^{*}=R_1^{*}\times R_2^{*}$. $\mathbb{Z}_n$의 아이디얼은 $\langle d\rangle$ ($d\mid n$), $\langle a\rangle=\langle\gcd(a,n)\rangle$.`,
+    ex:R`$\mathbb{Z}_7\times\mathbb{Z}_7$의 단원 $6\times6=36$개. $\mathbb{Z}$의 단원은 $\pm1$.`},
+  polyinv:{name:'잉여환에서 역원 구하기 (나눗셈 정리)',
+    easy:R`$\bar h$의 역원을 찾으려면 $p(x)$를 $h(x)$로 나눠 "나머지가 상수"가 되게 해요. $p=h\cdot q+c$이면 $p\equiv0$이니까 $h\cdot(-q/c)\equiv1$.`,
+    formal:R`$\gcd(h,p)=1$ ⟹ $hu+pv=1$ (유클리드 호제법), $\bar h^{-1}=\bar u$. 1차식 $x-a$면 $p=(x-a)q+p(a)$.`,
+    ex:R`$p(2)=2$이면 $(x-2)\cdot\left(-\frac q2\right)\equiv1$.`},
+  quotsize:{name:'유한체 위 잉여환의 크기와 구조',
+    easy:R`$\mathbb{Z}_p[x]/\langle f\rangle$의 원소는 $f$로 나눈 나머지(차수 $<\deg f$)라서 개수가 $p^{\deg f}$예요. 극대 아이디얼은 $f$의 **서로 다른 기약인수**마다 하나씩.`,
+    formal:R`$|\mathbb{Z}_p[x]/\langle f\rangle|=p^{\deg f}$. $\mathbb{Z}_p[x]$의 아이디얼은 모두 주 아이디얼 $\langle f\rangle$ ($f$ monic 또는 0).`,
+    ex:R`$\mathbb{Z}_5[x]/\langle(x-1)(x-2)\rangle\cong\mathbb{Z}_5\times\mathbb{Z}_5$: 원소 25개, 극대 아이디얼 2개.`}
+,
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -1609,6 +1626,193 @@ $HN\le G$이므로 $|HN|\mid200$: 가능한 건 $40$뿐 → $|H\cap N|=8=|H|$ �
   answer:R`$|HN/N|$이 8과 5의 공약수 → 1 → $H\subseteq N$`,
   half:[R`**$N$ 정규 → $HN$ 부분군** 명시.`, R`**8과 5의 공약수 1** 또는 **$|HN|$ 후보 중 40만 가능**.`],
   traps:[R`$N$이 정규라는 조건을 안 쓰면 $HN$이 부분군이라는 근거가 없어요.`]
+},
+
+// ═══════════════════════════════════════
+'2025b11': {
+  kind:'서술형',
+  title:R`$\mathbb{Z}_{10}\times\mathbb{Z}_{12}$에서 $(3,8)$을 포함하는 최소 아이디얼, $(3,8)\mapsto0$ 전사인 환 $S$`,
+  problem:R`환 $R$을 두 가환환(commutative ring) $\mathbb{Z}_{10}$과 $\mathbb{Z}_{12}$의 직접곱(직적, direct product) $\mathbb{Z}_{10}\times\mathbb{Z}_{12}$라고 하자. 환 $R$의 아이디얼(이데알, ideal) 중에서 원소 $(3,8)$을 포함하는 가장 작은 것을 $\mathbb{Z}_{10}$의 아이디얼 $I$와 $\mathbb{Z}_{12}$의 아이디얼 $J$의 직접곱 $I\times J$의 형태로 풀이 과정과 함께 쓰시오.
+또한 다음 <조건>을 만족시키는 환 $S$ 중에서 서로 동형(isomorphic)이 아닌 것을 풀이 과정과 함께 모두 쓰시오. [4점]
+<조건> 환 $R$의 원소 $(3,8)$을 영(zero)으로 대응시키는 전사(onto, surjective)인 환 준동형사상(ring homomorphism) $\phi:R\to S$가 존재한다.
+※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
+단위원(곱셈항등원, identity, unity)을 가지는 두 가환환 $R_1$과 $R_2$에 대하여 직접곱 $R_1\times R_2$의 아이디얼은 $I_1\times I_2$의 형태로 나타낼 수 있다. (단, $I_1$은 $R_1$의 아이디얼이고 $I_2$는 $R_2$의 아이디얼이다.)`,
+  idea: R`성분별로: $\mathbb{Z}_{10}$에서 3은 단원이라 $\langle3\rangle=\mathbb{Z}_{10}$, $\mathbb{Z}_{12}$에서 $\langle8\rangle=\langle\gcd(8,12)\rangle=\langle4\rangle$ → 최소 아이디얼 $\mathbb{Z}_{10}\times\langle4\rangle$. $S\cong R/\ker\phi$이고 $\ker\phi$는 이 아이디얼을 **포함**하는 아이디얼 → $\mathbb{Z}_{10}\times\langle4\rangle,\ \mathbb{Z}_{10}\times\langle2\rangle,\ R$ → $S\cong\mathbb{Z}_4,\ \mathbb{Z}_2,\ \{0\}$.`,
+  flow:[
+    {k:'thm',  t:'직적의 아이디얼 = I × J', d:'(3,8) ∈ I×J ⟺ 3∈I, 8∈J'},
+    {k:'calc', t:'최소: I = ⟨3⟩ = ℤ₁₀ (3은 단원), J = ⟨8⟩ = ⟨4⟩', d:'→ ℤ₁₀ × ⟨4⟩'},
+    {k:'thm',  t:'전사 준동형 → S ≅ R / ker φ', d:'ker φ ⊇ ℤ₁₀ × ⟨4⟩'},
+    {k:'calc', t:'⟨4⟩를 포함하는 ℤ₁₂ 아이디얼: ⟨4⟩, ⟨2⟩, ℤ₁₂', d:'잉여: ℤ₄, ℤ₂, {0}'},
+    {k:'goal', t:'ℤ₁₀×⟨4⟩;  S ≅ ℤ₄, ℤ₂, {0}', d:''}
+  ],
+  concepts:[C.ring, C.prodideal, C.ringhom, C.quotient],
+  methods:[
+    {name:'성분별 + 동형정리', steps:[
+      {t:'가장 작은 아이디얼',
+       b:R`정리에 의해 아이디얼은 $I\times J$ 꼴이고, $(3,8)\in I\times J$ ⟺ $3\in I$, $8\in J$. 가장 작은 것은 $I=\langle3\rangle$, $J=\langle8\rangle$.
+• $\gcd(3,10)=1$ → 3은 단원 → $\langle3\rangle=\mathbb{Z}_{10}$
+• $\langle8\rangle=\langle\gcd(8,12)\rangle=\langle4\rangle=\{0,4,8\}$
+$$\mathbb{Z}_{10}\times\langle4\rangle$$`,
+       why:R`단원을 포함한 아이디얼은 전체가 돼요($1=3\cdot7$이 들어가니까). $\mathbb{Z}_n$에서 $\langle a\rangle$는 $\gcd(a,n)$의 배수 전체예요.`},
+      {t:R`$S$의 후보`,
+       b:R`$\phi$가 전사이므로 $S\cong R/\ker\phi$. $(3,8)\in\ker\phi$이고 핵은 아이디얼이므로 $\ker\phi\supseteq\mathbb{Z}_{10}\times\langle4\rangle$.
+따라서 $\ker\phi=\mathbb{Z}_{10}\times J'$, $J'\supseteq\langle4\rangle$: $J'\in\{\langle4\rangle,\langle2\rangle,\mathbb{Z}_{12}\}$.`},
+      {t:'잉여환 계산',
+       b:R`$R/(\mathbb{Z}_{10}\times J')\cong\mathbb{Z}_{12}/J'$:
+• $J'=\langle4\rangle$ → $\mathbb{Z}_4$
+• $J'=\langle2\rangle$ → $\mathbb{Z}_2$
+• $J'=\mathbb{Z}_{12}$ → $\{0\}$ (영환)
+원소 개수가 4, 2, 1로 달라서 서로 동형이 아니에요. 각각은 사영 사상으로 실제로 만들어져요.`}
+    ]}
+  ],
+  answer:R`최소 아이디얼 $\mathbb{Z}_{10}\times\langle4\rangle$; $\ S\cong\mathbb{Z}_4,\ \mathbb{Z}_2,\ \{0\}$`,
+  half:[R`**$\langle3\rangle=\mathbb{Z}_{10}$, $\langle8\rangle=\langle4\rangle$** 근거(단원, gcd).`, R`**$S\cong R/\ker\phi$, $\ker\supseteq\mathbb{Z}_{10}\times\langle4\rangle$** → 세 가지.`],
+  traps:[R`$\langle3\rangle$을 $\{0,3,6,9\}$처럼 쓰는 실수. $\mathbb{Z}_{10}$에서는 3이 단원이라 전체예요.`, R`영환 $\{0\}$을 빠뜨리기 쉬워요(핵이 $R$ 전체인 경우).`]
+},
+
+// ═══════════════════════════════════════
+'2022b9': {
+  kind:'서술형',
+  title:R`$\psi(a,b)=(a,a,b_{2^n},b_5)$의 상 $\mathrm{Im}(\psi)$의 단원이 $2^7$개인 $n$`,
+  problem:R`정수 $b$를 자연수 $m$으로 나눈 나머지를 $b_m$이라고 할 때, 자연수 $n$에 대하여 환 준동형사상(ring homomorphism)
+$$\psi:\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$$
+를 $\psi(a,b)=(a,a,b_{2^n},b_5)$로 정의하자. $\psi$의 상(치역, image) $\mathrm{Im}(\psi)$의 단원(unit, unit element)의 개수가 $2^7$인 자연수 $n$을 풀이 과정과 함께 쓰시오. (단, $\mathbb{Z}$는 정수환이고 $\mathbb{Z}\times\mathbb{Z}$와 $\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$는 환의 직접곱(직적, 직합, direct product, external direct sum)이다.) [4점]`,
+  idea: R`상은 $\{(a,a,c,d)\}$: 앞 두 칸은 같은 정수(대각선 $\mathbb{Z}$), 뒤 두 칸은 중국인의 나머지 정리로 **모든 쌍**이 나와요. 그래서 $\mathrm{Im}\cong\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$. 단원 개수 $=2\times2^{n-1}\times4=2^{n+2}=2^7$ → $n=5$.`,
+  flow:[
+    {k:'thm',  t:'b ↦ (b mod 2ⁿ, b mod 5) 전사', d:'중국인의 나머지 정리 (2ⁿ과 5 서로소)'},
+    {k:'calc', t:'Im ψ = {(a,a,c,d)} ≅ ℤ × ℤ_{2ⁿ} × ℤ₅', d:''},
+    {k:'thm',  t:'직적의 단원 = 성분별 단원', d:'ℤ*: ±1 (2개), ℤ_{2ⁿ}*: 2ⁿ⁻¹개, ℤ₅*: 4개'},
+    {k:'calc', t:'2 · 2ⁿ⁻¹ · 4 = 2ⁿ⁺² = 2⁷', d:''},
+    {k:'goal', t:'n = 5', d:''}
+  ],
+  concepts:[C.ringhom, C.crt, C.prodideal, C.unitgrp],
+  methods:[
+    {name:'상의 구조 → 단원 세기', steps:[
+      {t:'상의 모양',
+       b:R`$\psi(a,b)=(a,a,b_{2^n},b_5)$. 첫 두 성분은 항상 같고, $a$는 모든 정수.
+$\gcd(2^n,5)=1$이므로 중국인의 나머지 정리로 $b\mapsto(b_{2^n},b_5)$는 $\mathbb{Z}_{2^n}\times\mathbb{Z}_5$ 위로 전사.
+$$\mathrm{Im}(\psi)=\{(a,a,c,d)\mid a\in\mathbb{Z},\ c\in\mathbb{Z}_{2^n},\ d\in\mathbb{Z}_5\}\cong\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$$`},
+      {t:'단원',
+       b:R`$(a,a,c,d)$가 단원 ⟺ 각 성분이 단원 (곱셈 항등원은 $(1,1,1,1)$이고 상에 들어 있음).
+• $a=\pm1$ → 2개
+• $c\in\mathbb{Z}_{2^n}^{*}$ (홀수) → $\varphi(2^n)=2^{n-1}$개
+• $d\in\mathbb{Z}_5^{*}$ → 4개
+$$2\cdot2^{n-1}\cdot4=2^{n+2}$$`},
+      {t:'답',
+       b:R`$2^{n+2}=2^7$ → $n=5$.`}
+    ]}
+  ],
+  answer:R`$n=5$`,
+  half:[R`**$\mathrm{Im}\cong\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$** (CRT로 전사 근거).`, R`**$2\cdot2^{n-1}\cdot4=2^{n+2}$** → $n=5$.`],
+  traps:[
+    R`예전 앱 해설은 $n=3$으로 **틀려** 있었어요. $n=5$일 때 $2\cdot16\cdot4=128=2^7$ ✓, $n=3$이면 $2\cdot4\cdot4=32=2^5$.`,
+    R`앞의 두 $\mathbb{Z}$를 따로 세서 $2\times2$로 하면 틀려요. 두 칸이 같은 $a$라 한 번만 세요.`,
+    R`$\varphi(2^n)$을 $2^n$이나 $2^n-1$로 쓰지 않기.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2020a10': {
+  kind:'서술형',
+  title:R`$\alpha=\sqrt{2-\sqrt2}$ 대입 사상의 핵 $\langle p\rangle$, $\mathbb{Q}[x]/K$에서 $(x-2)+K$의 역원`,
+  problem:R`실수체 $\mathbb{R}$의 원소 $\alpha=\sqrt{2-\sqrt2}$에 대하여 환준동형사상(ring homomorphism) $\varphi_\alpha:\mathbb{Q}[x]\to\mathbb{R}$를 $\varphi_\alpha(f(x))=f(\alpha)$로 정의하자. 사상 $\varphi_\alpha$의 핵(kernel)을 $K$라 할 때, $K=\langle p(x)\rangle$를 만족하는 최고차항의 계수가 1인 기약다항식(irreducible polynomial) $p(x)$를 풀이 과정과 함께 쓰시오.
+또한 잉여환(상환, factor ring, quotient ring) $\mathbb{Q}[x]/K$의 원소 $(x-2)+K$의 곱셈에 대한 역원을 $g(x)+K$라 할 때, $\deg g(x)<\deg p(x)$인 다항식 $g(x)$를 풀이 과정과 함께 쓰시오. (단, $\mathbb{Q}[x]$는 유리수체 $\mathbb{Q}$ 위의 다항식환이고, $\deg h(x)$는 다항식 $h(x)$의 차수이다.) [4점]`,
+  idea: R`핵 = $\alpha$의 최소다항식. $\alpha^2=2-\sqrt2$ → $(\alpha^2-2)^2=2$ → $p=x^4-4x^2+2$ (아이젠슈타인 $p=2$). 역원은 **나눗셈**: $p(x)=(x-2)(x^3+2x^2)+2$ → $(x-2)\cdot\left(-\frac{x^3+2x^2}2\right)\equiv1$.`,
+  flow:[
+    {k:'calc', t:'(α² − 2)² = 2', d:'α⁴ − 4α² + 2 = 0'},
+    {k:'thm',  t:'아이젠슈타인 (p=2) → 기약', d:'K = ⟨x⁴ − 4x² + 2⟩'},
+    {k:'calc', t:'p(x) = (x−2)(x³+2x²) + 2', d:'p(2) = 2'},
+    {k:'thm',  t:'p ≡ 0 이므로', d:'(x−2)(x³+2x²) ≡ −2'},
+    {k:'goal', t:'g = −½x³ − x²', d:''}
+  ],
+  concepts:[C.ringhom, C.minpoly, C.eisen, C.quotient, C.polyinv],
+  methods:[
+    {name:'최소다항식 + 나눗셈', steps:[
+      {t:R`$p(x)$`,
+       b:R`$\alpha^2=2-\sqrt2$ → $\alpha^2-2=-\sqrt2$ → $(\alpha^2-2)^2=2$ → $\alpha^4-4\alpha^2+2=0$.
+$x^4-4x^2+2$는 $p=2$ 아이젠슈타인으로 기약(최고차 1, 나머지 $-4,2$는 짝수, $4\nmid2$).
+핵은 $\alpha$를 근으로 갖는 다항식 전체 = $\langle\mathrm{irr}(\alpha,\mathbb{Q})\rangle$ → $p(x)=x^4-4x^2+2$.`},
+      {t:R`$p$를 $x-2$로 나누기`,
+       b:R`$p(2)=16-16+2=2$이므로 $p(x)=(x-2)q(x)+2$이고
+$$q(x)=\frac{x^4-4x^2}{x-2}=\frac{x^2(x-2)(x+2)}{x-2}=x^3+2x^2$$`},
+      {t:'역원',
+       b:R`잉여환에서 $\bar p=\bar0$이므로 $(x-2)(x^3+2x^2)\equiv-2$. 양변을 $-2$로 나누면
+$$(x-2)\cdot\left(-\tfrac12x^3-x^2\right)\equiv1$$
+$$g(x)=-\tfrac12x^3-x^2$$
+검산: $(x-2)g=-\frac12x^4+2x^2$, $x^4\equiv4x^2-2$ 대입 → $-2x^2+1+2x^2=1$ ✓`,
+       why:R`1차식의 역원은 "나머지 정리"로 한 번에 나와요. 일반적인 경우는 유클리드 호제법을 써요.`}
+    ]}
+  ],
+  answer:R`$p(x)=x^4-4x^2+2$, $\ g(x)=-\dfrac12x^3-x^2$`,
+  half:[R`**$p=x^4-4x^2+2$ + 기약 근거(아이젠슈타인)**.`, R`**$p=(x-2)(x^3+2x^2)+2$** → 역원 + **검산 한 줄**.`],
+  traps:[
+    R`예전 앱 해설은 $g=-\frac12x^3-x^2+4$로 **틀려** 있었어요. 그 식은 $(x-2)g\equiv4x-7$이 되어 1이 아니에요.`,
+    R`$p=x^2-2+\sqrt2$처럼 $\mathbb{Q}$ 밖의 계수를 쓰면 안 돼요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2019a2': {
+  kind:'기입형',
+  title:R`$\mathbb{Z}_7[x]/\langle x^2-x\rangle$의 단원 개수`,
+  problem:R`$\mathbb{Z}_7[x]$는 유한체(finite field) $\mathbb{Z}_7$ 위의 다항식환(polynomial ring)이다. $\mathbb{Z}_7[x]$의 주 아이디얼(단항이데알, principal ideal) $I=\langle x^2-x\rangle$에 대하여 잉여환(상환, factor ring, quotient ring) $\mathbb{Z}_7[x]/I$의 단원(unit, unit element)의 개수를 구하시오. [2점]`,
+  idea: R`$x^2-x=x(x-1)$, 서로소 → 중국인의 나머지 정리로 $\mathbb{Z}_7\times\mathbb{Z}_7$. 단원은 두 성분 모두 0이 아닌 것 → $6\times6=36$.`,
+  flow:[
+    {k:'calc', t:'x² − x = x(x−1)', d:'서로소'},
+    {k:'thm',  t:'CRT', d:'ℤ₇[x]/I ≅ ℤ₇ × ℤ₇ (f ↦ (f(0), f(1)))'},
+    {k:'thm',  t:'단원 = 성분별 단원', d:'6 × 6'},
+    {k:'goal', t:'36', d:''}
+  ],
+  concepts:[C.quotient, C.crt, C.prodideal, C.quotsize],
+  methods:[
+    {name:'CRT', steps:[
+      {t:'분해', b:R`$\overline{a+bx}\mapsto(f(0),f(1))=(a,a+b)$가 $\mathbb{Z}_7[x]/I\cong\mathbb{Z}_7\times\mathbb{Z}_7$ 동형.`},
+      {t:'단원', b:R`$(u,v)$ 단원 ⟺ $u\ne0$, $v\ne0$ → $6\times6=36$.`}
+    ]},
+    {name:'직접 세기', steps:[
+      {t:R`$a+bx$가 단원일 조건`,
+       b:R`단원 ⟺ $x(x-1)$과 서로소 ⟺ $x=0$, $x=1$을 넣어 0이 아님: $a\ne0$, $a+b\ne0$.
+$a$: 6가지, $b$: $a+b\ne0$인 6가지 → 36.`,
+       why:R`49개 원소 중 영인자를 빼는 셈이에요. $\gcd(h,f)=1$ ⟺ 단원.`}
+    ]}
+  ],
+  answer:'$36$',
+  check:[R`전체 원소 49개 중 단원 36개, 나머지 13개는 0 또는 영인자.`],
+  traps:[R`$\mathbb{Z}_7[x]/I$를 체로 착각해 48개라고 하면 틀려요($x^2-x$는 기약이 아님).`]
+},
+
+// ═══════════════════════════════════════
+'2018a14': {
+  kind:'서술형',
+  title:R`$\mathbb{Z}_5[x]$에서 $|\mathbb{Z}_5[x]/I|=25$, 극대 아이디얼 2개인 아이디얼 $I$의 개수`,
+  problem:R`다음 두 조건을 만족시키는 유한체(finite field) $\mathbb{Z}_5$ 위의 다항식환(polynomial ring) $\mathbb{Z}_5[x]$의 아이디얼(ideal) $I$의 개수를 풀이 과정과 함께 쓰시오. [4점]
+(가) 잉여환(factor ring, quotient ring) $\mathbb{Z}_5[x]/I$의 위수(order)는 $25$이다.
+(나) $\mathbb{Z}_5[x]/I$의 극대 아이디얼(maximal ideal)의 개수는 $2$이다.`,
+  idea: R`$\mathbb{Z}_5[x]$의 아이디얼은 $\langle f\rangle$ ($f$ monic). 위수 $5^{\deg f}=25$ → 2차. 극대 아이디얼 = $f$의 **서로 다른 기약인수** 개수 = 2 → $f=(x-a)(x-b)$, $a\ne b$ → $\binom52=10$.`,
+  flow:[
+    {k:'thm',  t:'ℤ₅[x]는 PID', d:'I = ⟨f⟩, f monic'},
+    {k:'calc', t:'|ℤ₅[x]/⟨f⟩| = 5^deg f = 25', d:'deg f = 2'},
+    {k:'thm',  t:'극대 아이디얼 ↔ 서로 다른 기약인수', d:'대응정리'},
+    {k:'calc', t:'2차 monic, 서로 다른 1차 인수 2개', d:'(x−a)(x−b), a≠b → C(5,2)'},
+    {k:'goal', t:'10', d:''}
+  ],
+  concepts:[C.quotient, C.quotsize, C.maximal, C.crt],
+  methods:[
+    {name:'인수분해 유형 분류', steps:[
+      {t:'2차 monic의 유형',
+       b:R`$\deg f=2$인 monic $f$ (25개)는 셋 중 하나:
+• $(x-a)^2$: 기약인수 1개 → 극대 아이디얼 1개 (5개)
+• $(x-a)(x-b)$, $a\ne b$: 기약인수 2개 → **2개** ($\binom52=10$개)
+• 기약 2차식: 체 → 극대 아이디얼 1개($\{0\}$) (10개)`,
+       why:R`대응정리로 $R/\langle f\rangle$의 극대 아이디얼 ↔ $\langle f\rangle$를 포함하는 극대 아이디얼 $\langle q\rangle$ ↔ $q\mid f$인 기약 $q$.`},
+      {t:'답',
+       b:R`조건 (나)를 만족하는 것은 서로 다른 두 근을 갖는 경우 → **10개**.
+검산: $5+10+10=25$ = 2차 monic 전체 개수 ✓`}
+    ]}
+  ],
+  answer:'$10$',
+  half:[R`**$I=\langle f\rangle$, $\deg f=2$** (위수 조건).`, R`**극대 아이디얼 개수 = 서로 다른 기약인수 개수** → $\binom52=10$.`],
+  traps:[R`$(x-a)^2$도 인수가 "2개"처럼 보이지만 **서로 다른** 기약인수는 1개예요.`, R`monic이 아닌 $f$를 따로 세면 중복이에요($\langle cf\rangle=\langle f\rangle$).`]
 }
 
 
