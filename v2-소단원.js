@@ -398,4 +398,15 @@ window.V2ALGO['해석학'] = {
     ]
   }
 };
+window.V2ALGO['선형대수학'] = {
+  eigval:{
+    when:R`조건(식·영공간·rank·최소다항식)으로 고윳값을 정하고 $\det$, $\mathrm{tr}$, 성분을 구하는 문제`,
+    steps:[
+      R`**조건 → 고윳값 번역**: "$A\mathbf v=k\mathbf v$" → $k$ / "$A-kI$ 비가역·rank 부족" → $k$ / "$\mathrm{Null}(cA-I)$" → $\frac1c$ / "$p(A)=O$" → 고윳값 $\subseteq$ 근.`,
+      R`**중복도 정하기**: 고유공간 차원(영공간 차원), 대각화가능이면 차원 합 $=n$. 실행렬 허근은 켤레쌍.`,
+      R`**합·곱**: $\mathrm{tr}=\sum\lambda$, $\det=\prod\lambda$. $p(A)$의 고윳값은 $p(\lambda)$.`,
+      R`**성분 하나만 묻는다면**: 그 벡터를 고유벡터로 분해해서 $A$를 곱함 ($A$ 전체를 구하지 않기).`
+    ]
+  }
+};
 })();
