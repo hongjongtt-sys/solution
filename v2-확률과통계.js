@@ -50,7 +50,19 @@ const C = {
   halfnorm:{name:'반쪽 정규분포 넓이',
     easy:R`표준정규분포 곡선 $\frac1{\sqrt{2\pi}}e^{-t^2/2}$ 아래 전체 넓이가 1이고 좌우 대칭이라, 오른쪽 절반($t>0$)의 넓이는 $\frac12$이에요.`,
     formal:R`$\displaystyle\frac1{\sqrt{2\pi}}\int_0^\infty e^{-t^2/2}dt=\frac12$`,
-    ex:''}
+    ex:''},
+  condpdf:{name:'조건부확률밀도함수',
+    easy:R`"$Y=y$로 정해졌을 때" $X$의 분포예요. 결합밀도에서 $y$를 고정한 단면을 잘라 그 넓이가 1이 되도록 $f_Y(y)$로 나눈 거예요.`,
+    formal:R`$f_{X|Y}(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}$ ($f_Y(y)>0$), $\int f_{X|Y}(x\mid y)dx=1$.`,
+    ex:''},
+  condE:{name:'조건부기댓값',
+    easy:R`조건부 분포로 구한 평균이에요. 이산이면 "조건에 맞는 칸만 모아 비율로 평균", 연속이면 조건부밀도로 적분해요.`,
+    formal:R`$E[X\mid Y=y]=\sum_x x\,P(X=x\mid Y=y)$ 또는 $\int x f_{X|Y}(x\mid y)dx$.`,
+    ex:R`$Y=1$ 열만 보고 그 열 안에서 $X$의 평균.`},
+  binom:{name:'이항분포와 재생성',
+    easy:R`같은 확률 $p$의 동전을 $n$번, $m$번 따로 던져 앞면 수를 더하면 그냥 $n+m$번 던진 것과 같아요.`,
+    formal:R`$X\sim B(n,p)$, $Y\sim B(m,p)$ 독립 ⟹ $X+Y\sim B(n+m,p)$. $P(X=k)=\binom nk p^kq^{n-k}$.`,
+    ex:R`$B(n,p)+B(2n,p)=B(3n,p)$.`}
 };
 window.V2['확률과 통계'] = {
 
@@ -449,6 +461,115 @@ $$P(X\le2)=\int_0^2\tfrac12e^{-x/2}dx=1-e^{-1}$$`}
     R`$f_Y$의 계수를 $\frac1{\sqrt{2\pi}}$로 두면 적분이 $\frac12$이 되어 밀도가 아니에요. $y>0$만이라 2배($\sqrt{2/\pi}$).`,
     R`"$e^{-\frac12(x+y^2)}$가 곱으로 쪼개진다"만 쓰고 범위 조건을 언급하지 않으면 근거가 부족할 수 있어요.`,
     R`$P(X\le2)$를 $1-e^{-2}$로 계산하는 실수. 평균이 2라서 $e^{-2/2}$.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2018a7': {
+  kind:'기입형',
+  title:R`결합확률분포 표에서 조건부기댓값 $E[X\mid Y=1]$`,
+  problem:R`두 이산확률변수 $X$, $Y$의 결합확률분포가 다음과 같다.
+$$\begin{array}{c|cccc} X\backslash Y & 0 & 1 & 2 & 3\\ \hline 0 & \frac1{15} & \frac2{15} & 0 & \frac15\\ 1 & 0 & \frac15 & \frac2{15} & \frac1{15}\\ 2 & \frac1{15} & \frac1{15} & \frac1{15} & 0\end{array}$$
+조건 $Y=1$이 주어졌을 때, 확률변수 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=1]$을 구하시오. [2점]`,
+  idea: R`$Y=1$인 **세로 한 줄**만 보면 돼요. 분모 15로 통일하면 $2,3,1$ → 합 6. 그 줄 안에서의 비율 $\frac26,\frac36,\frac16$이 조건부확률이고, 평균은 $\frac{0\cdot2+1\cdot3+2\cdot1}6=\frac56$.`,
+  flow:[
+    {k:'calc', t:'Y=1 열: 2/15, 3/15, 1/15', d:'P(Y=1) = 6/15'},
+    {k:'thm',  t:'조건부확률 = 열 안의 비율', d:'2/6, 3/6, 1/6'},
+    {k:'goal', t:'E[X|Y=1] = (0·2+1·3+2·1)/6 = 5/6', d:''}
+  ],
+  concepts:[C.jpmf, C.condp, C.condE],
+  methods:[
+    {name:'열 하나만 보기', steps:[
+      {t:'$Y=1$ 열',
+       b:R`$P(X=0,Y=1)=\frac2{15}$, $P(X=1,Y=1)=\frac15=\frac3{15}$, $P(X=2,Y=1)=\frac1{15}$ → $P(Y=1)=\frac6{15}$.`},
+      {t:'조건부확률과 평균',
+       b:R`$$P(X=x\mid Y=1)=\frac{2}{6},\ \frac36,\ \frac16\quad(x=0,1,2)$$
+$$E[X\mid Y=1]=0\cdot\frac26+1\cdot\frac36+2\cdot\frac16=\frac56$$`,
+       why:R`분모 15가 약분되어 사라지므로, 처음부터 분자 $2,3,1$만 가지고 가중평균을 내면 빨라요.`}
+    ]}
+  ],
+  answer:R`$\dfrac56$`,
+  check:[R`$\frac15=\frac3{15}$으로 바꿨는지 확인.`, R`열($Y=1$)을 골랐는지, 행을 고르지 않았는지 확인.`],
+  traps:[R`$E[X]$(전체 평균)를 구하는 실수. 조건이 있으면 그 열만 써요.`, R`분모를 1(전체)로 두면 $\frac5{15}=\frac13$이 나와 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2016a7': {
+  kind:'기입형',
+  title:R`A는 $n$번, B는 $2n$번 동전 던지기: 앞면 합이 2일 때 A가 1일 확률이 $\frac6{13}$인 $n$`,
+  problem:R`앞면이 나올 확률이 $p\ (0<p<1)$인 동전을 학생 A가 $n$번 던지고, 학생 B가 $2n$번 던진다. 학생 A가 던져서 앞면이 나온 횟수와 학생 B가 던져서 앞면이 나온 횟수의 합이 $2$일 때, 학생 A가 던져서 앞면이 나온 횟수가 $1$일 확률이 $\dfrac{6}{13}$이다. $n$의 값을 구하시오. [2점]`,
+  idea: R`$p$가 모르는 값이지만 **분자와 분모에서 $p^2q^{3n-2}$가 똑같이 나와 지워져요.** 결국 "앞면 2개가 $3n$번 중 어디에 있나"를 세는 문제: A에 1개·B에 1개인 경우 $n\times2n$ ÷ 전체 $\binom{3n}2$.`,
+  flow:[
+    {k:'thm',  t:'A ~ B(n,p), B ~ B(2n,p), 합 ~ B(3n,p)', d:''},
+    {k:'calc', t:'P(A=1, B=1) = n·2n·p²q^(3n−2)', d:'P(합=2) = C(3n,2)·p²q^(3n−2)'},
+    {k:'calc', t:'비율 = 2n² / C(3n,2) = 4n / (3(3n−1))', d:'p가 사라짐'},
+    {k:'goal', t:'4n/(3(3n−1)) = 6/13 → n = 9', d:''}
+  ],
+  concepts:[C.binom, C.condp],
+  methods:[
+    {name:'이항분포 식', steps:[
+      {t:'분자',
+       b:R`$q=1-p$. A가 1번, B가 1번:
+$$P(A=1,B=1)=\binom n1pq^{n-1}\cdot\binom{2n}1pq^{2n-1}=2n^2p^2q^{3n-2}$$`},
+      {t:'분모',
+       b:R`A와 B의 앞면 수의 합은 $B(3n,p)$를 따르므로
+$$P(\text{합}=2)=\binom{3n}2p^2q^{3n-2}=\frac{3n(3n-1)}2p^2q^{3n-2}$$`},
+      {t:'방정식',
+       b:R`$$\frac{2n^2}{\frac{3n(3n-1)}2}=\frac{4n}{3(3n-1)}=\frac6{13}$$
+$52n=18(3n-1)=54n-18$ → $n=9$.`}
+    ]},
+    {name:'자리 세기', steps:[
+      {t:'$3n$개의 던지기 중 앞면 2개의 자리',
+       b:R`합이 2라는 조건 아래에서는 앞면 2개가 $3n$번 중 어느 두 자리에 있는지가 **모두 같은 확률**이에요(각각 $p^2q^{3n-2}$).
+A에 1개(자리 $n$가지), B에 1개(자리 $2n$가지) → $\dfrac{n\cdot2n}{\binom{3n}2}=\dfrac6{13}$ → $n=9$.`,
+       why:R`확률 문제를 "경우의 수 비율"로 바꾸는 시각이에요. 기입형에서 가장 빨라요.`}
+    ]}
+  ],
+  answer:'$9$',
+  check:[R`$n=9$ 대입: $\frac{4\cdot9}{3\cdot26}=\frac{36}{78}=\frac6{13}$ ✓`],
+  traps:[R`B의 경우의 수를 $n$으로 쓰는 실수. B는 $2n$번 던져요.`, R`$\binom{3n}2$를 $(3n)^2$으로 쓰지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2014a5': {
+  kind:'서술형',
+  title:R`[서술형 5번] 결합밀도에서 $f_Y(y)$, $f_{X|Y}(x\mid2)$, $E[X\mid Y=2]$`,
+  problem:R`(2014학년도 전공A **서술형 5번**) 두 연속확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
+$$f(x,y)=\begin{cases}\dfrac15xy(1-x+y), & 0<x<1,\ 1<y<3\\ 0, & \text{그 외의 경우}\end{cases}$$
+라 하자. $Y$의 주변확률밀도함수(marginal probability density function) $f_Y(y)$를 구하고, 이를 이용하여 $Y=2$가 주어졌다는 가정 하에 $X$의 조건부확률밀도함수(conditional probability density function) $f_{X|Y}(x\mid2)$와 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=2]$를 구하시오. [3점]`,
+  idea: R`세 단계가 순서대로 이어져요: ① $x$로 적분해서 $f_Y$ ② $y=2$를 넣고 $f_Y(2)$로 나눠 조건부밀도 ③ $x$를 곱해 적분. 각 단계에서 **적분이 1인지** 검산하면 실수를 잡을 수 있어요.`,
+  flow:[
+    {k:'calc', t:'f_Y(y) = ∫₀¹ f dx', d:'= y(3y+1)/30, 1<y<3'},
+    {k:'thm',  t:'조건부밀도 = f(x,2)/f_Y(2)', d:'f_Y(2) = 7/15 → (6/7)x(3−x)'},
+    {k:'calc', t:'E[X|Y=2] = ∫₀¹ x·(6/7)x(3−x) dx', d:'= (6/7)(1 − 1/4)'},
+    {k:'goal', t:'9/14', d:''}
+  ],
+  concepts:[C.jpdf, C.condpdf, C.condE],
+  methods:[
+    {name:'정의대로 3단계', steps:[
+      {t:'주변밀도 $f_Y$',
+       b:R`$1<y<3$에서
+$$f_Y(y)=\int_0^1\frac15xy(1-x+y)dx=\frac y5\int_0^1\big((1+y)x-x^2\big)dx=\frac y5\left(\frac{1+y}2-\frac13\right)=\frac{y(3y+1)}{30}$$
+그 외에는 0. 검산: $\int_1^3\frac{3y^2+y}{30}dy=\frac{1}{30}\Big[y^3+\frac{y^2}2\Big]_1^3=\frac{30}{30}=1$ ✓`},
+      {t:'조건부밀도',
+       b:R`$f_Y(2)=\frac{2\cdot7}{30}=\frac7{15}$, $f(x,2)=\frac25x(3-x)$이므로 $0<x<1$에서
+$$f_{X|Y}(x\mid2)=\frac{\frac25x(3-x)}{\frac7{15}}=\frac67x(3-x)=\frac{18x-6x^2}7$$
+그 외에는 0. 검산: $\frac67\left(\frac32-\frac13\right)=1$ ✓`,
+       why:R`$y=2$로 결합밀도를 "자른" 단면은 넓이가 1이 아니라 $f_Y(2)$예요. 그래서 나눠서 넓이를 1로 맞춰요.`},
+      {t:'조건부기댓값',
+       b:R`$$E[X\mid Y=2]=\int_0^1x\cdot\frac67x(3-x)dx=\frac67\int_0^1(3x^2-x^3)dx=\frac67\left(1-\frac14\right)=\frac9{14}$$`}
+    ]}
+  ],
+  answer:R`$f_Y(y)=\dfrac{y(3y+1)}{30}\ (1<y<3)$, $f_{X|Y}(x\mid2)=\dfrac67x(3-x)\ (0<x<1)$, $E[X\mid Y=2]=\dfrac9{14}$`,
+  half:[
+    R`**$f_Y(y)=\frac{y(3y+1)}{30}$ + 범위 $1<y<3$**: 첫 단계만 맞아도 부분점수.`,
+    R`**$f(x,2)/f_Y(2)$ 공식 + $\frac67x(3-x)$**.`,
+    R`**$\frac9{14}$**: 마지막 적분.`
+  ],
+  traps:[
+    R`이 문제는 2014 전공A **서술형 5번**이에요(기입형 5번은 정수론). 번호가 따로 매겨져 있어요.`,
+    R`$f_Y$를 $y$로 적분해서 구하는 실수. 다른 변수($x$)를 적분해서 없애요.`,
+    R`범위(그 외 0)를 빠뜨리지 않기.`
   ]
 }
 

@@ -129,6 +129,35 @@ const C = {
     easy:R`아벨군의 위수가 $2\times1009$처럼 같은 소수가 두 번 들어가지 않으면, 쪼갤 방법이 하나뿐이라 순환군이 돼요. 그러면 부분군은 약수마다 딱 하나예요.`,
     formal:R`유한 아벨군 기본정리: $|G|=n$ 제곱인수 없음 ⟹ $G\cong\mathbb{Z}_n$. 순환군 $\mathbb{Z}_n$의 부분군 개수 $=d(n)$.`,
     ex:R`$|G|=2018=2\cdot1009$ → $G\cong\mathbb{Z}_{2018}$, 부분군 4개.`},
+  finite:{name:R`유한체 $\mathbb{F}_{p^n}$`,
+    easy:R`원소가 유한개인 체예요. $\mathbb{Z}_7$처럼 소수 $p$로 나눈 나머지 세계가 가장 기본이고, 여기에 $n$차 기약다항식의 근을 붙이면 원소가 $p^n$개인 체가 돼요.`,
+    formal:R`$[\mathbb{F}_{p^n}:\mathbb{F}_p]=n$, $|\mathbb{F}_{p^n}|=p^n$. 부분체는 $n$의 약수 $d$마다 $\mathbb{F}_{p^d}$ 하나씩.`,
+    ex:R`$\mathbb{Z}_7(\alpha)$, $\alpha$가 4차 기약식의 근 → 원소 $7^4=2401$개.`},
+  frob:{name:'프로베니우스 사상과 유한체의 갈루아군',
+    easy:R`유한체에서는 "$p$제곱하기" $\varphi(x)=x^p$가 덧셈과 곱셈을 지키는 섞기예요. 유한체 확대의 갈루아군은 이 섞기 하나를 반복한 것뿐이라 **순환군**이에요.`,
+    formal:R`$G(\mathbb{F}_{p^n}/\mathbb{F}_p)=\langle\varphi\rangle\cong\mathbb{Z}_n$. 위수 $k$인 부분군의 고정체는 $\mathbb{F}_{p^{n/k}}$.`,
+    ex:R`$n=4$: 위수 2인 부분군 $\langle\varphi^2\rangle$의 고정체는 $\mathbb{F}_{7^2}$ (원소 49개).`},
+  irrfin:{name:'4차식의 기약 판정 (유한체)',
+    easy:R`4차식이 쪼개지는 방법은 (1차)×(3차) 또는 (2차)×(2차)뿐이에요. 1차 인수는 "근이 있는가"로, 2차×2차는 계수를 미지수로 놓고 맞춰 보면 돼요.`,
+    formal:R`$\deg f=4$, 근이 없고 2차 인수 쌍이 없으면 기약. $\mathbb{Z}_7$의 제곱수(이차잉여): $\{1,2,4\}$.`,
+    ex:R`$t^2\equiv6\pmod7$은 해가 없음(6은 제곱수가 아님).`},
+  conj:{name:'복소켤레도 섞기가 된다',
+    easy:R`복소켤레 $z\mapsto\bar z$는 덧셈·곱셈을 지키고 유리수를 그대로 둬요. 그래서 체 $K$를 $K$로 보내기만 하면 $K$의 갈루아군 원소가 돼요. 실수는 안 움직이고 허수만 움직여요.`,
+    formal:R`$\overline{K}=K$이면 $\tau=\overline{\,\cdot\,}|_K\in G(K/\mathbb{Q})$, $\tau^2=\mathrm{id}$. $K^{\langle\tau\rangle}=K\cap\mathbb{R}$.`,
+    ex:R`$\mathbb{Q}(i)$에서 $\tau(i)=-i$.`},
+  primel:{name:'원시원소 정리',
+    easy:R`$\mathbb{Q}$ 위의 유한 확대체는 항상 원소 **하나만** 붙여서 만들 수 있어요. $\mathbb{Q}(\sqrt2,\sqrt3)=\mathbb{Q}(\sqrt2+\sqrt3)$처럼요.`,
+    formal:R`표수 0인 체의 유한 확대 $E/\mathbb{Q}$는 $E=\mathbb{Q}(\beta)$ 꼴.`,
+    ex:''},
+  ablag:{name:'아벨군: 약수마다 부분군이 있다',
+    easy:R`일반 군에서는 위수의 약수라고 해서 그 크기의 부분군이 꼭 있지는 않지만, **아벨군은 항상 있어요**.`,
+    formal:R`유한 아벨군 $G$와 $d\mid|G|$에 대해 위수 $d$인 부분군이 존재(라그랑주 정리의 역이 성립).`,
+    ex:R`$\mathbb{Z}_2\times\mathbb{Z}_4$에는 위수 1,2,4,8 부분군이 모두 있음.`},
+  normalroots:{name:'정규(갈루아) 확대는 켤레를 모두 가진다',
+    easy:R`갈루아 확대 $E$에 $\beta$가 있으면 $\beta$의 최소다항식의 다른 근(켤레)도 전부 $E$ 안에 있어요. 그 근들은 섞기들이 $\beta$를 보낸 곳 $\sigma(\beta)$이에요.`,
+    formal:R`$E/\mathbb{Q}$ 갈루아, $\beta\in E$ ⟹ $\mathrm{irr}(\beta,\mathbb{Q})=\prod(x-\beta_j)$, 모든 $\beta_j\in E$.`,
+    ex:''}
+,
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -956,6 +985,172 @@ $$d(2018)=(1+1)(1+1)=4\quad(\text{위수 }1,2,1009,2018)$$
     R`부분체 개수에서 $\mathbb{Q}$와 $K$를 빼고 2개라고 쓰지 않기. "모든 부분체"예요.`,
     R`"분해체니까 $|G|=[K:\mathbb{Q}]$"까지만 쓰고 $[K:\mathbb{Q}]=\deg f$의 이유(정규성)를 빼면 핵심이 빠져요.`,
     R`$G$가 순환군인 근거(2018이 제곱인수 없음)를 한 줄 꼭 쓰기.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2026b9': {
+  kind:'서술형',
+  title:R`$\mathbb{Z}_7[x]$에서 $x^4+3x^2-1$ 기약 증명, $\langle\sigma^2\rangle$의 고정체 $E$의 위수`,
+  problem:R`다항식환 $\mathbb{Z}_7[x]$에서 다항식 $f(x)=x^4+3x^2-1$이 기약(irreducible)임을 보이시오. 또한 $\alpha$를 $f(x)$의 해라 하고, 갈루아 군(Galois group) $G(\mathbb{Z}_7(\alpha)/\mathbb{Z}_7)$의 원소 $\sigma$의 위수(order)가 $4$라 하자. $G(\mathbb{Z}_7(\alpha)/\mathbb{Z}_7)$의 부분군 $\langle\sigma^2\rangle$의 고정체(fixed field) $E$의 위수(order)를 풀이 과정과 함께 쓰시오. (단, $\mathbb{Z}_7(\alpha)$는 유한체 $\mathbb{Z}_7$ 위의 단순 확대체(simple extension field)이다.) [4점]`,
+  idea: R`(1) 4차식은 (1차×3차) 또는 (2차×2차)로만 쪼개져요. **근이 없음**(0~6 대입)과 **2차×2차가 안 됨**(계수 맞추기)을 보이면 기약. (2) $\mathbb{Z}_7(\alpha)$는 원소 $7^4$개, 갈루아군은 위수 4 순환군. $\langle\sigma^2\rangle$은 위수 2 → 고정체는 차수 $4/2=2$ → 원소 $7^2=49$개.`,
+  flow:[
+    {k:'calc', t:'0~6 대입 → 근 없음', d:'1차 인수 없음'},
+    {k:'calc', t:'(x²+ax+b)(x²−ax+d) 비교', d:'a=0이면 t²−3t−1 판별식 6, b=d이면 b²=6 → 6은 mod 7 제곱수 아님'},
+    {k:'thm',  t:'→ 기약, [ℤ₇(α):ℤ₇] = 4', d:'|G| = 4, σ가 생성원'},
+    {k:'thm',  t:'갈루아 대응', d:'|⟨σ²⟩| = 2 → [ℤ₇(α):E] = 2 → [E:ℤ₇] = 2'},
+    {k:'goal', t:'|E| = 7² = 49', d:''}
+  ],
+  concepts:[C.field, C.finite, C.irrfin, C.frob, C.galois, C.ftgt, C.fixed, C.cyclicsub, C.tower],
+  methods:[
+    {name:'근 없음 + 2차 인수 없음', steps:[
+      {t:'1차 인수가 없다',
+       b:R`$\mathbb{Z}_7$의 모든 원소를 대입(mod 7):
+$$\begin{array}{c|ccccccc}x&0&1&2&3&4&5&6\\ \hline f(x)&6&3&6&2&2&6&3\end{array}$$
+0이 없으므로 근이 없고, 1차 인수도 없어요.`,
+       why:R`$f$는 짝함수($x^2$만 있음)라서 $f(-x)=f(x)$: $f(1)=f(6)$, $f(2)=f(5)$, $f(3)=f(4)$. 계산을 절반으로 줄일 수 있어요.`},
+      {t:'2차×2차로도 안 쪼개진다',
+       b:R`$f=(x^2+ax+b)(x^2+cx+d)$라 하고 전개해서 비교하면
+• $x^3$: $a+c=0$ → $c=-a$
+• $x^1$: $ad+bc=a(d-b)=0$
+• $x^2$: $b+d-a^2=3$
+• 상수: $bd=-1$
+**경우 1: $a=0$** → $b+d=3$, $bd=-1$ → $b,d$는 $t^2-3t-1=0$의 해. 판별식 $9+4=13\equiv6$인데 mod 7의 제곱수는 $\{0,1,2,4\}$ → 해 없음.
+**경우 2: $d=b$** → $b^2=-1\equiv6$ → 역시 6은 제곱수가 아님 → 해 없음.
+따라서 $f$는 $\mathbb{Z}_7$ 위에서 **기약**.`,
+       why:R`$x$의 계수 조건 $a(d-b)=0$에서 "$a=0$ 또는 $b=d$"로 경우가 딱 둘로 나뉘는 게 핵심이에요. $\mathbb{Z}_7$의 제곱: $1^2,2^2,3^2\equiv1,4,2$.`},
+      {t:'갈루아군',
+       b:R`$f$가 기약이므로 $[\mathbb{Z}_7(\alpha):\mathbb{Z}_7]=4$, $|\mathbb{Z}_7(\alpha)|=7^4$. 유한체 확대는 갈루아이고 $G\cong\mathbb{Z}_4$(프로베니우스로 생성). 위수 4인 $\sigma$는 생성원이에요.`},
+      {t:'고정체 $E$',
+       b:R`$|\langle\sigma^2\rangle|=2$이므로 기본정리로 $[\mathbb{Z}_7(\alpha):E]=2$,
+$$[E:\mathbb{Z}_7]=\frac42=2,\qquad |E|=7^2=49$$`,
+       why:R`체의 "위수"는 원소의 개수예요. $\mathbb{Z}_7$ 위 차수 2이면 원소는 $a+b\beta$ ($a,b\in\mathbb{Z}_7$) 꼴이라 $7\times7=49$개.`}
+    ]},
+    {name:'$y=x^2$로 바꿔 보기 (보조 확인)', steps:[
+      {t:'$g(y)=y^2+3y-1$',
+       b:R`$f(x)=g(x^2)$. $g$의 판별식 $13\equiv6$은 제곱수가 아니므로 $g$는 $\mathbb{Z}_7$ 위 기약 → $\alpha^2$는 차수 2인 원소.
+이것만으로 $f$가 기약이라고 할 수는 없지만(예: $x^4+1$은 $g=y^2+1$이 기약이어도 쪼개질 수 있음), $E=\mathbb{Z}_7(\alpha^2)$가 바로 차수 2인 고정체라는 걸 보여 줘요.`,
+       why:R`$\sigma^2=\varphi^2$는 $\alpha\mapsto\alpha^{49}$이고, 차수 2인 원소 $\alpha^2\in\mathbb{F}_{49}$는 그대로 둬요. 그래서 $E=\mathbb{Z}_7(\alpha^2)$.`}
+    ]}
+  ],
+  answer:R`$f$는 기약 (근 없음 + 2차 인수 없음), $|E|=49$`,
+  half:[
+    R`**근 없음 표**(7개 값)와 **2차×2차 두 경우가 모두 불가능**: 기약 증명의 핵심.`,
+    R`**$|\langle\sigma^2\rangle|=2$ → $[E:\mathbb{Z}_7]=2$ → $|E|=49$**.`
+  ],
+  traps:[
+    R`근이 없다는 것만으로 기약이라고 쓰면 감점이에요. 4차식은 2차×2차로 쪼개질 수 있어요.`,
+    R`$|E|$를 차수 2로 답하지 않기. 체의 위수 = 원소 개수 = 49.`,
+    R`$[E:\mathbb{Z}_7]$를 $|\langle\sigma^2\rangle|=2$와 혼동하지 않기(여기선 우연히 같지만 원리는 $4/2$).`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2019b6': {
+  kind:'서술형',
+  title:R`$K=\mathbb{Q}(a+bi)$ 아벨 확대: $|G|$가 짝수, 약수 차수의 실근 기약다항식 존재`,
+  problem:R`유리수체 $\mathbb{Q}$ 위에서 대수적인 두 실수 $a$, $b$에 대하여 단순 확대체(simple extension) $K=\mathbb{Q}(a+bi)$가 $\mathbb{Q}$ 위의 갈루아 확대체(정규 확대체, Galois extension field, normal extension field)이고 갈루아군(Galois group) $G(K/\mathbb{Q})$가 아벨군(abelian group)이라 하자.
+$a^2+b^2\in\mathbb{Q}$이고 $b\ne0$일 때, $G(K/\mathbb{Q})$의 위수(order)는 짝수임을 보이시오. 또한 $G(K/\mathbb{Q})$의 위수를 $2m$이라 할 때, 자연수 $m$의 각각의 양의 약수 $d$에 대하여 $\mathbb{Q}[x]$에 속하고 모든 근이 실수이며 차수가 $d$인, $\mathbb{Q}$ 위의 기약다항식(irreducible polynomial)이 존재함을 보이시오. (단, $i=\sqrt{-1}$이고 $\mathbb{Q}[x]$는 $\mathbb{Q}$ 위의 다항식환(polynomial ring)이다.) [5점]`,
+  idea: R`$a^2+b^2\in\mathbb{Q}$는 **켤레가 $K$ 안에 있다**는 힌트예요: $\overline{a+bi}=a-bi=\dfrac{a^2+b^2}{a+bi}\in K$. 그래서 복소켤레 $\tau$가 $K$의 섞기가 되고, $b\ne0$이라 항등이 아닌 위수 2 원소 → $|G|$ 짝수. 그다음은 $\tau$를 포함하는 부분군 $H$를 골라 고정체를 **실수 체**로 만들면, 아벨이라 갈루아이기도 해서 켤레(근)가 전부 실수예요.`,
+  flow:[
+    {k:'calc', t:'a − bi = (a²+b²)/(a+bi) ∈ K', d:'켤레 τ가 K를 K로 보냄'},
+    {k:'thm',  t:'τ ∈ G, τ ≠ id, τ² = id', d:'라그랑주 → 2 | |G|'},
+    {k:'thm',  t:'아벨군: 약수마다 부분군', d:'G/⟨τ⟩ (위수 m)에 위수 m/d 부분군 → H ⊇ ⟨τ⟩, |H| = 2m/d'},
+    {k:'thm',  t:'E = K^H', d:'[E:ℚ] = d, E ⊆ K^⟨τ⟩ ⊆ ℝ, H 정규 → E 갈루아'},
+    {k:'thm',  t:'원시원소 E = ℚ(β)', d:'irr(β,ℚ): 차수 d, 근 = σ(β) ∈ E ⊆ ℝ'},
+    {k:'goal', t:'|G| 짝수, 실근 기약다항식 존재', d:''}
+  ],
+  concepts:[C.galois, C.conj, C.ftgt, C.fixed, C.normal, C.galnormal, C.ablag, C.primel, C.normalroots, C.minpoly],
+  methods:[
+    {name:R`켤레 $\tau$와 고정체`, steps:[
+      {t:'켤레가 $K$ 안에 있다',
+       b:R`$b\ne0$이므로 $a+bi\ne0$이고, $(a+bi)(a-bi)=a^2+b^2\in\mathbb{Q}$이므로
+$$a-bi=\frac{a^2+b^2}{a+bi}\in K$$
+따라서 복소켤레 $\tau(z)=\bar z$는 $K$의 생성원 $a+bi$를 $K$ 안의 $a-bi$로 보내고, $\tau(K)=\mathbb{Q}(a-bi)\subseteq K$.`,
+       why:R`이 한 줄이 $a^2+b^2\in\mathbb{Q}$라는 조건을 쓰는 곳이에요. ($K$가 갈루아라는 사실만으로도 $\tau(K)=K$를 보일 수 있지만, 문제가 준 조건으로 보이는 게 가장 깔끔해요.)`},
+      {t:'$|G|$는 짝수',
+       b:R`$\tau|_K$는 덧셈·곱셈을 지키고 $\mathbb{Q}$를 고정하므로 $\tau\in G(K/\mathbb{Q})$.
+$\tau(a+bi)=a-bi\ne a+bi$ ($b\ne0$) → $\tau\ne\mathrm{id}$, 그리고 $\tau^2=\mathrm{id}$ → $\tau$의 위수는 2.
+라그랑주 정리로 $2\mid|G|$. $\blacksquare$`},
+      {t:R`$\tau$를 포함하는 부분군 $H$`,
+       b:R`$|G|=2m$, $d\mid m$. $G$가 아벨이므로 $G/\langle\tau\rangle$도 아벨(위수 $m$)이고, 아벨군에는 약수마다 부분군이 있으므로 위수 $\frac md$인 부분군 $\bar H$가 있어요. 그 역상을 $H$라 하면
+$$\langle\tau\rangle\subseteq H,\qquad |H|=2\cdot\frac md=\frac{2m}d$$`,
+       why:R`$\tau$를 꼭 포함시켜야 고정체가 실수 체가 돼요. 잉여군으로 넘어갔다 돌아오는 건 "$\tau$를 포함하면서 크기가 정해진 부분군"을 만드는 표준 방법이에요.`},
+      {t:'$E=K^H$는 실수로 된 갈루아 체',
+       b:R`• 차수: $[E:\mathbb{Q}]=\dfrac{|G|}{|H|}=\dfrac{2m}{2m/d}=d$
+• 실수: $H\ni\tau$이므로 $E$의 원소는 $\tau$로 고정 → $\bar x=x$ → $E\subseteq\mathbb{R}$
+• 갈루아: $G$가 아벨이라 $H$는 정규 → $E/\mathbb{Q}$는 갈루아`},
+      {t:'원하는 기약다항식',
+       b:R`원시원소 정리로 $E=\mathbb{Q}(\beta)$, $p(x)=\mathrm{irr}(\beta,\mathbb{Q})$라 하면 $\deg p=[E:\mathbb{Q}]=d$이고 기약.
+$E$가 갈루아이므로 $p$의 모든 근이 $E$ 안에 있고 $E\subseteq\mathbb{R}$ → **모든 근이 실수**. $\blacksquare$`}
+    ]}
+  ],
+  answer:R`$\tau=\overline{\,\cdot\,}|_K$가 위수 2인 원소 → $|G|$ 짝수. $\tau\in H$, $|H|=\frac{2m}d$인 $H$의 고정체 $E=\mathbb{Q}(\beta)$에 대해 $\mathrm{irr}(\beta,\mathbb{Q})$가 차수 $d$, 모든 근 실수.`,
+  half:[
+    R`**$a-bi=\frac{a^2+b^2}{a+bi}\in K$ → $\tau\in G$, 위수 2 → 짝수**: 첫 소문항 완성.`,
+    R`**$\tau\in H$, $|H|=2m/d$** 부분군을 잡는 아이디어와 **$E=K^H\subseteq\mathbb{R}$, 차수 $d$**.`,
+    R`**$H$ 정규 → $E$ 갈루아 → 켤레 모두 $E$ 안(실수)**.`
+  ],
+  traps:[
+    R`$\tau\ne\mathrm{id}$의 근거($b\ne0$)를 빠뜨리지 않기.`,
+    R`$H$가 $\tau$를 포함하지 않으면 고정체가 실수 체라는 보장이 없어요.`,
+    R`"차수 $d$인 실수 원소"만 보이고 **모든 근이 실수**(갈루아성)를 빼면 절반만 맞아요.`
+  ]
+},
+
+// ═══════════════════════════════════════
+'2016a14': {
+  kind:'서술형',
+  title:R`$F=\mathbb{Q}(a_1,\dots,a_r)$ 증명, $\alpha=\sqrt2+i$의 $\mathrm{irr}(\alpha,\mathbb{Q}(\sqrt2))$`,
+  problem:R`유리수 체 $\mathbb{Q}$ 위에서 대수적인 원소 $\alpha$와 단순확대체(simple extension field) $K=\mathbb{Q}(\alpha)$가 있다. $F$가 $K$의 부분체이고
+$$\mathrm{irr}(\alpha,F)=x^r+a_1x^{r-1}+a_2x^{r-2}+\cdots+a_r\quad(a_1,a_2,\dots,a_r\in F)$$
+일 때, $F=\mathbb{Q}(a_1,a_2,\dots,a_r)$임을 보이시오.
+또한 $\alpha=\sqrt2+i$이고 $F=\mathbb{Q}(\sqrt2)$일 때, $\mathrm{irr}(\alpha,F)$를 구하시오. (단, $i=\sqrt{-1}$이고, $\mathrm{irr}(\alpha,F)$는 $F$ 위에서 $\alpha$의 기약다항식(최소다항식, irreducible polynomial, minimal polynomial)이다.) [4점]`,
+  idea: R`계수만 붙인 작은 체 $F_0=\mathbb{Q}(a_1,\dots,a_r)$는 $F$ 안에 있어요. 그런데 같은 다항식이 $F_0$ 위에서도 기약이라 $[K:F_0]=r=[K:F]$. 차수가 같으니 $F_0=F$. 두 번째는 $\alpha-\sqrt2=i$를 제곱해서 $x^2-2\sqrt2x+3$.`,
+  flow:[
+    {k:'calc', t:'F₀ = ℚ(a₁,…,aᵣ) ⊆ F', d:'계수가 F의 원소'},
+    {k:'thm',  t:'F 위 기약 → F₀ 위에서도 기약', d:'작은 체에서 쪼개지면 큰 체에서도 쪼개짐'},
+    {k:'thm',  t:'[K:F₀] = r = [K:F]', d:'K = F₀(α) = F(α)'},
+    {k:'calc', t:'탑 법칙 → [F:F₀] = 1', d:'F = F₀'},
+    {k:'calc', t:'(α − √2)² = −1', d:'x² − 2√2x + 3, α ∉ ℝ ⊇ F → 기약'},
+    {k:'goal', t:'F = ℚ(a₁,…,aᵣ), irr = x² − 2√2x + 3', d:''}
+  ],
+  concepts:[C.field, C.degree, C.minpoly, C.tower],
+  methods:[
+    {name:'차수 비교', steps:[
+      {t:R`$F_0\subseteq F$`,
+       b:R`$F_0=\mathbb{Q}(a_1,\dots,a_r)$라 하면 $a_j\in F$이므로 $F_0\subseteq F\subseteq K$.`},
+      {t:R`$p(x)=\mathrm{irr}(\alpha,F)$는 $F_0$ 위에서도 기약`,
+       b:R`$p\in F_0[x]$이고, 만약 $F_0[x]$에서 $p=gh$로 쪼개진다면 $g,h\in F[x]$이기도 하므로 $F$ 위에서도 쪼개져 모순. 따라서 $p$는 $F_0$ 위 기약이고 $p=\mathrm{irr}(\alpha,F_0)$.`,
+       why:R`"작은 체에서 쪼개지면 큰 체에서도 쪼개진다"의 대우예요. 반대(큰 체 기약 ⟸ 작은 체 기약)는 성립하지 않아요.`},
+      {t:'$[K:F_0]=[K:F]=r$',
+       b:R`$K=\mathbb{Q}(\alpha)\subseteq F_0(\alpha)\subseteq K$이므로 $K=F_0(\alpha)$, 같은 이유로 $K=F(\alpha)$.
+$$[K:F_0]=\deg p=r=[K:F]$$`},
+      {t:'$F=F_0$',
+       b:R`탑 법칙 $[K:F_0]=[K:F]\,[F:F_0]$에서 $r=r\cdot[F:F_0]$ → $[F:F_0]=1$ → $F=F_0=\mathbb{Q}(a_1,\dots,a_r)$. $\blacksquare$`},
+      {t:R`$\alpha=\sqrt2+i$, $F=\mathbb{Q}(\sqrt2)$`,
+       b:R`$\alpha-\sqrt2=i$를 제곱하면 $\alpha^2-2\sqrt2\alpha+2=-1$, 즉
+$$\alpha^2-2\sqrt2\,\alpha+3=0$$
+$x^2-2\sqrt2x+3\in F[x]$이고, $\alpha\notin\mathbb{R}\supseteq F$라 1차 인수가 없으므로 기약.
+$$\mathrm{irr}(\alpha,F)=x^2-2\sqrt2\,x+3$$
+(검산: 계수 $-2\sqrt2,3$으로 만든 $\mathbb{Q}(-2\sqrt2,3)=\mathbb{Q}(\sqrt2)=F$ ✓ 앞의 정리와 일치)`}
+    ]},
+    {name:'근과 계수의 관계로', steps:[
+      {t:'켤레 근',
+       b:R`$F=\mathbb{Q}(\sqrt2)$ 위에서 $\alpha=\sqrt2+i$의 켤레는 $i\mapsto-i$로 보낸 $\sqrt2-i$.
+합 $2\sqrt2$, 곱 $(\sqrt2)^2-i^2=3$ → $x^2-2\sqrt2x+3$.`,
+       why:R`고등학교에서 배운 "두 근의 합과 곱으로 이차방정식 만들기" 그대로예요.`}
+    ]}
+  ],
+  answer:R`$F=\mathbb{Q}(a_1,\dots,a_r)$ (증명), $\ \mathrm{irr}(\alpha,F)=x^2-2\sqrt2\,x+3$`,
+  half:[
+    R`**$F_0\subseteq F$와 "$p$가 $F_0$ 위에서도 기약"** 두 줄.`,
+    R`**$[K:F_0]=[K:F]=r$ → $F=F_0$**.`,
+    R`**$x^2-2\sqrt2x+3$ + 기약 이유($\alpha$ 실수 아님)**.`
+  ],
+  traps:[
+    R`$\mathrm{irr}(\alpha,\mathbb{Q})=x^4-2x^2+9$를 답으로 쓰면 틀려요. $F=\mathbb{Q}(\sqrt2)$ 위의 기약다항식이에요.`,
+    R`$F_0\subseteq F$만 쓰고 등호를 차수로 보이지 않으면 증명이 안 돼요.`
   ]
 }
 
