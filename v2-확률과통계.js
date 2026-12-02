@@ -98,6 +98,19 @@ const C = {
     formal:R`$f\ge0$, $\int_{-\infty}^\infty f=1$, $E[X]=\int xf(x)dx$.`,
     ex:''}
 ,
+  normlin:{name:'정규분포의 선형결합',
+    easy:R`서로 독립인 정규분포들을 상수배하고 더해도 **다시 정규분포**예요. 평균은 그대로 계산하고, 분산은 **계수의 제곱**을 곱해서 더해요(빼기여도 분산은 더함!).`,
+    formal:R`$X_i\sim N(\mu_i,\sigma_i^2)$ 독립 ⟹ $\sum a_iX_i+b\sim N\left(\sum a_i\mu_i+b,\ \sum a_i^2\sigma_i^2\right)$.`,
+    ex:R`$X-Y$의 분산 $=V(X)+V(Y)$.`},
+  standard:{name:'표준화',
+    easy:R`정규분포 확률은 "평균에서 표준편차 몇 개만큼 떨어졌나"로 바꿔서 표준정규분포 $Z$로 읽어요. 고등학교에서 하던 그대로예요.`,
+    formal:R`$X\sim N(\mu,\sigma^2)$ ⟹ $Z=\frac{X-\mu}\sigma\sim N(0,1)$, $P(X>c)=P\left(Z>\frac{c-\mu}\sigma\right)$. 대칭: $P(Z\ge-t)=P(Z\le t)$.`,
+    ex:R`$N(70,4^2)$에서 $P(Y>72)=P(Z>0.5)$.`},
+  xbar:{name:'표본평균의 분포',
+    easy:R`정규모집단에서 $n$개를 뽑아 평균내면 평균은 그대로, 분산은 $n$으로 나눠져요(표준편차는 $\sqrt n$으로 나눔).`,
+    formal:R`$X_i\sim N(\mu,\sigma^2)$ iid ⟹ $\bar X\sim N\left(\mu,\frac{\sigma^2}n\right)$.`,
+    ex:R`$N(2500,80^2)$에서 $n=100$ → $V(\bar X)=64$.`}
+,
   conv:{name:'합성곱 (합의 밀도)',
     easy:R`$Z=X+Y=z$가 되려면 $X=x$, $Y=z-x$인 모든 경우를 더해야 해요. 연속이라 적분해요. **적분 범위는 두 밀도가 동시에 0이 아닌 구간**이고, $z$에 따라 바뀌어서 경우가 나뉘어요.`,
     formal:R`$X,Y$ 독립: $f_Z(z)=\int f_X(x)f_Y(z-x)\,dx$.`,
@@ -581,7 +594,7 @@ A에 1개(자리 $n$가지), B에 1개(자리 $2n$가지) → $\dfrac{n\cdot2n}{
 '2014a5': {
   kind:'서술형',
   title:R`[서술형 5번] 결합밀도에서 $f_Y(y)$, $f_{X|Y}(x\mid2)$, $E[X\mid Y=2]$`,
-  problem:R`(2014학년도 전공A **서술형 5번**) 두 연속확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
+  problem:R`(2014학년도 전공A 서술형 5번) 두 연속확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
 $$f(x,y)=\begin{cases}\dfrac15xy(1-x+y), & 0<x<1,\ 1<y<3\\ 0, & \text{그 외의 경우}\end{cases}$$
 라 하자. $Y$의 주변확률밀도함수(marginal probability density function) $f_Y(y)$를 구하고, 이를 이용하여 $Y=2$가 주어졌다는 가정 하에 $X$의 조건부확률밀도함수(conditional probability density function) $f_{X|Y}(x\mid2)$와 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=2]$를 구하시오. [3점]`,
   idea: R`세 단계가 순서대로 이어져요: ① $x$로 적분해서 $f_Y$ ② $y=2$를 넣고 $f_Y(2)$로 나눠 조건부밀도 ③ $x$를 곱해 적분. 각 단계에서 **적분이 1인지** 검산하면 실수를 잡을 수 있어요.`,
@@ -938,6 +951,103 @@ $$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\le
   answer:R`$g(x)=\dfrac1{(1+x)^2}$, $\ E[X]=\ln3-1$`,
   half:[R`**$(g-1)+xg=\frac1{1+x}-1$ → $g=\frac1{(1+x)^2}$**.`, R`**부분분수 분해 후 적분 → $\ln3-1$**.`],
   traps:[R`$\sum_{n\ge1}(-x)^n$을 $\frac1{1+x}$로 쓰면 1이 남아요. $n=0$항을 빼야 해요.`, R`$\ln\frac23$의 부호 처리: $\ln2-\ln\frac23=\ln3$.`]
+},
+
+// ═══════════════════════════════════════
+'2025a4': {
+  kind:'기입형',
+  title:R`$Y=\sum_{i=1}^9(-1)^{i+1}X_i$ ($X_i\sim N(0,1)$): $V(Y)$와 $P(Y\ge-7)=P(X_1\le a)$의 $a$`,
+  problem:R`서로 독립인 확률변수 $X_1,X_2,\cdots,X_9$가 모두 표준정규분포 $N(0,1)$을 따른다. 확률변수 $Y$를 $Y=\sum_{i=1}^{9}(-1)^{i+1}X_i$라고 하면 $P(Y\ge-7)=P(X_1\le a)$를 만족시키는 실수 $a$가 존재한다. 이때, $Y$의 분산 $V(Y)$와 $a$의 값을 순서대로 구하시오. [2점]`,
+  idea: R`부호가 $+,-,+,\dots$로 바뀌어도 **분산은 계수의 제곱**이라 전부 $+1$ → $V(Y)=9$, $Y\sim N(0,9)$. $P(Y\ge-7)=P\left(Z\ge-\frac73\right)=P\left(Z\le\frac73\right)$ (대칭) → $a=\frac73$.`,
+  flow:[
+    {k:'thm',  t:'선형결합: 분산은 계수² 합', d:'(±1)² = 1 → V(Y) = 9'},
+    {k:'thm',  t:'Y ~ N(0, 9)', d:'표준화: (Y)/3'},
+    {k:'thm',  t:'대칭 P(Z ≥ −t) = P(Z ≤ t)', d:''},
+    {k:'goal', t:'9, 7/3', d:''}
+  ],
+  concepts:[C.normlin, C.standard],
+  methods:[
+    {name:'표준화 + 대칭', steps:[
+      {t:'분포', b:R`$E(Y)=0$, $V(Y)=\sum(\pm1)^2\cdot1=9$ → $Y\sim N(0,3^2)$.`},
+      {t:'확률', b:R`$P(Y\ge-7)=P\left(Z\ge-\frac73\right)=P\left(Z\le\frac73\right)=P\left(X_1\le\frac73\right)$ → $a=\frac73$.`}
+    ]}
+  ],
+  answer:R`$V(Y)=9,\ a=\dfrac73$`,
+  check:[R`$a$가 양수인지(대칭으로 부호가 바뀜).`],
+  traps:[R`$-$부호 때문에 분산이 상쇄돼 $V(Y)=1$이라고 하는 실수.`, R`$a=-\frac73$으로 쓰지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2021a3': {
+  kind:'기입형',
+  title:R`두 회사 배터리 표본평균의 차 $\bar X-\bar Y$: 분산 $a$와 $P(\bar X-\bar Y\le320)=P(Z\le b)$`,
+  problem:R`A 회사와 B 회사에서 생산하는 전기자동차용 배터리의 수명은 각각 정규분포 $N(2500,80^2)$, $N(2200,66^2)$을 따른다고 한다. A 회사의 제품에서 $100$개를 임의로 추출한 표본의 평균수명을 $\overline X$, B 회사의 제품에서 $121$개를 임의로 추출한 표본의 평균수명을 $\overline Y$라 할 때, $\overline X-\overline Y$의 분산 $\mathrm{Var}(\overline X-\overline Y)$는 $a$이고,
+$$P(\overline X-\overline Y\le320)=P(Z\le b)$$
+이다. 상수 $a$와 $b$의 값을 각각 구하시오. (단, 배터리 수명의 단위는 $100\,\mathrm{km}$이고, $Z$는 표준정규분포를 따르는 확률변수이다.) [2점]`,
+  idea: R`$V(\bar X)=\frac{80^2}{100}=64$, $V(\bar Y)=\frac{66^2}{121}=36$ (숫자가 딱 떨어지게 설계). 차의 분산은 **합** → $a=100$, 표준편차 10. 평균 차 300 → $\frac{320-300}{10}=2=b$.`,
+  flow:[
+    {k:'thm',  t:'표본평균: 분산 σ²/n', d:'64, 36'},
+    {k:'thm',  t:'차의 분산 = 분산의 합', d:'a = 100'},
+    {k:'calc', t:'X̄ − Ȳ ~ N(300, 10²)', d:'(320 − 300)/10 = 2'},
+    {k:'goal', t:'a = 100, b = 2', d:''}
+  ],
+  concepts:[C.xbar, C.normlin, C.standard],
+  methods:[
+    {name:'표본평균 → 선형결합', steps:[
+      {t:'분산', b:R`$V(\bar X)=\frac{6400}{100}=64$, $V(\bar Y)=\frac{4356}{121}=36$, 독립이므로 $V(\bar X-\bar Y)=64+36=100$.`},
+      {t:'표준화', b:R`$E(\bar X-\bar Y)=300$ → $P(\bar X-\bar Y\le320)=P\left(Z\le\frac{20}{10}\right)$ → $b=2$.`}
+    ]}
+  ],
+  answer:R`$a=100,\ b=2$`,
+  check:[R`$66^2=4356=36\times121$ ✓`],
+  traps:[R`차의 분산을 $64-36=28$로 빼면 틀려요.`, R`$\bar X$의 분산을 $80^2$ 그대로 쓰지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2018b2': {
+  kind:'서술형',
+  title:R`필기 $N(82,6^2)$, 면접 $N(80,8^2)$ 독립, 평균 $T=\frac{X+Y}2$: $P(T\ge90)=P(Z\ge k)$`,
+  problem:R`어느 회사의 입사 시험 지원자들의 필기시험 점수와 면접시험 점수는 각각 정규분포 $N(82,6^2)$, $N(80,8^2)$을 따르고 서로 독립이라고 한다. 이 회사의 입사 시험 지원자 중에서 임의로 뽑은 한 지원자의 필기시험 점수를 확률변수 $X$, 면접시험 점수를 확률변수 $Y$라 하자. 이 지원자의 평균 점수를 $T=\dfrac{X+Y}2$라 할 때, 평균 점수가 90점 이상일 확률은 $P(T\ge90)=P(Z\ge k)$이다. 이때 $k$의 값을 풀이 과정과 함께 쓰시오. (단, $Z$는 표준정규분포를 따르는 확률변수이다.) [4점]`,
+  idea: R`$T=\frac12X+\frac12Y$: 평균 $\frac{82+80}2=81$, 분산 $\frac14(36+64)=25$ → 표준편차 5. $\frac{90-81}5=1.8$.`,
+  flow:[
+    {k:'thm',  t:'독립 정규의 선형결합 → 정규', d:''},
+    {k:'calc', t:'E(T) = 81, V(T) = (36 + 64)/4 = 25', d:'σ = 5'},
+    {k:'calc', t:'(90 − 81)/5 = 1.8', d:''},
+    {k:'goal', t:'k = 1.8', d:''}
+  ],
+  concepts:[C.normlin, C.standard],
+  methods:[
+    {name:'선형결합', steps:[
+      {t:R`$T$의 분포`, b:R`$X,Y$ 독립 정규 → $T=\frac12X+\frac12Y$도 정규. $E(T)=81$, $V(T)=\left(\frac12\right)^2\cdot36+\left(\frac12\right)^2\cdot64=25$ → $T\sim N(81,5^2)$.`},
+      {t:'표준화', b:R`$P(T\ge90)=P\left(Z\ge\frac{90-81}5\right)=P(Z\ge1.8)$ → $k=1.8$.`}
+    ]}
+  ],
+  answer:R`$k=1.8$`,
+  half:[R`**독립 정규의 선형결합은 정규** + **$V(T)=25$** (계수 제곱 $\frac14$).`, R`**표준화 → 1.8**.`],
+  traps:[R`$V(T)=\frac12(36+64)=50$으로 계수 $\frac12$를 제곱하지 않는 실수.`, R`정규분포가 되는 근거(독립)를 한 줄 쓰기.`]
+},
+
+// ═══════════════════════════════════════
+'2015a5': {
+  kind:'기입형',
+  title:R`키 $X\sim N(175,5^2)$, 몸무게 $Y=\frac25X+\alpha$ ($\alpha\sim N(0,(2\sqrt3)^2)$): $P(Y>72)=P(Z>k)$`,
+  problem:R`모집단 $A$는 어떤 지역의 20세 남자들로 이루어져 있다. 모집단 $A$에 속하는 남자의 키는 평균 $175\,\mathrm{cm}$, 표준편차 $5\,\mathrm{cm}$인 정규분포를 따른다고 한다. 모집단 $A$에서 임의로 뽑은 남자의 키(cm)와 몸무게(kg)를 각각 확률변수 $X$, $Y$라 할 때, $Y=\dfrac25X+\alpha$가 성립한다고 하자. 여기서, $\alpha$는 평균 0, 표준편차 $2\sqrt3$인 정규분포를 따르는 확률변수이고, $X$와 $\alpha$는 독립이다. 확률 $P(Y>72)=P(Z>k)$일 때, $k$의 값을 구하시오. (단, $Z$는 표준정규분포를 따르는 확률변수이다.) [2점]`,
+  idea: R`$E(Y)=\frac25\cdot175=70$, $V(Y)=\frac4{25}\cdot25+12=16$ → $\sigma=4$. $\frac{72-70}4=0.5$.`,
+  flow:[
+    {k:'calc', t:'E(Y) = (2/5)·175 + 0 = 70', d:''},
+    {k:'calc', t:'V(Y) = (2/5)²·25 + (2√3)² = 4 + 12 = 16', d:'σ = 4'},
+    {k:'goal', t:'k = (72 − 70)/4 = 0.5', d:''}
+  ],
+  concepts:[C.normlin, C.standard],
+  methods:[
+    {name:'선형결합', steps:[
+      {t:'분포', b:R`$X,\alpha$ 독립 정규 → $Y\sim N\left(70,\ \frac4{25}\cdot25+12\right)=N(70,4^2)$.`},
+      {t:'표준화', b:R`$P(Y>72)=P\left(Z>\frac24\right)$ → $k=0.5$.`}
+    ]}
+  ],
+  answer:R`$k=0.5$`,
+  check:[R`$(2\sqrt3)^2=12$.`],
+  traps:[R`$V(\frac25X)=\frac25\cdot25$로 계수를 제곱하지 않는 실수.`]
 }
 
 

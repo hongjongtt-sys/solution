@@ -164,6 +164,23 @@ window.V2SUBS = {
 const R = String.raw;
 window.V2ALGO = window.V2ALGO || {};
 window.V2ALGO['현대대수학'] = {
+  domain:{
+    when:R`"잉여환이 정역/체가 되는 조건", "~로 분해할 수 없음을 보여라"`,
+    steps:[
+      R`**유한이면 정역 = 체**: $\mathbb{Z}_n[x]/\langle f\rangle$이 체 ⟺ $n$ 소수 + $f$ 기약.`,
+      R`**크기·표수 조건으로 $n$ 후보 좁히기**: 위수 $n^{\deg f}$, 표수 $n$.`,
+      R`**2·3차는 근 없음 = 기약**. 홀수 소수 법에서는 판별식이 제곱수인지로 판단.`,
+      R`**정역이 아닌 $\mathbb{Z}_n$ 위의 분해 문제는 소수 $p\mid n$으로 내려서** 체 위의 문제로 바꿔 모순 찾기(이차잉여 판정).`
+    ]
+  },
+  char:{
+    when:R`표수, 가우스 정수환의 아이디얼·노름`,
+    steps:[
+      R`**표수**: $\mathbb{Z}_n$류는 $n$, 직적은 lcm, 잉여환 $\mathbb{Z}_n[x]/I$는 $n$.`,
+      R`**가우스 정수**: 노름의 곱셈성으로 공약수의 노름 범위를 좁히고, 실제 인수분해(단원배 $\pm1,\pm i$ 주의)로 gcd 확정.`,
+      R`**$\mathbb{Z}[i]/\langle\gamma\rangle$**: 원소 수 $=\nu(\gamma)$, $\nu(\gamma)$가 소수 $p$면 $\cong\mathbb{Z}_p$.`
+    ]
+  },
   quot:{
     when:R`$F[x]/\langle f\rangle$의 단원 개수, 역원, 구조, 극대 아이디얼 개수, 상(image)의 단원`,
     steps:[
@@ -269,6 +286,16 @@ window.V2ALGO['현대대수학'] = {
   }
 };
 window.V2ALGO['확률과 통계'] = {
+  lin:{
+    when:R`독립 정규분포의 합·차·평균, 표본평균의 차, "$P(\dots)=P(Z\ge k)$"를 만족하는 $k$`,
+    steps:[
+      R`**새 확률변수를 선형결합으로 쓰기**: $aX+bY+c$ (표본평균이면 $V=\sigma^2/n$).`,
+      R`**평균은 그대로, 분산은 계수 제곱의 합**(빼기도 더함).`,
+      R`**표준화**: $\frac{\text{기준값}-\text{평균}}{\text{표준편차}}$.`,
+      R`**부등호 방향과 대칭** 확인: $P(Z\ge-t)=P(Z\le t)$.`
+    ],
+    tip:R`출제자는 분산이 완전제곱수(16, 25, 100)가 되게 만들어요. 제곱근이 깔끔하지 않으면 계산을 다시 보세요.`
+  },
   basic:{
     when:R`밀도의 상수 결정, 조각별 밀도, 생성함수로 만든 밀도의 기댓값`,
     steps:[

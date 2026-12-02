@@ -242,6 +242,27 @@ const C = {
     formal:R`$|\mathbb{Z}_p[x]/\langle f\rangle|=p^{\deg f}$. $\mathbb{Z}_p[x]$의 아이디얼은 모두 주 아이디얼 $\langle f\rangle$ ($f$ monic 또는 0).`,
     ex:R`$\mathbb{Z}_5[x]/\langle(x-1)(x-2)\rangle\cong\mathbb{Z}_5\times\mathbb{Z}_5$: 원소 25개, 극대 아이디얼 2개.`}
 ,
+  gauss:{name:R`가우스 정수환 $\mathbb{Z}[i]$와 노름`,
+    easy:R`$a+bi$ ($a,b$ 정수) 꼴의 수들이에요. 노름 $\nu(a+bi)=a^2+b^2$는 "크기의 제곱"이고 **곱하면 노름도 곱해져요**. 나눗셈 정리가 있어서(유클리드 정역) 모든 아이디얼이 원소 하나로 생성돼요.`,
+    formal:R`$\nu(\alpha\beta)=\nu(\alpha)\nu(\beta)$. 단원은 $\pm1,\pm i$ (노름 1). $\langle\alpha,\beta\rangle=\langle\gcd(\alpha,\beta)\rangle$. $|\mathbb{Z}[i]/\langle\gamma\rangle|=\nu(\gamma)$.`,
+    ex:R`$1+2i=i(2-i)$: 서로 단원배(동반). $\mathbb{Z}[i]/\langle2-i\rangle\cong\mathbb{Z}_5$.`},
+  charprod:{name:'직적 환의 표수',
+    easy:R`표수는 "1을 몇 번 더하면 0"인지예요. 직적에서는 각 성분이 **동시에** 0이 돼야 하니까 각 표수의 **최소공배수**예요.`,
+    formal:R`$\mathrm{char}(R_1\times R_2)=\mathrm{lcm}(\mathrm{char}R_1,\mathrm{char}R_2)$. $\mathrm{char}\,\mathbb{Z}_n=n$, $\mathrm{char}\,\mathbb{Z}_n[x]/I=n$ ($I\ne$ 전체).`,
+    ex:R`$\mathbb{Z}_2\times\mathbb{Z}_3\times\mathbb{Z}_5$의 표수 30.`},
+  domainfield:{name:'유한 정역은 체',
+    easy:R`원소가 유한개인 정역(영인자 없는 환)은 자동으로 체예요. 그래서 "유한 잉여환이 정역" ⟺ "체" ⟺ ($\mathbb{Z}_p[x]/\langle f\rangle$이면) $p$ 소수 + $f$ 기약.`,
+    formal:R`유한 정역 ⟹ 체. $\mathbb{Z}_n$이 정역 ⟺ $n$ 소수. 2·3차식은 근이 없으면 기약.`,
+    ex:R`$\mathbb{Z}_3[x]/\langle x^2+1\rangle$은 원소 9개인 체.`},
+  reduce:{name:R`법을 줄이는 사상 $\mathbb{Z}_n\to\mathbb{Z}_p$`,
+    easy:R`$p\mid n$이면 "$p$로 나눈 나머지만 보기"가 환 준동형사상이에요. $\mathbb{Z}_n[x]$에서 성립하는 등식은 $\mathbb{Z}_p[x]$에서도 성립하니까, 큰 법에서 어려운 문제를 **작은 소수 법으로 내려서** 모순을 찾을 수 있어요.`,
+    formal:R`$p\mid n$ ⟹ $\mathbb{Z}_n\to\mathbb{Z}_p,\ \bar a\mapsto a\bmod p$ 준동형, 계수별로 $\mathbb{Z}_n[x]\to\mathbb{Z}_p[x]$로 확장.`,
+    ex:R`$\mathbb{Z}_{2014}[x]$의 등식을 $\mathbb{Z}_{19}[x]$로 내려 보기.`},
+  legendreC:{name:'이차잉여와 르장드르 기호',
+    easy:R`$x^2\equiv a\pmod p$가 해를 가지면 $a$는 이차잉여예요. 르장드르 기호 $\left(\frac ap\right)$는 잉여면 1, 아니면 $-1$. 곱셈이 되고, 상호법칙으로 빠르게 계산해요.`,
+    formal:R`$\left(\frac{ab}p\right)=\left(\frac ap\right)\left(\frac bp\right)$, $\left(\frac2p\right)=1\iff p\equiv\pm1\pmod8$, 상호법칙 $\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\frac{q-1}2}$.`,
+    ex:R`$\left(\frac{14}{19}\right)=\left(\frac2{19}\right)\left(\frac7{19}\right)=(-1)(1)=-1$.`}
+,
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -1368,7 +1389,7 @@ $d=5m$, $m\mid104$ → $d(104)=(3+1)(1+1)=8$개.`,
 '2014a6': {
   kind:'기입형',
   title:R`[기입형 6번] 위수 $2014$인 순환군: 부분군 개수 $m$ + 위수 38인 원소 개수 $n$`,
-  problem:R`(2014학년도 전공A **기입형 6번**) 위수(order)가 $2014=2\times19\times53$인 순환군(cyclic group) $G$에 대하여 $G$의 부분군의 개수를 $m$, $G$에서 위수가 $38$인 원소의 개수를 $n$이라 하자. $m+n$의 값을 구하시오. [2점]`,
+  problem:R`(2014학년도 전공A 기입형 6번) 위수(order)가 $2014=2\times19\times53$인 순환군(cyclic group) $G$에 대하여 $G$의 부분군의 개수를 $m$, $G$에서 위수가 $38$인 원소의 개수를 $n$이라 하자. $m+n$의 값을 구하시오. [2점]`,
   idea: R`순환군은 **약수마다 부분군 1개** → $m=d(2014)=2^3=8$. **위수 $d$인 원소는 $\varphi(d)$개** → $n=\varphi(38)=18$. 합 26.`,
   flow:[
     {k:'thm',  t:'부분군 개수 = 약수 개수', d:'d(2·19·53) = 2·2·2 = 8'},
@@ -1813,6 +1834,143 @@ $a$: 6가지, $b$: $a+b\ne0$인 6가지 → 36.`,
   answer:'$10$',
   half:[R`**$I=\langle f\rangle$, $\deg f=2$** (위수 조건).`, R`**극대 아이디얼 개수 = 서로 다른 기약인수 개수** → $\binom52=10$.`],
   traps:[R`$(x-a)^2$도 인수가 "2개"처럼 보이지만 **서로 다른** 기약인수는 1개예요.`, R`monic이 아닌 $f$를 따로 세면 중복이에요($\langle cf\rangle=\langle f\rangle$).`]
+},
+
+// ═══════════════════════════════════════
+'2024b6': {
+  kind:'서술형',
+  title:R`$\mathbb{Z}_n[x]/\langle x^2+ax+1-a\rangle$이 홀수 표수·위수 40 이하 정역인 $(n,a)$`,
+  problem:R`다항식환(polynomial ring) $\mathbb{Z}_n[x]$의 주 아이디얼(principal ideal) $I=\langle x^2+ax+1-a\rangle$에 대하여 잉여환(상환, factor ring, quotient ring) $\mathbb{Z}_n[x]/I$가 홀수인 표수(특성, characteristic)를 갖고 위수(order)가 $40$ 이하인 정역(integral domain)이 되도록 하는 정수의 순서쌍 $(n,a)$를 풀이 과정과 함께 모두 쓰시오. (단, $0\le a<n$이다.) [4점]`,
+  idea: R`위수 $=n^2\le40$ → $n\le6$, 표수 $=n$ 홀수 → $n\in\{3,5\}$ (1은 정역이 아님). 유한 정역 = 체 → $f$가 $\mathbb{Z}_n$ 위 기약 = **근이 없음**. $f(1)=2\ne0$은 항상 성립하니 나머지 값만 확인 → $(3,0),(3,2),(5,2),(5,3),(5,4)$.`,
+  flow:[
+    {k:'thm',  t:'표수 = n, 위수 = n²', d:'n 홀수, n² ≤ 40 → n ∈ {3, 5}'},
+    {k:'thm',  t:'유한 정역 = 체', d:'n 소수 ✓, f가 기약 ⟺ 근 없음 (2차)'},
+    {k:'calc', t:'n = 3: a = 0, 2 기약 (a = 1이면 x² + x)', d:''},
+    {k:'calc', t:'n = 5: 판별식 a² + 4a − 4가 비잉여(2,3)인 a = 2, 3, 4', d:''},
+    {k:'goal', t:'(3,0), (3,2), (5,2), (5,3), (5,4)', d:''}
+  ],
+  concepts:[C.quotient, C.quotsize, C.charprod, C.domainfield],
+  methods:[
+    {name:'범위 좁히기 + 근 확인', steps:[
+      {t:R`$n$의 후보`,
+       b:R`$\mathbb{Z}_n[x]/I$의 원소는 $\overline{c+dx}$ ($c,d\in\mathbb{Z}_n$)이라 위수 $n^2$, 표수 $n$.
+$n$ 홀수, $n^2\le40$ → $n\in\{1,3,5\}$. $n=1$이면 영환이라 정역 아님 → $n\in\{3,5\}$.`},
+      {t:'정역 조건',
+       b:R`유한 정역은 체 → $f(x)=x^2+ax+1-a$가 $\mathbb{Z}_n$ 위 기약 ⟺ (2차라서) 근이 없음.
+참고: $f(1)=2-0=2\ne0$은 항상.`,
+       why:R`2·3차 다항식은 쪼개지면 반드시 1차 인수가 생기니까 "근이 없으면 기약"이 성립해요(4차부터는 안 됨).`},
+      {t:R`$n=3$`,
+       b:R`• $a=0$: $x^2+1$ → $f(0)=1, f(2)=5\equiv2$ → 근 없음 ✓
+• $a=1$: $x^2+x=x(x+1)$ → 기약 아님
+• $a=2$: $x^2+2x+2$ → $f(0)=2, f(2)=10\equiv1$ → 근 없음 ✓`},
+      {t:R`$n=5$`,
+       b:R`판별식 $D=a^2-4(1-a)=a^2+4a-4$. mod 5 제곱수 $\{0,1,4\}$.
+• $a=0$: $D=-4\equiv1$ (제곱수) → 근 있음 ✗
+• $a=1$: $x^2+x$ ✗
+• $a=2$: $D=8\equiv3$ ✓ • $a=3$: $D=17\equiv2$ ✓ • $a=4$: $D=28\equiv3$ ✓`,
+       why:R`mod 5(홀수 소수)에서는 근의 공식이 그대로 써져서, 판별식이 제곱수인지로 근의 존재를 판단해요.`}
+    ]}
+  ],
+  answer:R`$(3,0),\ (3,2),\ (5,2),\ (5,3),\ (5,4)$`,
+  half:[R`**위수 $n^2$, 표수 $n$ → $n\in\{3,5\}$** 근거.`, R`**정역 = 체 = 기약 = 근 없음** + 경우별 확인.`],
+  traps:[R`$n=1$(영환)을 포함하지 않기.`, R`$a=0,n=5$: $x^2+1$은 $2^2+1=5\equiv0$이라 근이 있어요.`]
+},
+
+// ═══════════════════════════════════════
+'2023b6': {
+  kind:'서술형',
+  title:R`$\mathbb{Z}[i]$에서 $1-3i$, $3-4i$를 포함하는 최소 아이디얼 $I$: $\min\nu(\eta)$와 $\mathbb{Z}[i]/I$의 표수`,
+  problem:R`가우스 정수환(ring of Gaussian integers) $\mathbb{Z}[i]=\{a+bi\mid a,b\in\mathbb{Z}\}$는 유클리드 노름(Euclidean norm)이 $\nu(a+bi)=a^2+b^2$인 유클리드 정역(Euclidean domain)이다. $\alpha=1-3i$와 $\beta=3-4i$를 포함하는 $\mathbb{Z}[i]$의 가장 작은 아이디얼(이데알, ideal)을 $I$라 하자. $\eta\ne0$인 $\eta\in I$에 대하여 $\nu(\eta)$의 최솟값과 잉여환(상환, factor ring, quotient ring) $\mathbb{Z}[i]/I$의 표수(characteristic)를 각각 풀이 과정과 함께 쓰시오. (단, $i=\sqrt{-1}$이다.) [4점]`,
+  idea: R`유클리드 정역이라 $I=\langle\alpha,\beta\rangle=\langle\gcd(\alpha,\beta)\rangle$. 노름 $10=2\cdot5$, $25=5^2$ → 공통 인수의 노름은 5. 실제로 $\alpha=(1+i)\cdot(-(1+2i))$, $\beta=(2-i)^2$, 그리고 $1+2i=i(2-i)$ → $\gcd=2-i$. 최소 노름 **5**, $\mathbb{Z}[i]/\langle2-i\rangle\cong\mathbb{Z}_5$ → 표수 **5**.`,
+  flow:[
+    {k:'thm',  t:'유클리드 정역 → I = ⟨gcd(α,β)⟩', d:''},
+    {k:'calc', t:'ν(α) = 10, ν(β) = 25', d:'gcd의 노름 | gcd(10,25) = 5'},
+    {k:'calc', t:'α = (1+i)(−1−2i), β = (2−i)², 1+2i = i(2−i)', d:'gcd = 2−i'},
+    {k:'thm',  t:'I = ⟨2−i⟩의 최소 노름 원소 = 생성원', d:'min ν = 5'},
+    {k:'calc', t:'ℤ[i]/⟨2−i⟩: i ≡ 2 → 5 ≡ 0', d:'≅ ℤ₅, 표수 5'},
+    {k:'goal', t:'5, 5', d:''}
+  ],
+  concepts:[C.gauss, C.ring, C.quotient, C.charprod],
+  methods:[
+    {name:'gcd 찾기', steps:[
+      {t:R`$I=\langle\gcd(\alpha,\beta)\rangle$`,
+       b:R`유클리드 정역은 주 아이디얼 정역 → $I=\langle\alpha,\beta\rangle=\langle\delta\rangle$, $\delta=\gcd(\alpha,\beta)$.
+$\nu(\alpha)=1+9=10$, $\nu(\beta)=9+16=25$. $\delta\mid\alpha,\beta$ → $\nu(\delta)\mid\gcd(10,25)=5$ → $\nu(\delta)\in\{1,5\}$.`},
+      {t:'인수분해',
+       b:R`$\alpha=1-3i=(1+i)(-1-2i)$, $\beta=3-4i=(2-i)^2$.
+$-1-2i=-i\cdot(2-i)$ (검산: $-i(2-i)=-2i+i^2=-1-2i$ ✓) → $2-i$가 공통 인수 → $\nu(\delta)=5$, $\delta=2-i$.`,
+       why:R`노름 5인 가우스 소수는 $\pm(2\pm i)$, $\pm(1\pm2i)$ 등 8개뿐이고 서로 단원배이거나 켤레예요. 어느 것이 공통인지 직접 나눠 보면 돼요.`},
+      {t:R`최소 노름`,
+       b:R`$\eta\in I\setminus\{0\}$이면 $\eta=\delta\gamma$ ($\gamma\ne0$) → $\nu(\eta)=5\nu(\gamma)\ge5$, 등호는 $\eta=\delta$. 최솟값 **5**.`},
+      {t:'표수',
+       b:R`$\mathbb{Z}[i]/\langle2-i\rangle$에서 $i\equiv2$ → $i^2=-1\equiv4$ → $5\equiv0$. 원소 개수 $\nu(2-i)=5$이므로 $\cong\mathbb{Z}_5$, 표수 **5**.`}
+    ]}
+  ],
+  answer:R`$\min\nu(\eta)=5$, 표수 $5$`,
+  half:[R`**$I=\langle\gcd\rangle$, 노름 $\gcd(10,25)$로 후보 1 또는 5**.`, R`**$2-i$가 공통 인수임을 인수분해로** + **$\mathbb{Z}_5$ → 표수 5**.`],
+  traps:[R`노름이 1일 수도 있는지(서로소) 확인을 빼먹지 않기. 직접 인수분해로 5를 확정해야 해요.`, R`표수를 노름의 최솟값과 우연히 같다고만 쓰지 말고 $5\equiv0$ 근거를 쓰세요.`]
+},
+
+// ═══════════════════════════════════════
+'2017a3': {
+  kind:'기입형',
+  title:R`$\mathbb{Z}_{60}$의 잉여환인 모든 체의 직접곱 $R$의 표수`,
+  problem:R`환 $\mathbb{Z}_{60}$의 잉여환(factor ring, quotient ring)으로 나타내어지는 모든 체(field)의 직접곱(직적, direct product)을 $R$이라 하자. 환 $R$의 표수(characteristic)를 구하시오. [2점]`,
+  idea: R`$\mathbb{Z}_{60}/\langle d\rangle\cong\mathbb{Z}_d$가 체 ⟺ $d$가 소수 → $d=2,3,5$. $R=\mathbb{Z}_2\times\mathbb{Z}_3\times\mathbb{Z}_5$, 표수 $=\mathrm{lcm}(2,3,5)=30$.`,
+  flow:[
+    {k:'thm',  t:'ℤ₆₀의 잉여환 = ℤ_d (d | 60)', d:''},
+    {k:'thm',  t:'ℤ_d 체 ⟺ d 소수', d:'d = 2, 3, 5'},
+    {k:'thm',  t:'직적 표수 = lcm', d:'lcm(2,3,5) = 30'},
+    {k:'goal', t:'30', d:''}
+  ],
+  concepts:[C.quotient, C.maximal, C.charprod, C.domainfield],
+  methods:[
+    {name:'극대 아이디얼', steps:[
+      {t:'체가 되는 잉여환', b:R`$\mathbb{Z}_{60}$의 아이디얼은 $\langle d\rangle$ ($d\mid60$), 잉여환 $\mathbb{Z}_d$. 체 ⟺ $d$ 소수 → $60=2^2\cdot3\cdot5$에서 $d=2,3,5$.`},
+      {t:'표수', b:R`$R=\mathbb{Z}_2\times\mathbb{Z}_3\times\mathbb{Z}_5$, 표수 $\mathrm{lcm}(2,3,5)=30$.`}
+    ]}
+  ],
+  answer:'$30$',
+  check:[R`$\mathbb{Z}_4$는 체가 아니라 빠지는지 확인(2는 한 번만).`],
+  traps:[R`표수를 곱 $2\cdot3\cdot5$로 계산해도 30이지만 원리는 lcm이에요. (예: $\mathbb{Z}_2\times\mathbb{Z}_4$면 4)`, R`$\mathbb{Z}_{60}$ 자체를 포함하지 않기(체가 아님).`]
+},
+
+// ═══════════════════════════════════════
+'2014a3': {
+  kind:'서술형',
+  title:R`[서술형 3번] $\mathbb{Z}_{2014}[x]$에서 $x^2-14$가 두 일차식의 곱이 아님을 증명`,
+  problem:R`(2014학년도 전공A 서술형 3번) 다항식환 $\mathbb{Z}_{2014}[x]$에서 $f(x)=x^2-14$를 두 일차식의 곱
+$$f(x)=(ax+b)(cx+d)$$
+로 나타낼 수 없음을 증명하시오. [4점]`,
+  idea: R`$2014=2\cdot19\cdot53$이라 $\mathbb{Z}_{2014}$는 정역이 아니어서 직접 다루기 어려워요. **법 19로 내리면** 체 $\mathbb{Z}_{19}$ 위의 문제가 되고, 거기서 $x^2-14$가 쪼개진다면 14가 제곱수여야 하는데, 14는 mod 19 이차잉여가 **아니라** 모순.`,
+  flow:[
+    {k:'calc', t:'2014 = 2·19·53', d:'법 19로 내리는 준동형 ℤ₂₀₁₄[x] → ℤ₁₉[x]'},
+    {k:'calc', t:'최고차 비교: ac = 1 → ā, c̄ ≠ 0', d:'ℤ₁₉에서 x² − 14가 근 −b̄/ā를 가짐'},
+    {k:'thm',  t:'르장드르 기호', d:'(14/19) = (2/19)(7/19) = (−1)(1) = −1'},
+    {k:'goal', t:'모순 → 분해 불가능', d:''}
+  ],
+  concepts:[C.reduce, C.legendreC, C.domainfield],
+  methods:[
+    {name:'법 19로 내리기', steps:[
+      {t:'귀류법 가정',
+       b:R`$x^2-14=(ax+b)(cx+d)$라 하면 계수 비교로 $ac\equiv1\pmod{2014}$.`},
+      {t:'법 19로 내림',
+       b:R`$19\mid2014$이므로 각 계수를 mod 19로 보내는 준동형 $\mathbb{Z}_{2014}[x]\to\mathbb{Z}_{19}[x]$에 의해
+$$x^2-14=(\bar ax+\bar b)(\bar cx+\bar d)\ \text{in }\mathbb{Z}_{19}[x],\quad \bar a\bar c=1$$
+$\bar a\ne0$이므로 $x_0=-\bar b\bar a^{-1}$은 $x_0^2\equiv14\pmod{19}$의 해.`,
+       why:R`$\mathbb{Z}_{2014}$에는 영인자가 있어 "곱이 0이면 하나가 0"을 못 써요. 소수 법으로 내리면 체가 되어 그 논리를 쓸 수 있어요.`},
+      {t:'14는 mod 19 비잉여',
+       b:R`$\left(\frac{14}{19}\right)=\left(\frac2{19}\right)\left(\frac7{19}\right)$.
+• $19\equiv3\pmod8$ → $\left(\frac2{19}\right)=-1$
+• 상호법칙(19, 7 모두 $\equiv3\pmod4$): $\left(\frac7{19}\right)=-\left(\frac{19}7\right)=-\left(\frac57\right)=-\left(\frac75\right)=-\left(\frac25\right)=-(-1)=1$
+→ $\left(\frac{14}{19}\right)=-1$. 모순. $\blacksquare$`},
+      {t:'(검산) 제곱수 표',
+       b:R`mod 19 제곱수: $1,4,9,16,6,17,11,7,5$ → $\{1,4,5,6,7,9,11,16,17\}$. 14 없음 ✓`}
+    ]}
+  ],
+  answer:R`mod 19로 내리면 $x^2\equiv14\pmod{19}$의 해가 생기지만 14는 이차비잉여 → 모순 (증명)`,
+  half:[R`**법 19로 내리는 준동형 + $\bar a\bar c=1$ → 근의 존재**.`, R`**$\left(\frac{14}{19}\right)=-1$** 계산(또는 제곱수 표).`],
+  traps:[R`이 문제는 2014 전공A **서술형 3번**이에요(기입형 3번과 다름).`, R`$\mathbb{Z}_{2014}$에서 바로 "근이 있어야 한다"고 쓰면 안 돼요(정역이 아님). 소수 법으로 내리는 단계가 핵심.`, R`mod 2로 내리면 $x^2-14\equiv x^2=x\cdot x$로 쪼개져서 모순이 안 나와요. 19(또는 53)를 골라야 해요.`]
 }
 
 
