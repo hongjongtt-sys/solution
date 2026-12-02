@@ -62,7 +62,23 @@ const C = {
   binom:{name:'이항분포와 재생성',
     easy:R`같은 확률 $p$의 동전을 $n$번, $m$번 따로 던져 앞면 수를 더하면 그냥 $n+m$번 던진 것과 같아요.`,
     formal:R`$X\sim B(n,p)$, $Y\sim B(m,p)$ 독립 ⟹ $X+Y\sim B(n+m,p)$. $P(X=k)=\binom nk p^kq^{n-k}$.`,
-    ex:R`$B(n,p)+B(2n,p)=B(3n,p)$.`}
+    ex:R`$B(n,p)+B(2n,p)=B(3n,p)$.`},
+  unif:{name:'균등분포',
+    easy:R`구간 $(a,b)$에서 아무 값이나 "공평하게" 뽑는 분포예요. 밀도는 높이 $\frac1{b-a}$인 직사각형이고, 확률 = 길이 비율.`,
+    formal:R`$f(x)=\frac1{b-a}\ (a<x<b)$, $E=\frac{a+b}2$, $V=\frac{(b-a)^2}{12}$.`,
+    ex:R`$U(0,2)$: 밀도 $\frac12$.`},
+  conv:{name:'합성곱 (합의 밀도)',
+    easy:R`$Z=X+Y=z$가 되려면 $X=x$, $Y=z-x$인 모든 경우를 더해야 해요. 연속이라 적분해요. **적분 범위는 두 밀도가 동시에 0이 아닌 구간**이고, $z$에 따라 바뀌어서 경우가 나뉘어요.`,
+    formal:R`$X,Y$ 독립: $f_Z(z)=\int f_X(x)f_Y(z-x)\,dx$.`,
+    ex:R`균등 두 개의 합 → 삼각형 모양 밀도.`},
+  region:{name:'영역의 넓이로 확률 구하기 (균일한 결합밀도)',
+    easy:R`결합밀도가 상수 $c$인 영역에서는 확률 = $c\times$(해당 부분의 넓이)예요. 그래서 그림을 그리고 **넓이만 계산**하면 돼요.`,
+    formal:R`$f(x,y)=c$ on $D$ ⟹ $P((X,Y)\in A)=c\cdot|A\cap D|$, $c=\frac1{|D|}$.`,
+    ex:R`넓이 $\frac12$인 삼각형에서 밀도 2.`},
+  cdfm:{name:'누적분포함수법 (CDF method)',
+    easy:R`새 확률변수 $Z$의 분포를 구할 때, 먼저 $G(z)=P(Z\le z)$를 **원래 변수들의 영역 확률**로 바꿔 계산하고, 미분해서 밀도를 얻어요.`,
+    formal:R`$G(z)=P(Z\le z)$, $g(z)=G'(z)$. 범위가 바뀌는 지점에서 경우를 나눔.`,
+    ex:''}
 };
 window.V2['확률과 통계'] = {
 
@@ -571,6 +587,107 @@ $$f_{X|Y}(x\mid2)=\frac{\frac25x(3-x)}{\frac7{15}}=\frac67x(3-x)=\frac{18x-6x^2}
     R`$f_Y$를 $y$로 적분해서 구하는 실수. 다른 변수($x$)를 적분해서 없애요.`,
     R`범위(그 외 0)를 빠뜨리지 않기.`
   ]
+},
+
+// ═══════════════════════════════════════
+'2023b8': {
+  kind:'서술형',
+  title:R`삼각형 위 균일 결합밀도, $Z=Y-X$의 누적분포 $G(z)$와 $P(g(Z)>\frac12)$`,
+  problem:R`두 확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
+$$f(x,y)=\begin{cases}2, & 0<x<2-y<1\\ 0, & \text{그 외의 경우}\end{cases}$$
+라 하고 확률변수 $Z$를 $Z=Y-X$라 하자. $Z$의 누적분포함수(cumulative distribution function) $G(z)$를 풀이 과정과 함께 쓰시오. 또한 $g(z)$를 $Z$의 확률밀도함수(probability density function)라 할 때, $\mathrm{P}\left(g(Z)>\dfrac12\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`조건 $0<x<2-y<1$을 풀면 꼭짓점 $(0,1),(1,1),(0,2)$인 **삼각형**(넓이 $\frac12$)이고 밀도 2는 상수 → 확률 = 2 × 넓이. 직선 $y-x=z$가 삼각형을 자르는 모양이 $z=1$을 기준으로 바뀌어서 두 경우로 나눠요. 마지막은 "$g(Z)>\frac12$"를 **$Z$의 범위**로 바꾸는 게 포인트.`,
+  diagram:`<svg viewBox="0 0 300 220" width="300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="11">
+<line x1="40" y1="190" x2="280" y2="190" stroke="#7a6e63"/><line x1="60" y1="210" x2="60" y2="10" stroke="#7a6e63"/>
+<polygon points="60,130 180,130 60,30" fill="#b5730c" fill-opacity=".15" stroke="#b5730c" stroke-width="1.5"/>
+<line x1="60" y1="80" x2="90" y2="55" stroke="#1a4a9f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="94" y="52" fill="#1a4a9f">y−x = 1.5</text>
+<line x1="120" y1="130" x2="150" y2="105" stroke="#1a6b40" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="154" y="104" fill="#1a6b40">y−x = 0.5</text>
+<g fill="#5a5047"><text x="44" y="134">1</text><text x="44" y="34">2</text><text x="176" y="204">1</text><text x="272" y="204">x</text><text x="66" y="18">y</text></g>
+<text x="78" y="112" fill="#b5730c">밀도 2</text>
+<text x="150" y="160" fill="#7a6e63" font-size="10">두 점선 사이 = 1/2 &lt; Z &lt; 3/2</text>
+</svg>`,
+  flow:[
+    {k:'calc', t:'영역 해석', d:'1<y<2, 0<x<2−y → 삼각형 (0,1),(1,1),(0,2), 넓이 1/2'},
+    {k:'thm',  t:'균일밀도 → 확률 = 2 × 넓이', d:''},
+    {k:'calc', t:'0<z≤1: Y−X≤z 부분은 작은 삼각형', d:'G = z²/2'},
+    {k:'calc', t:'1<z<2: 여사건이 작은 삼각형', d:'G = 1 − (2−z)²/2'},
+    {k:'calc', t:'g(z) = z (0<z≤1), 2−z (1<z<2)', d:'g > 1/2 ⟺ 1/2 < z < 3/2'},
+    {k:'goal', t:'G(3/2) − G(1/2) = 7/8 − 1/8 = 3/4', d:''}
+  ],
+  concepts:[C.jpdf, C.region, C.cdfm],
+  methods:[
+    {name:'넓이로 누적분포', steps:[
+      {t:'영역 그리기',
+       b:R`$0<x<2-y<1$ ⟺ $1<y<2$ 그리고 $0<x<2-y$. 꼭짓점 $(0,1),(1,1),(0,2)$인 직각삼각형, 넓이 $\frac12$. 밀도 2 × 넓이 $\frac12$ = 1 ✓.
+$Z=Y-X$의 값 범위: 꼭짓점에서 $1,0,2$ → $0<Z<2$.`},
+      {t:R`$0<z\le1$`,
+       b:R`$y-x\le z$인 부분은 꼭짓점 $(1,1)$ 근처의 작은 삼각형: $(1-z,1),(1,1)$과 빗변 위의 점 $\left(1-\frac z2,1+\frac z2\right)$.
+밑변 $z$, 높이 $\frac z2$ → 넓이 $\frac{z^2}4$ → $G(z)=2\cdot\frac{z^2}4=\frac{z^2}2$.`,
+       why:R`빗변은 $x+y=2$. 직선 $y-x=z$와 만나는 점은 두 식을 연립해 $x=1-\frac z2,\ y=1+\frac z2$.`},
+      {t:R`$1<z<2$`,
+       b:R`여사건 $y-x>z$는 꼭짓점 $(0,2)$ 근처의 작은 삼각형: $(0,z),(0,2)$, $\left(1-\frac z2,1+\frac z2\right)$.
+밑변(세로) $2-z$, 높이(가로) $1-\frac z2=\frac{2-z}2$ → 넓이 $\frac{(2-z)^2}4$ → $G(z)=1-\frac{(2-z)^2}2$.`},
+      {t:'정리',
+       b:R`$$G(z)=\begin{cases}0 & z\le0\\ \frac{z^2}2 & 0<z\le1\\ 1-\frac{(2-z)^2}2 & 1<z<2\\ 1 & z\ge2\end{cases}$$`},
+      {t:R`$P(g(Z)>\frac12)$`,
+       b:R`$g(z)=G'(z)=z$ $(0<z\le1)$, $2-z$ $(1<z<2)$, 그 외 0 (삼각형 모양).
+$g(z)>\frac12$ ⟺ $\frac12<z<\frac32$이므로
+$$P\left(g(Z)>\tfrac12\right)=P\left(\tfrac12<Z<\tfrac32\right)=G\left(\tfrac32\right)-G\left(\tfrac12\right)=\tfrac78-\tfrac18=\tfrac34$$`,
+       why:R`$g(Z)$는 "확률변수 $Z$를 함수 $g$에 넣은 것"이에요. 그래서 $g$가 $\frac12$보다 큰 $z$ 구간을 먼저 찾고, $Z$가 그 구간에 있을 확률을 구해요.`}
+    ]},
+    {name:'치환 $s=x+(2-y)$로', steps:[
+      {t:'좌표 바꾸기',
+       b:R`$u=2-y$로 두면 영역은 $0<x<u<1$ (밀도 2), $Z=2-(x+u)$. 즉 $S=X+U$의 분포만 알면 돼요.
+$s<1$: $P(S\le s)=2\cdot\frac{s^2}4=\frac{s^2}2$, $s\ge1$: $P(S>s)=\frac{(2-s)^2}2$.
+$G(z)=P(S\ge2-z)$에 넣으면 같은 결과.`,
+       why:R`영역을 "$0<x<u<1$"이라는 표준 삼각형으로 바꾸는 시각이에요. 계산은 같지만 그림이 단순해져요.`}
+    ]}
+  ],
+  answer:R`$G(z)=0\ (z\le0),\ \frac{z^2}2\ (0<z\le1),\ 1-\frac{(2-z)^2}2\ (1<z<2),\ 1\ (z\ge2)$, $\ P\left(g(Z)>\frac12\right)=\frac34$`,
+  half:[
+    R`**영역 그림 + 두 경우의 넓이** → $G(z)$ 식. 범위 밖(0, 1)까지 쓰기.`,
+    R`**$g$를 미분으로 구하고 $\frac12<z<\frac32$로 바꾸기** → $\frac34$.`
+  ],
+  traps:[R`밀도 2를 곱하는 걸 잊으면 $G$가 절반이 돼요.`, R`$P(g(Z)>\frac12)$를 $P(Z>\frac12)$로 착각하지 않기.`, R`$z=1$에서 두 식이 이어지는지($\frac12=\frac12$) 검산.`]
+},
+
+// ═══════════════════════════════════════
+'2017a14': {
+  kind:'서술형',
+  title:R`$X,Y\sim U(0,2)$ 독립, $Z=X+Y$의 밀도 $f_Z(z)$와 $E[Z]$`,
+  problem:R`두 연속확률변수 $X$, $Y$는 서로 독립이고 각각 구간 $(0,2)$에서 균등분포(uniform distribution)를 따른다. 확률변수 $Z=X+Y$의 확률밀도함수(probability density function) $f_Z(z)$와 평균 $E[Z]$를 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$(X,Y)$는 $2\times2$ 정사각형 위에서 균일(밀도 $\frac14$). $x+y\le z$인 부분의 넓이는 $z=2$를 기준으로 모양이 바뀌어요(삼각형 → 정사각형에서 삼각형 뺀 것). 미분하면 **삼각형 모양 밀도**. 평균은 그냥 $E[X]+E[Y]=2$.`,
+  flow:[
+    {k:'thm',  t:'독립 균등 → 정사각형 위 균일, 밀도 1/4', d:''},
+    {k:'calc', t:'0<z≤2: 넓이 z²/2 → F = z²/8', d:'f = z/4'},
+    {k:'calc', t:'2<z<4: 넓이 4 − (4−z)²/2 → F = 1 − (4−z)²/8', d:'f = (4−z)/4'},
+    {k:'thm',  t:'평균의 선형성', d:'E[Z] = 1 + 1 = 2'},
+    {k:'goal', t:'삼각형 밀도, E[Z] = 2', d:''}
+  ],
+  concepts:[C.unif, C.conv, C.region, C.cdfm],
+  methods:[
+    {name:'합성곱', steps:[
+      {t:'식 세우기',
+       b:R`$f_X=f_Y=\frac12$ on $(0,2)$. $f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac14\times(\text{$0<x<2$와 $0<z-x<2$를 동시에 만족하는 }x\text{ 구간 길이})$.`},
+      {t:'경우 나누기',
+       b:R`• $0<z\le2$: $0<x<z$ → 길이 $z$ → $f_Z=\frac z4$
+• $2<z<4$: $z-2<x<2$ → 길이 $4-z$ → $f_Z=\frac{4-z}4$
+• 그 외 0`,
+       why:R`$x$는 $(0,2)$ 안, $z-x$도 $(0,2)$ 안 ⟺ $z-2<x<z$. 두 구간 $(0,2)$와 $(z-2,z)$의 겹치는 길이를 재는 거예요.`},
+      {t:'평균',
+       b:R`$E[Z]=E[X]+E[Y]=1+1=2$. (또는 $f_Z$가 $z=2$ 기준 좌우 대칭이라 평균 2.)`}
+    ]},
+    {name:'넓이(누적분포)로', steps:[
+      {t:R`$F_Z(z)=\frac14\times$넓이`,
+       b:R`$0<z\le2$: 직각삼각형 넓이 $\frac{z^2}2$ → $F=\frac{z^2}8$ → $f=\frac z4$.
+$2<z<4$: 전체 4에서 귀퉁이 삼각형 $\frac{(4-z)^2}2$ 빼기 → $F=1-\frac{(4-z)^2}8$ → $f=\frac{4-z}4$.`}
+    ]}
+  ],
+  answer:R`$f_Z(z)=\frac z4\ (0<z\le2),\ \frac{4-z}4\ (2<z<4)$, 그 외 $0$; $\ E[Z]=2$`,
+  half:[R`**두 구간의 식 + 그 외 0**: 경우 나누기가 핵심.`, R`**$E[Z]=2$**: 선형성 한 줄.`],
+  traps:[R`밀도 $\frac14$를 빼먹고 $f_Z=z$로 쓰면 적분이 1이 아니에요.`, R`$E[Z]$를 적분으로 계산하다 실수하기보다 $E[X]+E[Y]$로.`]
 }
 
 

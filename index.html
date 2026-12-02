@@ -130,6 +130,48 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);
 .fn-n{font-family:'DM Mono',monospace;font-size:10px;color:var(--acc);font-weight:700;flex-shrink:0;padding-top:1px;min-width:14px}
 .fn-t{font-size:11px;color:var(--t3);line-height:1.6;white-space:pre-wrap}
 
+
+/* ── 인쇄 ── */
+.print-btns{display:flex;gap:6px;padding:6px 14px 0}
+.print-btns button{padding:5px 11px;border-radius:15px;border:1px solid var(--b2);background:var(--s1);font-family:inherit;font-size:11.5px;color:var(--t2);cursor:pointer}
+.algo{background:#f4f1fb;border:1px solid rgba(80,60,150,.22);border-radius:10px;padding:10px 13px;font-size:12.5px;line-height:1.85}
+.algo ol{margin:6px 0 0;padding-left:20px}.algo li{margin:3px 0;white-space:pre-wrap}
+.algo-when,.algo-tip{white-space:pre-wrap}.algo-tip{margin-top:6px;color:var(--t2)}
+details.algo-wrap{margin:10px 14px 0}
+details.algo-wrap>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#4a3a8a;padding:6px 2px}
+#print-root{display:none}
+@media print{
+  body.printing > *:not(#print-root){display:none!important}
+  body.printing #print-root{display:block}
+  @page{size:A4;margin:14mm 13mm}
+  html,body.printing{background:#fff!important}
+  .pp-cover + .pp-page{break-before:auto;page-break-before:auto}
+  .pp-cover + .pp-q{min-height:238mm}
+  #print-root{font-size:10.5pt;line-height:1.75;color:#000}
+  .pp-cover{font-size:16pt;font-weight:700;margin-bottom:6mm}
+  .pp-page{page-break-before:always;break-before:page}
+  .pp-q{min-height:252mm;display:flex;flex-direction:column}
+  .pp-head{display:flex;justify-content:space-between;gap:8px;font-size:9pt;color:#444;border-bottom:1px solid #999;padding-bottom:2mm;margin-bottom:3mm}
+  .pp-no{font-weight:700;margin-bottom:2mm}
+  .pp-prob{white-space:pre-wrap;margin-bottom:3mm}
+  .pp-space{flex:1;border-top:1px dashed #bbb;margin-top:4mm;padding-top:2mm;font-size:8.5pt;color:#999}
+  .pp-h2{font-size:13pt;margin:0 0 3mm}.pp-h3{font-size:11pt;margin:5mm 0 2mm}
+  .pp-meta{font-size:9pt;color:#555}
+  .pp-cc{border:1px solid #ccc;border-radius:2mm;padding:2mm 3mm;margin:2mm 0;break-inside:avoid}
+  .pp-cc div{white-space:pre-wrap}.pp-ccn{font-weight:700}
+  .pp-box{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm;margin:2.5mm 0;white-space:pre-wrap;break-inside:avoid}
+  .pp-box ul{margin:1mm 0 0;padding-left:5mm}
+  .pp-flow{font-size:9.5pt;margin:2mm 0}
+  .pp-mt{font-weight:700;margin-top:4mm;border-bottom:1px solid #ddd}
+  .pp-step{margin:2.5mm 0;break-inside:avoid}.pp-b{white-space:pre-wrap}
+  .pp-why{white-space:pre-wrap;font-size:9.5pt;color:#333;border-left:2px solid #999;padding-left:2.5mm;margin-top:1.5mm}
+  .pp-ans{border:1.5px solid #000;border-radius:2mm;padding:2mm 3mm;margin:3mm 0}
+  .pp-dia{margin:2mm 0}.pp-dia svg{max-width:100%}
+  .pp-key{border-collapse:collapse;width:100%}.pp-key td,.pp-key th{border:1px solid #999;padding:1.5mm 2mm;text-align:left}
+  .algo{background:none}
+  .katex-display{overflow:visible!important}
+}
+
 /* ── 새 해설(v2) ── */
 details.fold{border:1px solid var(--b1);border-radius:10px;background:var(--s1)}
 details.fold>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12px;line-height:1.7}
@@ -245,6 +287,7 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
 <script src="v2-현대대수학.js"></script>
 <script src="v2-확률과통계.js"></script>
 <script src="v2-소단원.js"></script>
+<script src="print.js"></script>
 <script>
 // ── state ──
 let V2_ONLY = false;
@@ -351,7 +394,7 @@ function renderNav() {
   const s = window.SUBJECTS[CUR_SUBJ];
   const cats = s.categories || [];
 
-  const v2t = `<label class="v2-only"><input type="checkbox" ${V2_ONLY?'checked':''} onchange="V2_ONLY=this.checked;renderContent();setTimeout(()=>renderMath(),80)"> 새 해설만 보기</label>`;
+  const v2t = `<div class="print-btns"><button onclick="printSheet('q')">🖨 문제지</button><button onclick="printSheet('s')">🖨 해설지</button></div><label class="v2-only"><input type="checkbox" ${V2_ONLY?'checked':''} onchange="V2_ONLY=this.checked;renderContent();setTimeout(()=>renderMath(),80)"> 새 해설만 보기</label>`;
   if (CUR_VIEW === 'year') {
     const hasYear = y => (s.problems||[]).some(p=>p.year===y);
     el.innerHTML = `
@@ -454,7 +497,9 @@ function buildFreq(s) {
   if (!g) return '';
   const probs = (g.problems||[]).map(id=>(s.problems||[]).find(p=>p.id===id)).filter(Boolean).filter(p=>!V2_ONLY||p.v2).filter(p=>!CUR_SUB||p.sub===CUR_SUB)
     .sort(newestFirst);
-  return probs.length ? probs.map(p=>cardHtml(p)).join('') : '<div class="empty">문제가 없어요</div>';
+  const algo = CUR_SUB && ((window.V2ALGO||{})[CUR_SUBJ]||{})[CUR_SUB];
+  const ab = algo ? `<details class="algo-wrap" open><summary>🧭 유형별 알고리즘 — 이 소단원 문제는 이렇게 풀어요</summary>${algoHtml(algo)}</details>` : '';
+  return ab + (probs.length ? probs.map(p=>cardHtml(p)).join('') : '<div class="empty">문제가 없어요</div>');
 }
 
 // ── card ──
