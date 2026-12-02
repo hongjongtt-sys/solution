@@ -132,6 +132,14 @@ const C = {
     formal:R`$E\left[\sum_{i=1}^n(X_i-\bar X)^2\right]=(n-1)\sigma^2$. 포아송 $\lambda$의 분산 $=\lambda$.`,
     ex:R`$\sigma^2=5$, 기댓값 140 → $n-1=28$.`}
 ,
+  negbin:{name:'음이항분포 (r번째 성공까지의 시행 횟수)',
+    easy:R`"$r$번째 성공이 $k$번째 시행에서" = 앞 $k-1$번 중 $r-1$번 성공 + 마지막 성공. 마지막 칸을 고정하고 나머지만 골라요.`,
+    formal:R`$P(X=k)={}_{k-1}\mathrm C_{r-1}p^rq^{k-r}$ $(k\ge r)$, $E[X]=\frac rp$, $V(X)=\frac{rq}{p^2}$.`,
+    ex:R`$r=1$이면 기하분포 $P(X=k)=q^{k-1}p$.`},
+  lotus:{name:R`함수의 기댓값 $E[g(X)]=\int g(x)f(x)\,dx$`,
+    easy:R`$Y=g(X)$의 평균은 $Y$의 분포를 새로 구하지 않고, $X$의 밀도에 $g(x)$를 곱해 적분하면 돼요.`,
+    formal:R`연속: $E[g(X)]=\int g(x)f_X(x)dx$, 이산: $\sum g(x)p(x)$. 일반적으로 $E[g(X)]\neq g(E[X])$.`,
+    ex:R`$E[X^2]=\int x^2f(x)dx$, $E[1/X]\neq1/E[X]$.`},
   conv:{name:'합성곱 (합의 밀도)',
     easy:R`$Z=X+Y=z$가 되려면 $X=x$, $Y=z-x$인 모든 경우를 더해야 해요. 연속이라 적분해요. **적분 범위는 두 밀도가 동시에 0이 아닌 구간**이고, $z$에 따라 바뀌어서 경우가 나뉘어요.`,
     formal:R`$X,Y$ 독립: $f_Z(z)=\int f_X(x)f_Y(z-x)\,dx$.`,
@@ -1232,6 +1240,164 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   answer:R`$k=1.5$`,
   check:[R`연속성 보정을 하지 않는다는 조건 확인(하면 79.5, 92.5).`],
   traps:[R`표준편차를 $\sqrt{80}$으로 쓰지 않기($q=0.8$ 곱해야 함).`]
+},
+
+// ═══════════════════ 2012·2013 (1차 객관식) ═══════════════════
+'2013a35': {
+  isNew:true, year:2013, type:'1차', cat:'trans', pts:2, kind:'객관식',
+  title:R`[1차 35번] 동전 3개 모두 앞면 5번 성공까지의 시행 횟수 $X$ (음이항분포)`,
+  problem:R`(2013학년도 1차 35번) 동전 3개를 동시에 던져서 모두 앞면이 나오는 경우를 성공이라고 하자. 동전 3개를 동시에 던지는 시행을 독립적으로 반복할 때, 5번 성공할 때까지의 시행 횟수를 확률변수 $X$라 하자. 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $P(X\le4)=0$
+ㄴ. $\displaystyle\sum_{k=1}^{\infty}P(X=k)=1$
+ㄷ. $P(X=13)={}_{12}\mathrm{C}_4\left(\frac18\right)^5\left(\frac78\right)^8$
+① ㄴ　② ㄱ, ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`성공확률 $p=\frac18$. $X=13$ ⟺ "앞 12번 중 성공 4번" 그리고 "13번째가 5번째 성공". 그래서 $\,{}_{12}\mathrm C_4p^5q^8$. 5번 성공하려면 최소 5번 던져야 하니 ㄱ 참, 확률분포라 ㄴ 참. 답 ⑤.`,
+  flow:[
+    {k:'calc', t:'p = (½)³ = ⅛', d:''},
+    {k:'thm',  t:'ㄱ: 성공 5번엔 최소 5회', d:'P(X ≤ 4) = 0 → 참'},
+    {k:'thm',  t:'ㄴ: 언젠가 5번 성공할 확률 1', d:'확률질량함수의 합 = 1 → 참'},
+    {k:'calc', t:'ㄷ: 앞 12회 중 4번 성공 × 마지막 성공', d:'₁₂C₄ (⅛)⁴(⅞)⁸ · ⅛ → 참'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.binom, C.negbin],
+  methods:[
+    {name:'마지막 시행 고정', steps:[
+      {t:'성공확률', b:R`세 동전이 모두 앞면: $p=\left(\frac12\right)^3=\frac18$, $q=\frac78$.`},
+      {t:'ㄱ', b:R`4회 이하로는 성공이 많아야 4번 → $P(X\le4)=0$. **참**.`},
+      {t:'ㄴ', b:R`$P(X=k)={}_{k-1}\mathrm C_4p^5q^{k-5}$ ($k\ge5$), 합은 $p^5\sum_{j\ge0}{}_{j+4}\mathrm C_4q^j=p^5(1-q)^{-5}=1$. **참**.`,
+       why:R`$\sum_j{}_{j+4}\mathrm C_4q^j=(1-q)^{-5}$은 음이항 전개예요. 직관적으로는 "결국 5번 성공한다"는 확률이 1.`},
+      {t:'ㄷ', b:R`$X=13$: 13번째가 성공이고 앞 12번 중 정확히 4번 성공 → $\,{}_{12}\mathrm C_4\left(\frac18\right)^4\left(\frac78\right)^8\cdot\frac18={}_{12}\mathrm C_4\left(\frac18\right)^5\left(\frac78\right)^8$. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`$\,{}_{13}\mathrm C_5$가 아니라 $\,{}_{12}\mathrm C_4$인지(마지막은 반드시 성공).`],
+  traps:[R`이항분포처럼 $\,{}_{13}\mathrm C_5$로 세면 마지막이 실패인 경우까지 섞여요.`]
+},
+
+'2013a36': {
+  isNew:true, year:2013, type:'1차', cat:'trans', pts:2, kind:'객관식',
+  title:R`[1차 36번] $f(x)=\frac23x\ (1<x<2)$일 때 $E\!\left[\frac2X\right]$`,
+  problem:R`(2013학년도 1차 36번) 연속확률변수 $X$의 확률밀도함수(probability density function) $f(x)$가
+$$f(x)=\frac23x\quad(1<x<2)$$
+이다. 확률변수 $Y=\dfrac2X$에 대하여 $Y$의 기댓값 $E[Y]$의 값은?
+① $\frac13$　② $\frac23$　③ $1$　④ $\frac43$　⑤ $\frac53$`,
+  idea: R`$Y$의 밀도를 구할 필요 없이 $E[g(X)]=\int g(x)f(x)dx$. $\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43dx=\frac43$. 답 ④.`,
+  flow:[
+    {k:'thm',  t:'E[g(X)] = ∫ g(x) f(x) dx', d:''},
+    {k:'calc', t:'(2/x)·(2/3)x = 4/3', d:'x가 약분됨'},
+    {k:'goal', t:'∫₁² 4/3 dx = 4/3 → ④', d:''}
+  ],
+  concepts:[C.pdfnorm, C.lotus],
+  methods:[
+    {name:'바로 적분', steps:[
+      {t:'계산', b:R`$E\left[\frac2X\right]=\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43\,dx=\frac43$.`}
+    ]},
+    {name:'Y의 밀도 구하기 (확인용)', steps:[
+      {t:'변환', b:R`$y=\frac2x$, $x=\frac2y$, $1<y<2$, $\left|\frac{dx}{dy}\right|=\frac2{y^2}$. $f_Y(y)=\frac23\cdot\frac2y\cdot\frac2{y^2}=\frac8{3y^3}$.`},
+      {t:'기댓값', b:R`$\int_1^2y\cdot\frac8{3y^3}dy=\frac83\left[-\frac1y\right]_1^2=\frac83\cdot\frac12=\frac43$. 같은 값.`}
+    ]}
+  ],
+  answer:R`④ $\frac43$`,
+  check:[R`$\int_1^2\frac23x\,dx=\frac23\cdot\frac32=1$ — 밀도함수 맞음.`],
+  traps:[R`$E[2/X]=2/E[X]$로 계산하는 실수($E[X]=\frac{14}9$ → $\frac97$, 보기에 없음).`]
+},
+
+'2013a37': {
+  isNew:true, year:2013, type:'1차', cat:'normal', pts:2, kind:'객관식',
+  title:R`[1차 37번] $n=300$, $\hat p=0.6$일 때 모비율의 99% 신뢰구간`,
+  problem:R`(2013학년도 1차 37번) 어느 지역의 성인 $300$명을 대상으로 조사한 결과, 영양제를 주 2회 이상 복용하는 사람이 $180$명이었다. 이 지역의 성인 중 영양제를 주 2회 이상 복용하는 사람의 비율에 대한 99% 신뢰구간은? (단, $\sqrt2$는 $1.41$로 계산하고, $Z\sim N(0,1)$일 때 $P(|Z|\le2.58)=0.99$이다. 소수점 아래 다섯째 자리에서 반올림한다.)
+① $(0.5472,\ 0.6528)$　② $(0.5372,\ 0.6628)$　③ $(0.5272,\ 0.6728)$　④ $(0.5172,\ 0.6828)$　⑤ $(0.5072,\ 0.6928)$`,
+  idea: R`$\hat p=0.6$, 표준오차 $\sqrt{\frac{0.6\cdot0.4}{300}}=\sqrt{0.0008}=0.02\sqrt2=0.0282$. $2.58\times0.0282=0.072756$ → $0.6\pm0.0728$. 답 ③.`,
+  flow:[
+    {k:'calc', t:'p̂ = 180/300 = 0.6', d:''},
+    {k:'calc', t:'SE = √(0.24/300) = √0.0008 = 0.02√2 ≈ 0.0282', d:''},
+    {k:'calc', t:'2.58 × 0.0282 = 0.072756', d:''},
+    {k:'goal', t:'(0.5272, 0.6728) → ③', d:''}
+  ],
+  concepts:[C.ci, C.binnorm],
+  methods:[
+    {name:'공식 대입', steps:[
+      {t:'표준오차', b:R`$\sqrt{\frac{0.6\times0.4}{300}}=\sqrt{\frac{0.24}{300}}=\sqrt{0.0008}=\sqrt{8\times10^{-4}}=0.02\sqrt2\approx0.0282$.`},
+      {t:'구간', b:R`$0.6\pm2.58\times0.0282=0.6\pm0.072756$ → $(0.527244,\ 0.672756)$ → 반올림 $(0.5272,\ 0.6728)$.`}
+    ]}
+  ],
+  answer:R`③ $(0.5272,\ 0.6728)$`,
+  check:[R`보기는 모두 중심 $0.6$ → 반폭만 비교: $0.0528,0.0628,0.0728,0.0828,0.0928$.`],
+  traps:[R`$\sqrt{0.0008}$을 $0.028$로 계산하지 않고 $\sqrt2=1.41$을 쓰라는 조건을 지키기.`]
+},
+
+'2012a36': {
+  isNew:true, year:2012, type:'1차', cat:'joint', pts:2, kind:'객관식',
+  title:R`[1차 36번] 상자 A·B에서 흰 공, 흰 공이 A에서 나왔을 조건부확률 $\frac27$ → $m$`,
+  problem:R`(2012학년도 1차 36번) 상자 A에 빨간 공 2개와 흰 공 3개가 들어 있고, 상자 B에 빨간 공 2개와 흰 공 $m$개가 들어 있다. 상자 A가 선택될 확률이 $\frac13$이고 상자 B가 선택될 확률이 $\frac23$이다. 두 상자 A, B 중 하나를 선택하여 그 상자에서 임의로 추출한 한 개의 공이 흰 공일 때, 이 흰 공이 상자 A에서 추출되었을 조건부 확률이 $\frac27$이다. $m$의 값은?
+① 5　② 6　③ 7　④ 8　⑤ 9`,
+  idea: R`$P(A\cap W)=\frac13\cdot\frac35=\frac15$, $P(B\cap W)=\frac23\cdot\frac m{m+2}$. 베이즈: $\frac{1/5}{1/5+P(B\cap W)}=\frac27$ → $P(W)=\frac7{10}$ → $P(B\cap W)=\frac12$ → $4m=3m+6$ → $m=6$. 답 ②.`,
+  flow:[
+    {k:'calc', t:'P(A ∩ W) = ⅓ · ⅗ = ⅕', d:''},
+    {k:'thm',  t:'베이즈: P(A|W) = P(A ∩ W)/P(W) = 2/7', d:'P(W) = 7/10'},
+    {k:'calc', t:'P(B ∩ W) = 7/10 − 1/5 = 1/2', d:'(2/3)·m/(m+2) = 1/2'},
+    {k:'goal', t:'m = 6 → ②', d:''}
+  ],
+  concepts:[C.condp],
+  methods:[
+    {name:'베이즈 정리', steps:[
+      {t:'전체 흰 공 확률', b:R`$P(A\mid W)=\frac{P(A\cap W)}{P(W)}$ → $\frac27=\frac{1/5}{P(W)}$ → $P(W)=\frac7{10}$.`},
+      {t:'B 쪽', b:R`$P(B\cap W)=\frac7{10}-\frac15=\frac12=\frac23\cdot\frac m{m+2}$ → $4m=3(m+2)$ → $m=6$.`}
+    ]}
+  ],
+  answer:'② 6',
+  check:[R`검산: $m=6$이면 $P(B\cap W)=\frac23\cdot\frac68=\frac12$, $\frac{1/5}{7/10}=\frac27$ ✓`],
+  traps:[R`상자 선택 확률($\frac13,\frac23$)을 빼고 $\frac35$와 $\frac m{m+2}$만 비교하는 실수.`]
+},
+
+'2012a37': {
+  isNew:true, year:2012, type:'1차', cat:'joint', pts:2, kind:'객관식',
+  title:R`[1차 37번] $f(x,y)=\frac{3x-y}{12}$일 때 $E(X\mid Y=1)$`,
+  problem:R`(2012학년도 1차 37번) 두 이산형 확률변수 $X$와 $Y$의 결합확률질량함수(joint probability mass function) $f(x,y)=P(X=x,\ Y=y)$를
+$$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$
+라 하자. $Y=1$일 때, $X$의 조건부 기댓값(조건부 평균) $E(X\mid Y=1)$의 값은?
+① $\frac54$　② $\frac43$　③ $\frac{13}9$　④ $\frac{12}7$　⑤ $\frac95$`,
+  idea: R`$Y=1$ 행만 보면 $f(1,1)=\frac2{12}$, $f(2,1)=\frac5{12}$ → 합 $\frac7{12}$. 조건부 확률 $\frac27,\frac57$ → $E=1\cdot\frac27+2\cdot\frac57=\frac{12}7$. 답 ④.`,
+  flow:[
+    {k:'calc', t:'f(1,1) = 2/12, f(2,1) = 5/12', d:'P(Y = 1) = 7/12'},
+    {k:'calc', t:'P(X = 1|Y = 1) = 2/7, P(X = 2|Y = 1) = 5/7', d:''},
+    {k:'goal', t:'E = 2/7 + 10/7 = 12/7 → ④', d:''}
+  ],
+  concepts:[C.jpmf, C.condE],
+  methods:[
+    {name:'표로', steps:[
+      {t:'Y = 1인 칸', b:R`$x=1$: $\frac{3-1}{12}=\frac2{12}$, $x=2$: $\frac{6-1}{12}=\frac5{12}$, 합 $\frac7{12}$.`},
+      {t:'조건부 기댓값', b:R`$E(X\mid Y=1)=\frac{1\cdot2+2\cdot5}{2+5}=\frac{12}7$.`,
+       why:R`조건부 기댓값은 "그 행만 남기고 다시 확률이 1이 되도록 나눈 평균"이에요. 분모 12는 약분돼요.`}
+    ]}
+  ],
+  answer:R`④ $\frac{12}7$`,
+  check:[R`전체 합 $\frac{2+1+5+4}{12}=1$ ✓ (결합분포 맞음)`],
+  traps:[R`$P(Y=1)$로 나누지 않고 $\frac{12}{12}=1$로 쓰는 실수.`]
+},
+
+'2012a38': {
+  isNew:true, year:2012, type:'1차', cat:'normal', pts:2, kind:'객관식',
+  title:R`[1차 38번] $\mu_1-\mu_2$의 95% 신뢰구간 길이 4.9일 때 $n$`,
+  problem:R`(2012학년도 1차 38번) 정규분포 $N(\mu_1,36)$과 $N(\mu_2,64)$를 각각 따르는 두 모집단 $X$, $Y$가 서로 독립이라 하자. 모집단 $X$에서 추출된 크기가 $n$인 확률표본의 표본평균을 $\overline X$, 모집단 $Y$에서 추출된 크기가 $n$인 확률표본의 표본평균을 $\overline Y$라 하자. 모평균의 차 $\mu_1-\mu_2$에 대한 95% 신뢰구간의 길이가 $4.9$일 때, $n$의 값은? (단, $Z\sim N(0,1)$일 때, $P(|Z|\le1.96)=0.95$이다.)
+① 36　② 49　③ 64　④ 81　⑤ 100`,
+  idea: R`$\bar X-\bar Y$의 분산 $\frac{36}n+\frac{64}n=\frac{100}n$ → 표준편차 $\frac{10}{\sqrt n}$. 길이 $=2\times1.96\times\frac{10}{\sqrt n}=4.9$ → $\sqrt n=8$ → $n=64$. 답 ③.`,
+  flow:[
+    {k:'thm',  t:'V(X̄ − Ȳ) = 36/n + 64/n = 100/n', d:'독립 → 분산의 합'},
+    {k:'calc', t:'길이 = 2 · 1.96 · 10/√n = 39.2/√n', d:''},
+    {k:'goal', t:'39.2/√n = 4.9 → √n = 8 → n = 64', d:''}
+  ],
+  concepts:[C.xbar, C.normlin, C.ci],
+  methods:[
+    {name:'길이 공식', steps:[
+      {t:'표준오차', b:R`$\sigma_{\bar X-\bar Y}=\sqrt{\frac{36}n+\frac{64}n}=\frac{10}{\sqrt n}$.`},
+      {t:'길이', b:R`$2\times1.96\times\frac{10}{\sqrt n}=\frac{39.2}{\sqrt n}=4.9$ → $\sqrt n=8$ → $n=64$.`}
+    ]}
+  ],
+  answer:'③ 64',
+  check:[R`길이는 반폭의 **2배**인지 확인($1.96\times\frac{10}{\sqrt n}=4.9$로 풀면 $n=16$, 보기에 없음).`],
+  traps:[R`분산을 빼서 $\frac{64-36}n$으로 계산하는 실수 — 차의 분산도 **더해요**.`]
 }
 
 

@@ -194,6 +194,7 @@ details.fold>.fold-body{padding:2px 12px 12px}
 .t-kind-g{background:#e8eefc;color:#1a4a9f}
 .t-kind-s{background:#fbeee0;color:#9a4a0c}
 .t-new{background:#1a6b40;color:#fff}
+.t-old{background:#eceae4;color:#6b6457;border:1px dashed #b8b0a0}
 .v2-sec{padding:13px 14px;border-bottom:1px solid var(--b1)}
 .v2-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--t3);margin-bottom:8px}
 .idea{background:#fffaf0;border:1px solid var(--acc-bd);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.9;white-space:pre-wrap}
@@ -524,8 +525,9 @@ function cardHtml(p) {
         <span class="tag ${p.type==='전공A'?'t-a':'t-b'}">${p.type}</span>
         <span class="tag" style="background:${catLight};color:${catColor}">${esc(catName(p.cat))}${p.subName?' › '+esc(p.subName):''}</span>
         <span class="tag t-pts">${p.pts}점</span>
-        <span class="tag ${kindOf(p)==='기입형'?'t-kind-g':'t-kind-s'}">${kindOf(p)}</span>
+        <span class="tag ${kindOf(p)==='서술형'?'t-kind-s':'t-kind-g'}">${kindOf(p)}</span>
         ${p.v2?'<span class="tag t-new">새 해설</span>':''}
+        ${p.old?'<span class="tag t-old" title="2013학년도 이전 2차 시험(긴 증명형). 지금 서술형과 형식은 다르지만 근거로 쓰는 개념은 같아요">구형</span>':''}
       </div>
       <div class="card-title">${esc(p.title)}</div>
     </div>
@@ -598,7 +600,7 @@ function v2Body(p, cc, cl) {
       ${lst(p.half,'lb-half','✅ 절반 확보 포인트 (서술형 채점 핵심)',REVIEW)}
       ${lst(p.check,'lb-check','✔ 기입형 실수 방지 체크',REVIEW)}
       ${lst(p.traps,'lb-trap','⚠ 함정',false)}
-      ${rel.length?`<div class="list-box" style="padding:10px 0 0"><div class="v2-lbl">🔗 같은 유형 기출</div><div class="rel">${rel.map(q=>`<button onclick="jumpTo('${q.id}')">${q.year} ${q.type.slice(2)}${q.id.replace(/^\d{4}[ab]/,'')}번${q.v2?' ✨':''}</button>`).join('')}</div></div>`:''}
+      ${rel.length?`<div class="list-box" style="padding:10px 0 0"><div class="v2-lbl">🔗 같은 유형 기출</div><div class="rel">${rel.map(q=>`<button onclick="jumpTo('${q.id}')">${q.year} ${/^전공/.test(q.type)?q.type.slice(2):q.type+' '}${q.id.replace(/^\d{4}[ab]/,'')}번${q.v2?' ✨':''}</button>`).join('')}</div></div>`:''}
     </div>`;
 }
 function updateModeBtn() {

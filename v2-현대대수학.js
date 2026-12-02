@@ -263,6 +263,30 @@ const C = {
     formal:R`$\left(\frac{ab}p\right)=\left(\frac ap\right)\left(\frac bp\right)$, $\left(\frac2p\right)=1\iff p\equiv\pm1\pmod8$, 상호법칙 $\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\frac{q-1}2}$.`,
     ex:R`$\left(\frac{14}{19}\right)=\left(\frac2{19}\right)\left(\frac7{19}\right)=(-1)(1)=-1$.`}
 ,
+  zgcenter:{name:R`$G/Z(G)$가 순환군이면 $G$는 아벨군`,
+    easy:R`중심 $Z(G)$는 "누구와도 교환되는 원소"들이에요. 잉여군이 한 원소 $a$로 생성되면 모든 원소가 $a^i\times(\text{중심 원소})$ 꼴이라 서로 교환돼요.`,
+    formal:R`$G/Z(G)=\langle aZ(G)\rangle$ ⇒ $g=a^iz$ $(z\in Z(G))$ ⇒ $G$ 가환. 대우: 비가환군의 $G/Z(G)$는 순환군이 아니다(위수가 소수일 수 없다).`,
+    ex:R`$|G|=p^2$이면 $|G/Z|\in\{1,p\}$가 불가능(p면 순환 → 가환 → $Z=G$) → 위수 $p^2$인 군은 아벨.`},
+  abcls:{name:'유한 아벨군의 기본정리 (분류)',
+    easy:R`유한 아벨군은 모두 "소수 거듭제곱 위수의 순환군"들의 곱으로 쪼개져요. $p^k$ 부분을 쪼개는 방법 수 = $k$의 분할 수.`,
+    formal:R`$|G|=p_1^{k_1}\cdots p_r^{k_r}$이면 비동형 아벨군 개수 $=p(k_1)\cdots p(k_r)$. $\gcd(m,n)=1$ ⇒ $\mathbb{Z}_{mn}\cong\mathbb{Z}_m\times\mathbb{Z}_n$.`,
+    ex:R`$p(1..5)=1,2,3,5,7$. $|G|=400=2^4 5^2$ → $5\times2=10$가지.`},
+  zerodiv:{name:'영인자와 단원',
+    easy:R`영인자는 "0이 아닌데 0이 아닌 무엇과 곱해서 0"이 되는 원소, 단원은 "역원이 있는" 원소예요. 둘은 동시에 될 수 없어요.`,
+    formal:R`$a$ 단원, $ab=0$ ⇒ $b=0$. $\mathbb{Z}_n$에서: $\gcd(a,n)=1$ ⇔ 단원, $\gcd(a,n)>1$ ⇔ 영인자($a\neq0$).`,
+    ex:R`$\mathbb{Z}_{12}$: $4\cdot3=0$ → 4는 영인자, 단원 아님. $5\cdot5=1$ → 5는 단원.`},
+  pidprime:{name:'PID에서 소 아이디얼 = 극대 아이디얼 (0 제외)',
+    easy:R`주 아이디얼 정역에서는 0이 아닌 소 아이디얼이 자동으로 극대예요. 그래서 "몫이 정역"이면 바로 "몫이 체"가 돼요.`,
+    formal:R`$R$ PID, $\langle p\rangle\neq0$ 소 ⇒ 극대. 체 $F$에 대해 $F[x]$는 PID이고, $\langle f\rangle$ 극대 ⇔ $f$ 기약.`,
+    ex:R`$\mathbb{Z}$: 소 아이디얼은 $\{0\}$과 $p\mathbb{Z}$. $p\mathbb{Z}$는 극대, $\{0\}$은 소이지만 극대 아님.`},
+  finsub:{name:'유한체의 부분체 = 약수',
+    easy:R`$\mathbb{F}_{p^n}$ 안에는 $n$의 약수 $d$마다 위수 $p^d$인 부분체가 **딱 하나** 있어요. 포함 관계는 약수 관계, 교집합은 최대공약수.`,
+    formal:R`$\mathbb{F}_{p^a}\subseteq\mathbb{F}_{p^b}$ ⇔ $a\mid b$. $\mathbb{F}_{p^a}\cap\mathbb{F}_{p^b}=\mathbb{F}_{p^{\gcd(a,b)}}$ (같은 큰 체 안에서).`,
+    ex:R`$\mathbb{F}_{2^{60}}$ 안: $\mathbb{F}_{2^{10}}\cap\mathbb{F}_{2^6}=\mathbb{F}_{2^2}$.`},
+  evalhom:{name:R`대입준동형사상 $f\mapsto f(\alpha)$`,
+    easy:R`다항식에 $\alpha$를 "대입"하는 함수예요. 핵은 $\alpha$를 근으로 갖는 다항식들 = 최소다항식의 배수들.`,
+    formal:R`$\varphi_\alpha:F[x]\to E$, 핵 $=\langle\mathrm{irr}(\alpha,F)\rangle$, 상 $=F[\alpha]=F(\alpha)\cong F[x]/\langle\mathrm{irr}\rangle$ ($\alpha$ 대수적).`,
+    ex:R`$\alpha=\sqrt2$, $F=\mathbb{Q}$: 핵 $\langle x^2-2\rangle$, 상 $\mathbb{Q}(\sqrt2)$.`},
   cyclicsub:{name:'순환군과 그 부분군',
     easy:R`위수 $n$인 순환군에는 **$n$의 약수 $d$마다 위수 $d$인 부분군이 정확히 하나** 있어요.`,
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
@@ -1971,6 +1995,349 @@ $\bar a\ne0$이므로 $x_0=-\bar b\bar a^{-1}$은 $x_0^2\equiv14\pmod{19}$의 �
   answer:R`mod 19로 내리면 $x^2\equiv14\pmod{19}$의 해가 생기지만 14는 이차비잉여 → 모순 (증명)`,
   half:[R`**법 19로 내리는 준동형 + $\bar a\bar c=1$ → 근의 존재**.`, R`**$\left(\frac{14}{19}\right)=-1$** 계산(또는 제곱수 표).`],
   traps:[R`이 문제는 2014 전공A **서술형 3번**이에요(기입형 3번과 다름).`, R`$\mathbb{Z}_{2014}$에서 바로 "근이 있어야 한다"고 쓰면 안 돼요(정역이 아님). 소수 법으로 내리는 단계가 핵심.`, R`mod 2로 내리면 $x^2-14\equiv x^2=x\cdot x$로 쪼개져서 모순이 안 나와요. 19(또는 53)를 골라야 해요.`]
+},
+
+// ═══════════════════ 2012·2013 (1차 객관식·2차 서술형) ═══════════════════
+'2013a17': {
+  isNew:true, year:2013, type:'1차', cat:'group', pts:2, kind:'객관식',
+  title:R`[1차 17번] $\ker(k\mapsto([k]_2,[k]_3))$, $G/Z(G)$ 순환 ⇒ 아벨, 위수 400 아벨군 개수`,
+  problem:R`(2013학년도 1차 17번) 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 함수 $f:\mathbb{Z}\to\mathbb{Z}_2\times\mathbb{Z}_3$을 $f(k)=([k]_2,[k]_3)$으로 정의할 때, $\ker(f)=6\mathbb{Z}$이다. (단, $[k]_n$은 $\mathbb{Z}$에서 법 $n$에 대한 $k$의 합동류(congruence class)이고, $\ker(f)$는 $f$의 핵(kernel)이다.)
+ㄴ. 군 $G$의 잉여군(quotient group, factor group) $G/Z(G)$가 순환군(cyclic group)이면 $G$는 아벨군(가환군)이다. (단, $Z(G)$는 $G$의 중심(center)이다.)
+ㄷ. 위수(order)가 $400$인 아벨군 중에서 서로 동형이 아닌 것의 종류는 $8$가지이다.
+① ㄱ　② ㄴ　③ ㄱ, ㄴ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ: 2의 배수이면서 3의 배수 = 6의 배수 → 참. ㄴ: 유명한 정리 → 참. ㄷ: $400=2^4\cdot5^2$ → 지수의 분할 수 $p(4)\cdot p(2)=5\cdot2=10$가지 → 거짓. 답 ③.`,
+  flow:[
+    {k:'calc', t:'ㄱ: [k]₂ = 0 이고 [k]₃ = 0', d:'2 | k, 3 | k ⇔ 6 | k → 참'},
+    {k:'thm',  t:'ㄴ: G/Z(G) 순환 ⇒ G 아벨', d:'g = aⁱz 꼴로 써서 비교 → 참'},
+    {k:'thm',  t:'ㄷ: 유한 아벨군 기본정리', d:'2⁴ → 5가지, 5² → 2가지 → 10 → 거짓'},
+    {k:'goal', t:'③ ㄱ, ㄴ', d:''}
+  ],
+  concepts:[C.hom, C.zgcenter, C.abcls],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$f(k)=([0]_2,[0]_3)$ ⟺ $2\mid k$이고 $3\mid k$ ⟺ $6\mid k$. 그래서 $\ker f=6\mathbb{Z}$. **참**.`},
+      {t:'ㄴ', b:R`$G/Z(G)=\langle aZ\rangle$라 하면 모든 원소가 $g=a^iz$ ($z\in Z(G)$) 꼴이에요. $g=a^iz,\ h=a^jw$이면
+$$gh=a^iza^jw=a^{i+j}zw,\quad hg=a^jwa^iz=a^{i+j}wz$$
+$z,w$는 모두와 교환되니 $gh=hg$. **참**.`,
+       why:R`$a$의 거듭제곱끼리는 당연히 교환되고, 중심 원소는 누구와도 교환되니까 전부 교환돼요.`},
+      {t:'ㄷ', b:R`$400=2^4\cdot5^2$. 위수 $2^4$ 아벨군은 4의 분할 $4,\ 3{+}1,\ 2{+}2,\ 2{+}1{+}1,\ 1{+}1{+}1{+}1$ → 5가지. 위수 $5^2$은 $2,\ 1{+}1$ → 2가지. 곱하면 $10$가지. **거짓**.`}
+    ]}
+  ],
+  answer:'③ ㄱ, ㄴ',
+  check:[R`분할 수: $p(1)=1,p(2)=2,p(3)=3,p(4)=5,p(5)=7$.`],
+  traps:[R`ㄷ에서 지수를 더해 "약수 개수"로 세거나 $4\times2=8$로 계산하는 실수.`]
+},
+
+'2013a18': {
+  isNew:true, year:2013, type:'1차', cat:'ring', pts:2, kind:'객관식',
+  title:R`[1차 18번] $\mathbb{Z}_n$의 영인자, 정역의 표수, 아이젠슈타인 판정`,
+  problem:R`(2013학년도 1차 18번) 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 환 $\mathbb{Z}_n$의 $0$이 아닌 원소 $a$가 영인자(zero divisor)이면 $a$는 단원(unit)이 아니다.
+ㄴ. 정역(integral domain) $R$의 표수(characteristic) $n$이 양수이면 $n$은 소수이다.
+ㄷ. 다항식 $x^7+9x^4+3x^2-15x+12$는 $\mathbb{Q}[x]$에서 기약(irreducible)이다.
+① ㄴ　② ㄱ, ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`세 개 다 참. ㄱ 영인자는 단원이 될 수 없어요(곱해서 0이 되는 짝이 있으면 역원을 곱해 모순). ㄴ $n=ab$이면 $(a\cdot1)(b\cdot1)=0$. ㄷ $p=3$ 아이젠슈타인. 답 ⑤.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: ab = 0 (b ≠ 0)이고 a 단원이면', d:'b = a⁻¹ab = 0 모순 → 참'},
+    {k:'thm',  t:'ㄴ: n = ab 이면 (a·1)(b·1) = 0', d:'정역이라 한쪽이 0 → n 최소성 모순 → 참'},
+    {k:'thm',  t:'ㄷ: 아이젠슈타인 p = 3', d:'9, 3, −15, 12 ⋮ 3, 12 ⋮̸ 9 → 참'},
+    {k:'goal', t:'⑤ ㄱ, ㄴ, ㄷ', d:''}
+  ],
+  concepts:[C.zerodiv, C.charac, C.eisen],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$a\neq0$가 영인자 → $ab=0$인 $b\neq0$가 있음. $a$가 단원이면 $b=a^{-1}(ab)=a^{-1}\cdot0=0$ 모순. **참**. (사실 어떤 환에서도 참이에요.)`},
+      {t:'ㄴ', b:R`$n=ab$ ($1<a,b<n$)라 하면 $0=n\cdot1=(a\cdot1)(b\cdot1)$. 정역이라 $a\cdot1=0$ 또는 $b\cdot1=0$ → 표수가 $n$보다 작아져 모순. **참**.`},
+      {t:'ㄷ', b:R`$p=3$: 최고차 계수 $1$은 3으로 안 나눠짐, $9,3,-15,12$(나머지 계수, $x^6,x^5,x^3$ 계수 0 포함)는 3의 배수, 상수항 $12$는 $9$로 안 나눠짐 → 기약. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`아이젠슈타인은 **상수항이 $p^2$로 안 나눠져야** 해요: $12/9$ ✗ → 조건 만족.`],
+  traps:[R`ㄷ에서 계수가 0인 항($x^6,x^5,x^3$)도 "$p$의 배수"로 인정됨을 잊지 않기.`]
+},
+
+'2013a19': {
+  isNew:true, year:2013, type:'1차', cat:'ring', pts:2, kind:'객관식',
+  title:R`[1차 19번] $\varphi:\mathbb{Z}[\alpha]\to M_2(\mathbb{Z}_3)$, $\alpha=\frac{1+\sqrt5}2$의 핵과 상`,
+  problem:R`(2013학년도 1차 19번) 실수 $\alpha=\dfrac{1+\sqrt5}{2}$일 때 환 $\mathbb{Z}[\alpha]=\{a+b\alpha\mid a,b\in\mathbb{Z}\}$와 행렬환 $M_2(\mathbb{Z}_3)$에 대하여 환준동형사상(ring homomorphism) $\varphi:\mathbb{Z}[\alpha]\to M_2(\mathbb{Z}_3)$을 다음과 같이 정의하자.
+$$\varphi(a+b\alpha)=\begin{pmatrix}[a+b]_3&[b]_3\\ [b]_3&[a]_3\end{pmatrix}$$
+(단, $[k]_3$은 $\mathbb{Z}$에서 법 3에 대한 $k$의 합동류이다.)
+$\varphi$의 핵(kernel) $\ker(\varphi)$와 $\varphi$의 상(image) $\mathrm{im}(\varphi)$에 대하여 옳은 것은? (단, $\langle a\rangle$는 $a$로 생성되는 주아이디얼(principal ideal)이고, $F_n$은 위수가 $n$인 유한체이다.)
+① $\ker(\varphi)=\langle3\rangle$이고, $\mathrm{im}(\varphi)$는 $F_9$와 환동형이다.
+② $\ker(\varphi)=\langle3\rangle$이고, $\mathrm{im}(\varphi)$는 $\mathbb{Z}_3\times\mathbb{Z}_3$과 환동형이다.
+③ $\ker(\varphi)=\langle9\rangle$이고, $\mathrm{im}(\varphi)$는 $F_{27}$과 환동형이다.
+④ $\ker(\varphi)=\langle9\rangle$이고, $\mathrm{im}(\varphi)$는 $\mathbb{Z}_9\times\mathbb{Z}_3$과 환동형이다.
+⑤ $\ker(\varphi)=\langle9\rangle$이고, $\mathrm{im}(\varphi)$는 $\mathbb{Z}_{27}$과 환동형이다.`,
+  idea: R`영행렬 ⟺ $a,b$ 모두 3의 배수 → $\ker=3\mathbb{Z}[\alpha]=\langle3\rangle$. 상은 $\mathbb{Z}[\alpha]/\langle3\rangle\cong\mathbb{Z}_3[x]/\langle x^2-x-1\rangle$이고, $x^2-x-1$은 $\mathbb{Z}_3$에서 근이 없어 기약 → 원소 9개짜리 체 $F_9$. 답 ①.`,
+  flow:[
+    {k:'calc', t:'φ = O ⇔ b ≡ 0, a ≡ 0 (mod 3)', d:'ker = {3a′ + 3b′α} = ⟨3⟩'},
+    {k:'thm',  t:'α² = α + 1 → ℤ[α] ≅ ℤ[x]/⟨x² − x − 1⟩', d:''},
+    {k:'calc', t:'x² − x − 1 (mod 3): x = 0,1,2 → −1, −1, 1', d:'근 없음 → 기약'},
+    {k:'thm',  t:'제1 동형정리: im ≅ ℤ[α]/⟨3⟩ ≅ ℤ₃[x]/⟨x² − x − 1⟩', d:'= F₉'},
+    {k:'goal', t:'①', d:''}
+  ],
+  concepts:[C.ringhom, C.iso1, C.quotient, C.finite],
+  methods:[
+    {name:'동형정리', steps:[
+      {t:'핵', b:R`$\varphi(a+b\alpha)=O$ ⟺ $[b]_3=0,\ [a]_3=0$ ⟺ $3\mid a,\ 3\mid b$ ⟺ $a+b\alpha=3(a'+b'\alpha)$. 그래서 $\ker\varphi=\langle3\rangle$.`},
+      {t:'상의 크기', b:R`$\varphi(a+b\alpha)$는 $([a]_3,[b]_3)$로 정해지니 상은 원소 $3\times3=9$개.`},
+      {t:'체인가?', b:R`$\alpha^2=\alpha+1$이므로 $\mathbb{Z}[\alpha]/\langle3\rangle\cong\mathbb{Z}_3[x]/\langle x^2-x-1\rangle$. $x=0,1,2$를 넣으면 $2,2,1$로 근이 없어 2차식이 기약 → 극대 아이디얼 → **체** $F_9$.`,
+       why:R`2·3차식은 근이 없으면 기약이에요. 기약다항식으로 나눈 잉여환은 체예요.`}
+    ]},
+    {name:'행렬로 확인', steps:[
+      {t:'영인자 없음 확인', b:R`$\varphi(\alpha)=\begin{pmatrix}1&1\\1&0\end{pmatrix}$, 행렬식 $-1\neq0$. 상의 0 아닌 원소 $\begin{pmatrix}a+b&b\\b&a\end{pmatrix}$의 행렬식 $a^2+ab-b^2$이 $(a,b)\neq(0,0)$에서 0이 아님을 9가지로 확인하면 모두 가역 → 체. $\mathbb{Z}_3\times\mathbb{Z}_3$은 $(1,0)(0,1)=0$인 영인자가 있어 ②는 아님.`}
+    ]}
+  ],
+  answer:R`① $\ker\varphi=\langle3\rangle$, $\mathrm{im}\,\varphi\cong F_9$`,
+  check:[R`원소 개수 9 → ③④⑤(27개) 제외. 남은 건 $F_9$ vs $\mathbb{Z}_3\times\mathbb{Z}_3$: 영인자 여부로 판별.`],
+  traps:[R`원소가 9개라서 $\mathbb{Z}_3\times\mathbb{Z}_3$이라고 성급히 고르는 실수 — 덧셈군은 같아도 곱셈 구조가 달라요.`]
+},
+
+'2013a20': {
+  isNew:true, year:2013, type:'1차', cat:'galois', pts:2, kind:'객관식',
+  title:R`[1차 20번] $[F:\mathbb{Z}_2]=60$인 유한체의 부분체 포함관계와 교집합`,
+  problem:R`(2013학년도 1차 20번) $F$는 체 $\mathbb{Z}_2$의 유한확대체(finite extension field)이다. $[F:\mathbb{Z}_2]=60$일 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $K$가 $F$의 부분체(subfield)이면 $\mathbb{Z}_2\subseteq K$이다.
+ㄴ. $F$의 두 부분체 $K_1$과 $K_2$가 $[F:K_1]=5$, $[F:K_2]=10$을 만족하면 $K_2\subseteq K_1$이다.
+ㄷ. $F$의 두 부분체 $K_1$과 $K_2$가 $[F:K_1]=6$, $[F:K_2]=10$을 만족하면 $K_1\cap K_2=\mathbb{Z}_2$이다.
+① ㄱ　② ㄱ, ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`$F=\mathbb{F}_{2^{60}}$의 부분체는 $60$의 약수 $d$마다 하나씩 $\mathbb{F}_{2^d}$. 포함 ⟺ 약수 관계, 교집합 ⟺ 최대공약수. ㄴ: $K_1=\mathbb{F}_{2^{12}}$, $K_2=\mathbb{F}_{2^6}$, $6\mid12$ → 참. ㄷ: $\mathbb{F}_{2^{10}}\cap\mathbb{F}_{2^6}=\mathbb{F}_{2^2}$ → 거짓. 답 ②.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: 모든 부분체는 0, 1을 포함 → 소체 ℤ₂ 포함', d:'참'},
+    {k:'calc', t:'탑 법칙: [K₁:ℤ₂] = 60/5 = 12, [K₂:ℤ₂] = 6', d:''},
+    {k:'thm',  t:'𝔽_{2^a} ⊆ 𝔽_{2^b} ⇔ a | b', d:'6 | 12 → ㄴ 참'},
+    {k:'calc', t:'ㄷ: 10, 6 → gcd = 2', d:'K₁ ∩ K₂ = 𝔽₄ ≠ ℤ₂ → 거짓'},
+    {k:'goal', t:'② ㄱ, ㄴ', d:''}
+  ],
+  concepts:[C.finite, C.tower, C.finsub],
+  methods:[
+    {name:'약수 격자', steps:[
+      {t:'ㄱ', b:R`부분체 $K$는 $0,1$을 가지고, $\{0,1\}=\mathbb{Z}_2$. **참**.`},
+      {t:'ㄴ', b:R`$[K_1:\mathbb{Z}_2]=\frac{60}{5}=12$, $[K_2:\mathbb{Z}_2]=\frac{60}{10}=6$. $6\mid12$이므로 $K_2=\mathbb{F}_{2^6}\subseteq\mathbb{F}_{2^{12}}=K_1$. **참**.`,
+       why:R`한 유한체 안에서 위수 $2^d$인 부분체는 **딱 하나**예요($x^{2^d}-x$의 근 전체). 그래서 포함 관계가 차수의 약수 관계로 결정돼요.`},
+      {t:'ㄷ', b:R`$[K_1:\mathbb{Z}_2]=10$, $[K_2:\mathbb{Z}_2]=6$. 교집합도 부분체이고 차수는 $10$과 $6$을 모두 나누는 최대 → $\gcd(10,6)=2$. $K_1\cap K_2=\mathbb{F}_4\neq\mathbb{Z}_2$. **거짓**.`}
+    ]}
+  ],
+  answer:'② ㄱ, ㄴ',
+  check:[R`$[F:K]$는 "위에서 내려온 차수" → $[K:\mathbb{Z}_2]=60/[F:K]$로 바꾼 뒤 비교.`],
+  traps:[R`$[F:K_1]=5,[F:K_2]=10$을 그대로 비교해 $K_1\subseteq K_2$로 거꾸로 판단하는 실수.`]
+},
+
+'2013b2': {
+  isNew:true, old:true, year:2013, type:'2차', cat:'ring', pts:20, kind:'서술형',
+  title:R`[2차 2번] $\Phi:\mathbb{R}[x]\to S$ 정역으로의 준동형: PID 여부, $S/\Phi(I)$의 아이디얼 개수, $S=\mathbb{Z}$인 경우`,
+  problem:R`(2013학년도 2차 2교시 2번) 사상 $\Phi:\mathbb{R}[x]\to S$는 실수체 $\mathbb{R}$ 위의 다항식환 $\mathbb{R}[x]$에서 단위원(identity, unity) $1(\neq0)$을 포함하는 정역(integral domain) $S$로의 환준동형사상(ring homomorphism)이다. $\Phi$에 대한 다음 명제의 참, 거짓을 판정한 후 참인 명제는 증명하고 거짓인 명제는 거짓인 이유를 설명하시오. [20점]
+<명제>
+(Ⅰ) $\Phi(\mathbb{R}[x])=S$이면 $S$는 주 아이디얼 정역(principal ideal domain)이다.
+(Ⅱ) $\Phi(\mathbb{R}[x])=S$이고 $I=\langle x^2+2x+2\rangle$이면 잉여환(factor ring, quotient ring) $S/\Phi(I)$의 아이디얼(ideal)은 3개 존재한다. (단, $I$는 다항식 $x^2+2x+2$로 생성되는 주 아이디얼(principal ideal)이다.)
+(Ⅲ) $S=\mathbb{Z}$이면 잉여환 $\mathbb{R}[x]/\ker\Phi$의 아이디얼은 모두 1개 존재한다. (단, $\mathbb{Z}$는 정수환이고 $\ker\Phi$는 $\Phi$의 핵(kernel)이다.)
+※ 아래 제시된 성질은 필요하면 증명 없이 사용할 수 있다.
+(가) $\mathbb{R}[x]$는 주 아이디얼 정역이다.
+(나) $S$의 아이디얼 $J$에 대하여 $\Phi^{-1}(J)$는 $\mathbb{R}[x]$의 아이디얼이다.
+(다) $p(x)\in\mathbb{R}[x]$가 기약다항식(irreducible polynomial)이면 $\langle p(x)\rangle$는 $\mathbb{R}[x]$의 극대 아이디얼(maximal ideal)이다.
+(라) $f(x),g(x)\in\mathbb{R}[x]$일 때, $\Phi(f(x))\Phi(g(x))=0$이면 $\Phi(f(x))=0$ 또는 $\Phi(g(x))=0$이다.`,
+  idea: R`(Ⅰ) 참: $S$의 아이디얼 $J$를 거꾸로 당기면 $\Phi^{-1}(J)=\langle f\rangle$ → 전사라서 $J=\langle\Phi(f)\rangle$. (Ⅱ) 거짓: $S/\Phi(I)\cong\mathbb{R}[x]/(I+\ker\Phi)$이고, $I$가 극대라 $I+\ker\Phi$는 $I$ 또는 전체 → 몫은 체 $\mathbb{C}$(아이디얼 2개)이거나 영환(1개). (Ⅲ) 참: $\Phi(1)$은 0 또는 1인데, 1이면 $2\Phi(\tfrac12)=1$인 정수가 필요해 불가능 → $\Phi\equiv0$ → 몫은 영환, 아이디얼 1개.`,
+  flow:[
+    {k:'thm',  t:'(Ⅰ) J ↦ Φ⁻¹(J) = ⟨f⟩ (성질 가, 나)', d:'전사 → J = Φ(Φ⁻¹(J)) = ⟨Φ(f)⟩ → 참'},
+    {k:'calc', t:'(Ⅱ) x² + 2x + 2 판별식 −4 < 0 → 기약 → I 극대 (다)', d:''},
+    {k:'thm',  t:'S/Φ(I) ≅ ℝ[x]/(I + ker Φ)', d:'I + ker Φ = I 또는 ℝ[x]'},
+    {k:'calc', t:'몫 = ℂ (아이디얼 2개) 또는 {0} (1개)', d:'3개는 불가능 → 거짓'},
+    {k:'thm',  t:'(Ⅲ) Φ(1)² = Φ(1) → Φ(1) ∈ {0, 1}', d:'Φ(1) = 1이면 2Φ(½) = 1 모순'},
+    {k:'goal', t:'Φ ≡ 0 → ℝ[x]/ℝ[x] = {0} → 아이디얼 1개 → 참', d:''}
+  ],
+  concepts:[C.ringhom, C.iso1, C.maximal, C.pidprime],
+  methods:[
+    {name:'아이디얼 당기기·대응정리', steps:[
+      {t:'(Ⅰ) 참', b:R`$S$는 정역(조건). $J$를 $S$의 아이디얼이라 하면 (나)에 의해 $\Phi^{-1}(J)$는 $\mathbb{R}[x]$의 아이디얼이고, (가)에 의해 $\Phi^{-1}(J)=\langle f\rangle$.
+$\Phi$가 전사이므로 $J=\Phi(\Phi^{-1}(J))=\Phi(\langle f\rangle)=\{\Phi(g)\Phi(f)\}=\langle\Phi(f)\rangle$. 모든 아이디얼이 주 아이디얼 → $S$는 PID.`,
+       why:R`$\Phi(\langle f\rangle)\subseteq\langle\Phi(f)\rangle$는 당연하고, 반대로 $s\Phi(f)$는 $s=\Phi(g)$로 쓸 수 있어(전사) $=\Phi(gf)$. 그래서 같아요.`},
+      {t:'(Ⅱ) 준비', b:R`$x^2+2x+2=(x+1)^2+1>0$ → 실근 없음 → 2차라서 기약 → (다)에 의해 $I$는 극대 아이디얼.`},
+      {t:'(Ⅱ) 거짓', b:R`$\pi:S\to S/\Phi(I)$와 $\Phi$를 합성한 $\pi\circ\Phi:\mathbb{R}[x]\to S/\Phi(I)$는 전사이고 핵은 $I+\ker\Phi$. 그래서 $S/\Phi(I)\cong\mathbb{R}[x]/(I+\ker\Phi)$.
+$I\subseteq I+\ker\Phi$이고 $I$가 극대 → $I+\ker\Phi=I$ 또는 $\mathbb{R}[x]$.
+• $=I$: 몫 $\cong\mathbb{R}[x]/I\cong\mathbb{C}$ (체) → 아이디얼은 $\{0\}$, 전체 **2개**.
+• $=\mathbb{R}[x]$: 몫은 영환 → 아이디얼 **1개**.
+어느 경우도 3개가 아니므로 **거짓**.`},
+      {t:'(Ⅲ) 참', b:R`$\Phi(1)^2=\Phi(1)$이고 $\mathbb{Z}$에서 $e^2=e$의 해는 $0,1$.
+$\Phi(1)=1$이라 하면 $2\cdot\Phi(\tfrac12)=\Phi(2\cdot\tfrac12)=\Phi(1)=1$인 정수 $\Phi(\tfrac12)$가 있어야 하는데 불가능.
+그래서 $\Phi(1)=0$, 모든 $f$에 대해 $\Phi(f)=\Phi(f\cdot1)=\Phi(f)\Phi(1)=0$ → $\ker\Phi=\mathbb{R}[x]$.
+$\mathbb{R}[x]/\ker\Phi=\{0\}$의 아이디얼은 $\{0\}$ 하나뿐 → **참**.`}
+    ]},
+    {name:'(Ⅰ) 다른 풀이: 소 아이디얼', steps:[
+      {t:'핵의 모양', b:R`$S\cong\mathbb{R}[x]/\ker\Phi$가 정역(성질 라) → $\ker\Phi$는 소 아이디얼. PID에서 소 아이디얼은 $\{0\}$ 또는 $\langle p\rangle$($p$ 기약, 극대).
+$\ker=\{0\}$: $S\cong\mathbb{R}[x]$ → PID. $\ker=\langle p\rangle$: $S$는 체 → 아이디얼이 $\{0\},S$뿐 → PID.`}
+    ]}
+  ],
+  answer:'(Ⅰ) 참, (Ⅱ) 거짓, (Ⅲ) 참',
+  half:[R`**(Ⅰ) 참 + "$\Phi^{-1}(J)=\langle f\rangle$, 전사라서 $J=\langle\Phi(f)\rangle$"**.`, R`**(Ⅱ) 거짓 + $x^2+2x+2$ 기약 → $I$ 극대 → 몫이 체 또는 영환**.`, R`**(Ⅲ) 참 + $\mathbb{R}$에서 $\mathbb{Z}$로 가는 단위원 보존 준동형은 없다($\frac12$ 문제)**.`],
+  traps:[R`(Ⅲ)에서 $\Phi(1)=1$이라고 가정하고 "그런 $\Phi$는 없다"에서 멈추면 감점: 문제는 $\Phi$가 주어졌다고 했으니 $\Phi\equiv0$이 되는 걸 보여야 해요.`, R`(Ⅱ)에서 $\ker\Phi=\{0\}$인 경우만 따져 "2개"라고 하면 반쪽 답.`]
+},
+
+'2012a18': {
+  isNew:true, year:2012, type:'1차', cat:'group', pts:1.5, kind:'객관식',
+  title:R`[1차 18번] 무한순환군 ≅ ℤ, $\mathbb{Z}_4\times\mathbb{Z}_{18}\times\mathbb{Z}_{15}\cong\mathbb{Z}_3\times\mathbb{Z}_{10}\times\mathbb{Z}_{36}$, 위수 360 생성원 개수`,
+  problem:R`(2012학년도 1차 18번) 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]
+<보기>
+ㄱ. 무한순환군(infinite cyclic group) $G$는 덧셈군 $\mathbb{Z}$와 서로 동형(isomorphic)이다.
+ㄴ. 두 덧셈군 $\mathbb{Z}_4\times\mathbb{Z}_{18}\times\mathbb{Z}_{15}$와 $\mathbb{Z}_3\times\mathbb{Z}_{10}\times\mathbb{Z}_{36}$은 서로 동형이다.
+ㄷ. 위수(order)가 $360$인 순환군의 생성원(generator)은 모두 $96$개이다.
+① ㄱ　② ㄴ　③ ㄱ, ㄴ　④ ㄱ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ $n\mapsto g^n$이 동형 → 참. ㄴ 소인수 성분으로 쪼개면 둘 다 $\mathbb{Z}_4\times\mathbb{Z}_2\times\mathbb{Z}_9\times\mathbb{Z}_3\times\mathbb{Z}_5$ → 참. ㄷ $\varphi(360)=96$ → 참. 답 ⑤.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: n ↦ gⁿ 전단사 준동형', d:'참'},
+    {k:'calc', t:'ㄴ: ℤ₁₈ = ℤ₂×ℤ₉, ℤ₁₅ = ℤ₃×ℤ₅, ℤ₁₀ = ℤ₂×ℤ₅, ℤ₃₆ = ℤ₄×ℤ₉', d:'성분 일치 → 참'},
+    {k:'calc', t:'ㄷ: φ(360) = 360·½·⅔·⅘ = 96', d:'참'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.cycgen, C.zmzn, C.abcls],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$G=\langle g\rangle$가 무한이면 $g^m\neq g^n$ ($m\neq n$). $\phi:\mathbb{Z}\to G$, $\phi(n)=g^n$은 준동형·전사이고, $g^n=e$면 $n=0$이라 단사. **참**.`},
+      {t:'ㄴ', b:R`서로소이면 $\mathbb{Z}_{mn}\cong\mathbb{Z}_m\times\mathbb{Z}_n$.
+왼쪽: $\mathbb{Z}_4\times(\mathbb{Z}_2\times\mathbb{Z}_9)\times(\mathbb{Z}_3\times\mathbb{Z}_5)$
+오른쪽: $\mathbb{Z}_3\times(\mathbb{Z}_2\times\mathbb{Z}_5)\times(\mathbb{Z}_4\times\mathbb{Z}_9)$
+같은 조각 $\{4,2,9,3,5\}$ → **참**.`},
+      {t:'ㄷ', b:R`$360=2^3\cdot3^2\cdot5$, $\varphi(360)=360\cdot\frac12\cdot\frac23\cdot\frac45=96$. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`ㄴ은 "소수 거듭제곱 조각"으로 분해해서 **조각의 모음**이 같은지 확인.`],
+  traps:[R`$\mathbb{Z}_{36}$을 $\mathbb{Z}_6\times\mathbb{Z}_6$으로 쪼개는 실수(6과 6은 서로소가 아님).`]
+},
+
+'2012a19': {
+  isNew:true, year:2012, type:'1차', cat:'group', pts:2.5, kind:'객관식',
+  title:R`[1차 19번] $\mathbb{Z}_3$ 위 상삼각행렬군에서 $\phi(A)=ac$의 핵과 동형인 군`,
+  problem:R`(2012학년도 1차 19번) 체 $\mathbb{Z}_3$ 위의 행렬에 대하여 연산이 행렬의 곱셈인 군
+$$G=\left\{\begin{pmatrix}a&b\\0&c\end{pmatrix}\ \middle|\ a,b,c\in\mathbb{Z}_3,\ ac\neq0\right\}$$
+이 있다. 군 $G$에서 곱셈군 $\mathbb{Z}_3^{*}=\mathbb{Z}_3-\{0\}$으로의 군준동형사상(group homomorphism)
+$$\phi:G\to\mathbb{Z}_3^{*},\quad \phi\left(\begin{pmatrix}a&b\\0&c\end{pmatrix}\right)=ac$$
+의 핵(kernel) $\ker(\phi)$와 동형인 군은? (단, $S_3$은 3차의 대칭군(symmetric group)이고, $A_4$는 4차의 교대군(alternating group)이다.) [2.5점]
+① $\mathbb{Z}_3$　② $S_3$　③ $\mathbb{Z}_6$　④ $\mathbb{Z}_9$　⑤ $A_4$`,
+  idea: R`$|G|=2\cdot3\cdot2=12$, 상이 $\{1,2\}$라 $|\ker|=6$ → 후보 $\mathbb{Z}_6$ 또는 $S_3$. $\ker$는 $ac=1$, 즉 $a=c$: $\begin{pmatrix}a&b\\0&a\end{pmatrix}=aI\cdot\begin{pmatrix}1&a^{-1}b\\0&1\end{pmatrix}$이고 $aI$는 중심 → 아벨 → $\mathbb{Z}_6$. 답 ③.`,
+  flow:[
+    {k:'calc', t:'|G| = 2·3·2 = 12, φ 전사 → |ker| = 6', d:'제1 동형정리'},
+    {k:'calc', t:'ker: ac = 1 ⇔ a = c', d:'{aI·U_b}: a ∈ {1,2}, b ∈ ℤ₃'},
+    {k:'thm',  t:'aI는 모든 행렬과 교환 → ker는 아벨군', d:'위수 6 아벨군 = ℤ₆'},
+    {k:'goal', t:'③ ℤ₆', d:'위수 6 원소 예: [[2,1],[0,2]]'}
+  ],
+  concepts:[C.hom, C.iso1, C.cycgen],
+  methods:[
+    {name:'크기 + 아벨 판정', steps:[
+      {t:'크기', b:R`$a,c\in\{1,2\}$, $b\in\{0,1,2\}$ → $|G|=12$. $\phi(\mathrm{diag}(2,1))=2$라 전사 → $|\ker\phi|=12/2=6$.`},
+      {t:'핵의 원소', b:R`$ac=1$ ⟺ $(a,c)=(1,1)$ 또는 $(2,2)$ → $\ker\phi=\left\{\begin{pmatrix}a&b\\0&a\end{pmatrix}\right\}$.`},
+      {t:'아벨', b:R`$\begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}a'&b'\\0&a'\end{pmatrix}=\begin{pmatrix}aa'&ab'+ba'\\0&aa'\end{pmatrix}$, 순서를 바꿔도 같음 → 아벨. 위수 6 아벨군은 $\mathbb{Z}_6$ 뿐.`}
+    ]},
+    {name:'위수 6 원소 찾기', steps:[
+      {t:'직접', b:R`$M=\begin{pmatrix}2&1\\0&2\end{pmatrix}$: $M^2=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $M^3=\begin{pmatrix}2&0\\0&2\end{pmatrix}$. $M^2$는 위수 3, $M^3=2I$는 위수 2 → $M$의 위수 6 → $\ker\phi=\langle M\rangle\cong\mathbb{Z}_6$.`}
+    ]}
+  ],
+  answer:R`③ $\mathbb{Z}_6$`,
+  check:[R`$G$ 자체는 비가환(위수 12)이어도 **핵은 가환**일 수 있어요.`],
+  traps:[R`$G$가 비가환이니 핵도 $S_3$이라고 짐작하는 실수.`]
+},
+
+'2012a20': {
+  isNew:true, year:2012, type:'1차', cat:'ring', pts:2, kind:'객관식',
+  title:R`[1차 20번] 가우스 정수환: PID, 단원 개수, $\langle2\rangle$ 극대?`,
+  problem:R`(2012학년도 1차 20번) 복소수체의 부분환 $\mathbb{Z}[i]=\{a+bi\mid a,b\in\mathbb{Z}\}$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\mathbb{Z}[i]$는 주아이디얼 정역(principal ideal domain)이다.
+ㄴ. $\mathbb{Z}[i]$의 단원(unit)은 모두 6개이다.
+ㄷ. $\mathbb{Z}[i]$의 주아이디얼(principal ideal) $\langle2\rangle$는 극대아이디얼(maximal ideal)이다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄷ`,
+  idea: R`ㄱ 유클리드 정역(노름으로 나눗셈) → PID, 참. ㄴ 노름 1인 원소 $\pm1,\pm i$ 4개 → 거짓. ㄷ $2=-i(1+i)^2$라 $(1+i)^2\in\langle2\rangle$인데 $1+i\notin\langle2\rangle$ → 소 아이디얼도 아님 → 거짓. 답 ①.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: N(a+bi) = a² + b²로 나눗셈 → 유클리드 → PID', d:'참'},
+    {k:'calc', t:'ㄴ: N(u) = 1 ⇔ u = ±1, ±i', d:'4개 → 거짓'},
+    {k:'calc', t:'ㄷ: (1+i)² = 2i ∈ ⟨2⟩, 1+i ∉ ⟨2⟩', d:'몫에 영인자 → 극대 아님 → 거짓'},
+    {k:'goal', t:'① ㄱ', d:''}
+  ],
+  concepts:[C.gauss, C.maximal, C.pidprime],
+  methods:[
+    {name:'노름', steps:[
+      {t:'ㄱ', b:R`$\alpha,\beta\neq0$에 대해 $\alpha/\beta$를 가장 가까운 격자점 $q$로 반올림하면 $|\alpha/\beta-q|\le\frac{\sqrt2}2<1$ → $r=\alpha-q\beta$, $N(r)<N(\beta)$. 유클리드 정역 → PID. **참**.`},
+      {t:'ㄴ', b:R`$uv=1$이면 $N(u)N(v)=1$ → $N(u)=a^2+b^2=1$ → $\pm1,\pm i$. **4개**, 거짓.`},
+      {t:'ㄷ', b:R`$(1+i)(1+i)=2i\in\langle2\rangle$. 그런데 $1+i=2(x+yi)$는 $x=y=\frac12$라 불가능 → $1+i\notin\langle2\rangle$. 즉 $\mathbb{Z}[i]/\langle2\rangle$에 영인자가 있어 체가 아님 → 극대 아님. **거짓**.`,
+       why:R`$\mathbb{Z}[i]/\langle2\rangle$은 원소 $N(2)=4$개 $\{0,1,i,1+i\}$인데 $(1+i)^2=0$이에요.`}
+    ]}
+  ],
+  answer:'① ㄱ',
+  check:[R`소수 $p$에 대해 $\langle p\rangle$이 $\mathbb{Z}[i]$에서 극대 ⟺ $p\equiv3\pmod4$. $2$, $5$ 등은 쪼개져서 극대 아님.`],
+  traps:[R`단원을 아이젠슈타인 정수환($\mathbb{Z}[\omega]$, 단원 6개)과 헷갈리는 실수.`]
+},
+
+'2012a21': {
+  isNew:true, year:2012, type:'1차', cat:'galois', pts:2, kind:'객관식',
+  title:R`[1차 21번] $[F:\mathbb{Z}_2]=6$, 대입준동형 $\varphi_\alpha$ — 옳지 않은 것`,
+  problem:R`(2012학년도 1차 21번) 체 $\mathbb{Z}_2$의 유한확대체(finite extension field) $F$가 $[F:\mathbb{Z}_2]=6$을 만족시키고, $\alpha\in F$에 대하여 함수
+$$\varphi_\alpha:\mathbb{Z}_2[x]\to F,\quad \varphi_\alpha(f(x))=f(\alpha)$$
+는 대입준동형사상(evaluation homomorphism)이다. 옳지 않은 것은?
+① 체 $F$는 위수(order)가 $64$인 유한체이다.
+② $\varphi_\alpha$의 핵 $\ker(\varphi_\alpha)$는 $\mathbb{Z}_2[x]$의 주아이디얼(principal ideal)이다.
+③ $\alpha$의 기약다항식 $\mathrm{irr}(\alpha,\mathbb{Z}_2)$는 $\mathbb{Z}_2[x]$에서 다항식 $x^{64}-x$를 나눈다.
+④ 기약다항식 $\mathrm{irr}(\alpha,\mathbb{Z}_2)$의 차수(degree)가 $4$인 $\alpha\in F$가 존재한다.
+⑤ $\varphi_\alpha$의 상 $\mathrm{im}(\varphi_\alpha)$는 $F$의 부분체(subfield)이다.`,
+  idea: R`$\deg\mathrm{irr}(\alpha)=[\mathbb{Z}_2(\alpha):\mathbb{Z}_2]$는 탑 법칙으로 $6$의 약수(1, 2, 3, 6)여야 해요. 4는 불가능 → ④가 거짓.`,
+  flow:[
+    {k:'calc', t:'① |F| = 2⁶ = 64', d:'참'},
+    {k:'thm',  t:'② ℤ₂[x]는 PID', d:'모든 아이디얼이 주아이디얼 → 참'},
+    {k:'thm',  t:'③ α⁶⁴ = α → irr | x⁶⁴ − x', d:'참'},
+    {k:'thm',  t:'④ deg irr = [ℤ₂(α):ℤ₂] | 6', d:'4 ∤ 6 → 거짓'},
+    {k:'thm',  t:'⑤ im = ℤ₂[α] ≅ ℤ₂[x]/⟨irr⟩ = 체', d:'참'},
+    {k:'goal', t:'④', d:''}
+  ],
+  concepts:[C.finite, C.tower, C.evalhom, C.minpoly],
+  methods:[
+    {name:'선택지 확인', steps:[
+      {t:'①', b:R`$F$는 $\mathbb{Z}_2$ 위 6차원 벡터공간 → $2^6=64$개. 참.`},
+      {t:'②', b:R`체 위의 다항식환 $\mathbb{Z}_2[x]$는 PID라 모든 아이디얼(핵 포함)이 주아이디얼. 참.`},
+      {t:'③', b:R`$F^{*}$의 위수 63 → $\alpha^{63}=1$ ($\alpha\neq0$) → 모든 $\alpha$가 $\alpha^{64}=\alpha$. $\mathrm{irr}$은 $\alpha$를 근으로 갖는 다항식을 모두 나누므로 $x^{64}-x$를 나눔. 참.`},
+      {t:'④', b:R`$6=[F:\mathbb{Z}_2]=[F:\mathbb{Z}_2(\alpha)][\mathbb{Z}_2(\alpha):\mathbb{Z}_2]$ → $\deg\mathrm{irr}(\alpha)\mid6$. 4는 6의 약수가 아님 → **거짓**.`},
+      {t:'⑤', b:R`제1 동형정리: $\mathrm{im}\cong\mathbb{Z}_2[x]/\ker=\mathbb{Z}_2[x]/\langle\mathrm{irr}(\alpha)\rangle$, 기약다항식이라 체. 참.`}
+    ]}
+  ],
+  answer:'④',
+  check:[R`"옳지 **않은** 것" 문제 — 거짓인 하나를 고르는 것.`],
+  traps:[R`⑤에서 $\alpha=0$일 때도 $\mathrm{irr}=x$, 상 $=\mathbb{Z}_2$로 여전히 부분체예요.`]
+},
+
+'2012b3': {
+  isNew:true, old:true, year:2012, type:'2차', cat:'ring', pts:20, kind:'서술형',
+  title:R`[2차 3-2] 다항식환 $R[x]$가 PID이면 $R$은 체임을 증명`,
+  problem:R`(2012학년도 2차 2교시 3번 중 3-2) 대수학 강의에서 학생 B가 다음 <명제>를 만들었다. (3-1은 수학교육론 문항이라 생략)
+<명제> 다항식 환 $R[x]$가 주 아이디얼 정역이면 $R$는 체이다.
+3-2. 학생 B가 만든 <명제>가 참임을 증명하시오. [20점]`,
+  idea: R`$R$은 $R[x]$의 부분환이라 정역. 대입사상 $x\mapsto0$으로 $R[x]/\langle x\rangle\cong R$(정역) → $\langle x\rangle$은 0이 아닌 소 아이디얼 → **PID에서는 극대** → $R$은 체.`,
+  flow:[
+    {k:'thm',  t:'R ⊂ R[x] → R은 단위원 가진 정역', d:''},
+    {k:'thm',  t:'ε: R[x] → R, f ↦ f(0) 전사, ker = ⟨x⟩', d:'R[x]/⟨x⟩ ≅ R'},
+    {k:'thm',  t:'R 정역 → ⟨x⟩ 소 아이디얼(≠ 0)', d:''},
+    {k:'thm',  t:'PID: 0 아닌 소 아이디얼 = 극대', d:''},
+    {k:'goal', t:'R ≅ R[x]/⟨x⟩ 체', d:''}
+  ],
+  concepts:[C.ringhom, C.iso1, C.pidprime, C.maximal],
+  methods:[
+    {name:'⟨x⟩가 극대', steps:[
+      {t:'1단계: 정역', b:R`$R[x]$가 정역이고 $R$은 상수다항식으로서 부분환 → $R$도 영인자 없는 가환환(단위원 포함), 즉 정역.`},
+      {t:'2단계: 동형', b:R`$\varepsilon(f)=f(0)$은 환준동형·전사(상수 $r$은 $\varepsilon(r)=r$). $\ker\varepsilon=\{f\mid f(0)=0\}=\langle x\rangle$. 제1 동형정리: $R[x]/\langle x\rangle\cong R$.`},
+      {t:'3단계: 극대', b:R`$R$이 정역 → $\langle x\rangle$은 소 아이디얼, $x\neq0$이라 $\langle x\rangle\neq\{0\}$.
+PID에서 $\langle p\rangle\neq0$이 소이면 극대: $\langle p\rangle\subseteq\langle q\rangle$이면 $p=qr$ → $q\in\langle p\rangle$ 또는 $r\in\langle p\rangle$. 앞이면 같은 아이디얼, 뒤면 $r=ps$ → $p=qps$ → $qs=1$ → $\langle q\rangle$=전체.`},
+      {t:'4단계: 결론', b:R`$\langle x\rangle$ 극대 → $R[x]/\langle x\rangle$은 체 → $R$은 체. ∎`}
+    ]},
+    {name:'직접: 0 아닌 $a$가 단원', steps:[
+      {t:'아이디얼 ⟨a, x⟩', b:R`$a\in R$, $a\neq0$. PID이므로 $\langle a,x\rangle=\langle d\rangle$.`},
+      {t:'d는 상수 단원', b:R`$d\mid a$ → $\deg d=0$, $d=c\in R$. $c\mid x$ → $x=c\,g(x)$, $g$의 1차 계수 $u$에 대해 $cu=1$ → $c$는 단원 → $\langle a,x\rangle=R[x]$.`},
+      {t:'결론', b:R`$1=a\,f(x)+x\,h(x)$. 상수항을 비교하면 $1=a\,f(0)$ → $a$는 단원. 0 아닌 모든 원소가 단원 → 체. ∎`,
+       why:R`정역에서는 $\deg(fg)=\deg f+\deg g$라서 $d\mid a$(상수)이면 $d$도 상수예요.`}
+    ]}
+  ],
+  answer:R`증명: $R[x]/\langle x\rangle\cong R$이 정역 → $\langle x\rangle$ 소 → PID라 극대 → $R$ 체`,
+  half:[R`**$R[x]/\langle x\rangle\cong R$** (대입사상 + 제1 동형정리).`, R`**PID에서 0 아닌 소 아이디얼은 극대** → 체.`],
+  traps:[R`"$R$이 정역"을 빼먹으면 $\langle x\rangle$이 소라는 근거가 사라져요.`, R`PID에서 소⇒극대를 쓸 때 **$\neq\{0\}$** 조건($\{0\}$은 소이지만 극대 아님)을 꼭 적기.`]
 }
 
 
