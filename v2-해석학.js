@@ -67,6 +67,22 @@ const C = {
     easy:R`유계인 수열은 수렴하는 부분수열을 가져요. 닫힌구간 안의 수열이면 극한도 그 구간 안. 그리고 연속이면 $x_n\to x$ ⇒ $f(x_n)\to f(x)$.`,
     formal:R`$\{x_n\}\subset[a,b]$ ⇒ $x_{n_k}\to x^*\in[a,b]$. $f$ 연속 ⟺ ($x_n\to x$ ⇒ $f(x_n)\to f(x)$).`,
     ex:R`최대최소 정리의 증명 뼈대: 상한 근사 수열 → 수렴 부분수열 → 연속성.`},
+  diffq:{name:'미분계수의 정의 (차분몫)',
+    easy:R`한 점에서 미분가능한지는 도함수 공식이 아니라 **정의** $\lim_{h\to0}\frac{f(a+h)-f(a)}h$로 직접 확인해요. 특히 조각으로 정의된 함수의 경계점.`,
+    formal:R`$f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$. $f(0)=f'(0)=0$ ⟺ $\frac{f(x)}x\to0$.`,
+    ex:R`$x^2\sin\frac1x$: $\left|\frac{x^2\sin(1/x)}x\right|\le|x|\to0$ → $f'(0)=0$. 그러나 $f'$은 0에서 불연속.`},
+  monod:{name:'도함수 부호와 단조성 (평균값 정리의 결과)',
+    easy:R`도함수가 항상 음수이면 함수는 계속 내려가니 같은 값을 두 번 가질 수 없어요 → 해가 많아야 하나.`,
+    formal:R`$f'<0$ on 구간 ⇒ 순감소 (평균값 정리: $f(b)-f(a)=f'(c)(b-a)<0$).`,
+    ex:R`$g=f(x)-x$, $g'=f'-1\le M-1<0$ → $g=0$의 해는 최대 1개.`},
+  analytic:{name:'테일러급수로 같아지는 함수와 영점의 고립',
+    easy:R`나머지항이 0으로 가면 함수 = 테일러급수. 그런 함수가 한 점으로 모이는 영점을 무한히 가지면 그 근처에서 통째로 0이에요.`,
+    formal:R`$|R_n(x)|\to0$ ⇒ $f(x)=\sum\frac{f^{(n)}(c)}{n!}(x-c)^n$. 급수함수 $g$가 $x_n\to c$, $x_n\neq c$, $g(x_n)=0$ ⇒ $g\equiv0$ (수렴구간에서).`,
+    ex:R`$\frac{n^2r^{n}}{n!}\to0$ (모든 $r$) — 계승이 다항식·지수를 이김.`},
+  amgm:{name:'산술–기하 평균 부등식',
+    easy:R`두 양수의 합은 곱의 제곱근의 2배 이상: $a+b\ge2\sqrt{ab}$. 지수 안의 $\frac1{x^2}+\frac{x^2}{s^2}$처럼 곱이 상수가 될 때 최솟값을 바로 줘요.`,
+    formal:R`$a,b>0$ ⇒ $a+b\ge2\sqrt{ab}$, 등호 $a=b$.`,
+    ex:R`$\frac1{x^2}+\frac{x^2}{s^2}\ge\frac2s$.`},
 };
 
 window.V2['해석학'] = {
@@ -279,8 +295,8 @@ $$f_n(x)=\frac{x^4+\sqrt n\,x^3}{n(x^2+2\sqrt n\,x+2n)}$$
   idea: R`분모 $x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n$ → $|f_n|\le\frac{L^4+\sqrt nL^3}{n^2}\le\frac{L^4+L^3}{n^{3/2}}$. M-판정법 → $[-L,L]$에서 고른수렴. 연속은 국소적 성질: 어떤 $x_0$든 $[-L,L]$ 안에 들어가니 거기서 연속 → $\mathbb{R}$ 전체 연속.`,
   flow:[
     {k:'calc', t:'분모 = (x + √n)² + n ≥ n > 0', d:'완전제곱'},
-    {k:'calc', t:'|fₙ| ≤ (L⁴ + √n L³)/n² ≤ (L⁴ + L³)/n^{3/2}', d:''},
-    {k:'thm',  t:'Σ 1/n^{3/2} < ∞ → M-판정법', d:'[−L, L]에서 고른수렴'},
+    {k:'calc', t:'|fₙ| ≤ (L⁴ + √n L³)/n² ≤ (L⁴ + L³)/n^(3/2)', d:''},
+    {k:'thm',  t:'Σ 1/n^(3/2) < ∞ → M-판정법', d:'[−L, L]에서 고른수렴'},
     {k:'thm',  t:'fₙ 연속 + 고른수렴 → 합 연속 (on [−L, L])', d:''},
     {k:'goal', t:'임의 x₀ ∈ [−L, L]로 → ℝ에서 연속', d:''}
   ],
@@ -341,9 +357,9 @@ $$f_n(x)=(nx)^n(1-x)^{n^2}$$
   idea: R`로그미분: $\frac nx-\frac{n^2}{1-x}=0$ → $x=\frac1{n+1}$. $M_n=\left(\frac n{n+1}\right)^{n(n+1)}=\left(1+\frac1n\right)^{-n(n+1)}$. $M_n^{1/n}=\left(1+\frac1n\right)^{-(n+1)}\to\frac1e$ → $R=e$. 그리고 $(1+\frac1n)^{n+1}>e$라 $M_n<e^{-n}$ → M-판정법 → 고른수렴.`,
   flow:[
     {k:'calc', t:'(ln fₙ)′ = n/x − n²/(1−x) = 0 → x = 1/(n+1)', d:''},
-    {k:'calc', t:'Mₙ = (n/(n+1))^{n(n+1)}', d:''},
-    {k:'thm',  t:'근 판정: Mₙ^{1/n} = (1 + 1/n)^{−(n+1)} → 1/e', d:'R = e'},
-    {k:'calc', t:'(1 + 1/n)^{n+1} > e → Mₙ < e⁻ⁿ', d:''},
+    {k:'calc', t:'Mₙ = (n/(n+1))^(n(n+1))', d:''},
+    {k:'thm',  t:'근 판정: Mₙ^(1/n) = (1 + 1/n)^(−(n+1)) → 1/e', d:'R = e'},
+    {k:'calc', t:'(1 + 1/n)^(n+1) > e → Mₙ < e⁻ⁿ', d:''},
     {k:'goal', t:'R = e, Σ fₙ 고른수렴 (M-판정법)', d:''}
   ],
   concepts:[C.mtest, C.unif],
@@ -478,7 +494,7 @@ $$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$
   idea: R`정리의 (가)(나)만 확인. (가) $x_0=0$: $f_n(0)=1-1=0$ → 수렴. (나) $f_n'=\frac1{n^2}\left(e^{x/n^2}+\sin\frac x{n^2}\right)$, $|f_n'|\le\frac{e+1}{n^2}$ → M-판정법.`,
   flow:[
     {k:'calc', t:'(가) fₙ(0) = 1 − 1 = 0', d:'Σ fₙ(0) = 0 수렴'},
-    {k:'calc', t:'fₙ′ = (1/n²)(e^{x/n²} + sin(x/n²))', d:''},
+    {k:'calc', t:'fₙ′ = (1/n²)(e^(x/n²) + sin(x/n²))', d:''},
     {k:'calc', t:'|fₙ′| ≤ (e + 1)/n² on [−1, 1]', d:''},
     {k:'thm',  t:'M-판정법 → (나)', d:''},
     {k:'goal', t:'정리에 의해 미분가능 함수로 고른수렴', d:''}
@@ -587,6 +603,169 @@ $$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$
   answer:R`$f(x_n)>M-\frac1n$인 수열 → 수렴 부분수열 $x_{n_k}\to x^*\in[0,1]$ → 연속성·조임으로 $f(x^*)=M$`,
   half:[R`**$f(x_n)>M-\frac1n$인 $x_n$** (상한 성질).`, R`**부분수열 $\to x^*\in[0,1]$, 연속성으로 $f(x^*)=M$**.`],
   traps:[R`$x^*\in[0,1]$ 근거(닫힌구간, 극한의 순서 보존)를 빠뜨리기 쉬워요.`, R`"$f(x_n)\to M$"을 원래 수열에서 바로 $x_n\to x^*$로 쓰면 안 돼요 — $x_n$ 자체는 수렴 안 할 수 있어서 **부분수열**.`]
+},
+
+// ═══════════════════════════════════════
+'2026b10': {
+  kind:'서술형',
+  title:R`$f=e^{-1/x^2}$: $S=\{f(x)/x\}$의 상한·하한, $\lim_{s\to0^+}\int_0^1\frac{f(x)}se^{-x^2/s^2}dx$`,
+  problem:R`함수 $f:\mathbb{R}\to\mathbb{R}$을
+$$f(x)=\begin{cases}e^{-\frac1{x^2}},&x\neq0\\0,&x=0\end{cases}$$
+이라 하고, $S=\left\{\dfrac{f(x)}x\ \middle|\ x\text{는 양의 실수}\right\}$라 하자. 집합 $S$의 상한(supremum)과 하한(infimum)을 순서대로 구하시오.
+또한 $\displaystyle\lim_{s\to0^+}\int_0^1\frac{f(x)}se^{-\frac{x^2}{s^2}}dx$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$h(x)=\frac{e^{-1/x^2}}x$: 로그미분 $\frac2{x^3}-\frac1x=0$ → $x=\sqrt2$, $h(\sqrt2)=\frac1{\sqrt{2e}}$. 양 끝에서 $h\to0$이고 $h>0$ → 하한 0. 적분은 $x=st$로 치환하면 $\int_0^{1/s}f(st)e^{-t^2}dt$이고 $f(st)\le\frac{st}{\sqrt{2e}}$ (상한 이용) → $\le\frac{s}{2\sqrt{2e}}\to0$.`,
+  flow:[
+    {k:'calc', t:'(ln h)′ = 2/x³ − 1/x = 0 → x = √2', d:'증가 → 감소'},
+    {k:'calc', t:'sup = h(√2) = 1/√(2e)', d:'최댓값이라 달성'},
+    {k:'calc', t:'x → 0⁺, x → ∞: h → 0, h > 0', d:'inf = 0 (달성 안 됨)'},
+    {k:'calc', t:'x = st 치환: ∫₀^(1/s) f(st) e^(−t²) dt', d:''},
+    {k:'calc', t:'f(st) ≤ st/√(2e) → 적분 ≤ s/(2√(2e))', d:'∫₀^∞ te^(−t²)dt = ½'},
+    {k:'goal', t:'sup 1/√(2e), inf 0, 극한 0', d:''}
+  ],
+  concepts:[C.supp, C.squeeze, C.amgm],
+  methods:[
+    {name:'상한을 이용한 치환', steps:[
+      {t:'상한', b:R`$h(x)=\frac{e^{-1/x^2}}x$ ($x>0$), $\ln h=-\frac1{x^2}-\ln x$, $(\ln h)'=\frac2{x^3}-\frac1x=\frac{2-x^2}{x^3}$.
+$0<x<\sqrt2$에서 증가, $x>\sqrt2$에서 감소 → 최댓값 $h(\sqrt2)=\frac{e^{-1/2}}{\sqrt2}=\frac1{\sqrt{2e}}$ = 상한.`},
+      {t:'하한', b:R`$h>0$이고 $x\to\infty$이면 $h\le\frac1x\to0$ → 하한 $0$ (어떤 $x$에서도 0이 아님).`},
+      {t:'적분 치환', b:R`$x=st$, $dx=s\,dt$: $\int_0^1\frac{f(x)}se^{-x^2/s^2}dx=\int_0^{1/s}f(st)e^{-t^2}dt$.`},
+      {t:'누르기', b:R`$f(st)=st\cdot h(st)\le\frac{st}{\sqrt{2e}}$ →
+$$0\le\int_0^{1/s}f(st)e^{-t^2}dt\le\frac{s}{\sqrt{2e}}\int_0^\infty te^{-t^2}dt=\frac{s}{2\sqrt{2e}}\to0$$
+→ 극한 $0$.`,
+       why:R`문제가 앞에서 $S$의 상한을 묻는 이유가 바로 이것: "$f(x)\le\frac{x}{\sqrt{2e}}$"라는 부등식을 뒤에서 쓰라는 설계예요.`}
+    ]},
+    {name:'산술–기하 평균으로 바로', steps:[
+      {t:'지수 누르기', b:R`$\frac1{x^2}+\frac{x^2}{s^2}\ge\frac2s$ → 피적분함수 $\le\frac1se^{-2/s}$ → 적분 $\le\frac1se^{-2/s}\to0$ ($s\to0^+$).`}
+    ]}
+  ],
+  answer:R`$\sup S=\frac1{\sqrt{2e}}$, $\inf S=0$, 극한값 $0$`,
+  half:[R`**최댓값 위치 $x=\sqrt2$ → $\sup S=\frac1{\sqrt{2e}}$, $\inf S=0$**.`, R`**$x=st$ 치환 + $f(x)\le\frac x{\sqrt{2e}}$** (또는 AM–GM) → 0.`],
+  traps:[R`하한을 "최솟값이 없으니 존재하지 않음"으로 쓰는 실수 — 하한은 0으로 존재(달성만 안 됨).`, R`$\frac1s\to\infty$ 때문에 극한이 발산한다고 착각: $e^{-2/s}$가 훨씬 빨리 0으로 가요.`]
+},
+
+// ═══════════════════════════════════════
+'2018a11': {
+  kind:'서술형',
+  title:R`$f(0)=f'(0)=0$, $g=f(x)\cos\frac1{x^2}$의 $x=0$ 미분가능성과 $g'(0)$`,
+  problem:R`$f(0)=f'(0)=0$인 함수 $f:\mathbb{R}\to\mathbb{R}$에 대하여 함수 $g$를
+$$g(x)=\begin{cases}f(x)\cos\left(\dfrac1{x^2}\right),&x\neq0\\0,&x=0\end{cases}$$
+이라 하자. 함수 $g$가 $x=0$에서 미분가능함을 보이고, $g'(0)$의 값을 구하시오. [4점]`,
+  idea: R`정의대로: $\frac{g(x)-g(0)}x=\frac{f(x)}x\cos\frac1{x^2}$. $\frac{f(x)}x=\frac{f(x)-f(0)}{x-0}\to f'(0)=0$이고 $|\cos|\le1$ → 조임 → $g'(0)=0$.`,
+  flow:[
+    {k:'calc', t:'(g(x) − g(0))/x = (f(x)/x)·cos(1/x²)', d:''},
+    {k:'thm',  t:'f(x)/x = (f(x) − f(0))/(x − 0) → f′(0) = 0', d:''},
+    {k:'calc', t:'|…| ≤ |f(x)/x| → 0', d:'조임'},
+    {k:'goal', t:'g′(0) = 0', d:''}
+  ],
+  concepts:[C.diffq, C.squeeze],
+  methods:[
+    {name:'정의 + 조임', steps:[
+      {t:'차분몫', b:R`$x\neq0$: $\frac{g(x)-g(0)}{x-0}=\frac{f(x)}x\cos\frac1{x^2}$.`},
+      {t:'누르기', b:R`$\left|\frac{f(x)}x\cos\frac1{x^2}\right|\le\left|\frac{f(x)-f(0)}{x-0}\right|\xrightarrow{x\to0}|f'(0)|=0$.
+따라서 극한이 존재하고 $g'(0)=0$ → $g$는 $x=0$에서 미분가능. ∎`,
+       why:R`$f$의 연속성이나 $f'$의 연속성은 필요 없어요. 0에서의 미분가능성($f'(0)=0$) 하나면 충분해요.`}
+    ]}
+  ],
+  answer:R`$\left|\frac{g(x)}x\right|\le\left|\frac{f(x)}x\right|\to f'(0)=0$ 이므로 미분가능, $g'(0)=0$`,
+  half:[R`**차분몫 $\frac{f(x)}x\cos\frac1{x^2}$ 쓰기**.`, R`**$\frac{f(x)}x\to f'(0)=0$, $|\cos|\le1$** → $g'(0)=0$.`],
+  traps:[R`곱의 미분법으로 $g'(x)$를 구해 $x\to0$ 극한을 취하면 안 돼요: $f'$이 연속이라는 보장도 없고, $\cos\frac1{x^2}$의 미분은 발산해요.`]
+},
+
+// ═══════════════════════════════════════
+'2017b7': {
+  kind:'서술형',
+  title:R`$|f^{(n)}(x)|\le n^2(|x|+2)$인 비상수 $f$의 $(-1,1)$ 영점은 유한개`,
+  problem:R`상수함수가 아닌 함수 $f:\mathbb{R}\to\mathbb{R}$가 무한번 미분가능하고 모든 실수 $x$와 자연수 $n$에 대하여
+$$|f^{(n)}(x)|\le n^2(|x|+2)$$
+를 만족시킬 때, 집합 $\{x\in\mathbb{R}\mid f(x)=0,\ |x|<1\}$이 유한집합임을 보이시오. [5점]
+※ 다음 정리들은 필요하면 증명 없이 사용할 수 있다.
+(가) $c\in(a,b)$이고 함수 $f(x)$가 열린구간 $(a,b)$에서 $(n+1)$번 미분가능할 때, $T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(c)}{k!}(x-c)^k$, $R_n(x)=f(x)-T_n(x)$로 놓으면 $R_n(x)=\frac{f^{(n+1)}(t_x)}{(n+1)!}(x-c)^{n+1}$이 되는 $t_x$가 $c$와 $x$ 사이에 존재한다.
+(나) 함수 $g(x)$가 $|x-c|<r$ ($r>0$, $c$는 상수)인 모든 $x\in\mathbb{R}$에 대하여 $g(x)=\sum_{n=0}^\infty a_n(x-c)^n$일 때, 모든 자연수 $n$에 대하여 $x_n\neq c$, $g(x_n)=0$이고 $\lim x_n=c$인 수열 $\{x_n\}$이 존재하면 $|x-c|<r$인 모든 $x\in\mathbb{R}$에 대하여 $g(x)=0$이다.`,
+  idea: R`귀류법: 영점이 무한개면 $[-1,1]$ 안이라 볼차노–바이어슈트라스로 집적점 $c$와 $x_n\to c$, $x_n\neq c$. (가)로 나머지항 $|R_n|\le\frac{(n+1)^2(|t|+2)}{(n+1)!}|x-c|^{n+1}\to0$ → $f$는 $c$ 중심 테일러급수와 같음(아무 반지름 $r$에서). (나)로 $f\equiv0$ → 상수함수, 모순.`,
+  flow:[
+    {k:'thm',  t:'귀류: 영점 집합 Z가 무한', d:'Z ⊂ [−1, 1] 유계'},
+    {k:'thm',  t:'볼차노–바이어슈트라스: xₙ → c, xₙ ≠ c, f(xₙ) = 0', d:''},
+    {k:'calc', t:'|x − c| < r: |Rₙ(x)| ≤ (n+1)²(|c| + r + 2) r^(n+1)/(n+1)!', d:''},
+    {k:'thm',  t:'계승이 이김 → Rₙ → 0 → f = 테일러급수', d:'(가)'},
+    {k:'thm',  t:'(나) → |x − c| < r에서 f ≡ 0', d:'r 임의 → ℝ 전체'},
+    {k:'goal', t:'상수함수가 되어 모순 → 유한집합', d:''}
+  ],
+  concepts:[C.bw, C.taylorrem, C.analytic],
+  methods:[
+    {name:'귀류 + 테일러 + 항등정리', steps:[
+      {t:'1. 집적점', b:R`$Z=\{x:f(x)=0,|x|<1\}$가 무한집합이라 하자. 서로 다른 원소로 수열을 만들면 $[-1,1]$에서 유계 → 수렴하는 부분수열 $x_n\to c\in[-1,1]$. 서로 다르니 $c$와 같은 항은 많아야 하나 → 빼면 $x_n\neq c$.`},
+      {t:'2. 나머지항', b:R`$r>0$ 고정, $|x-c|<r$. (가)에서 $t_x$는 $c$와 $x$ 사이라 $|t_x|\le|c|+r\le1+r$:
+$$|R_n(x)|\le\frac{(n+1)^2(r+3)}{(n+1)!}r^{n+1}\xrightarrow{n\to\infty}0$$
+따라서 $f(x)=\sum_{k=0}^\infty\frac{f^{(k)}(c)}{k!}(x-c)^k$ ($|x-c|<r$).`,
+       why:R`$\frac{(n+1)^2r^{n+1}}{(n+1)!}$은 비율판정으로 보면 $\frac{(n+2)^2r}{(n+1)^2(n+2)}\to0$이라 0으로 가요. 계승은 거듭제곱·다항식보다 빨라요.`},
+      {t:'3. 항등정리', b:R`$x_n\to c$, $x_n\neq c$, $f(x_n)=0$ → (나)에 의해 $|x-c|<r$에서 $f\equiv0$. $r$이 임의이므로 $f\equiv0$ on $\mathbb{R}$ → 상수함수. 가정에 모순.`},
+      {t:'결론', b:R`따라서 $\{x:f(x)=0,|x|<1\}$은 유한집합. ∎`}
+    ]}
+  ],
+  answer:R`귀류법: 무한이면 집적점 $c$ → 나머지항 $\to0$으로 $f$=테일러급수 → (나)로 $f\equiv0$, 상수함수라 모순`,
+  half:[R`**무한 → 볼차노–바이어슈트라스로 $x_n\to c$, $x_n\neq c$**.`, R`**$|R_n|\le\frac{(n+1)^2(r+3)r^{n+1}}{(n+1)!}\to0$ → (나) → $f\equiv0$ 모순**.`],
+  traps:[R`$c=\pm1$일 수도 있어요($|x|<1$은 열린구간). 그래서 반지름 $r$을 1보다 크게 잡을 수 있다는 것(모든 $r$)이 중요.`, R`$x_n\neq c$ 조건을 빼먹으면 (나)를 쓸 수 없어요.`]
+},
+
+// ═══════════════════════════════════════
+'2016a11': {
+  kind:'서술형',
+  title:R`$|f'|\le M$, $f(0)>0$: $f(x)\le f(0)+Mx$, $0\le M<1$이면 $f(x)=x$의 해가 유일`,
+  problem:R`함수 $f:[0,\infty)\to\mathbb{R}$가 구간 $[0,\infty)$에서 미분가능하다. 모든 점 $x\in[0,\infty)$에 대하여 $|f'(x)|\le M$이고 $f(0)>0$일 때, $f(x)\le f(0)+Mx$임을 보이시오. 또한 $0\le M<1$이면 방정식 $f(x)=x$는 단 하나의 해를 가짐을 보이시오. (단, $M$은 상수이다.) [4점]`,
+  idea: R`평균값 정리 $f(x)-f(0)=f'(c)x\le Mx$. $g(x)=f(x)-x$: $g(0)=f(0)>0$, $g(x)\le f(0)-(1-M)x$ → 충분히 큰 $x$에서 음수 → 중간값 정리로 존재. $g'=f'-1\le M-1<0$ → 순감소 → 유일.`,
+  flow:[
+    {k:'thm',  t:'평균값 정리: f(x) − f(0) = f′(c)x ≤ Mx', d:'x > 0 (x = 0은 자명)'},
+    {k:'calc', t:'g(x) = f(x) − x ≤ f(0) − (1 − M)x', d:''},
+    {k:'calc', t:'x₁ = f(0)/(1 − M) + 1 → g(x₁) < 0, g(0) > 0', d:''},
+    {k:'thm',  t:'중간값 정리 → 해 존재', d:'미분가능 → 연속'},
+    {k:'thm',  t:'g′ = f′ − 1 ≤ M − 1 < 0 → 순감소', d:'해 유일'},
+    {k:'goal', t:'f(x) = x의 해는 단 하나', d:''}
+  ],
+  concepts:[C.mvt, C.ivt, C.monod],
+  methods:[
+    {name:'평균값 + 중간값 + 단조', steps:[
+      {t:'부등식', b:R`$x>0$: 평균값 정리로 $c\in(0,x)$가 있어 $f(x)-f(0)=f'(c)x\le|f'(c)|x\le Mx$. $x=0$은 등호. 따라서 $f(x)\le f(0)+Mx$.`},
+      {t:'존재', b:R`$g(x)=f(x)-x$는 연속(미분가능하니까). $g(0)=f(0)>0$.
+$g(x)\le f(0)+Mx-x=f(0)-(1-M)x$이고 $1-M>0$ → $x_1=\frac{f(0)}{1-M}+1$이면 $g(x_1)\le-(1-M)<0$.
+중간값 정리로 $g(a)=0$인 $a\in(0,x_1)$ 존재.`},
+      {t:'유일', b:R`$g'(x)=f'(x)-1\le M-1<0$ → $g$는 순감소(평균값 정리: $a<b$면 $g(b)-g(a)=g'(c)(b-a)<0$) → $g=0$의 해는 하나뿐. ∎`,
+       why:R`$M<1$이 두 군데에서 쓰여요: 존재($-(1-M)x$가 음수로 커짐)와 유일($g'<0$).`}
+    ]},
+    {name:'유일성: 귀류 + 평균값 정리', steps:[
+      {t:'두 해 a < b', b:R`$f(a)=a$, $f(b)=b$ → $f'(c)=\frac{b-a}{b-a}=1>M$ → $|f'|\le M$에 모순.`}
+    ]}
+  ],
+  answer:R`평균값 정리로 $f(x)\le f(0)+Mx$; $g=f-x$에 중간값 정리(존재), $g'\le M-1<0$(유일)`,
+  half:[R`**평균값 정리 → $f(x)\le f(0)+Mx$**.`, R`**$g(0)>0$, $g(x_1)<0$ + 중간값 정리 / $g'<0$ → 유일**.`],
+  traps:[R`존재를 보일 때 $g$가 음수가 되는 **구체적인 점**을 제시하지 않고 "결국 음수"라고만 쓰면 감점.`]
+},
+
+// ═══════════════════════════════════════
+'2014a9': {
+  kind:'기입형',
+  title:R`[기입형 9번] $x^6\sin\frac1{x^r}+x^r\sin\frac1{x^2}$의 $f'$이 0에서 연속인 $r$의 조건`,
+  problem:R`(2014학년도 전공A 기입형 9번) 양수 $r>0$에 대하여 함수 $f:\mathbb{R}\to\mathbb{R}$를 다음과 같이 정의하자.
+$$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{cases}$$
+함수 $f$의 도함수 $f'$이 $x=0$에서 연속이기 위한 필요충분조건을 $r$에 대한 부등식으로 나타내시오. [2점]`,
+  idea: R`$f'(0)$ 존재: $\frac{f(x)}x=x^5\sin\frac1{x^r}+x^{r-1}\sin\frac1{x^2}\to0$ ⟺ $r>1$. $x>0$에서 $f'=6x^5\sin(\cdot)-rx^{5-r}\cos\frac1{x^r}+rx^{r-1}\sin\frac1{x^2}-2x^{r-3}\cos\frac1{x^2}$ → 0이려면 진동항의 지수가 양수: $5-r>0$, $r-3>0$. 답 $3<r<5$.`,
+  flow:[
+    {k:'calc', t:'f′(0⁻) = 0, f(x)/x → 0 ⇔ r > 1', d:'f′(0) = 0'},
+    {k:'calc', t:'x > 0: f′ = 6x⁵ sin − r x^(5−r) cos(x^(−r)) + r x^(r−1) sin(x^(−2)) − 2x^(r−3) cos(x^(−2))', d:''},
+    {k:'thm',  t:'x^a·(진동) → 0 ⇔ a > 0', d:'5 − r > 0, r − 3 > 0'},
+    {k:'goal', t:'3 < r < 5', d:''}
+  ],
+  concepts:[C.diffq, C.squeeze],
+  methods:[
+    {name:'지수 비교', steps:[
+      {t:R`$f'(0)$`, b:R`왼쪽은 0. 오른쪽 $\frac{f(x)}x=x^5\sin\frac1{x^r}+x^{r-1}\sin\frac1{x^2}\to0$ ⟺ $r>1$. 그때 $f'(0)=0$.`},
+      {t:R`$x>0$의 $f'$`, b:R`$$f'(x)=6x^5\sin\tfrac1{x^r}-rx^{5-r}\cos\tfrac1{x^r}$$ $$+rx^{r-1}\sin\tfrac1{x^2}-2x^{r-3}\cos\tfrac1{x^2}$$`},
+      {t:'조건', b:R`$\lim_{x\to0^+}f'(x)=0$이려면 진동하는 항의 거듭제곱 지수가 양수여야 해요: $5-r>0$, $r-1>0$, $r-3>0$ → $3<r<5$. (이때 네 항 모두 $|x^a|\to0$으로 눌림)
+역으로 $r\ge5$이거나 $r\le3$이면 해당 항이 0으로 가지 않아요(진동 주기가 서로 달라 다른 항이 상쇄해 주지 못함).`}
+    ]}
+  ],
+  answer:R`$3<r<5$`,
+  check:[R`$r=4$로 확인: 지수 $5-r=1$, $r-3=1$ → 모두 0으로 ✓`],
+  traps:[R`$f'(0)$ 존재 조건($r>1$)만 쓰고 끝내기 — "도함수의 연속"까지 요구해요.`, R`$\left(\sin\frac1{x^r}\right)'=-\frac{r}{x^{r+1}}\cos\frac1{x^r}$의 지수 계산 실수 주의.`]
 }
 
 
