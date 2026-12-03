@@ -1398,7 +1398,8 @@ $d=5m$, $m\mid104$ → $d(104)=(3+1)(1+1)=8$개.`,
   methods:[
     {name:'포함배제', steps:[
       {t:'조건',
-       b:R`$\mathbb{Z}_{10}\times\mathbb{Z}_n$이 순환군 ⟺ $\gcd(10,n)=1$.`},
+       b:R`$\mathbb{Z}_{10}\times\mathbb{Z}_n$이 순환군 ⟺ $\gcd(10,n)=1$.`,
+       why:R`조건을 먼저 식으로 바꿔 두면, 나머지는 '몇 개인지 세기'만 남아요. 세기 전에 무엇을 세는지 정확히 하는 단계예요.`},
       {t:'세기',
        b:R`1~100에서 2의 배수 50, 5의 배수 20, 10의 배수 10 → 서로소인 수 $100-50-20+10=40$.
 1~9 중 서로소: $1,3,7,9$ (4개) → $40-4=36$.`}
@@ -1503,7 +1504,8 @@ $$\frac{54}{6}=9\text{개}$$`}
     {name:'순환 분해', steps:[
       {t:'화살표 따라가기',
        b:R`$1\mapsto2\mapsto4\mapsto1$, $3\mapsto5\mapsto3$ → $\sigma=(1\,2\,4)(3\,5)$.
-위수 $=\mathrm{lcm}(3,2)=6$.`},
+위수 $=\mathrm{lcm}(3,2)=6$.`,
+       why:R`치환은 '어디로 가는지' 화살표를 따라가면 사이클이 보여요. 사이클 길이들이 위수를 결정하니 먼저 사이클로 나눠요.`},
       {t:R`$(\sigma,9)$`,
        b:R`$9$의 위수(덧셈): $\frac{12}{\gcd(9,12)}=\frac{12}3=4$ (실제로 $9\cdot4=36\equiv0$).
 $\mathrm{ord}(\sigma,9)=\mathrm{lcm}(6,4)=12$.`}
@@ -1595,7 +1597,8 @@ $d\mid\gcd(200,260)=20$.`,
   concepts:[C.hom, C.iso1, C.cycgen],
   methods:[
     {name:'상의 크기', steps:[
-      {t:'상', b:R`$9x$ ($x=0,\dots,11$) mod 12: $0,9,6,3,0,\dots$ → $\{0,3,6,9\}$. 위수 $\frac{12}{\gcd(9,12)}=4$.`},
+      {t:'상', b:R`$9x$ ($x=0,\dots,11$) mod 12: $0,9,6,3,0,\dots$ → $\{0,3,6,9\}$. 위수 $\frac{12}{\gcd(9,12)}=4$.`,
+       why:R`제1 동형정리 덕분에 '잉여군의 위수 = 상의 크기'예요. 핵을 직접 구하는 것보다 상을 구하는 게 쉬울 때가 많아요.`},
       {t:'답', b:R`$|(\mathbb{Z}_{12}\times\mathbb{Z}_6)/K|=|\mathrm{Im}f|=4$.`}
     ]},
     {name:'핵을 직접 세기', steps:[
@@ -1736,7 +1739,8 @@ $$\psi:\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z}\times\mathbb{Z}\times\mathbb{Z}_{
       {t:'상의 모양',
        b:R`$\psi(a,b)=(a,a,b_{2^n},b_5)$. 첫 두 성분은 항상 같고, $a$는 모든 정수.
 $\gcd(2^n,5)=1$이므로 중국인의 나머지 정리로 $b\mapsto(b_{2^n},b_5)$는 $\mathbb{Z}_{2^n}\times\mathbb{Z}_5$ 위로 전사.
-$$\mathrm{Im}(\psi)=\{(a,a,c,d)\mid a\in\mathbb{Z},\ c\in\mathbb{Z}_{2^n},\ d\in\mathbb{Z}_5\}\cong\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$$`},
+$$\mathrm{Im}(\psi)=\{(a,a,c,d)\mid a\in\mathbb{Z},\ c\in\mathbb{Z}_{2^n},\ d\in\mathbb{Z}_5\}\cong\mathbb{Z}\times\mathbb{Z}_{2^n}\times\mathbb{Z}_5$$`,
+       why:R`직적의 단원은 성분마다 단원이면 돼요. 그래서 상이 어떤 환들의 직적인지 먼저 알아야 단원 개수를 셀 수 있어요.`},
       {t:'단원',
        b:R`$(a,a,c,d)$가 단원 ⟺ 각 성분이 단원 (곱셈 항등원은 $(1,1,1,1)$이고 상에 들어 있음).
 • $a=\pm1$ → 2개
@@ -1950,7 +1954,8 @@ $-1-2i=-i\cdot(2-i)$ (검산: $-i(2-i)=-2i+i^2=-1-2i$ ✓) → $2-i$가 공통 �
   concepts:[C.quotient, C.maximal, C.charprod, C.domainfield],
   methods:[
     {name:'극대 아이디얼', steps:[
-      {t:'체가 되는 잉여환', b:R`$\mathbb{Z}_{60}$의 아이디얼은 $\langle d\rangle$ ($d\mid60$), 잉여환 $\mathbb{Z}_d$. 체 ⟺ $d$ 소수 → $60=2^2\cdot3\cdot5$에서 $d=2,3,5$.`},
+      {t:'체가 되는 잉여환', b:R`$\mathbb{Z}_{60}$의 아이디얼은 $\langle d\rangle$ ($d\mid60$), 잉여환 $\mathbb{Z}_d$. 체 ⟺ $d$ 소수 → $60=2^2\cdot3\cdot5$에서 $d=2,3,5$.`,
+       why:R`유한환은 정역이면 곧 체예요. 그래서 '체가 될 조건'을 '기약다항식 + 소수 법'으로 바꿔서 판단해요.`},
       {t:'표수', b:R`$R=\mathbb{Z}_2\times\mathbb{Z}_3\times\mathbb{Z}_5$, 표수 $\mathrm{lcm}(2,3,5)=30$.`}
     ]}
   ],
@@ -2051,7 +2056,8 @@ $z,w$는 모두와 교환되니 $gh=hg$. **참**.`,
     {name:'보기 하나씩', steps:[
       {t:'ㄱ', b:R`$a\neq0$가 영인자 → $ab=0$인 $b\neq0$가 있음. $a$가 단원이면 $b=a^{-1}(ab)=a^{-1}\cdot0=0$ 모순. **참**. (사실 어떤 환에서도 참이에요.)`},
       {t:'ㄴ', b:R`$n=ab$ ($1<a,b<n$)라 하면 $0=n\cdot1=(a\cdot1)(b\cdot1)$. 정역이라 $a\cdot1=0$ 또는 $b\cdot1=0$ → 표수가 $n$보다 작아져 모순. **참**.`},
-      {t:'ㄷ', b:R`$p=3$: 최고차 계수 $1$은 3으로 안 나눠짐, $9,3,-15,12$(나머지 계수, $x^6,x^5,x^3$ 계수 0 포함)는 3의 배수, 상수항 $12$는 $9$로 안 나눠짐 → 기약. **참**.`}
+      {t:'ㄷ', b:R`$p=3$: 최고차 계수 $1$은 3으로 안 나눠짐, $9,3,-15,12$(나머지 계수, $x^6,x^5,x^3$ 계수 0 포함)는 3의 배수, 상수항 $12$는 $9$로 안 나눠짐 → 기약. **참**.`,
+       why:R`아이젠슈타인은 한 소수 $p$로 '최고차 빼고 모두 $p$의 배수, 상수항은 $p^2$의 배수 아님'만 확인하면 돼요. 근을 찾는 것보다 훨씬 빨라요.`}
     ]}
   ],
   answer:'⑤ ㄱ, ㄴ, ㄷ',
@@ -2199,7 +2205,8 @@ $\ker=\{0\}$: $S\cong\mathbb{R}[x]$ → PID. $\ker=\langle p\rangle$: $S$는 체
       {t:'ㄴ', b:R`서로소이면 $\mathbb{Z}_{mn}\cong\mathbb{Z}_m\times\mathbb{Z}_n$.
 왼쪽: $\mathbb{Z}_4\times(\mathbb{Z}_2\times\mathbb{Z}_9)\times(\mathbb{Z}_3\times\mathbb{Z}_5)$
 오른쪽: $\mathbb{Z}_3\times(\mathbb{Z}_2\times\mathbb{Z}_5)\times(\mathbb{Z}_4\times\mathbb{Z}_9)$
-같은 조각 $\{4,2,9,3,5\}$ → **참**.`},
+같은 조각 $\{4,2,9,3,5\}$ → **참**.`,
+       why:R`순환군은 서로소 조각으로 쪼갤 수 있어요($\mathbb{Z}_{mn}\cong\mathbb{Z}_m\times\mathbb{Z}_n$). 소수 거듭제곱 조각까지 쪼개면 두 군을 같은 기준으로 비교할 수 있어요.`},
       {t:'ㄷ', b:R`$360=2^3\cdot3^2\cdot5$, $\varphi(360)=360\cdot\frac12\cdot\frac23\cdot\frac45=96$. **참**.`}
     ]}
   ],
@@ -2229,7 +2236,8 @@ $$\phi:G\to\mathbb{Z}_3^{*},\quad \phi\left(\begin{pmatrix}a&b\\0&c\end{pmatrix}
     {name:'크기 + 아벨 판정', steps:[
       {t:'크기', b:R`$a,c\in\{1,2\}$, $b\in\{0,1,2\}$ → $|G|=12$. $\phi(\mathrm{diag}(2,1))=2$라 전사 → $|\ker\phi|=12/2=6$.`},
       {t:'핵의 원소', b:R`$ac=1$ ⟺ $(a,c)=(1,1)$ 또는 $(2,2)$ → $\ker\phi=\left\{\begin{pmatrix}a&b\\0&a\end{pmatrix}\right\}$.`},
-      {t:'아벨', b:R`$\begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}a'&b'\\0&a'\end{pmatrix}=\begin{pmatrix}aa'&ab'+ba'\\0&aa'\end{pmatrix}$, 순서를 바꿔도 같음 → 아벨. 위수 6 아벨군은 $\mathbb{Z}_6$ 뿐.`}
+      {t:'아벨', b:R`$\begin{pmatrix}a&b\\0&a\end{pmatrix}\begin{pmatrix}a'&b'\\0&a'\end{pmatrix}=\begin{pmatrix}aa'&ab'+ba'\\0&aa'\end{pmatrix}$, 순서를 바꿔도 같음 → 아벨. 위수 6 아벨군은 $\mathbb{Z}_6$ 뿐.`,
+       why:R`$2I$는 모든 행렬과 교환되는 '중심' 원소라서, 핵의 원소들은 결국 단위상삼각행렬끼리의 곱만 비교하면 돼요. 그래서 가환이에요.`}
     ]},
     {name:'위수 6 원소 찾기', steps:[
       {t:'직접', b:R`$M=\begin{pmatrix}2&1\\0&2\end{pmatrix}$: $M^2=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $M^3=\begin{pmatrix}2&0\\0&2\end{pmatrix}$. $M^2$는 위수 3, $M^3=2I$는 위수 2 → $M$의 위수 6 → $\ker\phi=\langle M\rangle\cong\mathbb{Z}_6$.`}
@@ -2296,7 +2304,8 @@ $$\varphi_\alpha:\mathbb{Z}_2[x]\to F,\quad \varphi_\alpha(f(x))=f(\alpha)$$
       {t:'①', b:R`$F$는 $\mathbb{Z}_2$ 위 6차원 벡터공간 → $2^6=64$개. 참.`},
       {t:'②', b:R`체 위의 다항식환 $\mathbb{Z}_2[x]$는 PID라 모든 아이디얼(핵 포함)이 주아이디얼. 참.`},
       {t:'③', b:R`$F^{*}$의 위수 63 → $\alpha^{63}=1$ ($\alpha\neq0$) → 모든 $\alpha$가 $\alpha^{64}=\alpha$. $\mathrm{irr}$은 $\alpha$를 근으로 갖는 다항식을 모두 나누므로 $x^{64}-x$를 나눔. 참.`},
-      {t:'④', b:R`$6=[F:\mathbb{Z}_2]=[F:\mathbb{Z}_2(\alpha)][\mathbb{Z}_2(\alpha):\mathbb{Z}_2]$ → $\deg\mathrm{irr}(\alpha)\mid6$. 4는 6의 약수가 아님 → **거짓**.`},
+      {t:'④', b:R`$6=[F:\mathbb{Z}_2]=[F:\mathbb{Z}_2(\alpha)][\mathbb{Z}_2(\alpha):\mathbb{Z}_2]$ → $\deg\mathrm{irr}(\alpha)\mid6$. 4는 6의 약수가 아님 → **거짓**.`,
+       why:R`$\mathbb{Z}_2\subseteq\mathbb{Z}_2(\alpha)\subseteq F$의 탑 법칙에서 $[\mathbb{Z}_2(\alpha):\mathbb{Z}_2]$는 6을 나눠야 해요. 기약다항식의 차수 = 이 확대차수라서 4는 불가능해요.`},
       {t:'⑤', b:R`제1 동형정리: $\mathrm{im}\cong\mathbb{Z}_2[x]/\ker=\mathbb{Z}_2[x]/\langle\mathrm{irr}(\alpha)\rangle$, 기약다항식이라 체. 참.`}
     ]}
   ],

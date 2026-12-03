@@ -158,7 +158,8 @@ $\mathbf u$는 고윳값 3의 고유벡터 → $\alpha+9\beta=3$. $\mathbf u^\pe
       {t:R`$B$의 고윳값`, b:R`$p(x)=x^2-x+5$, $B=p(A)$. $A=PDP^{-1}$이면 $B=Pp(D)P^{-1}$ → $B$도 대각화가능, 고윳값 $p(3)=11,\ p(\alpha),\ p(\bar\alpha)$.`},
       {t:'(다) 해석', b:R`대각화가능한 $B$의 최소다항식 = $\prod_{\text{서로 다른 }\mu}(x-\mu)$. 차수 < 3 → $B$의 고윳값 중 두 개가 같다.
 • $p(\alpha)=11$: $\alpha^2-\alpha-6=0$ → $\alpha=3,-2$ (실수) → 허근 조건에 모순.
-• $p(\alpha)=p(\bar\alpha)$: $\alpha^2-\bar\alpha^2-(\alpha-\bar\alpha)=(\alpha-\bar\alpha)(\alpha+\bar\alpha-1)=0$, $\alpha\neq\bar\alpha$ → $\alpha+\bar\alpha=1$.`},
+• $p(\alpha)=p(\bar\alpha)$: $\alpha^2-\bar\alpha^2-(\alpha-\bar\alpha)=(\alpha-\bar\alpha)(\alpha+\bar\alpha-1)=0$, $\alpha\neq\bar\alpha$ → $\alpha+\bar\alpha=1$.`,
+       why:R`대각화가능한 행렬의 최소다항식은 '서로 다른 고윳값마다 한 번씩' 곱한 것이라, 차수 = 서로 다른 고윳값 개수예요. 차수 < 3이면 고윳값이 겹쳐야 해요.`},
       {t:'고윳값', b:R`$\mathrm{Re}\,\alpha=\frac12$, $|\alpha|^2=\frac14+(\mathrm{Im}\,\alpha)^2=2$ → $\mathrm{Im}\,\alpha=\pm\frac{\sqrt7}2$. 고윳값: $3,\ \frac12+\frac{\sqrt7}2i,\ \frac12-\frac{\sqrt7}2i$.`},
       {t:'대각합·행렬식', b:R`$\mathrm{tr}A=3+(\alpha+\bar\alpha)=3+1=4$, $\det A=3\cdot\alpha\bar\alpha=3\cdot2=6$.`}
     ]}
@@ -220,7 +221,8 @@ $$(A-I)(\mathbf v_1+\mathbf v_2)=\mathbf 0,\quad(A-2I)(\mathbf v_1+\mathbf v_3)=
     {name:'계수 비교 + 고윳값', steps:[
       {t:'일차독립', b:R`$a(\mathbf v_1+\mathbf v_2)+b(\mathbf v_1+\mathbf v_3)+c(\mathbf v_2+\mathbf v_3)=\mathbf 0$ → $(a+b)\mathbf v_1+(a+c)\mathbf v_2+(b+c)\mathbf v_3=\mathbf 0$.
 $\{\mathbf v_i\}$가 기저(일차독립)라 $a+b=a+c=b+c=0$ → 세 식을 더하면 $a+b+c=0$ → $c=-(a+b)=0$, 같은 방법으로 $a=b=0$. ∎`},
-      {t:'고윳값', b:R`$\mathbf w_1=\mathbf v_1+\mathbf v_2$ 등은 $\mathbf 0$이 아니고(일차독립이니까) $A\mathbf w_1=\mathbf w_1$, $A\mathbf w_2=2\mathbf w_2$, $A\mathbf w_3=3\mathbf w_3$ → 고윳값 $1,2,3$.`},
+      {t:'고윳값', b:R`$\mathbf w_1=\mathbf v_1+\mathbf v_2$ 등은 $\mathbf 0$이 아니고(일차독립이니까) $A\mathbf w_1=\mathbf w_1$, $A\mathbf w_2=2\mathbf w_2$, $A\mathbf w_3=3\mathbf w_3$ → 고윳값 $1,2,3$.`,
+       why:R`$(A-kI)\mathbf w=\mathbf 0$은 '$A\mathbf w=k\mathbf w$'와 같은 말이에요. $\mathbf w\neq\mathbf 0$이 보장되어야 고유벡터라서 일차독립을 먼저 보였어요.`},
       {t:'행렬식', b:R`3차 행렬의 고윳값이 $1,2,3$ 세 개 모두 → $\det A=1\cdot2\cdot3=6$.
 (또는 $P=[\mathbf w_1\ \mathbf w_2\ \mathbf w_3]$ 가역, $AP=P\,\mathrm{diag}(1,2,3)$ → $\det A=6$.)`}
     ]},
@@ -247,7 +249,8 @@ $\{\mathbf v_i\}$가 기저(일차독립)라 $a+b=a+c=b+c=0$ → 세 식을 더�
   concepts:[C.rot, C.eig],
   methods:[
     {name:'기하적 고윳값', steps:[
-      {t:'고윳값', b:R`$\mathbf v=(1,2,3)$: 축 위의 점은 움직이지 않음 → $A\mathbf v=\mathbf v$. 축에 수직인 $\mathbf w$: $180^\circ$ 돌면 $-\mathbf w$ → $A\mathbf w=-\mathbf w$, 수직 평면이 2차원이라 $-1$이 2번.`},
+      {t:'고윳값', b:R`$\mathbf v=(1,2,3)$: 축 위의 점은 움직이지 않음 → $A\mathbf v=\mathbf v$. 축에 수직인 $\mathbf w$: $180^\circ$ 돌면 $-\mathbf w$ → $A\mathbf w=-\mathbf w$, 수직 평면이 2차원이라 $-1$이 2번.`,
+       why:R`회전을 행렬로 직접 구하면 계산이 길어요. 고윳값은 '변환 후에도 방향이 그대로인 벡터'라서 그림으로 바로 알 수 있어요: 축은 그대로(1), 수직 방향은 뒤집힘($-1$).`},
       {t:'특성다항식', b:R`$\det(\lambda I-A)=(\lambda-1)(\lambda+1)^2=\lambda^3+\lambda^2-\lambda-1$.`}
     ]},
     {name:'행렬 공식', steps:[
@@ -280,7 +283,8 @@ $$\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$$
   methods:[
     {name:'기저 벡터 대입', steps:[
       {t:'1열', b:R`$L(1,1,1)=(1-2+1,\ 1-1,\ -1+1)=(0,0,0)$ → 좌표 $(0,0,0)$.`},
-      {t:'2열', b:R`$L(0,1,1)=(0-2+1,\ 0,\ 0)=(-1,0,0)$. $a(1,1,1)+b(0,1,1)+c(1,0,1)=(-1,0,0)$: $a+c=-1,\ a+b=0,\ a+b+c=0$ → $c=0,\ a=-1,\ b=1$ → 좌표 $(-1,1,0)$.`},
+      {t:'2열', b:R`$L(0,1,1)=(0-2+1,\ 0,\ 0)=(-1,0,0)$. $a(1,1,1)+b(0,1,1)+c(1,0,1)=(-1,0,0)$: $a+c=-1,\ a+b=0,\ a+b+c=0$ → $c=0,\ a=-1,\ b=1$ → 좌표 $(-1,1,0)$.`,
+       why:R`행렬표현의 각 열은 '기저 벡터의 상을 같은 기저로 나타낸 좌표'예요. 표준좌표를 그대로 쓰면 다른 기저에 대한 행렬이 되어 버려요.`},
       {t:'3열', b:R`$L(1,0,1)=(1+1,\ -1,\ 1)=(2,-1,1)$. $a+c=2,\ a+b=-1,\ a+b+c=1$ → $c=2,\ a=0,\ b=-1$ → 좌표 $(0,-1,2)$.`},
       {t:'행렬', b:R`$$[L]_\alpha=\begin{pmatrix}0&-1&0\\0&1&-1\\0&0&2\end{pmatrix}$$`},
       {t:'대각화', b:R`상삼각행렬이라 고윳값은 대각성분 $0,1,2$. $3\times3$에서 서로 다른 고윳값 3개 → 고유벡터 3개가 일차독립 → **대각화가능**.`}
@@ -419,7 +423,8 @@ $$\left\{\tfrac13(1,2,2),\ \tfrac13(2,-2,1),\ \tfrac13(2,1,-2)\right\}$$`,
 $\det A=2\cdot2\cdot\lambda_3=32$ → $\lambda_3=8$. 고윳값 $2,2,8$ → $D=\mathrm{diag}(2,2,8)$.`},
       {t:'8의 고유벡터', b:R`대칭이라 8의 고유벡터는 2의 고유공간에 수직: $(1,-2,1)\times(1,2,-3)=(4,4,4)$ → $\frac1{\sqrt3}(1,1,1)$.`},
       {t:'2의 고유공간 정규직교화', b:R`$\mathbf v_1=(1,-2,1)$, $\mathbf v_2=(1,2,-3)$, $\mathbf v_2\cdot\mathbf v_1=-6$, $|\mathbf v_1|^2=6$.
-$\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0,-1)$. 그리고 $\frac1{\sqrt6}(1,-2,1)$.`},
+$\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0,-1)$. 그리고 $\frac1{\sqrt6}(1,-2,1)$.`,
+       why:R`직교행렬 $P$의 열은 서로 수직이고 길이가 1이어야 해요. 같은 고유공간 안의 두 벡터는 자동으로 수직이 아니라서 그람–슈미트로 수직으로 만들어요.`},
       {t:R`$P$`, b:R`$$P=\begin{pmatrix}\frac1{\sqrt6}&\frac1{\sqrt2}&\frac1{\sqrt3}\\-\frac2{\sqrt6}&0&\frac1{\sqrt3}\\\frac1{\sqrt6}&-\frac1{\sqrt2}&\frac1{\sqrt3}\end{pmatrix}$$
 (앞 두 열은 2의 고유공간의 어떤 정규직교 기저여도 정답, 각 열 부호도 자유)`}
     ]},
@@ -487,7 +492,8 @@ $$T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$$
     {name:'내적 전개 + 기저 대입', steps:[
       {t:'길이 보존', b:R`$t=\mathbf x\cdot\mathbf u$라 두면
 $$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf x\|^2-4t(\mathbf x\cdot\mathbf u)+4t^2\|\mathbf u\|^2$$ $$=\|\mathbf x\|^2-4t^2+4t^2=\|\mathbf x\|^2$$
-노름은 음이 아니므로 $\|T\mathbf x\|=\|\mathbf x\|$. ∎`},
+노름은 음이 아니므로 $\|T\mathbf x\|=\|\mathbf x\|$. ∎`,
+       why:R`길이를 비교할 때는 제곱한 $\|T\mathbf x\|^2=T\mathbf x\cdot T\mathbf x$를 전개하는 게 편해요. $\|\mathbf u\|=1$ 조건이 정확히 여기서 쓰여요.`},
       {t:'1열', b:R`$(1,0)\cdot\mathbf u=\frac1{\sqrt2}$ → $T(1,0)=(1,0)-2\cdot\frac1{\sqrt2}\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(0,-1)$. $a(1,0)+b(1,1)=(0,-1)$ → $b=-1$, $a=1$ → $(1,-1)$.`},
       {t:'2열', b:R`$(1,1)\cdot\mathbf u=\sqrt2$ → $T(1,1)=(1,1)-2\sqrt2\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(-1,-1)=0\cdot(1,0)-1\cdot(1,1)$ → $(0,-1)$.`},
       {t:'행렬', b:R`$$[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$$`}
@@ -586,7 +592,8 @@ $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
   concepts:[C.dimthm],
   methods:[
     {name:'보기 하나씩', steps:[
-      {t:'ㄱ', b:R`$a(v_1+v_2+v_3)+b(v_2+v_3)+cv_3=av_1+(a+b)v_2+(a+b+c)v_3=0$ → 독립이라 $a=0$, $a+b=0$, $a+b+c=0$ → $a=b=c=0$. **참**.`},
+      {t:'ㄱ', b:R`$a(v_1+v_2+v_3)+b(v_2+v_3)+cv_3=av_1+(a+b)v_2+(a+b+c)v_3=0$ → 독립이라 $a=0$, $a+b=0$, $a+b+c=0$ → $a=b=c=0$. **참**.`,
+       why:R`새 벡터들을 원래 벡터로 풀어 쓰면 계수끼리의 연립방정식이 돼요. 원래 벡터가 일차독립이니 계수가 모두 0이어야 한다는 점을 이용해요.`},
       {t:'ㄴ', b:R`두 일차결합의 합·스칼라배도 일차결합, $0$도 포함 → 부분공간. **참**.`},
       {t:'ㄷ', b:R`$Ax_1=v_1$, $Ax_2=v_2$이면 $A(2x_1+x_2)=2v_1+v_2$. **참**.`}
     ]}
@@ -618,7 +625,8 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   concepts:[C.dimthm, C.proj, C.trdet],
   methods:[
     {name:'랭크 → 핵 → 정사영', steps:[
-      {t:'ㄱ', b:R`표준행렬 $\begin{pmatrix}1&1&-2\\0&1&0\\1&0&-2\end{pmatrix}$, 3행 = 1행 − 2행 → 랭크 2 → $\dim\mathrm{im}T=2$. **거짓**.`},
+      {t:'ㄱ', b:R`표준행렬 $\begin{pmatrix}1&1&-2\\0&1&0\\1&0&-2\end{pmatrix}$, 3행 = 1행 − 2행 → 랭크 2 → $\dim\mathrm{im}T=2$. **거짓**.`,
+       why:R`랭크는 '독립인 행(열)의 개수'예요. 3행이 1행 − 2행이라 새로운 정보를 주지 않으므로 랭크가 2로 줄어요.`},
       {t:'핵', b:R`$y=0$, $x-2z=0$ → $\ker T=\langle(2,0,1)\rangle$ (차원 정리: $3-2=1$ ✓).`},
       {t:'ㄴ', b:R`$\frac{(1,0,0)\cdot(2,0,1)}{(2,0,1)\cdot(2,0,1)}(2,0,1)=\frac25(2,0,1)$. **참**.`},
       {t:'ㄷ', b:R`$A=\frac15\mathbf w\mathbf w^T$ ($\mathbf w=(2,0,1)$): 핵 방향 고윳값 1, 수직 평면 0, 0 → 합 1 (= $\mathrm{tr}A=\frac{4+0+1}5$). **참**.`}
@@ -649,7 +657,8 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   methods:[
     {name:'보기 하나씩', steps:[
       {t:'ㄱ', b:R`$V\subseteq\mathbb{R}^4$이라 $\dim V=n\le4$. 서로 다른 5개 중 0이 아닌 벡터가 있으니 $n\ge1$. 기저를 표준기저로 보내는 사상으로 $V\cong\mathbb{R}^n$. **참**.`},
-      {t:'ㄴ', b:R`$\dim V\le4$인데 기저 원소가 5개일 수 없음. **거짓**.`},
+      {t:'ㄴ', b:R`$\dim V\le4$인데 기저 원소가 5개일 수 없음. **거짓**.`,
+       why:R`$\mathbb{R}^4$에서는 일차독립인 벡터가 많아야 4개예요. 5개는 반드시 하나가 나머지로 표현돼서 기저가 될 수 없어요.`},
       {t:'ㄷ', b:R`예: $e_1,e_2,e_1+e_2,2e_1,2e_2$ → $V=\langle e_1,e_2\rangle$, 차원 2. **참**.`}
     ]}
   ],
@@ -674,7 +683,8 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   methods:[
     {name:'핵부터', steps:[
       {t:'교환 조건', b:R`$B=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $AB=\begin{pmatrix}a+2c&b+2d\\3c&3d\end{pmatrix}$, $BA=\begin{pmatrix}a&2a+3b\\c&2c+3d\end{pmatrix}$.
-같으려면 $2c=0$, $b+2d=2a+3b$, $3c=c$, $3d=2c+3d$ → $c=0$, $b=d-a$. 자유변수 $a,d$ → 핵 2차원.`},
+같으려면 $2c=0$, $b+2d=2a+3b$, $3c=c$, $3d=2c+3d$ → $c=0$, $b=d-a$. 자유변수 $a,d$ → 핵 2차원.`,
+       why:R`상의 차원을 직접 구하기보다, 차원 정리(상 + 핵 = 4)로 핵의 차원을 구하는 게 쉬워요. 핵은 '$A$와 교환되는 행렬'이라 식이 간단해요.`},
       {t:'상', b:R`$\dim\mathrm{im}L=4-2=2$.`}
     ]},
     {name:'직접 상 계산', steps:[

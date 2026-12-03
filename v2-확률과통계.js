@@ -997,7 +997,8 @@ $$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\le
   concepts:[C.normlin, C.standard],
   methods:[
     {name:'표준화 + 대칭', steps:[
-      {t:'분포', b:R`$E(Y)=0$, $V(Y)=\sum(\pm1)^2\cdot1=9$ → $Y\sim N(0,3^2)$.`},
+      {t:'분포', b:R`$E(Y)=0$, $V(Y)=\sum(\pm1)^2\cdot1=9$ → $Y\sim N(0,3^2)$.`,
+       why:R`확률을 구하려면 먼저 '무슨 분포인지'를 알아야 표준화나 공식을 쓸 수 있어요. 분포 → 평균·분산 → 표준화 순서가 기본이에요.`},
       {t:'확률', b:R`$P(Y\ge-7)=P\left(Z\ge-\frac73\right)=P\left(Z\le\frac73\right)=P\left(X_1\le\frac73\right)$ → $a=\frac73$.`}
     ]}
   ],
@@ -1024,7 +1025,8 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   methods:[
     {name:'표본평균 → 선형결합', steps:[
       {t:'분산', b:R`$V(\bar X)=\frac{6400}{100}=64$, $V(\bar Y)=\frac{4356}{121}=36$, 독립이므로 $V(\bar X-\bar Y)=64+36=100$.`},
-      {t:'표준화', b:R`$E(\bar X-\bar Y)=300$ → $P(\bar X-\bar Y\le320)=P\left(Z\le\frac{20}{10}\right)$ → $b=2$.`}
+      {t:'표준화', b:R`$E(\bar X-\bar Y)=300$ → $P(\bar X-\bar Y\le320)=P\left(Z\le\frac{20}{10}\right)$ → $b=2$.`,
+       why:R`정규분포 확률은 표준정규분포표로만 읽을 수 있어서, $Z=\frac{X-\mu}\sigma$로 바꿔 표의 값과 맞춰요.`}
     ]}
   ],
   answer:R`$a=100,\ b=2$`,
@@ -1047,7 +1049,8 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   concepts:[C.normlin, C.standard],
   methods:[
     {name:'선형결합', steps:[
-      {t:R`$T$의 분포`, b:R`$X,Y$ 독립 정규 → $T=\frac12X+\frac12Y$도 정규. $E(T)=81$, $V(T)=\left(\frac12\right)^2\cdot36+\left(\frac12\right)^2\cdot64=25$ → $T\sim N(81,5^2)$.`},
+      {t:R`$T$의 분포`, b:R`$X,Y$ 독립 정규 → $T=\frac12X+\frac12Y$도 정규. $E(T)=81$, $V(T)=\left(\frac12\right)^2\cdot36+\left(\frac12\right)^2\cdot64=25$ → $T\sim N(81,5^2)$.`,
+       why:R`독립인 정규확률변수의 일차결합은 다시 정규분포예요. 그래서 $T$의 평균·분산만 구하면 분포가 완전히 정해져요.`},
       {t:'표준화', b:R`$P(T\ge90)=P\left(Z\ge\frac{90-81}5\right)=P(Z\ge1.8)$ → $k=1.8$.`}
     ]}
   ],
@@ -1071,7 +1074,8 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   methods:[
     {name:'선형결합', steps:[
       {t:'분포', b:R`$X,\alpha$ 독립 정규 → $Y\sim N\left(70,\ \frac4{25}\cdot25+12\right)=N(70,4^2)$.`},
-      {t:'표준화', b:R`$P(Y>72)=P\left(Z>\frac24\right)$ → $k=0.5$.`}
+      {t:'표준화', b:R`$P(Y>72)=P\left(Z>\frac24\right)$ → $k=0.5$.`,
+       why:R`표준화하면 어떤 정규분포든 $N(0,1)$ 하나로 통일돼서, 문제에 주어진 표 값을 그대로 쓸 수 있어요.`}
     ]}
   ],
   answer:R`$k=0.5$`,
@@ -1094,7 +1098,8 @@ A 과수원에서 임의로 추출한 수박 100개의 무게의 표본평균이
   concepts:[C.normlin, C.xbar, C.ci],
   methods:[
     {name:'분산 더하기', steps:[
-      {t:R`$X+Y$`, b:R`$V(X+Y)=400^2+300^2=250000$ → 표준편차 500.`},
+      {t:R`$X+Y$`, b:R`$V(X+Y)=400^2+300^2=250000$ → 표준편차 500.`,
+       why:R`독립이면 분산이 더해져요(표준편차는 더하면 안 됨). $400^2+300^2=500^2$인 3:4:5 구조도 같이 기억하면 계산이 빨라요.`},
       {t:R`$c$`, b:R`$\bar X+\bar Y$의 표준편차 $=\sqrt{\frac{160000}{100}+\frac{90000}{100}}=\sqrt{2500}=50$. 95% 신뢰구간 $5000\pm1.96\times50$ → $c=50$.`}
     ]}
   ],
@@ -1182,7 +1187,8 @@ $$M_X(t)=\frac1{(1-2t)^4}\quad\left(t<\frac12\right)$$
 $E[X]=8$, $E[X^2]=80$, $V(X)=80-64=16$.`},
       {t:'중심극한정리',
        b:R`$\bar X\approx N\left(8,\frac{16}{100}\right)$, 표준편차 0.4.
-$P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.`}
+$P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.`,
+       why:R`원래 분포가 정규가 아니어도 $n$이 크면 표본평균은 정규분포에 가까워져요. 그래서 감마분포여도 표준정규로 바꿀 수 있어요.`}
     ]},
     {name:'감마분포로', steps:[
       {t:'이름 맞히기', b:R`$(1-\theta t)^{-k}$ 꼴 → $\Gamma(k=4,\theta=2)$: 평균 $k\theta=8$, 분산 $k\theta^2=16$.`}
@@ -1210,7 +1216,8 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   methods:[
     {name:'공식', steps:[
       {t:'공식 유도(참고)',
-       b:R`$\sum(X_i-\bar X)^2=\sum X_i^2-n\bar X^2$. $E[X_i^2]=\sigma^2+\mu^2$, $E[\bar X^2]=\frac{\sigma^2}n+\mu^2$ → $n(\sigma^2+\mu^2)-(\sigma^2+n\mu^2)=(n-1)\sigma^2$.`},
+       b:R`$\sum(X_i-\bar X)^2=\sum X_i^2-n\bar X^2$. $E[X_i^2]=\sigma^2+\mu^2$, $E[\bar X^2]=\frac{\sigma^2}n+\mu^2$ → $n(\sigma^2+\mu^2)-(\sigma^2+n\mu^2)=(n-1)\sigma^2$.`,
+       why:R`표본분산을 $n-1$로 나누는 이유가 바로 이 공식이에요: 편차제곱합의 기댓값이 $n\sigma^2$이 아니라 $(n-1)\sigma^2$이거든요.`},
       {t:'답', b:R`$5(n-1)=140$ → $n=29$.`}
     ]}
   ],
@@ -1233,7 +1240,8 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   concepts:[C.binnorm, C.standard],
   methods:[
     {name:'표준화', steps:[
-      {t:'근사', b:R`$np=80$, $npq=64$ → $X\approx N(80,8^2)$.`},
+      {t:'근사', b:R`$np=80$, $npq=64$ → $X\approx N(80,8^2)$.`,
+       why:R`이항분포는 $n$이 크면 $N(np,npq)$와 모양이 거의 같아요. 400번이나 더하는 대신 정규분포 넓이로 바꿔 계산해요.`},
       {t:'답', b:R`$P(80\le X\le92)\approx P(0\le Z\le1.5)$ → $k=1.5$.`}
     ]}
   ],
@@ -1291,7 +1299,8 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.pdfnorm, C.lotus],
   methods:[
     {name:'바로 적분', steps:[
-      {t:'계산', b:R`$E\left[\frac2X\right]=\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43\,dx=\frac43$.`}
+      {t:'계산', b:R`$E\left[\frac2X\right]=\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43\,dx=\frac43$.`,
+       why:R`$Y$의 분포를 새로 구하지 않아도, $X$의 밀도에 $\frac2x$를 곱해 적분하면 $E[Y]$가 나와요. 이 문제는 $x$가 약분돼서 특히 간단해요.`}
     ]},
     {name:'Y의 밀도 구하기 (확인용)', steps:[
       {t:'변환', b:R`$y=\frac2x$, $x=\frac2y$, $1<y<2$, $\left|\frac{dx}{dy}\right|=\frac2{y^2}$. $f_Y(y)=\frac23\cdot\frac2y\cdot\frac2{y^2}=\frac8{3y^3}$.`},
@@ -1318,7 +1327,8 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.ci, C.binnorm],
   methods:[
     {name:'공식 대입', steps:[
-      {t:'표준오차', b:R`$\sqrt{\frac{0.6\times0.4}{300}}=\sqrt{\frac{0.24}{300}}=\sqrt{0.0008}=\sqrt{8\times10^{-4}}=0.02\sqrt2\approx0.0282$.`},
+      {t:'표준오차', b:R`$\sqrt{\frac{0.6\times0.4}{300}}=\sqrt{\frac{0.24}{300}}=\sqrt{0.0008}=\sqrt{8\times10^{-4}}=0.02\sqrt2\approx0.0282$.`,
+       why:R`모비율의 신뢰구간 폭은 '표준오차 × $z$값'이에요. 표준오차 $\sqrt{\hat p\hat q/n}$을 먼저 정확히 구해야 보기와 비교할 수 있어요.`},
       {t:'구간', b:R`$0.6\pm2.58\times0.0282=0.6\pm0.072756$ → $(0.527244,\ 0.672756)$ → 반올림 $(0.5272,\ 0.6728)$.`}
     ]}
   ],
@@ -1342,7 +1352,8 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.condp],
   methods:[
     {name:'베이즈 정리', steps:[
-      {t:'전체 흰 공 확률', b:R`$P(A\mid W)=\frac{P(A\cap W)}{P(W)}$ → $\frac27=\frac{1/5}{P(W)}$ → $P(W)=\frac7{10}$.`},
+      {t:'전체 흰 공 확률', b:R`$P(A\mid W)=\frac{P(A\cap W)}{P(W)}$ → $\frac27=\frac{1/5}{P(W)}$ → $P(W)=\frac7{10}$.`,
+       why:R`'흰 공일 때 A에서 나왔을 확률'은 베이즈 정리로 $\frac{P(A\cap W)}{P(W)}$예요. 분모 $P(W)$를 먼저 구하면 $m$에 대한 식이 하나 나와요.`},
       {t:'B 쪽', b:R`$P(B\cap W)=\frac7{10}-\frac15=\frac12=\frac23\cdot\frac m{m+2}$ → $4m=3(m+2)$ → $m=6$.`}
     ]}
   ],
@@ -1392,7 +1403,8 @@ $$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$
   methods:[
     {name:'길이 공식', steps:[
       {t:'표준오차', b:R`$\sigma_{\bar X-\bar Y}=\sqrt{\frac{36}n+\frac{64}n}=\frac{10}{\sqrt n}$.`},
-      {t:'길이', b:R`$2\times1.96\times\frac{10}{\sqrt n}=\frac{39.2}{\sqrt n}=4.9$ → $\sqrt n=8$ → $n=64$.`}
+      {t:'길이', b:R`$2\times1.96\times\frac{10}{\sqrt n}=\frac{39.2}{\sqrt n}=4.9$ → $\sqrt n=8$ → $n=64$.`,
+       why:R`신뢰구간의 '길이'는 위아래 폭을 합친 것이라 반폭의 2배예요. 여기서 2를 빼먹으면 $n=16$으로 틀려요.`}
     ]}
   ],
   answer:'③ 64',
