@@ -123,6 +123,26 @@ const C = {
     easy:R`$x,y$가 둘 다 $t$의 함수면 접선 기울기는 $\frac{dy/dt}{dx/dt}$. 구간의 끝점은 $t$값으로 바꿔 생각해요.`,
     formal:R`$\frac{dy}{dx}=\frac{y'(t)}{x'(t)}$ ($x'(t)\neq0$). 평균값 정리의 $c$는 $x$좌표로 답.`,
     ex:R`$x=4t-t^2$, $y=t^2+1$: $\frac{dy}{dx}=\frac{t}{2-t}$.`},
+  absconv:{name:'급수 수렴 판정 모음 (절대수렴·극한비교·발산판정)',
+    easy:R`① 절대수렴하면 수렴 ② $a_n\to0$이 아니면 발산 ③ 양항이면 같은 속도의 급수와 비교(극한비교) ④ 이상적분도 같은 원리.`,
+    formal:R`$\sum|a_n|<\infty$ ⇒ $\sum a_n$ 수렴. $\frac{a_n}{b_n}\to L\in(0,\infty)$ ⇒ 같이 수렴/발산. $\lim a_n\neq0$ ⇒ 발산.`,
+    ex:R`$e^{a_n}-1\sim a_n$, $\frac{x+1}{x\sqrt{x^4+1}}\sim\frac1{x^2}$, $\frac1{\ln x}>\frac1x$.`},
+  darboux:{name:'도함수의 중간값 성질 (다르부 정리)',
+    easy:R`도함수는 연속이 아닐 수 있지만, 중간값은 건너뛰지 않아요. 그래서 도함수가 단조이면 끊어질 수 없어 연속이에요.`,
+    formal:R`$f$가 $[a,b]$에서 미분가능 ⇒ $f'$은 중간값 성질을 가짐. 단조함수의 불연속은 도약뿐 → 단조 도함수는 연속.`,
+    ex:R`$x^2\sin\frac1x$: 도함수가 0에서 불연속(진동)이지만 도약은 없음.`},
+  cauchymvt:{name:'코시 평균값 정리',
+    easy:R`두 함수의 변화량 비율이 어느 한 점에서의 도함수 비율과 같아요. $g(x)=x^2$을 쓰면 $\frac{f(1)-f(0)}{1-0}=\frac{f'(c)}{2c}$.`,
+    formal:R`$\{f(b)-f(a)\}g'(c)=\{g(b)-g(a)\}f'(c)$, $c\in(a,b)$.`,
+    ex:R`$g(x)=x^2$, $[0,1]$: $f(1)-f(0)=\frac{f'(c)}{2c}$.`},
+  cauchyseq:{name:'코시수열·상극한·부분수열',
+    easy:R`수렴 ⟺ 코시수열. 유계인데 수렴 안 하면 서로 다른 극한을 갖는 부분수열이 둘 이상. 상극한은 "가장 큰 부분수열 극한" — 위쪽만 통제해요.`,
+    formal:R`$\limsup a_n=L$ ⇒ $\forall\varepsilon$, $a_n>L+\varepsilon$은 유한개 (아래쪽 $a_n<L-\varepsilon$은 무한개일 수도).`,
+    ex:R`$a_n=(-1)^n$: $\limsup=1$이지만 $a_n<0$인 항이 무한개.`},
+  riemann2:{name:'리만 적분가능성과 미적분 기본정리의 조건',
+    easy:R`연속이면 적분가능. 디리클레 함수(유리수 1, 무리수 0)는 적분 불가능. $F(x)=\int_0^xf$는 $f$가 **연속인 점에서만** 미분가능이 보장돼요.`,
+    formal:R`$f$ 리만적분가능 ⇒ $F$ 연속(립시츠). $f$가 $x_0$에서 연속 ⇒ $F'(x_0)=f(x_0)$.`,
+    ex:R`$f=\mathbf 1_{[1/2,1]}$: $F=\max(x-\frac12,0)$은 $\frac12$에서 미분 불가.`},
 };
 
 window.V2['해석학'] = {
@@ -465,7 +485,7 @@ $\displaystyle\sum_{n=0}^\infty f_n(x)$는 $[0,1]$에서 고른수렴(평등수�
 함수 $g(x)$가 미분가능하면 $\displaystyle\int_0^xg(t)e^{-t}dt=\left[-g(t)e^{-t}\right]_0^x+\int_0^xg'(t)e^{-t}dt$이다.`,
   idea: R`$f_1=e^x-1$, $f_2=e^x-1-x$, … $f_n=e^x-\sum_{k<n}\frac{x^k}{k!}$ = 테일러 나머지 $\frac{e^c}{n!}x^n\le\frac e{n!}$ → M-판정법. 합 $S$는 $S=e^x+\int_0^xS$ → $S'=e^x+S$, $S(0)=1$ → $S=(x+1)e^x$.`,
   flow:[
-    {k:'calc', t:'귀납: fₙ(x) = eˣ − Σ_{k<n} xᵏ/k!', d:''},
+    {k:'calc', t:'귀납: fₙ(x) = eˣ − Σ_(k<n) xᵏ/k!', d:''},
     {k:'thm',  t:'테일러 나머지: 0 ≤ fₙ ≤ e·xⁿ/n! ≤ e/n!', d:''},
     {k:'thm',  t:'Σ e/n! < ∞ → M-판정법', d:'고른수렴'},
     {k:'calc', t:'S = e^x + ∫₀ˣ S (고른수렴이라 적분·합 교환)', d:''},
@@ -625,10 +645,10 @@ $$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$
   idea: R`상한 성질: $n$마다 $f(x_n)>M-\frac1n$인 $x_n\in[0,1]$. 유계라 부분수열 $x_{n_k}\to x^*$, $[0,1]$이 닫혀 있어 $x^*\in[0,1]$. 연속성으로 $f(x_{n_k})\to f(x^*)$. $M-\frac1{n_k}<f(x_{n_k})\le M$ → 조임 → $f(x^*)=M$.`,
   flow:[
     {k:'thm',  t:'상한 성질: M − 1/n은 상계 아님', d:'f(xₙ) > M − 1/n인 xₙ'},
-    {k:'thm',  t:'0 ≤ xₙ ≤ 1 유계 → <정리 1>', d:'x_{n_k} → x*'},
-    {k:'calc', t:'0 ≤ x_{n_k} ≤ 1 → 0 ≤ x* ≤ 1', d:'극한의 순서 보존'},
-    {k:'thm',  t:'연속 → f(x_{n_k}) → f(x*)', d:''},
-    {k:'goal', t:'M − 1/n_k < f(x_{n_k}) ≤ M → f(x*) = M', d:''}
+    {k:'thm',  t:'0 ≤ xₙ ≤ 1 유계 → <정리 1>', d:'x_(n_k) → x*'},
+    {k:'calc', t:'0 ≤ x_(n_k) ≤ 1 → 0 ≤ x* ≤ 1', d:'극한의 순서 보존'},
+    {k:'thm',  t:'연속 → f(x_(n_k)) → f(x*)', d:''},
+    {k:'goal', t:'M − 1/n_k < f(x_(n_k)) ≤ M → f(x*) = M', d:''}
   ],
   concepts:[C.supp, C.bw, C.squeeze],
   methods:[
@@ -1080,6 +1100,390 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   answer:R`$c=\frac74$`,
   check:[R`$c$는 $t$값($\frac12$)이 아니라 $x$좌표.`],
   traps:[R`답으로 $t=\frac12$을 쓰는 실수.`]
+},
+
+// ═══════════════════ 2012·2013 (1차 객관식 + 2차 구형) ═══════════════════
+'2013a21': {
+  isNew:true, year:2013, type:'1차', cat:'series', pts:2, kind:'객관식',
+  title:R`[1차 21번] $\sum a_n$ ($a_n>0$) 수렴: $\sum(-1)^{n+1}a_n$, $\sum\sqrt{a_n^2+1}$, $\sum(e^{a_n}-1)$`,
+  problem:R`(2013학년도 1차 21번) 모든 항이 양수인 급수 $\sum_{n=1}^\infty a_n$이 수렴할 때, 수렴하는 급수만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\sum(-1)^{n+1}a_n$　ㄴ. $\sum\sqrt{a_n^2+1}$　ㄷ. $\sum(e^{a_n}-1)$
+① ㄱ　② ㄷ　③ ㄱ, ㄴ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ 절대수렴 → 수렴. ㄴ 항 → 1 → 발산. ㄷ $a_n\to0$이라 $\frac{e^{a_n}-1}{a_n}\to1$ → 극한비교로 수렴. 답 ④.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: Σ|±aₙ| = Σaₙ 수렴 → 절대수렴', d:'수렴'},
+    {k:'calc', t:'ㄴ: √(aₙ² + 1) → 1 ≠ 0', d:'발산'},
+    {k:'calc', t:'ㄷ: (e^(aₙ) − 1)/aₙ → 1', d:'극한비교 → 수렴'},
+    {k:'goal', t:'④ ㄱ, ㄷ', d:''}
+  ],
+  concepts:[C.absconv],
+  methods:[
+    {name:'판정법 적용', steps:[
+      {t:'ㄱ', b:R`$|(-1)^{n+1}a_n|=a_n$ → 절대수렴 → 수렴.`},
+      {t:'ㄴ', b:R`$a_n\to0$이므로 $\sqrt{a_n^2+1}\to1\neq0$ → 발산.`},
+      {t:'ㄷ', b:R`$\lim_{t\to0}\frac{e^t-1}t=1$, $a_n\to0^+$ → $\frac{e^{a_n}-1}{a_n}\to1$ → 양항 극한비교로 수렴.`}
+    ]}
+  ],
+  answer:'④ ㄱ, ㄷ',
+  check:[R`$\sum a_n$ 수렴 ⇒ $a_n\to0$ — 모든 보기의 출발점.`],
+  traps:[R`ㄴ을 $\sqrt{a_n^2+1}\le a_n+1$로 비교해 "수렴"이라 착각 — $\sum1$이 발산.`]
+},
+
+'2013a22': {
+  isNew:true, year:2013, type:'1차', cat:'series', pts:2, kind:'객관식',
+  title:R`[1차 22번] 수렴하는 이상적분: $\int_1^\infty\frac{x+1}{x\sqrt{x^4+1}}$, $\int_2^\infty\frac1{\ln x}$, $\int_0^{\pi/2}\frac{dx}{\cos x+\sqrt{1-\sin x}}$`,
+  problem:R`(2013학년도 1차 22번) 수렴하는 이상적분(특이적분, improper integral)만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\displaystyle\int_1^\infty\frac{x+1}{x\sqrt{x^4+1}}dx$　ㄴ. $\displaystyle\int_2^\infty\frac1{\ln x}dx$　ㄷ. $\displaystyle\int_0^{\frac\pi2}\frac1{\cos x+\sqrt{1-\sin x}}dx$
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄷ`,
+  idea: R`ㄱ $\sim\frac1{x^2}$ 수렴. ㄴ $\frac1{\ln x}>\frac1x$ 발산. ㄷ $x\to\frac\pi2$에서 $u=\frac\pi2-x$: $\cos x\approx u$, $\sqrt{1-\sin x}\approx\frac u{\sqrt2}$ → 피적분함수 $\approx\frac{1}{(1+\frac1{\sqrt2})u}$ → 발산. 답 ①.`,
+  flow:[
+    {k:'calc', t:'ㄱ: (x+1)/(x√(x⁴+1)) ~ 1/x²', d:'수렴'},
+    {k:'calc', t:'ㄴ: ln x < x → 1/ln x > 1/x', d:'발산'},
+    {k:'calc', t:'ㄷ: u = π/2 − x, cos x ≈ u, √(1 − sin x) ≈ u/√2', d:'~ C/u → 발산'},
+    {k:'goal', t:'① ㄱ', d:''}
+  ],
+  concepts:[C.absconv, C.improper],
+  methods:[
+    {name:'비교판정', steps:[
+      {t:'ㄱ', b:R`$x\ge1$: $\frac{x+1}{x\sqrt{x^4+1}}\le\frac{2x}{x\cdot x^2}=\frac2{x^2}$ → 수렴.`},
+      {t:'ㄴ', b:R`$x\ge2$에서 $\ln x<x$ → $\frac1{\ln x}>\frac1x$, $\int_2^\infty\frac{dx}x=\infty$ → 발산.`},
+      {t:'ㄷ', b:R`$u=\frac\pi2-x\to0^+$: $\cos x=\sin u\approx u$, $1-\sin x=1-\cos u\approx\frac{u^2}2$ → 분모 $\approx\left(1+\frac1{\sqrt2}\right)u$. $\int_0\frac{du}u$ 발산 → 극한비교로 **발산**.`,
+       why:R`분모가 0이 되는 끝점 $\frac\pi2$가 특이점이에요. 분모가 $u$의 1차로 0에 가면 $\int\frac{du}u$처럼 발산.`}
+    ]}
+  ],
+  answer:'① ㄱ',
+  check:[R`$\int_0^1\frac{du}{u^p}$: $p<1$ 수렴, $p\ge1$ 발산.`],
+  traps:[R`ㄷ을 "분모가 양수이고 유한구간이니 수렴"으로 착각 — 끝점에서 분모가 0.`]
+},
+
+'2013a23': {
+  isNew:true, year:2013, type:'1차', cat:'diff', pts:2, kind:'객관식',
+  title:R`[1차 23번] $f=\sin\frac1x$, $f(0)=\frac12$: 수열 극한, 중간값 성질, $x f(x)$의 $(0,1)$ 고른연속`,
+  problem:R`(2013학년도 1차 23번) 정의역이 실수 전체의 집합인 함수 $f(x)=\begin{cases}\sin\frac1x&(x\neq0)\\\frac12&(x=0)\end{cases}$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\lim x_n=0$이고 $\lim f(x_n)=f(0)$인 순감소(strictly decreasing)수열 $\{x_n\}$이 존재한다.
+ㄴ. $f(a)<\gamma<f(b)$이면 $f(c)=\gamma$를 만족시키는 $c$가 $a$와 $b$ 사이에 존재한다.
+ㄷ. 함수 $g(x)=xf(x)$는 구간 $(0,1)$에서 균등연속(평등연속, 고른연속, uniformly continuous)이다.
+① ㄱ　② ㄴ　③ ㄱ, ㄴ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ $x_n=\frac1{2n\pi+\pi/6}$: $\sin\frac1{x_n}=\frac12$ 참. ㄴ 0을 포함하지 않으면 연속이라 중간값 정리, 0을 포함하면 0 근처에서 $\sin\frac1x$가 $[-1,1]$의 모든 값을 지나서 참. ㄷ $x\sin\frac1x$는 $[0,1]$로 연속 확장($\to0$) → 닫힌구간 연속 → 고른연속 참. 답 ⑤.`,
+  flow:[
+    {k:'calc', t:'ㄱ: xₙ = 1/(2nπ + π/6), sin(1/xₙ) = ½', d:'순감소, → 0'},
+    {k:'thm',  t:'ㄴ: 0 ∉ [a,b] → 중간값 정리 / 0 ∈ → 0 근처에서 모든 값', d:'참'},
+    {k:'thm',  t:'ㄷ: x sin(1/x) → 0 → [0,1]로 연속 확장', d:'닫힌구간 → 고른연속'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.ivt, C.ucont, C.squeeze],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$x_n=\frac1{2n\pi+\frac\pi6}$은 순감소, $\to0$, $f(x_n)=\sin\left(2n\pi+\frac\pi6\right)=\frac12=f(0)$. **참**.`},
+      {t:'ㄴ', b:R`$a,b$ 사이에 0이 없으면 $f$는 그 구간에서 연속 → 중간값 정리. 0이 있거나 끝점이면: 0 쪽 아무리 작은 구간 $(0,\delta)$에서도 $\frac1x$가 $2\pi$ 이상 변해 $\sin\frac1x$가 $[-1,1]$ 전부를 지남 → $\gamma\in[-1,1]$이 꼭 나타남. **참**.`},
+      {t:'ㄷ', b:R`$|x\sin\frac1x|\le x\to0$ → $g$를 $g(0)=0$, $g(1)=\sin1$로 $[0,1]$에 연속 확장 가능 → 닫힌구간 연속 → 고른연속 → $(0,1)$에서도 고른연속. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`ㄴ은 "불연속이어도 중간값 성질은 가질 수 있다"는 대표 예.`],
+  traps:[R`ㄴ을 "0에서 불연속이니 거짓"으로 판단하는 실수 — 중간값 성질 ≠ 연속.`]
+},
+
+'2013a24': {
+  isNew:true, year:2013, type:'1차', cat:'diff', pts:2, kind:'객관식',
+  title:R`[1차 24번] 미분가능 $f$: 우함수면 $f'(0)=0$, 코시 평균값 정리, $(f')^3$ 단조증가 ⇒ $f'$ 연속`,
+  problem:R`(2013학년도 1차 24번) 실수 전체의 집합에서 미분가능한 함수 $f$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 모든 양수 $x$에 대하여 $f(x)=f(-x)$이면 $f'(0)=0$이다.
+ㄴ. $f(1)-f(0)=\dfrac{f'(c)}{2c}$를 만족시키는 실수 $c$가 0과 1 사이에 존재한다.
+ㄷ. $(f')^3$이 단조증가(monotone increasing)함수이면 $f'$은 연속함수이다.
+① ㄱ　② ㄱ, ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ 우함수의 도함수는 기함수 → $f'(0)=-f'(0)$ 참. ㄴ 코시 평균값 정리($g=x^2$) 참. ㄷ 세제곱근은 증가함수라 $f'$도 단조증가, 도함수는 중간값 성질(다르부)이라 도약 불가 → 연속 참. 답 ⑤.`,
+  flow:[
+    {k:'calc', t:'ㄱ: f′(0) = lim (f(h) − f(0))/h, h → −h 대입 → −f′(0)', d:'참'},
+    {k:'thm',  t:'ㄴ: 코시 평균값 정리, g(x) = x²', d:'참'},
+    {k:'thm',  t:'ㄷ: f′ 단조 + 다르부 → 도약 없음 → 연속', d:'참'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.cauchymvt, C.darboux, C.diffq],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$f$는 우함수. $f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}h=\lim_{h\to0}\frac{f(-h)-f(0)}h=-\lim\frac{f(-h)-f(0)}{-h}=-f'(0)$ → $f'(0)=0$. **참**.`},
+      {t:'ㄴ', b:R`코시 평균값 정리를 $f$와 $g(x)=x^2$에 $[0,1]$: $\{f(1)-f(0)\}\cdot2c=\{1-0\}f'(c)$, $c\in(0,1)$ → $f(1)-f(0)=\frac{f'(c)}{2c}$. **참**.`},
+      {t:'ㄷ', b:R`$t\mapsto t^{1/3}$은 증가 → $f'=((f')^3)^{1/3}$도 단조증가. 단조함수의 불연속은 도약뿐인데, 도함수는 중간값 성질(다르부)이 있어 도약할 수 없음 → 연속. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`ㄴ은 평균값 정리를 $f$에만 쓰면 $c$가 같은 점이 아닐 수 있어요 — 반드시 **코시** 평균값 정리.`],
+  traps:[R`ㄷ에서 "도함수는 연속이 아닐 수 있다"만 떠올리고 거짓으로 판단하는 실수.`]
+},
+
+'2013a25': {
+  isNew:true, year:2013, type:'1차', cat:'uniform', pts:2, kind:'객관식',
+  title:R`[1차 25번] $[0,1]$ 미분가능 $f_n\to f$ 점별: 고른수렴⇒$f$ 고른연속, 적분 교환?, $f_n'$ 고른⇒$f_n$ 고른`,
+  problem:R`(2013학년도 1차 25번) 구간 $[0,1]$에서 미분가능한 함수열 $\{f_n\}$이 함수 $f$로 점별수렴(pointwise convergence)한다. 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 함수열 $\{f_n\}$이 균등수렴(평등수렴, 고른수렴)하면 $f$는 균등연속(평등연속, 고른연속)함수이다.
+ㄴ. 함수 $f$가 $[0,1]$에서 리만적분가능하면 $\int_0^1f(x)dx=\lim\int_0^1f_n(x)dx$이다.
+ㄷ. 함수열 $\{f_n'\}$이 균등수렴하면 함수열 $\{f_n\}$도 균등수렴한다.
+① ㄱ　② ㄷ　③ ㄱ, ㄴ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ 고른극한은 연속, $[0,1]$이라 고른연속 참. ㄴ 반례 $f_n=nx(1-x^2)^n\to0$인데 $\int f_n=\frac{n}{2(n+1)}\to\frac12$ 거짓. ㄷ 평균값 정리: $|(f_n-f_m)(x)|\le|(f_n-f_m)(0)|+\sup|f_n'-f_m'|$ → 균등 코시 → 참. 답 ④.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: 고른극한 연속 + 닫힌구간 → 고른연속', d:'참'},
+    {k:'calc', t:'ㄴ: fₙ = nx(1 − x²)ⁿ → 0, ∫fₙ → ½', d:'거짓'},
+    {k:'thm',  t:'ㄷ: 평균값 정리 + fₙ(0) 수렴 → 균등 코시', d:'참'},
+    {k:'goal', t:'④ ㄱ, ㄷ', d:''}
+  ],
+  concepts:[C.unifcont, C.ucont, C.intlim, C.termdiff],
+  methods:[
+    {name:'정리 + 반례', steps:[
+      {t:'ㄱ', b:R`미분가능 → 연속, 고른극한은 연속 → $f$는 $[0,1]$에서 연속 → 고른연속. **참**.`},
+      {t:'ㄴ', b:R`$f_n(x)=nx(1-x^2)^n$: 각 $x$에서 $\to0$ ($x=0$, $x>0$ 모두), $f=0$ 적분가능. 그런데 $\int_0^1f_n=\frac n2\int_0^1(1-u)^ndu=\frac{n}{2(n+1)}\to\frac12\neq0$. **거짓**.`},
+      {t:'ㄷ', b:R`$g=f_n-f_m$에 평균값 정리: $|g(x)|\le|g(0)|+|g'(c)|x\le|f_n(0)-f_m(0)|+\sup|f_n'-f_m'|$. 둘 다 작아짐($f_n(0)$ 수렴, $f_n'$ 균등 코시) → $f_n$ 균등 코시 → 고른수렴. **참**.`}
+    ]}
+  ],
+  answer:'④ ㄱ, ㄷ',
+  check:[R`ㄴ의 조건 "$f$가 적분가능"은 함정 — 필요한 건 **고른수렴**.`],
+  traps:[R`ㄷ에서 "한 점 수렴" 조건이 필요한데, 문제에서 점별수렴이 주어져 자동 충족.`]
+},
+
+'2013a26': {
+  isNew:true, year:2013, type:'1차', cat:'series', pts:2, kind:'객관식',
+  title:R`[1차 26번] 실수열: 유계×코시=코시?, 유계·비수렴이면 극한 다른 부분수열 존재, 상극한 1이면 $a_n<1-\varepsilon$ 유한?`,
+  problem:R`(2013학년도 1차 26번) 실수열 $\{a_n\}$에 대하여, 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\{a_n\}$이 유계(bounded)이고 실수열 $\{b_n\}$이 코시수열(Cauchy sequence)이면 $\{a_nb_n\}$은 코시수열이다.
+ㄴ. $\{a_n\}$이 유계이고 수렴하지 않으면, $\{a_n\}$의 수렴하는 부분수열 중 $\lim a_{n_k}\neq\lim a_{m_k}$인 부분수열 $\{a_{n_k}\},\{a_{m_k}\}$가 존재한다.
+ㄷ. $\{a_n\}$의 상극한(limit superior)이 1이면, 임의의 $\varepsilon>0$에 대하여 $a_n<1-\varepsilon$을 만족시키는 $n$의 개수는 유한하다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ 반례 $a_n=(-1)^n$, $b_n=1$ 거짓. ㄴ 볼차노–바이어슈트라스로 극한 $L$인 부분수열, 수렴 안 하니 $L$에서 $\varepsilon$ 이상 떨어진 항이 무한개 → 그중 또 수렴 부분수열(극한 $\neq L$) 참. ㄷ $a_n=(-1)^n$: 상극한 1인데 $-1<1-\varepsilon$인 항 무한 거짓. 답 ②.`,
+  flow:[
+    {k:'calc', t:'ㄱ: aₙ = (−1)ⁿ, bₙ = 1 → aₙbₙ 진동', d:'거짓'},
+    {k:'thm',  t:'ㄴ: B–W 두 번 → 극한 L, L′ (|L − L′| ≥ ε)', d:'참'},
+    {k:'calc', t:'ㄷ: aₙ = (−1)ⁿ, limsup = 1, 음수 항 무한', d:'거짓'},
+    {k:'goal', t:'② ㄴ', d:''}
+  ],
+  concepts:[C.cauchyseq, C.bw],
+  methods:[
+    {name:'반례 + 정리', steps:[
+      {t:'ㄱ', b:R`$a_n=(-1)^n$ (유계), $b_n=1$ (코시) → $a_nb_n=(-1)^n$은 코시 아님. **거짓**.`},
+      {t:'ㄴ', b:R`볼차노–바이어슈트라스로 $a_{n_k}\to L$. $a_n\not\to L$이므로 $|a_n-L|\ge\varepsilon$인 항이 무한개, 이들도 유계 → 다시 수렴 부분수열 $a_{m_k}\to L'$, $|L'-L|\ge\varepsilon$. **참**.`},
+      {t:'ㄷ', b:R`상극한은 위쪽만 통제: $a_n>1+\varepsilon$인 항이 유한개. 아래쪽은 무관 → $a_n=(-1)^n$ 반례. **거짓**.`}
+    ]}
+  ],
+  answer:'② ㄴ',
+  check:[R`ㄷ을 하극한/극한 조건과 혼동하지 않기: "$a_n<1-\varepsilon$ 유한"은 $\liminf\ge1$의 의미.`],
+  traps:[R`ㄱ: 코시×코시는 코시지만, 유계×코시는 아니에요.`]
+},
+
+'2012a22': {
+  isNew:true, year:2012, type:'1차', cat:'series', pts:1.5, kind:'객관식',
+  title:R`[1차 22번] $\sum\frac{n!}{n^n}(x-3)^n$이 수렴하는 정수 $x$의 개수`,
+  problem:R`(2012학년도 1차 22번) 멱급수 $\displaystyle\sum_{n=1}^\infty\frac{n!}{n^n}(x-3)^n$을 수렴하도록 하는 정수 $x$의 개수는? [1.5점]
+① 1　② 3　③ 5　④ 7　⑤ 9`,
+  idea: R`비판정: $\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\left(\frac n{n+1}\right)^n\to\frac1e$ → $R=e\approx2.718$. 정수 $x$는 $|x-3|\le2$ → $1,2,3,4,5$ (끝점 $3\pm e$는 정수가 아님). 답 ③.`,
+  flow:[
+    {k:'calc', t:'|aₙ₊₁/aₙ| = (n/(n+1))ⁿ → 1/e', d:'R = e'},
+    {k:'calc', t:'|x − 3| < e ≈ 2.72 → x = 1, …, 5', d:'끝점 비정수'},
+    {k:'goal', t:'③ 5개', d:''}
+  ],
+  concepts:[C.radius],
+  methods:[
+    {name:'비판정', steps:[
+      {t:'반경', b:R`$\frac{a_{n+1}}{a_n}=\frac{(n+1)!\,n^n}{(n+1)^{n+1}n!}=\left(\frac n{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to e^{-1}$ → $R=e$.`},
+      {t:'정수', b:R`$|x-3|<e$: $|x-3|\le2$인 정수 $1,2,3,4,5$. $|x-3|=3>e$는 발산. → 5개.`}
+    ]}
+  ],
+  answer:'③ 5',
+  check:[R`끝점 $x=3\pm e$에서의 수렴 여부는 정수가 아니라 따질 필요 없음.`],
+  traps:[R`$R=1$로 착각 ($\frac{n!}{n^n}$을 무시).`]
+},
+
+'2012a24': {
+  isNew:true, year:2012, type:'1차', cat:'series', pts:2.5, kind:'객관식',
+  title:R`[1차 24번] 연속 $f$와 수열: 옳지 않은 것 (고른연속, 코시, 단조 $f$와 $\sum f(x_n)$, 아벨 판정)`,
+  problem:R`(2012학년도 1차 24번) 연속함수 $f:\mathbb{R}\to\mathbb{R}$와 실수열 $\{x_n\}$에 대하여 옳지 않은 것은? [2.5점]
+① 닫힌구간 $[0,1]$에서 $f$는 균등연속(평등연속, 고른연속)이다.
+② 급수 $\sum x_n^3$이 수렴하면 수열 $\{f(x_n)\}$은 코시수열이다.
+③ $f$가 단조증가이고 급수 $\sum f(x_n)$이 수렴하면 $\{x_n\}$은 수렴한다.
+④ $f$가 미분가능하고 $f$의 도함수가 유계이면 $f$는 균등연속이다.
+⑤ 급수 $\sum x_n$이 수렴하면 급수 $\sum\frac{x_n}n$도 수렴한다.`,
+  idea: R`③ 반례: $f(x)=e^x$ (단조증가), $x_n=-n$ → $\sum e^{-n}$ 수렴, $x_n$은 발산. 나머지: ① 닫힌구간 연속 ② $x_n^3\to0$ → $x_n\to0$ → $f(x_n)\to f(0)$ ④ 립시츠 ⑤ 아벨 판정. 답 ③.`,
+  flow:[
+    {k:'thm',  t:'① 닫힌구간 연속 → 고른연속', d:'참'},
+    {k:'thm',  t:'② xₙ → 0 → f(xₙ) → f(0) 수렴 → 코시', d:'참'},
+    {k:'calc', t:'③ f = eˣ, xₙ = −n', d:'거짓 (반례)'},
+    {k:'thm',  t:'④ |f′| ≤ M → 립시츠', d:'참'},
+    {k:'thm',  t:'⑤ 1/n 단조·유계 → 아벨 판정', d:'참'},
+    {k:'goal', t:'③', d:''}
+  ],
+  concepts:[C.ucont, C.lips, C.absconv],
+  methods:[
+    {name:'선택지 확인', steps:[
+      {t:'①②④', b:R`① 닫힌구간에서 연속이면 고른연속. ② $\sum x_n^3$ 수렴 → $x_n^3\to0$ → $x_n\to0$ → 연속이라 $f(x_n)\to f(0)$ → 수렴수열은 코시. ④ 평균값 정리로 $|f(x)-f(y)|\le M|x-y|$ → 고른연속.`},
+      {t:'③ (거짓)', b:R`$f(x)=e^x$, $x_n=-n$: $\sum e^{-n}$ 수렴이지만 $x_n\to-\infty$. 또 $f\equiv0$(상수, 단조증가)이면 $x_n$ 아무 수열이어도 됨.`},
+      {t:'⑤', b:R`아벨 판정: $\sum x_n$ 수렴, $\frac1n$ 단조·유계 → $\sum\frac{x_n}n$ 수렴. (부분합 $S_n$으로 부분합 공식 $\sum\frac{x_n}n=\frac{S_N}N+\sum S_n\left(\frac1n-\frac1{n+1}\right)$.)`}
+    ]}
+  ],
+  answer:'③',
+  check:[R`"옳지 **않은** 것" — 반례 하나로 확정.`],
+  traps:[R`⑤를 "$x_n$의 부호가 바뀌면 안 될 것 같다"며 고르는 실수 — 아벨 판정은 부호 무관.`]
+},
+
+'2012a25': {
+  isNew:true, year:2012, type:'1차', cat:'diff', pts:2, kind:'객관식',
+  title:R`[1차 25번] $(0,1)$ 미분가능 $f$: $f'$ 연속?, $f'<0$이면 역함수 존재, $f^{-1}:\mathbb{R}\to(0,1)$ 미분가능?`,
+  problem:R`(2012학년도 1차 25번) 열린구간 $(0,1)$에서 미분가능한 함수 $f:(0,1)\to\mathbb{R}$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $f$의 도함수 $f'$은 연속이다.
+ㄴ. 모든 $x\in(0,1)$에 대하여 $f'(x)<0$이면 $f$의 역함수 $f^{-1}:D\to(0,1)$이 존재한다. (단, $D$는 $f$의 치역이다.)
+ㄷ. $f$의 역함수 $f^{-1}:\mathbb{R}\to(0,1)$이 존재하면 $f^{-1}$는 미분가능하다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ 반례 $(x-\frac12)^2\sin\frac1{x-1/2}$ 거짓. ㄴ $f'<0$ → 순감소 → 단사 → 역함수 참. ㄷ 반례 $f(x)=\tan^3\!\left(\pi(x-\frac12)\right)$: 전단사이지만 $f'(\frac12)=0$이라 $f^{-1}$은 0에서 미분 불가 거짓. 답 ②.`,
+  flow:[
+    {k:'calc', t:'ㄱ: (x − ½)² sin(1/(x − ½)) → f′ 불연속', d:'거짓'},
+    {k:'thm',  t:'ㄴ: f′ < 0 → 순감소 → 단사', d:'참'},
+    {k:'calc', t:'ㄷ: f = tan³(π(x − ½)), f′(½) = 0', d:'f⁻¹는 0에서 미분 불가 → 거짓'},
+    {k:'goal', t:'② ㄴ', d:''}
+  ],
+  concepts:[C.monod, C.invder, C.diffq],
+  methods:[
+    {name:'반례', steps:[
+      {t:'ㄱ', b:R`$f(x)=(x-\frac12)^2\sin\frac1{x-1/2}$ ($x\neq\frac12$), $f(\frac12)=0$: 미분가능이지만 $f'$은 $\frac12$에서 진동 → 불연속. **거짓**.`},
+      {t:'ㄴ', b:R`평균값 정리로 $f$ 순감소 → 단사 → 치역 $D$ 위에서 역함수 존재. **참**.`},
+      {t:'ㄷ', b:R`$f(x)=\tan^3\!\left(\pi(x-\frac12)\right)$은 $(0,1)\to\mathbb{R}$ 전단사, 미분가능, $f'(\frac12)=0$. 역함수 $f^{-1}(y)=\frac12+\frac1\pi\arctan(y^{1/3})$은 $y=0$에서 기울기 무한 → 미분 불가. **거짓**.`,
+       why:R`역함수 미분 $\frac1{f'}$은 $f'\neq0$일 때만 가능해요. 접선이 수평이면 역함수 그래프는 수직 접선.`}
+    ]}
+  ],
+  answer:'② ㄴ',
+  check:[R`ㄷ: "역함수가 존재 + $f'\neq0$"이어야 역함수 미분가능.`],
+  traps:[R`ㄱ: 미분가능 ≠ 도함수 연속($C^1$).`]
+},
+
+'2012a26': {
+  isNew:true, year:2012, type:'1차', cat:'uniform', pts:2, kind:'객관식',
+  title:R`[1차 26번] $[0,1]$ 연속 $f_n\rightrightarrows f$, $(0,1)$ 고른연속 $g_n\rightrightarrows g$: $f$ 적분가능, $fg$ 연속, $g$ 고른연속`,
+  problem:R`(2012학년도 1차 26번) 닫힌구간 $[0,1]$에서 연속함수열 $\{f_n\}$이 함수 $f$로 균등수렴(평등수렴, 고른수렴)하고, 열린구간 $(0,1)$에서 균등연속함수열 $\{g_n\}$은 함수 $g$로 균등수렴한다. 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $f$는 $[0,1]$에서 적분가능하다.
+ㄴ. $f$와 $g$의 곱 $fg$는 $(0,1)$에서 연속이다.
+ㄷ. $g$는 $(0,1)$에서 균등연속이다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ 고른극한 연속 → 적분가능. ㄴ $f$, $g$ 모두 연속(고른극한) → 곱 연속. ㄷ $\varepsilon/3$ 논법: $|g(x)-g(y)|\le2\sup|g-g_N|+|g_N(x)-g_N(y)|$ → 고른연속. 셋 다 참 → ⑤.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: f 연속 (고른극한) → 적분가능', d:'참'},
+    {k:'thm',  t:'ㄴ: f, g 연속 → fg 연속', d:'참'},
+    {k:'thm',  t:'ㄷ: ε/3 논법', d:'고른연속의 고른극한은 고른연속 → 참'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.unifcont, C.ucont],
+  methods:[
+    {name:'ε/3 논법', steps:[
+      {t:'ㄱ·ㄴ', b:R`연속함수의 고른극한은 연속 → $f$는 $[0,1]$에서 연속(적분가능), $g$는 $(0,1)$에서 연속 → $fg$ 연속.`},
+      {t:'ㄷ', b:R`$\sup|g-g_N|<\frac\varepsilon3$인 $N$, $g_N$의 고른연속에서 $\delta$: $|x-y|<\delta$ ⇒ $|g_N(x)-g_N(y)|<\frac\varepsilon3$.
+$|g(x)-g(y)|\le|g(x)-g_N(x)|+|g_N(x)-g_N(y)|+|g_N(y)-g(y)|<\varepsilon$. $\delta$가 $x,y$와 무관 → 고른연속.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`ㄷ은 열린구간이라 "닫힌구간 연속 → 고른연속"을 못 써요 — $\varepsilon/3$ 논법이 필요.`],
+  traps:[R`"열린구간이라 고른연속이 깨질 수 있다"며 ㄷ을 버리는 실수.`]
+},
+
+'2012a27': {
+  isNew:true, year:2012, type:'1차', cat:'series', pts:2, kind:'객관식',
+  title:R`[1차 27번] $\int_0^1\ln x$ 수렴, 디리클레 함수 적분가능?, $F=\int_0^xf$ 미분가능?`,
+  problem:R`(2012학년도 1차 27번) 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 특이적분(이상적분, improper integral) $\int_0^1\ln x\,dx$가 수렴한다.
+ㄴ. 닫힌구간 $[0,1]$에서 정의된 함수 $f(x)=\begin{cases}1,&x\in[0,1]\cap\mathbb{Q}\\0,&x\in[0,1]-\mathbb{Q}\end{cases}$는 $[0,1]$에서 리만(Riemann)적분가능하다.
+ㄷ. $[0,1]$에서 적분가능한 함수 $f$에 대하여 $F(x)=\int_0^xf(y)dy$로 정의된 함수 $F$는 열린구간 $(0,1)$에서 미분가능하다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ $\int_\varepsilon^1\ln x=[x\ln x-x]_\varepsilon^1\to-1$ 수렴 참. ㄴ 상합 1, 하합 0 → 적분 불가 거짓. ㄷ $f=\mathbf 1_{[\frac12,1]}$이면 $F$는 $\frac12$에서 꺾여 미분 불가 거짓. 답 ①.`,
+  flow:[
+    {k:'calc', t:'ㄱ: [x ln x − x]_ε¹ → −1', d:'x ln x → 0'},
+    {k:'calc', t:'ㄴ: 모든 분할에서 상합 1, 하합 0', d:'거짓'},
+    {k:'calc', t:'ㄷ: f = 계단함수 → F = max(x − ½, 0)', d:'½에서 미분 불가 → 거짓'},
+    {k:'goal', t:'① ㄱ', d:''}
+  ],
+  concepts:[C.improper, C.riemann2],
+  methods:[
+    {name:'계산 + 반례', steps:[
+      {t:'ㄱ', b:R`$\int_\varepsilon^1\ln x\,dx=[x\ln x-x]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon\to-1$ ($\varepsilon\ln\varepsilon\to0$). **참**.`},
+      {t:'ㄴ', b:R`어느 소구간에도 유리수·무리수가 있어 상합 $=1$, 하합 $=0$ → 리만적분 불가. **거짓**.`},
+      {t:'ㄷ', b:R`$f=\mathbf 1_{[1/2,1]}$ (적분가능): $F(x)=\max(x-\frac12,0)$ → $x=\frac12$에서 좌미분 0, 우미분 1 → 미분 불가. **거짓**.`}
+    ]}
+  ],
+  answer:'① ㄱ',
+  check:[R`ㄷ이 참이 되려면 $f$가 **연속**이어야 해요(미적분 기본정리).`],
+  traps:[R`ㄷ을 미적분 기본정리로 착각해서 참이라 하는 실수.`]
+},
+
+'2012b2': {
+  isNew:true, old:true, year:2012, type:'2차', cat:'diff', pts:20, kind:'서술형',
+  title:R`[2차 2번] 테일러 정리로 (Ⅰ) 극솟값 (Ⅱ) $f''\ge0$이면 볼록 (Ⅲ) $|f^{(k)}|\le2^k$이면 테일러급수 수렴 증명`,
+  problem:R`(2012학년도 2차 1교시 2번) 아래의 명제는 함수의 극소, 곡선의 볼록, 급수의 수렴에 대한 성질을 나타낸다. 테일러(Taylor) 정리를 이용하여 명제 (Ⅰ), (Ⅱ), (Ⅲ)이 참임을 각각 증명하시오. [20점]
+실수 전체의 집합을 $\mathbb{R}$라 하고, $(a,b)$를 $\mathbb{R}$의 열린 구간이라 하자.
+(Ⅰ) 함수 $f:(a,b)\to\mathbb{R}$가 $(a,b)$에서 $C^4$급 함수이고 $c\in(a,b)$에 대하여 $f'(c)=f''(c)=f^{(3)}(c)=0$, $f^{(4)}(c)>0$이면, $f$는 $x=c$에서 극솟값(local minimum)을 갖는다.
+(Ⅱ) 함수 $f:(a,b)\to\mathbb{R}$가 $(a,b)$에서 2계도함수를 갖고 모든 $x\in(a,b)$에 대하여 $f''(x)\ge0$이면, $f$는 $(a,b)$에서 볼록함수(convex function)이다.
+(Ⅲ) 함수 $f:(a,b)\to\mathbb{R}$가 $(a,b)$에서 $C^\infty$급 함수이고 $c\in(a,b)$라 하자. 임의의 자연수 $k$에 대하여 모든 $t\in(a,b)$에서 $|f^{(k)}(t)|\le2^k$이면, 임의의 $x\in(a,b)$에 대하여 $f(x)=\sum_{k=0}^\infty\frac{f^{(k)}(c)}{k!}(x-c)^k$이 성립한다.
+※ 테일러 정리: $f$가 $(a,b)$에서 $(n+1)$계도함수를 가질 때, $c\in(a,b)$, $p_n(x)=\sum_{k=0}^n\frac{f^{(k)}(c)}{k!}(x-c)^k$이라 하면 임의의 $x\in(a,b)$에 대해 $f(x)=p_n(x)+\frac{f^{(n+1)}(t_x)}{(n+1)!}(x-c)^{n+1}$을 만족하는 $t_x$가 $x$와 $c$ 사이에 존재한다.
+※ 참고: $f$가 $(a,b)$의 임의의 두 점 $x_1,x_2$와 $0\le t\le1$에 대해 $f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2)$이면 볼록함수.`,
+  idea: R`(Ⅰ) $n=3$: $f(x)=f(c)+\frac{f^{(4)}(t)}{24}(x-c)^4$, $f^{(4)}$ 연속이라 $c$ 근처에서 양수 → $f(x)\ge f(c)$. (Ⅱ) $n=1$, 중심을 $x=(1-t)x_1+tx_2$로: $f(x_i)\ge f(x)+f'(x)(x_i-x)$, 가중합하면 $f'$ 항이 사라짐. (Ⅲ) 나머지 $\le\frac{(2|x-c|)^{n+1}}{(n+1)!}\to0$.`,
+  flow:[
+    {k:'thm',  t:'(Ⅰ) 테일러 n = 3, f′ = f″ = f‴ = 0', d:'f(x) − f(c) = f⁽⁴⁾(t)(x − c)⁴/24'},
+    {k:'thm',  t:'f⁽⁴⁾ 연속, f⁽⁴⁾(c) > 0 → 근방에서 > 0', d:'극소'},
+    {k:'thm',  t:'(Ⅱ) 테일러 n = 1, 중심 x = (1−t)x₁ + tx₂', d:'f(xᵢ) ≥ f(x) + f′(x)(xᵢ − x)'},
+    {k:'calc', t:'(1−t)·(1식) + t·(2식): f′ 항 = 0', d:'볼록'},
+    {k:'calc', t:'(Ⅲ) |Rₙ| ≤ (2|x − c|)ⁿ⁺¹/(n+1)! → 0', d:'계승이 이김'},
+    {k:'goal', t:'세 명제 모두 참', d:''}
+  ],
+  concepts:[C.taylorrem, C.analytic],
+  methods:[
+    {name:'테일러 정리 세 번', steps:[
+      {t:'(Ⅰ)', b:R`$n=3$ 테일러: $f(x)=f(c)+0+0+0+\frac{f^{(4)}(t_x)}{24}(x-c)^4$.
+$f^{(4)}$ 연속, $f^{(4)}(c)>0$ → $\delta>0$가 있어 $|t-c|<\delta$이면 $f^{(4)}(t)>0$. $|x-c|<\delta$이면 $t_x$도 그 안 → $f(x)-f(c)=\frac{f^{(4)}(t_x)}{24}(x-c)^4\ge0$ → 극솟값.`},
+      {t:'(Ⅱ)', b:R`$x_1,x_2\in(a,b)$, $0<t<1$ ($t=0,1$은 자명), $x=(1-t)x_1+tx_2$. $n=1$ 테일러 (중심 $x$):
+$f(x_i)=f(x)+f'(x)(x_i-x)+\frac{f''(s_i)}2(x_i-x)^2\ge f(x)+f'(x)(x_i-x)$.
+$(1-t)$, $t$를 곱해 더하면 $(1-t)f(x_1)+tf(x_2)\ge f(x)+f'(x)\{(1-t)x_1+tx_2-x\}=f(x)$. ∎`,
+       why:R`중심을 "볼록 결합한 점 $x$"로 잡는 게 핵심. 그러면 일차항이 정확히 상쇄돼요.`},
+      {t:'(Ⅲ)', b:R`$|f(x)-p_n(x)|=\frac{|f^{(n+1)}(t_x)|}{(n+1)!}|x-c|^{n+1}\le\frac{(2|x-c|)^{n+1}}{(n+1)!}$.
+$r=2|x-c|$ 고정이면 $\frac{r^{n+1}}{(n+1)!}\to0$ (지수급수 $e^r$의 일반항) → $p_n(x)\to f(x)$. ∎`}
+    ]}
+  ],
+  answer:R`(Ⅰ) $f(x)-f(c)=\frac{f^{(4)}(t)}{24}(x-c)^4\ge0$ (근방). (Ⅱ) 중심 $x=(1-t)x_1+tx_2$의 1차 테일러 가중합. (Ⅲ) 나머지 $\le\frac{(2|x-c|)^{n+1}}{(n+1)!}\to0$`,
+  half:[R`**(Ⅰ) $f^{(4)}$ 연속 → 근방에서 양수**를 꼭 언급.`, R`**(Ⅱ) 중심을 $x=(1-t)x_1+tx_2$로 잡고 가중합**.`, R`**(Ⅲ) $\frac{r^{n+1}}{(n+1)!}\to0$**.`],
+  traps:[R`(Ⅰ)에서 "$f^{(4)}(c)>0$이니 $f^{(4)}(t_x)>0$"으로 바로 쓰면 감점 — 연속성으로 근방을 잡아야 해요.`, R`(Ⅱ)에서 $t=0,1$인 경우를 빠뜨리지 않기.`]
+},
+
+'2013b4': {
+  isNew:true, old:true, year:2013, type:'2차', cat:'uniform', pts:20, kind:'서술형',
+  title:R`[2차 4번] $K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac{dt}{a^2\cos^2t+b^2\sin^2t}$, $s(x)=\sum K(m,2m)|x|\cos mx$의 $\int_{-\pi}^\pi s$`,
+  problem:R`(2013학년도 2차 2교시 4번) 두 양수 $a,b$에 대하여
+$$K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac1{a^2\cos^2t+b^2\sin^2t}dt$$
+를 구하시오. 그리고 실수 $x$에 대하여 $s_n(x)=\sum_{m=1}^nK(m,2m)|x|\cos(mx)$, $s(x)=\lim_{n\to\infty}s_n(x)$라 할 때 $\int_{-\pi}^\pi s(x)dx$를 구하시오. [20점]
+※ 필요하면 증명 없이 사용: (가) 두 양수 $a,b$에 대해 $C:z(t)=a\cos t+ib\sin t$ $(0\le t\le2\pi)$일 때 $\int_C\frac1zdz=2\pi i$. (나) $\sum\frac1{n^4}=\frac{\pi^4}{90}$. (다) $\int_0^\pi x\cos(mx)dx=\frac{(-1)^m-1}{m^2}$. (라) $|f_n(x)|\le M_n$, $\sum M_n$ 수렴이면 $\sum f_n$은 균등수렴. (마) $[a,b]$에서 적분가능한 $f_n$이 $f$로 균등수렴하면 $f$도 적분가능하고 $\lim\int f_n=\int f$.`,
+  idea: R`(가)의 적분을 $t$로 풀면 $\frac{dz}z=\frac{(b^2-a^2)\sin t\cos t+iab}{a^2\cos^2t+b^2\sin^2t}dt$ → 허수부 비교: $ab\int_0^{2\pi}\frac{dt}{D}=2\pi$ → $K=\frac1{ab}$. $K(m,2m)=\frac1{2m^2}$. M-판정법으로 고른수렴 → 항별 적분: $\int|x|\cos mx=\frac{2((-1)^m-1)}{m^2}$ → $\sum\frac{(-1)^m-1}{m^4}=-2\sum_{\text{홀수}}\frac1{m^4}=-2\cdot\frac{15}{16}\cdot\frac{\pi^4}{90}=-\frac{\pi^4}{48}$.`,
+  flow:[
+    {k:'calc', t:'dz/z = [(b² − a²)sin t cos t + iab]/D dt', d:'D = a²cos²t + b²sin²t'},
+    {k:'calc', t:'허수부: ab∫₀^(2π) dt/D = 2π → K(a,b) = 1/(ab)', d:'주기라 [−π, π]도 같음'},
+    {k:'calc', t:'K(m, 2m) = 1/(2m²)', d:''},
+    {k:'thm',  t:'|항| ≤ π/(2m²) → M-판정법 → 고른수렴', d:'항별 적분 (마)'},
+    {k:'calc', t:'∫_(−π)^(π)|x|cos mx dx = 2((−1)ᵐ − 1)/m²', d:'(다), 우함수'},
+    {k:'goal', t:'Σ((−1)ᵐ − 1)/m⁴ = −2·(15/16)(π⁴/90) = −π⁴/48', d:''}
+  ],
+  concepts:[C.mtest, C.intlim],
+  methods:[
+    {name:'복소적분으로 K → 항별 적분', steps:[
+      {t:R`$K(a,b)$`, b:R`$z=a\cos t+ib\sin t$, $dz=(-a\sin t+ib\cos t)dt$. 분자·분모에 $\bar z$를 곱하면
+$$\frac{dz}z=\frac{(-a\sin t+ib\cos t)(a\cos t-ib\sin t)}{a^2\cos^2t+b^2\sin^2t}dt$$ $$=\frac{(b^2-a^2)\sin t\cos t+iab}{D}dt$$
+(가)에서 허수부: $ab\int_0^{2\pi}\frac{dt}D=2\pi$. 피적분함수의 주기 $2\pi$ → $\int_{-\pi}^\pi\frac{dt}D=\frac{2\pi}{ab}$ → $K(a,b)=\frac1{ab}$.`},
+      {t:'고른수렴', b:R`$K(m,2m)=\frac1{2m^2}$. $[-\pi,\pi]$에서 $\left|\frac{|x|\cos mx}{2m^2}\right|\le\frac\pi{2m^2}$, $\sum\frac\pi{2m^2}<\infty$ → (라)로 고른수렴 → (마)로 항별 적분.`},
+      {t:'항별 적분', b:R`$|x|\cos mx$는 우함수: $\int_{-\pi}^\pi=2\int_0^\pi x\cos mx\,dx=\frac{2((-1)^m-1)}{m^2}$.
+$$\int_{-\pi}^\pi s=\sum_{m\ge1}\frac1{2m^2}\cdot\frac{2((-1)^m-1)}{m^2}=\sum\frac{(-1)^m-1}{m^4}=-2\sum_{m\text{ 홀수}}\frac1{m^4}$$`},
+      {t:'홀수 합', b:R`$\sum_{\text{홀수}}\frac1{m^4}=\sum\frac1{m^4}-\sum\frac1{(2m)^4}=\frac{15}{16}\cdot\frac{\pi^4}{90}=\frac{\pi^4}{96}$ → 답 $-\frac{\pi^4}{48}$.`}
+    ]}
+  ],
+  answer:R`$K(a,b)=\frac1{ab}$, $\int_{-\pi}^\pi s(x)dx=-\frac{\pi^4}{48}$`,
+  half:[R`**$\frac{dz}z$의 허수부 비교 → $K=\frac1{ab}$**.`, R`**M-판정법 → 항별 적분 → $-2\sum_{\text{홀수}}\frac1{m^4}=-\frac{\pi^4}{48}$**.`],
+  traps:[R`항별 적분의 근거(고른수렴, 성질 라·마)를 쓰지 않으면 감점.`, R`$\sum_{\text{홀수}}\frac1{m^4}=\frac{\pi^4}{96}$ — $\frac{15}{16}$ 배 계산 주의. (수치 검산 $-2.0294$ ✓)`]
 }
 
 

@@ -83,6 +83,10 @@ const C = {
     easy:R`$ax^2+2bxy+cy^2$의 행렬 $\begin{pmatrix}a&b\\b&c\end{pmatrix}$의 고유벡터 방향으로 축을 돌리면 $xy$항이 사라지고 계수는 고윳값. 두 고윳값 부호가 반대면 쌍곡선, 같으면 타원, 하나가 0이면 포물선(계열).`,
     formal:R`$\mathbf x^TA\mathbf x$, $A=P\,\mathrm{diag}(\lambda_1,\lambda_2)P^T$. $\lambda_1\lambda_2<0$ 쌍곡선. $a=c$이면 고유벡터 $(1,1),(1,-1)$ — 45° 회전.`,
     ex:R`$\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$: 고윳값 $14a\pm a^2$.`},
+  dimthm:{name:'차원 정리와 일차독립·기저 기본',
+    easy:R`$\mathbb{R}^n$ 안에서는 일차독립인 벡터가 많아야 $n$개. 부분공간은 차원 $d$이면 $\mathbb{R}^d$와 동형. 선형사상은 (상의 차원)+(핵의 차원)=(정의역 차원).`,
+    formal:R`$\dim\mathrm{im}L+\dim\ker L=\dim V$. $\langle v_1,\dots,v_k\rangle$은 항상 부분공간. $Ax=v_1$, $Ax=v_2$ 해가 있으면 $Ax=av_1+bv_2$도 해 있음(선형성).`,
+    ex:R`$L(B)=AB-BA$: 핵 = $A$와 교환되는 행렬 (서로 다른 고윳값이면 2차원) → 상 2차원.`},
 };
 
 window.V2['선형대수학'] = {
@@ -560,6 +564,126 @@ $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
   answer:'$15$',
   check:[R`$a=15$: 계수 $435X^2-15Y^2$ → 부호 반대 ✓`],
   traps:[R`반시계로 돌리면 $(1,1)$이 $y$축으로 가서 초점이 $y$축 — 회전 방향 확인.`]
+},
+
+// ═══════════════════ 2012·2013 (1차 객관식) ═══════════════════
+'2013a13': {
+  isNew:true, year:2013, type:'1차', cat:'space', pts:1.5, kind:'객관식',
+  title:R`[1차 13번] $\mathbb{R}^5$의 $v_1,v_2,v_3$: 일차독립 보존, 생성공간, $Ax=2v_1+v_2$의 해`,
+  problem:R`(2013학년도 1차 13번) 실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^5$에 속하는 벡터 $v_1,v_2,v_3$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]
+<보기>
+ㄱ. $v_1,v_2,v_3$이 일차독립이면 $v_1+v_2+v_3,\ v_2+v_3,\ v_3$도 일차독립이다.
+ㄴ. 집합 $\{av_1+bv_2+cv_3\mid a,b,c\in\mathbb{R}\}$는 $\mathbb{R}^5$의 부분공간이다.
+ㄷ. 5차 정사각행렬 $A$에 대하여 두 방정식 $Ax=v_1$, $Ax=v_2$가 모두 해를 가지면 방정식 $Ax=2v_1+v_2$도 해를 가진다.
+① ㄱ　② ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ 계수행렬이 삼각(대각 1) → 가역 → 일차독립. ㄴ 생성공간은 항상 부분공간. ㄷ $Ax_1=v_1$, $Ax_2=v_2$면 $A(2x_1+x_2)=2v_1+v_2$. 셋 다 참 → ⑤.`,
+  flow:[
+    {k:'calc', t:'ㄱ: a(v₁+v₂+v₃) + b(v₂+v₃) + cv₃ = 0', d:'a = 0, a+b = 0, a+b+c = 0 → 참'},
+    {k:'thm',  t:'ㄴ: 일차결합 전체 = 생성공간', d:'덧셈·스칼라배에 닫힘 → 참'},
+    {k:'calc', t:'ㄷ: A(2x₁ + x₂) = 2v₁ + v₂', d:'참'},
+    {k:'goal', t:'⑤', d:''}
+  ],
+  concepts:[C.dimthm],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$a(v_1+v_2+v_3)+b(v_2+v_3)+cv_3=av_1+(a+b)v_2+(a+b+c)v_3=0$ → 독립이라 $a=0$, $a+b=0$, $a+b+c=0$ → $a=b=c=0$. **참**.`},
+      {t:'ㄴ', b:R`두 일차결합의 합·스칼라배도 일차결합, $0$도 포함 → 부분공간. **참**.`},
+      {t:'ㄷ', b:R`$Ax_1=v_1$, $Ax_2=v_2$이면 $A(2x_1+x_2)=2v_1+v_2$. **참**.`}
+    ]}
+  ],
+  answer:'⑤ ㄱ, ㄴ, ㄷ',
+  check:[R`ㄱ은 계수행렬 $\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}$의 행렬식 1 ≠ 0으로도 확인.`],
+  traps:[R`ㄷ에서 "$A$가 가역이어야 한다"고 착각하지 않기 — 해의 존재만 필요.`]
+},
+
+'2013a14': {
+  isNew:true, year:2013, type:'1차', cat:'space', pts:2.5, kind:'객관식',
+  title:R`[1차 14번] $T(x,y,z)=(x+y-2z,y,x-2z)$: $\dim\mathrm{im}$, $\ker$ 위로의 정사영, 정사영 행렬 고윳값의 합`,
+  problem:R`(2013학년도 1차 14번) 실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^3$에 대하여 선형사상 $T:\mathbb{R}^3\to\mathbb{R}^3$을
+$$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
+로 정의하자. $T$의 상(image) $\mathrm{im}(T)$와 $T$의 핵(kernel) $\ker(T)$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]
+<보기>
+ㄱ. $\mathrm{im}(T)$의 차원은 1이다.
+ㄴ. 벡터 $(1,0,0)$의 $\ker(T)$ 위로의 직교정사영(orthogonal projection)은 $\frac25(2,0,1)$이다.
+ㄷ. 벡터 $(x,y,z)$의 $\ker(T)$ 위로의 직교정사영을 $A\begin{pmatrix}x\\y\\z\end{pmatrix}$로 나타낼 때, 행렬 $A$의 고유치(eigenvalue)를 모두 더한 값은 1이다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`행렬의 3행 = 1행 − 2행 → 랭크 2 → $\dim\mathrm{im}=2$ (ㄱ 거짓), 핵 1차원 $=\langle(2,0,1)\rangle$. ㄴ $\frac{(1,0,0)\cdot(2,0,1)}{5}(2,0,1)=\frac25(2,0,1)$ 참. ㄷ 1차원 위 정사영의 고윳값 $1,0,0$ → 합 1 참. 답 ④.`,
+  flow:[
+    {k:'calc', t:'행렬 행: (1,1,−2), (0,1,0), (1,0,−2) → 3행 = 1행 − 2행', d:'rank 2 → ㄱ 거짓'},
+    {k:'calc', t:'ker: y = 0, x = 2z → ⟨(2,0,1)⟩', d:''},
+    {k:'calc', t:'ㄴ: (1·2)/5 · (2,0,1)', d:'참'},
+    {k:'thm',  t:'ㄷ: 1차원 정사영 고윳값 1, 0, 0 (tr = 1)', d:'참'},
+    {k:'goal', t:'④ ㄴ, ㄷ', d:''}
+  ],
+  concepts:[C.dimthm, C.proj, C.trdet],
+  methods:[
+    {name:'랭크 → 핵 → 정사영', steps:[
+      {t:'ㄱ', b:R`표준행렬 $\begin{pmatrix}1&1&-2\\0&1&0\\1&0&-2\end{pmatrix}$, 3행 = 1행 − 2행 → 랭크 2 → $\dim\mathrm{im}T=2$. **거짓**.`},
+      {t:'핵', b:R`$y=0$, $x-2z=0$ → $\ker T=\langle(2,0,1)\rangle$ (차원 정리: $3-2=1$ ✓).`},
+      {t:'ㄴ', b:R`$\frac{(1,0,0)\cdot(2,0,1)}{(2,0,1)\cdot(2,0,1)}(2,0,1)=\frac25(2,0,1)$. **참**.`},
+      {t:'ㄷ', b:R`$A=\frac15\mathbf w\mathbf w^T$ ($\mathbf w=(2,0,1)$): 핵 방향 고윳값 1, 수직 평면 0, 0 → 합 1 (= $\mathrm{tr}A=\frac{4+0+1}5$). **참**.`}
+    ]}
+  ],
+  answer:'④ ㄴ, ㄷ',
+  check:[R`정사영 행렬의 대각합 = 투영되는 공간의 차원.`],
+  traps:[R`ㄱ에서 핵 차원(1)과 상 차원(2)을 바꿔 생각하는 실수.`]
+},
+
+'2012a14': {
+  isNew:true, year:2012, type:'1차', cat:'space', pts:2, kind:'객관식',
+  title:R`[1차 14번] $\mathbb{R}^4$의 서로 다른 벡터 5개로 생성된 $V$: $\mathbb{R}^n$과 동형, 기저 가능?, $\dim V=2$ 가능?`,
+  problem:R`(2012학년도 1차 14번) 실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^4$의 서로 다른 벡터 $v_1,v_2,v_3,v_4,v_5$로 생성되는 벡터공간 $V=\langle v_1,v_2,v_3,v_4,v_5\rangle$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 벡터공간 $V$와 $\mathbb{R}^n$이 동형(isomorphic)이 되는 자연수 $n$이 존재한다.
+ㄴ. 집합 $\{v_1,v_2,v_3,v_4,v_5\}$가 $V$의 기저(basis)인 벡터 $v_1,\dots,v_5$가 존재한다.
+ㄷ. $\dim V=2$인 벡터 $v_1,\dots,v_5$가 존재한다.
+① ㄱ　② ㄷ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`ㄱ 서로 다른 5개 중 0 아닌 게 있으니 $1\le\dim V=n\le4$ → $V\cong\mathbb{R}^n$ 참. ㄴ $\mathbb{R}^4$에서 5개는 항상 일차종속 거짓. ㄷ 한 평면 위의 서로 다른 5개 벡터 → 참. 답 ③.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: 유한차원 실벡터공간 ≅ ℝ^(dim)', d:'dim ≥ 1 (서로 다름 → 0 아닌 벡터 존재)'},
+    {k:'thm',  t:'ㄴ: ℝ⁴에서 5개는 일차종속', d:'거짓'},
+    {k:'calc', t:'ㄷ: e₁, e₂, e₁+e₂, 2e₁, 2e₂', d:'dim 2 → 참'},
+    {k:'goal', t:'③ ㄱ, ㄷ', d:''}
+  ],
+  concepts:[C.dimthm],
+  methods:[
+    {name:'보기 하나씩', steps:[
+      {t:'ㄱ', b:R`$V\subseteq\mathbb{R}^4$이라 $\dim V=n\le4$. 서로 다른 5개 중 0이 아닌 벡터가 있으니 $n\ge1$. 기저를 표준기저로 보내는 사상으로 $V\cong\mathbb{R}^n$. **참**.`},
+      {t:'ㄴ', b:R`$\dim V\le4$인데 기저 원소가 5개일 수 없음. **거짓**.`},
+      {t:'ㄷ', b:R`예: $e_1,e_2,e_1+e_2,2e_1,2e_2$ → $V=\langle e_1,e_2\rangle$, 차원 2. **참**.`}
+    ]}
+  ],
+  answer:'③ ㄱ, ㄷ',
+  check:[R`"서로 다른" 조건이 ㄱ에서 $n\ge1$(자연수)을 보장해요.`],
+  traps:[R`ㄴ을 "5개로 생성했으니 기저가 될 수 있다"로 착각.`]
+},
+
+'2012a15': {
+  isNew:true, year:2012, type:'1차', cat:'space', pts:2, kind:'객관식',
+  title:R`[1차 15번] $L(B)=AB-BA$, $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$의 $\dim\mathrm{im}(L)$`,
+  problem:R`(2012학년도 1차 15번) 실수체 $\mathbb{R}$ 위에서 정의된 벡터공간 $V=\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\middle|\ a,b,c,d\in\mathbb{R}\right\}$와 행렬 $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$에 대하여 선형사상 $L:V\to V$를 $L(B)=AB-BA$로 정의하자. $V$의 부분공간 $\mathrm{im}(L)=\{L(B)\mid B\in V\}$의 차원은?
+① 0　② 1　③ 2　④ 3　⑤ 4`,
+  idea: R`핵 = $A$와 교환되는 행렬. $A$는 서로 다른 고윳값(1, 3) → 교환 행렬은 $aI+bA$뿐 → 핵 2차원 → 상 $4-2=2$. 답 ③.`,
+  flow:[
+    {k:'thm',  t:'ker L = {B : AB = BA}', d:''},
+    {k:'calc', t:'AB = BA 풀기 → B = aI + bA 꼴 (2차원)', d:'c = 0, 2c = 2d − 2a 등'},
+    {k:'thm',  t:'차원 정리: dim im = 4 − 2', d:''},
+    {k:'goal', t:'③ 2', d:''}
+  ],
+  concepts:[C.dimthm],
+  methods:[
+    {name:'핵부터', steps:[
+      {t:'교환 조건', b:R`$B=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $AB=\begin{pmatrix}a+2c&b+2d\\3c&3d\end{pmatrix}$, $BA=\begin{pmatrix}a&2a+3b\\c&2c+3d\end{pmatrix}$.
+같으려면 $2c=0$, $b+2d=2a+3b$, $3c=c$, $3d=2c+3d$ → $c=0$, $b=d-a$. 자유변수 $a,d$ → 핵 2차원.`},
+      {t:'상', b:R`$\dim\mathrm{im}L=4-2=2$.`}
+    ]},
+    {name:'직접 상 계산', steps:[
+      {t:'기저 대입', b:R`$L(E_{11})=L(E_{12})=\begin{pmatrix}0&-2\\0&0\end{pmatrix}$, $L(E_{21})=\begin{pmatrix}2&0\\2&-2\end{pmatrix}$, $L(E_{22})=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ → 서로 독립인 것은 2개 → 상 2차원.`}
+    ]}
+  ],
+  answer:'③ 2',
+  check:[R`$L(B)$의 대각합은 항상 0 → 상은 많아야 3차원.`],
+  traps:[R`$AB-BA$를 "항상 0"이라 생각하거나 상을 4차원으로 보는 실수.`]
 }
 
 
