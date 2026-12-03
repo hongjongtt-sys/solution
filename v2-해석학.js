@@ -83,6 +83,18 @@ const C = {
     easy:R`두 양수의 합은 곱의 제곱근의 2배 이상: $a+b\ge2\sqrt{ab}$. 지수 안의 $\frac1{x^2}+\frac{x^2}{s^2}$처럼 곱이 상수가 될 때 최솟값을 바로 줘요.`,
     formal:R`$a,b>0$ ⇒ $a+b\ge2\sqrt{ab}$, 등호 $a=b$.`,
     ex:R`$\frac1{x^2}+\frac{x^2}{s^2}\ge\frac2s$.`},
+  contra:{name:'대우명제와 "또는"의 부정',
+    easy:R`"$p\Rightarrow q$"와 대우 "$\neg q\Rightarrow\neg p$"는 참·거짓이 같아요. "모든 $x$에 대해 A이거나 B"의 부정은 "어떤 $x$에서 A도 아니고 B도 아님".`,
+    formal:R`$\neg(\forall x,\ A(x)\lor B(x))\equiv\exists x,\ \neg A(x)\land\neg B(x)$.`,
+    ex:R`"모든 $x$: $f\neq0$ 또는 $f'\neq0$"의 부정 = "어떤 $x$: $f(x)=0$ 그리고 $f'(x)=0$".`},
+  radius:{name:'거듭제곱급수의 수렴반경과 끝점 판정',
+    easy:R`비판정/근판정으로 반경 $R$을 구하고, **끝점 $x=\pm R$은 따로** 넣어서 확인해요(교대급수 판정, $p$-급수).`,
+    formal:R`$\frac1R=\lim\left|\frac{a_{n+1}}{a_n}\right|$ 또는 $\limsup\sqrt[n]{|a_n|}$. $\sum\frac1{n^p}$: $p>1$ 수렴. 교대급수: $|a_n|$ 감소 $\to0$이면 수렴.`,
+    ex:R`$\sum\frac{(-1)^nx^n}{5^n\sqrt n}$: $R=5$, $x=5$ 교대 수렴, $x=-5$ $\sum\frac1{\sqrt n}$ 발산 → $(-5,5]$.`},
+  pwdiff:{name:'거듭제곱급수의 항별 미분과 계수 비교',
+    easy:R`$\frac1{1-x}=\sum x^n$을 미분하면 $\frac1{(1-x)^2}$, $\frac2{(1-x)^3}$의 계수를 얻어요. 앞에 $x$를 곱하면 지수가 한 칸 밀려요.`,
+    formal:R`$\frac1{(1-x)^3}=\sum_{n\ge0}\binom{n+2}2x^n$, $\frac{x(1+x)}{(1-x)^3}=\sum n^2x^n$ ($|x|<1$). 반경 안에서 항별 미분·적분 가능.`,
+    ex:R`$x=\frac13$ 대입: $\sum\frac{n^2}{3^n}=\frac{\frac13\cdot\frac43}{(\frac23)^3}=\frac32$.`},
 };
 
 window.V2['해석학'] = {
@@ -766,6 +778,96 @@ $$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{c
   answer:R`$3<r<5$`,
   check:[R`$r=4$로 확인: 지수 $5-r=1$, $r-3=1$ → 모두 0으로 ✓`],
   traps:[R`$f'(0)$ 존재 조건($r>1$)만 쓰고 끝내기 — "도함수의 연속"까지 요구해요.`, R`$\left(\sin\frac1{x^r}\right)'=-\frac{r}{x^{r+1}}\cos\frac1{x^r}$의 지수 계산 실수 주의.`]
+},
+
+// ═══════════════════════════════════════
+'2020a12': {
+  kind:'서술형',
+  title:R`명제 $P$: "모든 $x$에서 $f\neq0$ 또는 $f'\neq0$이면 $S=\{f=0,|x|\le1\}$은 유한" — 대우와 증명`,
+  problem:R`실수 전체의 집합에서 미분가능한 함수 $f$에 대하여
+$$S=\{x\mid f(x)=0,\ -1\le x\le1\}$$
+라 하자. 다음 명제 $P$의 대우명제를 쓰고, $P$를 증명하시오. [4점]
+$P$: 모든 $x\in\mathbb{R}$에 대하여 $f(x)\neq0$이거나 $f'(x)\neq0$이면 $S$는 유한집합이다.`,
+  idea: R`대우: "$S$가 무한집합이면 $f(c)=0$이고 $f'(c)=0$인 $c\in\mathbb{R}$이 존재한다." 증명: 무한집합 → $[-1,1]$에서 볼차노–바이어슈트라스로 $x_n\to c$, $x_n\neq c$. 연속성 $f(c)=0$, 미분 정의 $f'(c)=\lim\frac{f(x_n)-f(c)}{x_n-c}=0$.`,
+  flow:[
+    {k:'thm',  t:'대우: S 무한 ⇒ ∃c: f(c) = 0 그리고 f′(c) = 0', d:'"또는"의 부정 = "그리고"'},
+    {k:'thm',  t:'S ⊂ [−1, 1] 무한 → xₙ ∈ S 서로 다름, xₙ → c', d:'볼차노–바이어슈트라스'},
+    {k:'calc', t:'f 연속 → f(c) = lim f(xₙ) = 0', d:''},
+    {k:'calc', t:'f′(c) = lim (f(xₙ) − f(c))/(xₙ − c) = lim 0 = 0', d:'xₙ ≠ c'},
+    {k:'goal', t:'대우가 참 → P 참', d:''}
+  ],
+  concepts:[C.contra, C.bw, C.diffq],
+  methods:[
+    {name:'대우 + 집적점', steps:[
+      {t:'대우명제', b:R`"$S$가 무한집합이면, $f(x)=0$이고 $f'(x)=0$인 $x\in\mathbb{R}$가 존재한다."`},
+      {t:'집적점', b:R`$S$가 무한 → 서로 다른 $x_n\in S$를 뽑을 수 있음. $[-1,1]$에서 유계 → 수렴하는 부분수열(다시 $x_n$)$\to c\in[-1,1]$. 서로 다르므로 $c$와 같은 항은 많아야 하나 → 버리면 $x_n\neq c$.`},
+      {t:R`$f(c)=0$`, b:R`미분가능 → 연속 → $f(c)=\lim f(x_n)=0$.`},
+      {t:R`$f'(c)=0$`, b:R`$f'(c)$는 존재하므로 수열로 계산 가능: $f'(c)=\lim_{n\to\infty}\frac{f(x_n)-f(c)}{x_n-c}=\lim\frac{0-0}{x_n-c}=0$.
+대우가 참이므로 $P$도 참. ∎`,
+       why:R`$f'(c)$가 존재한다는 걸 알고 있으니, 아무 수열 $x_n\to c$ ($x_n\neq c$)로 극한을 계산해도 같은 값이 나와요.`}
+    ]}
+  ],
+  answer:R`대우: $S$가 무한집합이면 $f(c)=f'(c)=0$인 $c$가 존재. 증명: 집적점 $c$에서 $f(c)=0$(연속), $f'(c)=\lim\frac{0-0}{x_n-c}=0$`,
+  half:[R`**대우명제를 정확히** ("또는"의 부정 → "그리고", "모든"의 부정 → "존재").`, R`**$x_n\to c$, $x_n\neq c$ → $f(c)=0$, $f'(c)=0$**.`],
+  traps:[R`대우를 "$S$가 무한이면 모든 $x$에서 $f=0$이고 $f'=0$"으로 쓰는 실수 — "모든"의 부정은 "어떤".`, R`$x_n\neq c$를 확보하지 않으면 차분몫의 분모가 0.`]
+},
+
+// ═══════════════════════════════════════
+'2022a7': {
+  kind:'서술형',
+  title:R`$\frac1{(1-x)^3}=\sum a_nx^n$, $\frac{x(1+x)}{(1-x)^3}=\sum b_nx^n$: $\lim\frac{b_n}{a_n}$, $\sum\frac{n^2}{3^n}$`,
+  problem:R`$|x|<1$인 실수 $x$에 대하여
+$$\frac1{(1-x)^3}=\sum_{n=0}^\infty a_nx^n,\qquad\frac{x(1+x)}{(1-x)^3}=\sum_{n=0}^\infty b_nx^n$$
+일 때, $\displaystyle\lim_{n\to\infty}\frac{b_n}{a_n}$의 값을 풀이 과정과 함께 쓰시오. 또한, 무한급수 $\displaystyle\sum_{n=1}^\infty\frac{n^2}{3^n}$의 값을 쓰시오. [4점]
+※ $|x|<1$인 실수 $x$에 대하여 $\frac1{1-x}=\sum_{n=0}^\infty x^n$이다. (필요하면 증명 없이 사용)`,
+  idea: R`$\frac1{1-x}$을 두 번 미분: $\frac2{(1-x)^3}=\sum n(n-1)x^{n-2}$ → $a_n=\frac{(n+1)(n+2)}2$. $b_n=a_{n-1}+a_{n-2}=\frac{n(n+1)}2+\frac{(n-1)n}2=n^2$. 비 $\to2$. $x=\frac13$ 대입하면 $\sum\frac{n^2}{3^n}=\frac{\frac13\cdot\frac43}{\frac8{27}}=\frac32$.`,
+  flow:[
+    {k:'calc', t:'(1/(1−x))″ = 2/(1−x)³ = Σ n(n−1)xⁿ⁻²', d:''},
+    {k:'calc', t:'aₙ = (n+1)(n+2)/2', d:''},
+    {k:'calc', t:'x(1+x)Σaₖxᵏ → bₙ = aₙ₋₁ + aₙ₋₂ = n²', d:''},
+    {k:'calc', t:'bₙ/aₙ = 2n²/((n+1)(n+2)) → 2', d:''},
+    {k:'goal', t:'x = 1/3: Σ n²/3ⁿ = 3/2', d:''}
+  ],
+  concepts:[C.pwdiff, C.radius],
+  methods:[
+    {name:'항별 미분 + 계수 비교', steps:[
+      {t:R`$a_n$`, b:R`$\frac1{1-x}=\sum x^n$을 두 번 미분: $\frac2{(1-x)^3}=\sum_{n\ge2}n(n-1)x^{n-2}=\sum_{m\ge0}(m+2)(m+1)x^m$ → $a_n=\frac{(n+1)(n+2)}2$.`},
+      {t:R`$b_n$`, b:R`$(x+x^2)\sum a_kx^k$에서 $x^n$의 계수: $b_n=a_{n-1}+a_{n-2}$ ($a_{-1}=a_{-2}=0$).
+$b_n=\frac{n(n+1)}2+\frac{(n-1)n}2=\frac{n(2n)}2=n^2$ ($n\ge1$), $b_0=0$.`},
+      {t:'극한', b:R`$\frac{b_n}{a_n}=\frac{2n^2}{(n+1)(n+2)}\to2$.`},
+      {t:'급수', b:R`$\sum n^2x^n=\frac{x(1+x)}{(1-x)^3}$에 $x=\frac13$: $\frac{\frac13\cdot\frac43}{(\frac23)^3}=\frac49\cdot\frac{27}8=\frac32$.`,
+       why:R`$b_n=n^2$이라는 게 이 문제의 핵심 연결고리예요. 둘째 질문은 첫째 결과에 $x=\frac13$을 넣으라는 뜻.`}
+    ]}
+  ],
+  answer:R`$\displaystyle\lim\frac{b_n}{a_n}=2$, $\displaystyle\sum_{n=1}^\infty\frac{n^2}{3^n}=\frac32$`,
+  half:[R`**$a_n=\frac{(n+1)(n+2)}2$, $b_n=n^2$** (미분 + 계수 비교).`, R`**극한 2, $x=\frac13$ 대입으로 $\frac32$**.`],
+  traps:[R`지수 이동($x\cdot x^k=x^{k+1}$)에서 $b_n=a_n+a_{n-1}$로 잘못 쓰는 실수. $x+x^2$이라 $a_{n-1}+a_{n-2}$.`]
+},
+
+// ═══════════════════════════════════════
+'2014a8': {
+  kind:'기입형',
+  title:R`[기입형 8번] $\sum\frac{(-1)^nx^n}{5^n\sqrt n}$의 수렴구간`,
+  problem:R`(2014학년도 전공A 기입형 8번) 거듭제곱급수(멱급수, power series) $\displaystyle\sum_{n=1}^\infty\frac{(-1)^nx^n}{5^n\sqrt n}$의 수렴구간을 구하시오. [2점]`,
+  idea: R`비판정: $\left|\frac{a_{n+1}}{a_n}\right|=\frac15\sqrt{\frac n{n+1}}\to\frac15$ → $R=5$. $x=5$: $\sum\frac{(-1)^n}{\sqrt n}$ 교대급수 → 수렴. $x=-5$: $\sum\frac1{\sqrt n}$ ($p=\frac12$) → 발산. 답 $(-5,5]$.`,
+  flow:[
+    {k:'calc', t:'비판정 → R = 5', d:''},
+    {k:'calc', t:'x = 5: Σ(−1)ⁿ/√n → 교대급수 수렴', d:''},
+    {k:'calc', t:'x = −5: Σ 1/√n → p = ½ 발산', d:''},
+    {k:'goal', t:'(−5, 5]', d:''}
+  ],
+  concepts:[C.radius],
+  methods:[
+    {name:'반경 + 끝점', steps:[
+      {t:'반경', b:R`$a_n=\frac{(-1)^n}{5^n\sqrt n}$, $\left|\frac{a_{n+1}}{a_n}\right|=\frac15\sqrt{\frac n{n+1}}\to\frac15$ → $R=5$.`},
+      {t:'끝점', b:R`$x=5$: $\sum\frac{(-1)^n}{\sqrt n}$, $\frac1{\sqrt n}$ 감소하며 $\to0$ → 교대급수 판정으로 수렴.
+$x=-5$: $(-1)^n(-5)^n=5^n$ → $\sum\frac1{\sqrt n}$ 발산.`},
+      {t:'답', b:R`$(-5,\ 5]$`}
+    ]}
+  ],
+  answer:R`$(-5,\ 5]$`,
+  check:[R`$x=-5$에서 $(-1)^n(-5)^n=(+5)^n$ — 부호가 사라져 양항급수가 되는지 확인.`],
+  traps:[R`끝점 부호를 거꾸로 해서 $[-5,5)$로 쓰는 실수.`]
 }
 
 
