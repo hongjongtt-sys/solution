@@ -95,6 +95,22 @@ const C = {
     easy:R`$\frac1{1-x}=\sum x^n$을 미분하면 $\frac1{(1-x)^2}$, $\frac2{(1-x)^3}$의 계수를 얻어요. 앞에 $x$를 곱하면 지수가 한 칸 밀려요.`,
     formal:R`$\frac1{(1-x)^3}=\sum_{n\ge0}\binom{n+2}2x^n$, $\frac{x(1+x)}{(1-x)^3}=\sum n^2x^n$ ($|x|<1$). 반경 안에서 항별 미분·적분 가능.`,
     ex:R`$x=\frac13$ 대입: $\sum\frac{n^2}{3^n}=\frac{\frac13\cdot\frac43}{(\frac23)^3}=\frac32$.`},
+  intmvt:{name:'적분의 평균값 정리',
+    easy:R`연속함수를 구간에서 적분한 값은 (구간 길이) × (그 구간 어딘가의 함숫값). 구간이 아주 짧으면 그 점은 시작점 근처예요.`,
+    formal:R`$g$ 연속 ⇒ $\int_a^{a+h}g=h\,g(c)$, $c$는 $a$와 $a+h$ 사이. $h\to0$이면 $c\to a$.`,
+    ex:R`$n\int_6^{6+\frac1n}\sqrt{1+t^2}dt=\sqrt{1+c_n^2}\to\sqrt{37}$.`},
+  subseq:{name:'부분수열의 극한 (집적값)',
+    easy:R`수열을 몇 개의 부분수열로 나눠서 각각 수렴하면, 수렴하는 부분수열의 극한은 그 값들뿐이에요.`,
+    formal:R`$\mathbb N=\bigcup_{i=1}^kA_i$, 각 $\{x_n\}_{n\in A_i}\to L_i$ ⇒ 부분수열 극한의 집합 $=\{L_1,\dots,L_k\}$.`,
+    ex:R`$\sin\frac{n\pi}2$: $n\equiv1,2,3,0\pmod4$ → $1,0,-1,0$.`},
+  monobd:{name:'단조수렴 정리 + 수학적 귀납법',
+    easy:R`점화식 수열은 ① 범위를 귀납법으로 가두고 ② 증가(감소)도 귀납법으로 보이면, "단조이고 유계 → 수렴".`,
+    formal:R`$\{a_n\}$ 단조증가·위로 유계 ⇒ 수렴 ($\lim=\sup$). $g$가 증가함수면 $a_{n+1}=g(a_n)$은 $a_2-a_1$의 부호대로 단조.`,
+    ex:R`$a_{n+1}=(2a_n^2+1)^{1/5}$, $g$ 증가, $a_2=3^{1/5}>a_1$ → 증가.`},
+  pseries:{name:R`비교판정과 $p$-급수`,
+    easy:R`$a_n$이 $\frac1{n^p}$과 같은 속도($c_1n^{-p}\le a_n\le c_2n^{-p}$)이면 $\sum a_n$은 $p>1$일 때만 수렴.`,
+    formal:R`$0\le a_n\le b_n$, $\sum b_n<\infty$ ⇒ $\sum a_n<\infty$. $\sum n^{-p}$ 수렴 ⟺ $p>1$.`,
+    ex:R`$a_n\asymp n^{-1/2}$ → $\sum a_n^\alpha$ 수렴 ⟺ $\frac\alpha2>1$.`},
 };
 
 window.V2['해석학'] = {
@@ -868,6 +884,102 @@ $x=-5$: $(-1)^n(-5)^n=5^n$ → $\sum\frac1{\sqrt n}$ 발산.`},
   answer:R`$(-5,\ 5]$`,
   check:[R`$x=-5$에서 $(-1)^n(-5)^n=(+5)^n$ — 부호가 사라져 양항급수가 되는지 확인.`],
   traps:[R`끝점 부호를 거꾸로 해서 $[-5,5)$로 쓰는 실수.`]
+},
+
+// ═══════════════════════════════════════
+'2027b10': {
+  isNew:true, year:2027, type:'전공B', cat:'series', pts:4,
+  kind:'서술형',
+  title:R`$x_n=n\int_6^{6+\frac1n\sin\frac{n\pi}2}\sqrt{1+t^2}dt=\sqrt{1+y_n^2}\sin\frac{n\pi}2$: $\lim y_n$, $x_n$ 부분수열 극한`,
+  problem:R`자연수 $n$에 대하여 $x_n=n\displaystyle\int_6^{6+\frac1n\sin\left(\frac{n\pi}2\right)}\sqrt{1+t^2}\,dt$라 하자. 모든 항이 양수이고 수렴하는 수열 $\{y_n\}$이 $x_n=\sqrt{1+y_n^2}\sin\left(\dfrac{n\pi}2\right)$를 만족시킬 때, 수열 $\{y_n\}$의 극한을 풀이 과정과 함께 쓰시오. 또한 수열 $\{x_n\}$의 수렴하는 부분수열의 극한을 모두 쓰시오. [4점]`,
+  idea: R`$s_n=\sin\frac{n\pi}2\in\{1,0,-1,0\}$. 적분의 평균값 정리: $x_n=n\cdot\frac{s_n}n\sqrt{1+c_n^2}=s_n\sqrt{1+c_n^2}$, $c_n$은 6과 $6+\frac{s_n}n$ 사이. $n$ 홀수면 $\sqrt{1+y_n^2}=\sqrt{1+c_n^2}$ → $y_n=c_n\to6$. $x_n$은 $n\equiv1,3\pmod4$에서 $\pm\sqrt{37}$, 짝수에서 0.`,
+  flow:[
+    {k:'calc', t:'sₙ = sin(nπ/2): 1, 0, −1, 0 반복', d:''},
+    {k:'thm',  t:'적분의 평균값 정리: xₙ = sₙ√(1 + cₙ²)', d:'|cₙ − 6| ≤ 1/n'},
+    {k:'calc', t:'n 홀수: √(1 + yₙ²) = √(1 + cₙ²), yₙ > 0 → yₙ = cₙ', d:''},
+    {k:'calc', t:'cₙ → 6 → lim yₙ = 6', d:'(yₙ 수렴하므로 홀수항 극한 = 전체 극한)'},
+    {k:'goal', t:'부분수열 극한: √37, 0, −√37', d:'n ≡ 1, 짝수, 3 (mod 4)'}
+  ],
+  concepts:[C.intmvt, C.subseq],
+  methods:[
+    {name:'적분의 평균값 정리', steps:[
+      {t:'평균값', b:R`$s_n=\sin\frac{n\pi}2$, $h_n=\frac{s_n}n$. $h_n\neq0$이면 적분의 평균값 정리로 $c_n$(6과 $6+h_n$ 사이)이 있어
+$$x_n=n\cdot h_n\sqrt{1+c_n^2}=s_n\sqrt{1+c_n^2}$$
+$h_n=0$(짝수 $n$)이면 $x_n=0$.`},
+      {t:R`$\lim y_n$`, b:R`$n$이 홀수면 $s_n=\pm1$이므로 $\sqrt{1+y_n^2}=\sqrt{1+c_n^2}$, $y_n,c_n>0$ → $y_n=c_n$. $|c_n-6|\le\frac1n\to0$.
+$\{y_n\}$이 수렴하므로 극한은 홀수항 부분수열의 극한과 같아 $\lim y_n=6$.`,
+       why:R`짝수항에서는 $x_n=0$이라 $y_n$이 무엇이든 식이 성립해요. 그래서 "수렴한다"는 조건으로 홀수항의 극한을 전체 극한으로 씁니다.`},
+      {t:'부분수열 극한', b:R`$n\equiv1\pmod4$: $x_n=\sqrt{1+c_n^2}\to\sqrt{37}$. $n\equiv3$: $x_n\to-\sqrt{37}$. 짝수: $x_n=0$.
+세 부분수열이 $\mathbb N$을 덮으므로 수렴하는 부분수열의 극한은 $\sqrt{37},\ 0,\ -\sqrt{37}$뿐.`}
+    ]}
+  ],
+  answer:R`$\lim y_n=6$; $\{x_n\}$의 수렴하는 부분수열의 극한: $\sqrt{37},\ 0,\ -\sqrt{37}$`,
+  half:[R`**적분의 평균값 정리로 $x_n=s_n\sqrt{1+c_n^2}$, $c_n\to6$** → $\lim y_n=6$.`, R`**$n$을 mod 4로 나눠 $\sqrt{37},0,-\sqrt{37}$**.`],
+  traps:[R`짝수 $n$에서 $x_n=0$인 부분수열을 빠뜨리기 쉬워요. "모두"라고 했으니 0도 포함.`, R`$n\equiv3$일 때 적분 구간이 거꾸로($6-\frac1n$부터 6) → 음수 $-\sqrt{37}$.`]
+},
+
+// ═══════════════════════════════════════
+'2024a10': {
+  kind:'서술형',
+  title:R`$a_n=\int_0^1(1-x^2)^ndx$: $a_{n+1}=f(n)a_n$의 $f(n)$, $\sum(a_n)^\alpha$ 수렴 범위`,
+  problem:R`수열 $\{a_n\}$이 $a_n=\displaystyle\int_0^1(1-x^2)^n\,dx$일 때, $a_{n+1}=f(n)a_n$을 만족시키는 $f(n)$을 구하고, $\displaystyle\sum_{n=1}^\infty(a_n)^\alpha$이 수렴하는 실수 $\alpha$의 범위를 풀이 과정과 함께 쓰시오. [4점]
+※ 다음 식은 필요하면 증명 없이 사용할 수 있다.
+모든 자연수 $n$에 대하여 $n^{n+\frac12}e^{-n}\le n!\le n^{n+\frac12}e^{1-n}$이다.`,
+  idea: R`부분적분: $a_{n+1}=\int(1-x^2)^{n+1}=2(n+1)\int x^2(1-x^2)^n=2(n+1)(a_n-a_{n+1})$ → $f(n)=\frac{2n+2}{2n+3}$. 곱하면 $a_n=\frac{4^n(n!)^2}{(2n+1)!}$, 주어진 부등식으로 $\frac{c_1}{\sqrt n}\le a_n\le\frac{c_2}{\sqrt n}$ → $\sum a_n^\alpha$ 수렴 ⟺ $\frac\alpha2>1$ ⟺ $\alpha>2$.`,
+  flow:[
+    {k:'calc', t:'부분적분: aₙ₊₁ = 2(n+1)(aₙ − aₙ₊₁)', d:'x² = 1 − (1 − x²)'},
+    {k:'calc', t:'f(n) = 2(n+1)/(2n+3)', d:''},
+    {k:'calc', t:'aₙ = 4ⁿ(n!)²/(2n+1)!', d:'a₀ = 1부터 곱'},
+    {k:'thm',  t:'주어진 부등식 → c₁/√n ≤ aₙ ≤ c₂/√n', d:''},
+    {k:'goal', t:'Σ aₙ^α 수렴 ⇔ α/2 > 1 ⇔ α > 2', d:'p-급수'}
+  ],
+  concepts:[C.pseries],
+  methods:[
+    {name:'부분적분 + 스털링 부등식', steps:[
+      {t:R`$f(n)$`, b:R`$a_{n+1}=\left[x(1-x^2)^{n+1}\right]_0^1+2(n+1)\int_0^1x^2(1-x^2)^ndx$.
+$x^2=1-(1-x^2)$ → $\int x^2(1-x^2)^n=a_n-a_{n+1}$. 따라서 $a_{n+1}=2(n+1)(a_n-a_{n+1})$ → $(2n+3)a_{n+1}=(2n+2)a_n$ → $f(n)=\frac{2(n+1)}{2n+3}$.`},
+      {t:'닫힌 꼴', b:R`$a_0=1$, $a_n=\prod_{k=1}^n\frac{2k}{2k+1}=\frac{(2^nn!)^2}{(2n+1)!}$.`},
+      {t:'크기', b:R`주어진 부등식에서 $(n!)^2\le n^{2n+1}e^{2-2n}$, $(2n+1)!\ge(2n+1)^{2n+\frac32}e^{-2n-1}$:
+$$a_n\le e^3\left(\tfrac{2n}{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\le\frac{e^3}{\sqrt{2n}}$$
+반대로 $(n!)^2\ge n^{2n+1}e^{-2n}$, $(2n+1)!\le(2n+1)^{2n+\frac32}e^{-2n}$:
+$$a_n\ge\left(1-\tfrac1{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\ge\frac{e^{-1}}{3\sqrt3\sqrt n}$$`,
+       why:R`정확한 상수는 중요하지 않아요. "$a_n$이 $\frac1{\sqrt n}$과 같은 속도"라는 것만 보이면 돼요. (실제로 $a_n\sqrt n\to\frac{\sqrt\pi}2$)`},
+      {t:'수렴 범위', b:R`$\alpha>0$: $c_1^\alpha n^{-\alpha/2}\le a_n^\alpha\le c_2^\alpha n^{-\alpha/2}$ → 비교판정으로 수렴 ⟺ $\frac\alpha2>1$ ⟺ $\alpha>2$.
+$\alpha\le0$: $a_n^\alpha\ge1$ ($0<a_n\le1$)이라 항이 0으로 안 가 발산. 답: $\alpha>2$.`}
+    ]}
+  ],
+  answer:R`$f(n)=\frac{2(n+1)}{2n+3}$, $\alpha>2$`,
+  half:[R`**부분적분으로 $f(n)=\frac{2n+2}{2n+3}$**.`, R`**$a_n\asymp\frac1{\sqrt n}$ (주어진 부등식) → $\alpha>2$**.`],
+  traps:[R`$\alpha\le0$인 경우도 따로 언급해야 범위가 완성돼요.`, R`하한도 보여야 "$\alpha\le2$이면 발산"이 정당해져요(상한만으론 부족).`]
+},
+
+// ═══════════════════════════════════════
+'2019b7': {
+  kind:'서술형',
+  title:R`$a_1=1$, $a_{n+1}=(2a_n^2+1)^{1/5}$: $1\le a_n\le2$이고 수렴함`,
+  problem:R`실수열 $\{a_n\}$을
+$$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$
+로 정의하자. 모든 자연수 $n$에 대하여 $1\le a_n\le2$임을 보이고, 수열 $\{a_n\}$이 수렴함을 보이시오. [5점]`,
+  idea: R`범위: $1\le a_n\le2$ → $3\le2a_n^2+1\le9$ → $3^{1/5}\le a_{n+1}\le9^{1/5}$, 그리고 $1<3^{1/5}$, $9^{1/5}<32^{1/5}=2$. 단조: $g(x)=(2x^2+1)^{1/5}$은 $x\ge0$에서 증가, $a_2=3^{1/5}>a_1$ → 귀납적으로 증가. 단조수렴 정리.`,
+  flow:[
+    {k:'calc', t:'1 ≤ aₙ ≤ 2 → 3 ≤ 2aₙ² + 1 ≤ 9', d:''},
+    {k:'calc', t:'1 < 3^(1/5) ≤ aₙ₊₁ ≤ 9^(1/5) < 32^(1/5) = 2', d:'귀납법'},
+    {k:'calc', t:'a₂ = 3^(1/5) > 1 = a₁', d:''},
+    {k:'thm',  t:'aₙ₊₁ > aₙ → 2aₙ₊₁² + 1 > 2aₙ² + 1 → aₙ₊₂ > aₙ₊₁', d:'증가'},
+    {k:'goal', t:'증가 + 위로 유계 → 수렴', d:'단조수렴 정리'}
+  ],
+  concepts:[C.monobd],
+  methods:[
+    {name:'귀납법 두 번 + 단조수렴', steps:[
+      {t:'유계', b:R`$n=1$: $a_1=1$ ✓. $1\le a_n\le2$이면 $3\le2a_n^2+1\le9$, 5제곱근은 증가함수라 $3^{1/5}\le a_{n+1}\le9^{1/5}$. $3>1$이니 $3^{1/5}>1$, $9<32$이니 $9^{1/5}<2$ → $1\le a_{n+1}\le2$.`},
+      {t:'증가', b:R`$a_2=3^{1/5}>1=a_1$. $a_{n+1}>a_n\ (\ge1>0)$이면 $a_{n+1}^2>a_n^2$ → $2a_{n+1}^2+1>2a_n^2+1$ → $a_{n+2}>a_{n+1}$. 귀납법으로 증가수열.`},
+      {t:'수렴', b:R`위로 유계($\le2$)인 증가수열 → 단조수렴 정리로 수렴. ∎`,
+       why:R`극한값 $L$은 $L^5=2L^2+1$의 해(약 1.364)지만, 문제는 **수렴함**만 물어요. 극한을 구할 필요는 없어요.`}
+    ]}
+  ],
+  answer:R`귀납법으로 $1\le a_n\le2$, 증가수열; 단조수렴 정리로 수렴`,
+  half:[R`**귀납법: $3^{1/5}\le a_{n+1}\le9^{1/5}$, $9<32$** → $1\le a_n\le2$.`, R`**귀납법으로 증가 + 단조수렴 정리**.`],
+  traps:[R`"유계이므로 수렴"은 틀린 논리 — 단조성이 꼭 필요해요.`, R`증가를 보일 때 $a_n>0$을 써야 제곱이 순서를 보존해요.`]
 }
 
 
