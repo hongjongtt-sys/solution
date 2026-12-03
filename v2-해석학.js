@@ -111,6 +111,18 @@ const C = {
     easy:R`$a_n$이 $\frac1{n^p}$과 같은 속도($c_1n^{-p}\le a_n\le c_2n^{-p}$)이면 $\sum a_n$은 $p>1$일 때만 수렴.`,
     formal:R`$0\le a_n\le b_n$, $\sum b_n<\infty$ ⇒ $\sum a_n<\infty$. $\sum n^{-p}$ 수렴 ⟺ $p>1$.`,
     ex:R`$a_n\asymp n^{-1/2}$ → $\sum a_n^\alpha$ 수렴 ⟺ $\frac\alpha2>1$.`},
+  invder:{name:'역함수의 미분과 정의역(가지) 확인',
+    easy:R`역함수의 도함수는 원래 함수 도함수의 역수: $g'(y)=\frac1{f'(g(y))}$. $\tan$의 역함수는 어느 구간을 택하느냐에 따라 $\arctan x$에 $\pi$의 정수배를 더한 꼴이에요.`,
+    formal:R`$f=\tan$ on $(\frac\pi2,\frac{3\pi}2)$ ⇒ $g(x)=\pi+\arctan x$, $g'(x)=\frac1{1+x^2}$. $\lim n\{g(a+\frac kn)-g(a)\}=k\,g'(a)$.`,
+    ex:R`$g(1)=\pi+\frac\pi4=\frac{5\pi}4$.`},
+  improper:{name:R`이상적분 $\int_1^\infty r^tdt$의 수렴`,
+    easy:R`밑 $r$이 1보다 작은 양수면 지수함수가 줄어들어 넓이가 유한, 1 이상이면 무한. $r=0$이면 피적분함수가 0.`,
+    formal:R`$0<r<1$: $\int_1^\infty r^tdt=\left[\frac{r^t}{\ln r}\right]_1^\infty=-\frac{r}{\ln r}$. $r\ge1$: 발산.`,
+    ex:R`$r=\frac12$: $\frac{1/2}{\ln2}$.`},
+  paramd:{name:'매개변수 곡선의 기울기',
+    easy:R`$x,y$가 둘 다 $t$의 함수면 접선 기울기는 $\frac{dy/dt}{dx/dt}$. 구간의 끝점은 $t$값으로 바꿔 생각해요.`,
+    formal:R`$\frac{dy}{dx}=\frac{y'(t)}{x'(t)}$ ($x'(t)\neq0$). 평균값 정리의 $c$는 $x$좌표로 답.`,
+    ex:R`$x=4t-t^2$, $y=t^2+1$: $\frac{dy}{dx}=\frac{t}{2-t}$.`},
 };
 
 window.V2['해석학'] = {
@@ -980,6 +992,94 @@ $$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$
   answer:R`귀납법으로 $1\le a_n\le2$, 증가수열; 단조수렴 정리로 수렴`,
   half:[R`**귀납법: $3^{1/5}\le a_{n+1}\le9^{1/5}$, $9<32$** → $1\le a_n\le2$.`, R`**귀납법으로 증가 + 단조수렴 정리**.`],
   traps:[R`"유계이므로 수렴"은 틀린 논리 — 단조성이 꼭 필요해요.`, R`증가를 보일 때 $a_n>0$을 써야 제곱이 순서를 보존해요.`]
+},
+
+// ═══════════════════════════════════════
+'2023b7': {
+  kind:'서술형',
+  title:R`$\tan$의 $(\frac\pi2,\frac{3\pi}2)$ 역함수 $g$: $\lim n\{g(1+\frac3n)-g(1)\}$, $\int_0^\infty\frac{g(x)}{1+x^2}dx$`,
+  problem:R`구간 $\left(\frac\pi2,\frac{3\pi}2\right)$에서 정의된 함수 $f(x)=\tan x$의 역함수를 $g:\mathbb{R}\to\left(\frac\pi2,\frac{3\pi}2\right)$라 하자. $\displaystyle\lim_{n\to\infty}n\left\{g\left(1+\frac3n\right)-g(1)\right\}$의 값을 풀이 과정과 함께 쓰시오. 또한 $\displaystyle\int_0^\infty\frac{g(x)}{1+x^2}dx$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$g(x)=\pi+\arctan x$, $g'(x)=\frac1{1+x^2}$. 극한 $=3g'(1)=\frac32$. 적분: $\int_0^\infty\frac{\pi+\arctan x}{1+x^2}dx=\pi\cdot\frac\pi2+\left[\frac{\arctan^2x}2\right]_0^\infty=\frac{\pi^2}2+\frac{\pi^2}8=\frac{5\pi^2}8$.`,
+  flow:[
+    {k:'thm',  t:'g(x) = π + arctan x', d:'치역 (π/2, 3π/2)'},
+    {k:'calc', t:'g′(x) = 1/(1 + x²)', d:'역함수 미분'},
+    {k:'calc', t:'극한 = 3·g′(1) = 3/2', d:'미분계수 정의 (h = 3/n)'},
+    {k:'calc', t:'∫ (π + arctan x)/(1 + x²) = π·arctan x + (arctan x)²/2', d:''},
+    {k:'goal', t:'3/2, 5π²/8', d:''}
+  ],
+  concepts:[C.invder, C.diffq, C.ftc],
+  methods:[
+    {name:'가지 명시 + 치환', steps:[
+      {t:R`$g$의 식`, b:R`$y\in(\frac\pi2,\frac{3\pi}2)$, $\tan y=x$ ⟺ $y-\pi\in(-\frac\pi2,\frac\pi2)$, $\tan(y-\pi)=x$ ⟺ $y=\pi+\arctan x$.`},
+      {t:'극한', b:R`$g$는 미분가능, $g'(x)=\frac1{1+x^2}$ (또는 $g'(x)=\frac1{\sec^2g(x)}=\frac1{1+x^2}$).
+$n\left\{g(1+\frac3n)-g(1)\right\}=3\cdot\frac{g(1+h)-g(1)}h$ ($h=\frac3n\to0$) $\to3g'(1)=\frac32$.`},
+      {t:'적분', b:R`$u=g(x)$로 치환하면 $du=\frac{dx}{1+x^2}$, $x:0\to\infty$ ↔ $u:\pi\to\frac{3\pi}2$:
+$$\int_\pi^{3\pi/2}u\,du=\frac12\left(\frac{9\pi^2}4-\pi^2\right)=\frac{5\pi^2}8$$`,
+       why:R`$u=g(x)$ 치환이 가장 깔끔해요. 끝값이 $\arctan$이면 $0\to\frac\pi2$인데, 이 가지에서는 $\pi\to\frac{3\pi}2$로 $\pi$만큼 밀려요.`}
+    ]},
+    {name:'직접 적분', steps:[
+      {t:'나눠서', b:R`$\int_0^\infty\frac{\pi}{1+x^2}=\frac{\pi^2}2$, $\int_0^\infty\frac{\arctan x}{1+x^2}=\left[\frac{(\arctan x)^2}2\right]_0^\infty=\frac{\pi^2}8$. 합 $\frac{5\pi^2}8$.`}
+    ]}
+  ],
+  answer:R`$\frac32$, $\frac{5\pi^2}8$`,
+  half:[R`**$g=\pi+\arctan x$, $g'(1)=\frac12$ → 극한 $\frac32$**.`, R`**$u=g(x)$ 치환 → $\int_\pi^{3\pi/2}u\,du=\frac{5\pi^2}8$**.`],
+  traps:[R`$g=\arctan x$로 착각하면 적분이 $\frac{\pi^2}8$로 틀려요. 가지(치역) 확인 필수.`]
+},
+
+// ═══════════════════════════════════════
+'2016a3': {
+  kind:'기입형',
+  title:R`[기입형 3번] $f(x)=\frac12(x-10)^2$, $a_n=\int_1^\infty(f(n))^tdt$ (수렴할 때만): $\sum a_n$`,
+  problem:R`(2016학년도 전공A 기입형 3번) 이차함수 $f(x)=\frac12(x-10)^2$과 양의 정수 $n$에 대하여 $a_n$을 특이적분(이상적분, improper integral) $\int_1^\infty(f(n))^tdt$의 수렴 또는 발산에 따라 다음과 같이 정의하자.
+$$a_n=\begin{cases}\displaystyle\int_1^\infty(f(n))^tdt,&\displaystyle\int_1^\infty(f(n))^tdt\text{가 수렴}\\0,&\displaystyle\int_1^\infty(f(n))^tdt\text{가 발산}\end{cases}$$
+$\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
+  idea: R`$\int_1^\infty r^tdt$는 $0\le r<1$일 때만 수렴. $f(n)=\frac{(n-10)^2}2<1$ ⟺ $|n-10|\le1$ → $n=9,10,11$. $n=10$: $r=0$ → 0. $n=9,11$: $r=\frac12$ → $\frac{1/2}{\ln2}$씩. 합 $\frac1{\ln2}$.`,
+  flow:[
+    {k:'thm',  t:'∫₁^∞ rᵗ dt 수렴 ⇔ 0 ≤ r < 1', d:''},
+    {k:'calc', t:'(n − 10)²/2 < 1 → n = 9, 10, 11', d:''},
+    {k:'calc', t:'n = 10: f = 0 → aₙ = 0', d:''},
+    {k:'calc', t:'n = 9, 11: f = ½ → aₙ = (½)/ln 2', d:''},
+    {k:'goal', t:'Σ aₙ = 1/ln 2', d:''}
+  ],
+  concepts:[C.improper],
+  methods:[
+    {name:'수렴 조건으로 거르기', steps:[
+      {t:'조건', b:R`$r\ge1$이면 $r^t\ge1$이라 발산. $0<r<1$이면 $\int_1^\infty r^tdt=\left[\frac{r^t}{\ln r}\right]_1^\infty=\frac{-r}{\ln r}$. $r=0$이면 0.`},
+      {t:'해당 n', b:R`$\frac{(n-10)^2}2<1$ ⟺ $(n-10)^2<2$ ⟺ $n=9,10,11$.`},
+      {t:'합', b:R`$a_9=a_{11}=\frac{-1/2}{\ln(1/2)}=\frac1{2\ln2}$, $a_{10}=0$ → $\sum a_n=\frac1{\ln2}$.`}
+    ]}
+  ],
+  answer:R`$\frac1{\ln2}$`,
+  check:[R`$\ln\frac12=-\ln2$ — 부호 확인.`],
+  traps:[R`$n=10$에서 $0^t=0$ (수렴, 값 0)을 발산으로 착각해도 답은 같지만 이유가 달라요.`]
+},
+
+// ═══════════════════════════════════════
+'2015a3': {
+  kind:'기입형',
+  title:R`[기입형 3번] $x=4t-t^2$, $y=t^2+1$ 곡선에서 평균값 정리의 $c$`,
+  problem:R`(2015학년도 전공A 기입형 3번) 매개변수방정식 $x=4t-t^2$, $y=t^2+1$ $(0\le t\le1)$로 주어진 곡선 $y=f(x)$가 있다. 이 곡선 위의 두 점 $(0,f(0))$, $(3,f(3))$을 연결하는 직선의 기울기와 곡선 위의 점 $(c,f(c))$에서의 접선의 기울기가 같게 되는 값 $c$를 구간 $(0,3)$에서 구하시오. [2점]`,
+  idea: R`$t=0$ → $(0,1)$, $t=1$ → $(3,2)$: 기울기 $\frac13$. 접선 기울기 $\frac{dy}{dx}=\frac{2t}{4-2t}=\frac t{2-t}=\frac13$ → $t=\frac12$ → $c=x(\frac12)=2-\frac14=\frac74$.`,
+  flow:[
+    {k:'calc', t:'t = 0: (0, 1), t = 1: (3, 2)', d:'기울기 1/3'},
+    {k:'calc', t:'dy/dx = 2t/(4 − 2t) = t/(2 − t)', d:''},
+    {k:'calc', t:'t/(2 − t) = 1/3 → t = 1/2', d:''},
+    {k:'goal', t:'c = x(½) = 7/4', d:''}
+  ],
+  concepts:[C.paramd, C.mvt],
+  methods:[
+    {name:'매개변수 미분', steps:[
+      {t:'끝점', b:R`$t=0$: $(x,y)=(0,1)$, $t=1$: $(3,2)$ → 할선 기울기 $\frac{2-1}{3-0}=\frac13$.`},
+      {t:'접선', b:R`$\frac{dy}{dx}=\frac{2t}{4-2t}=\frac t{2-t}=\frac13$ → $3t=2-t$ → $t=\frac12$.`},
+      {t:'답', b:R`$c=4\cdot\frac12-\frac14=\frac74$.`}
+    ]},
+    {name:R`$y=f(x)$로 직접`, steps:[
+      {t:'소거', b:R`$t=2-\sqrt{4-x}$ ($0\le t\le1$) → $f(x)=(2-\sqrt{4-x})^2+1$, $f'(x)=\frac{2-\sqrt{4-x}}{\sqrt{4-x}}=\frac13$ → $\sqrt{4-x}=\frac32$ → $x=\frac74$.`}
+    ]}
+  ],
+  answer:R`$c=\frac74$`,
+  check:[R`$c$는 $t$값($\frac12$)이 아니라 $x$좌표.`],
+  traps:[R`답으로 $t=\frac12$을 쓰는 실수.`]
 }
 
 
