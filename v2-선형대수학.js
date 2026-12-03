@@ -75,6 +75,14 @@ const C = {
     easy:R`단위벡터 $\mathbf u$에 수직인 직선(평면)을 거울로 삼아 뒤집는 변환. 길이를 보존하고, $\mathbf u$ 방향은 $-1$배, 수직 방향은 그대로.`,
     formal:R`$|\mathbf u|=1$ ⇒ $\|T\mathbf x\|^2=\|\mathbf x\|^2-4(\mathbf x\cdot\mathbf u)^2+4(\mathbf x\cdot\mathbf u)^2=\|\mathbf x\|^2$. 행렬 $I-2\mathbf u\mathbf u^T$.`,
     ex:R`$\mathbf u=\frac1{\sqrt2}(1,1)$: 직선 $y=-x$에 대한 대칭, $T(x,y)=(-y,-x)$.`},
+  gram:{name:'그람 행렬과 좌표 변환의 행렬식',
+    easy:R`정규직교기저 좌표에서는 내적이 그냥 좌표의 내적이에요. 그래서 $\mathbf v_i$들의 내적표(그람 행렬)는 좌표행렬 $M$으로 $G=MM^T$, 행렬식은 $\det G=(\det M)^2$ — 기저를 어떻게 골라도 같은 값.`,
+    formal:R`$\mathbf v_i=\sum_ja_{ij}\mathbf u_j$, $\{\mathbf u_j\}$ 정규직교 ⇒ $\mathbf v_i\cdot\mathbf v_k=\sum_ja_{ij}a_{kj}$, $G=MM^T$, $|\det M|=\sqrt{\det G}$ = 평행사변형 넓이.`,
+    ex:R`$\mathbf v_1=(1,2,2)$, $\mathbf v_2=(1,-1,2)$: $G=\begin{pmatrix}9&3\\3&6\end{pmatrix}$, $\det=45$.`},
+  conic:{name:'이차형식의 주축 변환과 이차곡선 판정',
+    easy:R`$ax^2+2bxy+cy^2$의 행렬 $\begin{pmatrix}a&b\\b&c\end{pmatrix}$의 고유벡터 방향으로 축을 돌리면 $xy$항이 사라지고 계수는 고윳값. 두 고윳값 부호가 반대면 쌍곡선, 같으면 타원, 하나가 0이면 포물선(계열).`,
+    formal:R`$\mathbf x^TA\mathbf x$, $A=P\,\mathrm{diag}(\lambda_1,\lambda_2)P^T$. $\lambda_1\lambda_2<0$ 쌍곡선. $a=c$이면 고유벡터 $(1,1),(1,-1)$ — 45° 회전.`,
+    ex:R`$\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$: 고윳값 $14a\pm a^2$.`},
 };
 
 window.V2['선형대수학'] = {
@@ -487,6 +495,71 @@ $$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf
   answer:R`$\|T\mathbf x\|^2=\|\mathbf x\|^2$ (전개); $[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$`,
   half:[R`**$\|T\mathbf x\|^2$ 전개에서 $\|\mathbf u\|=1$ 사용**.`, R`**$T(1,0)$, $T(1,1)$을 $B$-좌표로 → 열**.`],
   traps:[R`$T(1,0)=(0,-1)$을 그대로 1열에 쓰는 실수 — $B$-좌표 $(1,-1)$로 바꿔야 해요.`]
+},
+
+// ═══════════════════════════════════════
+'2017b3': {
+  kind:'서술형',
+  title:R`$V=\langle(1,2,2),(1,-1,2)\rangle$의 임의의 정규직교기저 좌표: $|a_{11}a_{22}-a_{12}a_{21}|$`,
+  problem:R`3차원 유클리드 내적 공간 $\mathbb{R}^3$에서 두 벡터 $\mathbf v_1=(1,2,2)$, $\mathbf v_2=(1,-1,2)$로 생성된 부분공간을 $V$라 하자. $V$의 임의의 정규직교기저(orthonormal basis) $B=\{\mathbf u_1,\mathbf u_2\}$에 대하여 $B$에 의해 결정되는 네 실수 $a_{11},a_{12},a_{21},a_{22}$가 존재하여
+$$\mathbf v_1=a_{11}\mathbf u_1+a_{12}\mathbf u_2,\qquad\mathbf v_2=a_{21}\mathbf u_1+a_{22}\mathbf u_2$$
+일 때, $|a_{11}a_{22}-a_{12}a_{21}|$의 값을 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf u=(x_1,y_1,z_1)$, $\mathbf v=(x_2,y_2,z_2)$의 유클리드 내적은 $\mathbf u\cdot\mathbf v=x_1x_2+y_1y_2+z_1z_2$이다.) [4점]`,
+  idea: R`정규직교기저라 내적 = 좌표의 내적. $M=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}$이면 $MM^T=\begin{pmatrix}\mathbf v_1\cdot\mathbf v_1&\mathbf v_1\cdot\mathbf v_2\\\mathbf v_2\cdot\mathbf v_1&\mathbf v_2\cdot\mathbf v_2\end{pmatrix}=\begin{pmatrix}9&3\\3&6\end{pmatrix}$ → $(\det M)^2=45$ → $3\sqrt5$. (= $\|\mathbf v_1\times\mathbf v_2\|$, 평행사변형 넓이)`,
+  flow:[
+    {k:'thm',  t:'정규직교 좌표: vᵢ·vₖ = (좌표)·(좌표)', d:'G = MMᵀ'},
+    {k:'calc', t:'v₁·v₁ = 9, v₁·v₂ = 3, v₂·v₂ = 6', d:''},
+    {k:'calc', t:'det G = 54 − 9 = 45 = (det M)²', d:''},
+    {k:'goal', t:'|a₁₁a₂₂ − a₁₂a₂₁| = √45 = 3√5', d:'기저와 무관'}
+  ],
+  concepts:[C.gram, C.cross],
+  methods:[
+    {name:'그람 행렬', steps:[
+      {t:'좌표와 내적', b:R`$\mathbf u_1,\mathbf u_2$가 정규직교 → $\mathbf v_i\cdot\mathbf v_k=a_{i1}a_{k1}+a_{i2}a_{k2}$. 행렬로 $MM^T=G$.`},
+      {t:'계산', b:R`$\mathbf v_1\cdot\mathbf v_1=1+4+4=9$, $\mathbf v_1\cdot\mathbf v_2=1-2+4=3$, $\mathbf v_2\cdot\mathbf v_2=1+1+4=6$.
+$\det G=9\cdot6-3^2=45$.`},
+      {t:'답', b:R`$(\det M)^2=\det(MM^T)=45$ → $|a_{11}a_{22}-a_{12}a_{21}|=\sqrt{45}=3\sqrt5$.`,
+       why:R`"임의의 정규직교기저"인데 값이 하나로 정해진다는 건, 기저에 따라 변하지 않는 양(넓이)이라는 신호예요.`}
+    ]},
+    {name:'넓이(외적)', steps:[
+      {t:'기하적 의미', b:R`$|\det M|$은 $V$ 안에서 $\mathbf v_1,\mathbf v_2$가 만드는 평행사변형 넓이. $\mathbf v_1\times\mathbf v_2=(2\cdot2-2\cdot(-1),\ 2\cdot1-1\cdot2,\ 1\cdot(-1)-2\cdot1)=(6,0,-3)$, 크기 $\sqrt{45}=3\sqrt5$.`}
+    ]},
+    {name:'구체적 기저로', steps:[
+      {t:'그람–슈미트', b:R`$\mathbf u_1=\frac13(1,2,2)$, $\mathbf v_2-\frac{3}{9}\mathbf v_1=\frac13(2,-5,4)$, 길이 $\sqrt5$ → $\mathbf u_2=\frac1{3\sqrt5}(2,-5,4)$. $a_{11}=3$, $a_{12}=0$, $a_{21}=1$, $a_{22}=\sqrt5$ → $|3\sqrt5-0|=3\sqrt5$ ✓`}
+    ]}
+  ],
+  answer:R`$3\sqrt5$`,
+  half:[R`**$MM^T=G$ (정규직교라 내적 = 좌표 내적)**.`, R`**$\det G=45$ → $3\sqrt5$** (또는 $\|\mathbf v_1\times\mathbf v_2\|$).`],
+  traps:[R`$\det G=45$를 답으로 쓰는 실수 — 제곱근을 취해야 해요.`]
+},
+
+// ═══════════════════════════════════════
+'2014a13': {
+  kind:'기입형',
+  title:R`[기입형 13번] $14ax^2+2a^2xy+14ay^2+x+y-1=0$을 45° 회전 → 초점이 $x$축인 쌍곡선이 되는 최소 자연수 $a$`,
+  problem:R`(2014학년도 전공A 기입형 13번) 좌표평면 $\mathbb{R}^2$ 위에 곡선
+$$C=\{(x,y)\in\mathbb{R}^2\mid$$ $$14ax^2+2a^2xy+14ay^2+x+y-1=0\}$$
+이 주어져 있다. 곡선 $C$를 원점을 중심으로 시계방향으로 $45^\circ$만큼 회전이동 했을 때, 초점이 $x$축에 있는 쌍곡선이 되는 자연수 $a$ 중에서 가장 작은 수를 구하시오. [2점]`,
+  idea: R`행렬 $\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$의 고윳값 $14a+a^2$ (방향 $(1,1)$), $14a-a^2$ (방향 $(1,-1)$). 시계방향 45° 회전이면 $(1,1)$ 방향이 $x$축. 새 식 $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$. 쌍곡선 ⟺ $14a-a^2<0$ ⟺ $a>14$, 그리고 $X^2$ 계수가 양수라 주축이 $x$축. 최소 $a=15$.`,
+  flow:[
+    {k:'calc', t:'고윳값 14a ± a², 고유벡터 (1,1), (1,−1)', d:''},
+    {k:'thm',  t:'시계방향 45°: (1,1) → x축 방향', d:'x + y = √2 X'},
+    {k:'calc', t:'(14a + a²)X² + (14a − a²)Y² + √2X − 1 = 0', d:''},
+    {k:'calc', t:'쌍곡선 ⇔ 14a − a² < 0 ⇔ a > 14', d:'X² 계수 > 0 → 초점 x축'},
+    {k:'goal', t:'a = 15', d:''}
+  ],
+  concepts:[C.conic, C.eig],
+  methods:[
+    {name:'주축 변환', steps:[
+      {t:'고윳값', b:R`$A=\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$: $A(1,1)^T=(14a+a^2)(1,1)^T$, $A(1,-1)^T=(14a-a^2)(1,-1)^T$.`},
+      {t:'회전', b:R`시계방향 45° 회전하면 $\frac1{\sqrt2}(1,1)$이 $(1,0)$으로 → 새 좌표 $X=\frac{x+y}{\sqrt2}$, $Y=\frac{-x+y}{\sqrt2}$. 
+$(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
+      {t:'판정', b:R`$14a+a^2>0$. 쌍곡선이려면 $14a-a^2=a(14-a)<0$ → $a>14$. 이때 $X$에 대해 완전제곱하면 우변이 양수 → $(X+c)^2$ 항이 양 → 주축(초점)이 $x$축 위. 최소 자연수 $a=15$.`,
+       why:R`$a=14$이면 $Y^2$ 항이 사라져 포물선(퇴화)이라 제외.`}
+    ]}
+  ],
+  answer:'$15$',
+  check:[R`$a=15$: 계수 $435X^2-15Y^2$ → 부호 반대 ✓`],
+  traps:[R`반시계로 돌리면 $(1,1)$이 $y$축으로 가서 초점이 $y$축 — 회전 방향 확인.`]
 }
 
 
