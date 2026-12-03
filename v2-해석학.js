@@ -35,6 +35,22 @@ const C = {
     easy:R`도함수를 적분하면 원래 함수의 차이가 나와요: $\int_a^bf'=f(b)-f(a)$ (단 $f'$이 연속/적분가능).`,
     formal:R`$f'$이 $[a,b]$에서 연속 ⇒ $\int_a^bf'(x)dx=f(b)-f(a)$. $\frac{d}{dx}\int_a^xg=g(x)$ ($g$ 연속).`,
     ex:R`$\int_0^1\frac{e^x-1}{e^x-x}dx=\left[\ln(e^x-x)\right]_0^1=\ln(e-1)$ — 분자가 분모의 도함수.`},
+  mtest:{name:'바이어슈트라스 M-판정법',
+    easy:R`각 항의 크기를 $x$와 상관없는 숫자 $M_n$으로 누를 수 있고 $\sum M_n$이 수렴하면, 함수항 급수는 고르게(그리고 절대) 수렴해요. 함수항 급수 고른수렴의 **기본 무기**.`,
+    formal:R`$|f_n(x)|\le M_n$ ($\forall x\in E$), $\sum M_n<\infty$ ⇒ $\sum f_n$은 $E$에서 고른수렴(절대수렴).`,
+    ex:R`$\left|\frac{\sin nx}{n^2}\right|\le\frac1{n^2}$, $\sum\frac1{n^2}<\infty$ → $\mathbb{R}$에서 고른수렴.`},
+  termdiff:{name:'항별 미분 정리',
+    easy:R`한 점에서라도 급수가 수렴하고, **도함수의 급수가 고르게 수렴**하면, 원래 급수도 고르게 수렴하고 미분과 합을 바꿔도 돼요.`,
+    formal:R`$[a,b]$에서 $f_n$ 미분가능, $\sum f_n(x_0)$ 수렴, $\sum f_n'$ 고른수렴 ⇒ $\sum f_n$ 고른수렴, $\left(\sum f_n\right)'=\sum f_n'$.`,
+    ex:R`$\sum\frac{\sin nx}{n^3}$: 도함수 급수 $\sum\frac{\cos nx}{n^2}$이 고른수렴 → 미분가능.`},
+  lips:{name:'립시츠 조건 ⇒ 고른연속',
+    easy:R`$|f(x)-f(y)|\le K|x-y|$이면 $\delta=\varepsilon/K$ 하나로 어디서나 통해요. 도함수가 유계이면 평균값 정리로 립시츠.`,
+    formal:R`$|f(x)-f(y)|\le K|x-y|$ ⇒ 고른연속. $|f'|\le K$ ⇒ 립시츠 상수 $K$.`,
+    ex:R`$|\tan^{-1}a-\tan^{-1}b|\le|a-b|$ (도함수 $\frac1{1+t^2}\le1$).`},
+  taylorrem:{name:'테일러 나머지항 (라그랑주 꼴)',
+    easy:R`$e^x$에서 앞의 $n$개 항을 빼고 남은 부분은 $\frac{e^c}{n!}x^n$ 꼴로, $n!$ 때문에 아주 빨리 작아져요.`,
+    formal:R`$e^x-\sum_{k=0}^{n-1}\frac{x^k}{k!}=\frac{e^c}{n!}x^n$ ($c$는 0과 $x$ 사이). $[0,1]$에서 $\le\frac{e}{n!}$.`,
+    ex:R`$\sum\frac e{n!}<\infty$ → M-판정법에 바로 사용.`},
 };
 
 window.V2['해석학'] = {
@@ -199,7 +215,274 @@ $N$이 $x$와 무관 → $g_n\rightrightarrows f'$ on $[0,1]$.`,
   answer:R`$g_n\rightrightarrows f'$ on $[0,1]$ (평균값 정리 + 고른연속), $\lim\int_0^1g_n=f(1)-f(0)$`,
   half:[R`**$g_n(x)=f'(c_n)$, $|c_n-x|<2^{-n}$** (평균값 정리).`, R`**$f'$이 $[0,2]$에서 고른연속** → $x$와 무관한 $N$.`],
   traps:[R`"$h\to0$이면 차분몫 → 도함수"는 **점별수렴**만 보여줘요. 고른수렴엔 고른연속이 꼭 필요.`, R`고른연속 구간을 $[0,1]$로 쓰면 $c_n$이 1을 넘을 수 있어 빈틈이 생겨요.`]
+},
+
+// ═══════════════════════════════════════
+'2027a10': {
+  isNew:true, year:2027, type:'전공A', cat:'uniform', pts:4,
+  kind:'서술형',
+  title:R`$n^\alpha\sin^2\frac{\pi(x-n^7)}{n^7}$: $f_n$ 고른수렴 ✗, $f_n'$ 고른수렴 ○인 $\alpha$, $\alpha=4$일 때 $\sum f_n'$`,
+  problem:R`실수 $\alpha$와 자연수 $n$에 대하여 함수 $f_n:(0,\infty)\to\mathbb{R}$을
+$$f_n(x)=\begin{cases}0,&0<x\le n^7\\[2pt] n^\alpha\sin^2\left(\dfrac{\pi(x-n^7)}{n^7}\right),&n^7<x\le2n^7\\[2pt] 0,&x>2n^7\end{cases}$$
+으로 정의하자. 함수열 $\{f_n\}$은 구간 $(0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하지 않고 함수열 $\{f_n'\}$은 구간 $(0,\infty)$에서 고른수렴하도록 하는 $\alpha$의 범위를 풀이 과정과 함께 쓰시오. 또한 $\alpha=4$일 때 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n'(x)$가 구간 $(0,\infty)$에서 고른수렴하는지 판별하고, 그 이유를 쓰시오. [4점]`,
+  idea: R`$x$ 고정이면 결국 $x\le n^7$ → $f_n(x)=0$, $f_n'(x)=0$: 점별극한은 둘 다 0. 고른수렴은 최댓값으로 판정: $\sup f_n=n^\alpha$ (가운데에서 $\sin^2=1$) → 고른수렴 ✗ ⟺ $\alpha\ge0$. $f_n'=\frac{\pi n^\alpha}{n^7}\sin\frac{2\pi(x-n^7)}{n^7}$, $\sup|f_n'|=\pi n^{\alpha-7}$ → 고른수렴 ⟺ $\alpha<7$. 답 $0\le\alpha<7$. $\alpha=4$: $|f_n'|\le\frac\pi{n^3}$, M-판정법 → 고른수렴.`,
+  flow:[
+    {k:'calc', t:'x 고정, n⁷ ≥ x → fₙ(x) = fₙ′(x) = 0', d:'점별극한 0'},
+    {k:'calc', t:'sup fₙ = nᵅ (x = 3n⁷/2)', d:'고른수렴 ✗ ⇔ α ≥ 0'},
+    {k:'calc', t:'fₙ′ = π n^(α−7) sin(2π(x − n⁷)/n⁷)', d:'양 끝점에서도 미분가능(값 0)'},
+    {k:'calc', t:'sup |fₙ′| = π n^(α−7)', d:'고른수렴 ⇔ α < 7'},
+    {k:'thm',  t:'α = 4: |fₙ′| ≤ π/n³, Σ π/n³ < ∞', d:'M-판정법'},
+    {k:'goal', t:'0 ≤ α < 7, Σ fₙ′ 고른수렴', d:''}
+  ],
+  concepts:[C.unif, C.mtest],
+  methods:[
+    {name:'sup 계산', steps:[
+      {t:'점별극한', b:R`$x>0$ 고정. $n^7\ge x$인 $n$부터 $f_n(x)=0$ → $\lim f_n(x)=0$. 같은 이유로 $\lim f_n'(x)=0$.`},
+      {t:R`$f_n$ 고른수렴 ✗`, b:R`$\sup_{x>0}|f_n(x)-0|=n^\alpha$ ($x=\frac32n^7$에서 $\sin^2\frac\pi2=1$).
+$n^\alpha\to0$ ⟺ $\alpha<0$. 그래서 고른수렴하지 **않을** 조건은 $\alpha\ge0$.`},
+      {t:R`$f_n'$`, b:R`$n^7<x<2n^7$에서 $f_n'(x)=n^\alpha\cdot2\sin\theta\cos\theta\cdot\frac\pi{n^7}=\frac{\pi n^\alpha}{n^7}\sin2\theta$ ($\theta=\frac{\pi(x-n^7)}{n^7}$).
+끝점 $x=n^7,2n^7$에서는 양쪽 미분계수가 모두 0이라 미분가능, 바깥은 0.
+$\sup|f_n'|=\pi n^{\alpha-7}$ ($\sin2\theta=\pm1$인 점이 있음) → 0 ⟺ $\alpha<7$.`,
+       why:R`$\sin^2$의 미분 $2\sin\cos=\sin2\theta$에 안쪽 미분 $\frac\pi{n^7}$이 곱해져서 높이가 $n^7$만큼 줄어요. 그래서 $f_n$은 고르게 안 가도 $f_n'$은 고르게 갈 수 있어요.`},
+      {t:'범위', b:R`$\alpha\ge0$ 그리고 $\alpha<7$ → $0\le\alpha<7$.`},
+      {t:R`$\alpha=4$의 급수`, b:R`모든 $x>0$에서 $|f_n'(x)|\le\pi n^{-3}$이고 $\sum\frac\pi{n^3}<\infty$ → 바이어슈트라스 M-판정법에 의해 $\sum f_n'$은 $(0,\infty)$에서 **고른수렴**.`}
+    ]}
+  ],
+  answer:R`$0\le\alpha<7$; $\alpha=4$이면 $|f_n'|\le\frac\pi{n^3}$이므로 $\sum f_n'$은 고른수렴`,
+  half:[R`**$\sup f_n=n^\alpha$, $\sup|f_n'|=\pi n^{\alpha-7}$** → $0\le\alpha<7$.`, R`**M-판정법 ($M_n=\pi/n^3$)** → 고른수렴.`],
+  traps:[R`$\alpha=0$을 빼먹기 쉬워요: $\sup f_n=1$이라 0으로 안 가므로 **고른수렴 아님** → 포함.`, R`$f_n'$의 높이를 $n^\alpha$로 착각하는 실수(안쪽 미분 $\frac\pi{n^7}$).`]
+},
+
+// ═══════════════════════════════════════
+'2026a10': {
+  kind:'서술형',
+  title:R`$\sum\frac{x^4+\sqrt nx^3}{n(x^2+2\sqrt nx+2n)}$: $[-L,L]$ 고른수렴, $\mathbb{R}$에서 연속`,
+  problem:R`자연수 $n$에 대하여 함수 $f_n:\mathbb{R}\to\mathbb{R}$을
+$$f_n(x)=\frac{x^4+\sqrt n\,x^3}{n(x^2+2\sqrt n\,x+2n)}$$
+으로 정의하자. 모든 양의 실수 $L$에 대하여 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 닫힌구간 $[-L,L]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하는지 판별하고 그 이유를 쓰시오. 또한 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $\mathbb{R}$에서 연속인지 판별하고 그 이유를 쓰시오. [4점]`,
+  idea: R`분모 $x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n$ → $|f_n|\le\frac{L^4+\sqrt nL^3}{n^2}\le\frac{L^4+L^3}{n^{3/2}}$. M-판정법 → $[-L,L]$에서 고른수렴. 연속은 국소적 성질: 어떤 $x_0$든 $[-L,L]$ 안에 들어가니 거기서 연속 → $\mathbb{R}$ 전체 연속.`,
+  flow:[
+    {k:'calc', t:'분모 = (x + √n)² + n ≥ n > 0', d:'완전제곱'},
+    {k:'calc', t:'|fₙ| ≤ (L⁴ + √n L³)/n² ≤ (L⁴ + L³)/n^{3/2}', d:''},
+    {k:'thm',  t:'Σ 1/n^{3/2} < ∞ → M-판정법', d:'[−L, L]에서 고른수렴'},
+    {k:'thm',  t:'fₙ 연속 + 고른수렴 → 합 연속 (on [−L, L])', d:''},
+    {k:'goal', t:'임의 x₀ ∈ [−L, L]로 → ℝ에서 연속', d:''}
+  ],
+  concepts:[C.mtest, C.unifcont],
+  methods:[
+    {name:'완전제곱 + M-판정법', steps:[
+      {t:'분모', b:R`$x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n$. 분모가 0이 안 되니 $f_n$은 $\mathbb{R}$에서 연속.`},
+      {t:'누르기', b:R`$|x|\le L$이면
+$$|f_n(x)|\le\frac{L^4+\sqrt nL^3}{n\cdot n}=\frac{L^4}{n^2}+\frac{L^3}{n^{3/2}}\le\frac{L^4+L^3}{n^{3/2}}=M_n$$
+$\sum M_n=(L^4+L^3)\sum n^{-3/2}<\infty$ → M-판정법 → **고른수렴**.`},
+      {t:'연속', b:R`$x_0\in\mathbb{R}$을 잡고 $L>|x_0|$. $[-L,L]$에서 연속함수의 고른수렴 급수이므로 합 $S$는 $[-L,L]$에서 연속 → $x_0$에서 연속. $x_0$가 임의 → $S$는 $\mathbb{R}$에서 **연속**.`,
+       why:R`$\mathbb{R}$ 전체에서 고른수렴은 아닐 수 있어요($x$가 커지면 상한이 커짐). 그래도 연속성은 "그 점 근처"만 보면 되니까 유계구간마다 고른수렴이면 충분해요.`}
+    ]}
+  ],
+  answer:R`모든 $L>0$에 대해 $[-L,L]$에서 고른수렴, 합은 $\mathbb{R}$에서 연속`,
+  half:[R`**분모 $\ge n$ → $|f_n|\le\frac{L^4+L^3}{n^{3/2}}$** + M-판정법.`, R`**국소적으로 $[-L,L]$에서 고른수렴 → 연속**.`],
+  traps:[R`분모를 $2n$으로 누르면 $x<0$일 때 틀려요($2\sqrt nx$가 음수). 완전제곱으로 $\ge n$을 써야 안전.`, R`$\mathbb{R}$ 전체 고른수렴을 주장하면 틀린 근거가 돼요.`]
+},
+
+// ═══════════════════════════════════════
+'2025b10': {
+  kind:'서술형',
+  title:R`조각 정의 $f_n$ (직선 + 사인 한 주기): $\sum f_n$ 고른수렴, $\sum\int_0^\infty f_n$`,
+  problem:R`자연수 $n$에 대하여 함수 $f_n:[0,\infty)\to\mathbb{R}$이
+$$f_n(x)=\begin{cases}-\dfrac{x}{\{n\ln(2n)\}^2}+\dfrac{1}{n^2\ln(2n)},&0\le x\le\ln(2n)\\[6pt]\dfrac1{n^2}\sin\left(\dfrac{2\pi x}{\ln(2n)}\right),&\ln(2n)<x\le2\ln(2n)\\[6pt]0,&x>2\ln(2n)\end{cases}$$
+일 때, 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $[0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이시오.
+또한 $a_n=\displaystyle\int_0^\infty f_n(x)\,dx$라고 할 때, 급수 $\displaystyle\sum_{n=1}^\infty a_n$의 값을 풀이 과정과 함께 쓰시오. (단, $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$이다.) [4점]`,
+  idea: R`첫 조각은 $(0,\frac1{n^2\ln2n})$에서 $(\ln2n,0)$으로 내려가는 직선 → 넓이 $\frac12\cdot\ln2n\cdot\frac1{n^2\ln2n}=\frac1{2n^2}$. 둘째 조각은 사인 **한 주기** → 넓이 0. 크기는 $|f_n|\le\frac1{n^2\ln2}$ → M-판정법. $\sum a_n=\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}$.`,
+  flow:[
+    {k:'calc', t:'첫 조각: x = 0에서 1/(n² ln 2n), x = ln 2n에서 0', d:'직선 (삼각형)'},
+    {k:'calc', t:'|fₙ| ≤ max{1/(n² ln 2n), 1/n²} ≤ 1/(n² ln 2)', d:'x와 무관'},
+    {k:'thm',  t:'Σ 1/(n² ln 2) < ∞ → M-판정법', d:'고른수렴'},
+    {k:'calc', t:'aₙ = 삼각형 1/(2n²) + 사인 한 주기 0', d:''},
+    {k:'goal', t:'Σ aₙ = π²/12', d:''}
+  ],
+  concepts:[C.mtest, C.unif],
+  methods:[
+    {name:'그림으로 넓이', steps:[
+      {t:'모양', b:R`$L_n=\ln(2n)$. 첫 조각은 $x$에 대한 일차식: $x=0$에서 $\frac1{n^2L_n}$, $x=L_n$에서 $-\frac{L_n}{n^2L_n^2}+\frac1{n^2L_n}=0$. 둘째 조각은 $x\in(L_n,2L_n]$에서 $\frac{2\pi x}{L_n}$가 $2\pi\to4\pi$ — 사인 한 주기, 진폭 $\frac1{n^2}$.`},
+      {t:'고른수렴', b:R`$|f_n(x)|\le\max\left\{\frac1{n^2L_n},\frac1{n^2}\right\}\le\frac1{n^2\ln2}$ ($L_n\ge\ln2$). $\sum\frac1{n^2\ln2}<\infty$ → M-판정법 → $[0,\infty)$에서 고른수렴.`},
+      {t:R`$a_n$`, b:R`$\int_0^{L_n}(\text{직선})=\frac12\cdot L_n\cdot\frac1{n^2L_n}=\frac1{2n^2}$, $\int_{L_n}^{2L_n}\frac1{n^2}\sin\frac{2\pi x}{L_n}dx=0$ (한 주기). 그래서 $a_n=\frac1{2n^2}$.`},
+      {t:'합', b:R`$\sum a_n=\frac12\sum\frac1{n^2}=\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}$.`}
+    ]}
+  ],
+  answer:R`$\sum f_n$은 $[0,\infty)$에서 고른수렴, $\sum a_n=\frac{\pi^2}{12}$`,
+  half:[R`**$|f_n|\le\frac1{n^2\ln2}$ → M-판정법**.`, R`**$a_n=\frac1{2n^2}$ (삼각형 + 한 주기 0)** → $\frac{\pi^2}{12}$.`],
+  traps:[R`(기존 앱 답 $\frac{\pi^2}6$은 **오류**: 삼각형 넓이의 $\frac12$이 빠졌어요. 정답 $\frac{\pi^2}{12}$ — 수치 적분으로 $a_1=0.5$, $a_3=0.0556$ 확인.)`, R`$n=1$이면 $\ln2<1$이라 $\frac1{n^2\ln2n}>\frac1{n^2}$ — 상한을 $\frac1{n^2}$로만 쓰면 $n=1$에서 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2023a11': {
+  kind:'서술형',
+  title:R`$f_n=(nx)^n(1-x)^{n^2}$의 최댓값 $M_n$: $\sum M_nx^n$ 수렴반경, $\sum f_n$ 고른수렴`,
+  problem:R`자연수 $n$에 대하여 함수 $f_n:[0,1]\to\mathbb{R}$를
+$$f_n(x)=(nx)^n(1-x)^{n^2}$$
+으로 정의하고, $f_n$의 최댓값을 $M_n$이라 하자. 거듭제곱 급수(멱급수, power series) $\displaystyle\sum_{n=1}^\infty M_nx^n$의 수렴반경(수렴반지름, radius of convergence)을 풀이 과정과 함께 쓰시오.
+또한 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $[0,1]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하는지 판별하고 그 이유를 쓰시오. [4점]`,
+  idea: R`로그미분: $\frac nx-\frac{n^2}{1-x}=0$ → $x=\frac1{n+1}$. $M_n=\left(\frac n{n+1}\right)^{n(n+1)}=\left(1+\frac1n\right)^{-n(n+1)}$. $M_n^{1/n}=\left(1+\frac1n\right)^{-(n+1)}\to\frac1e$ → $R=e$. 그리고 $(1+\frac1n)^{n+1}>e$라 $M_n<e^{-n}$ → M-판정법 → 고른수렴.`,
+  flow:[
+    {k:'calc', t:'(ln fₙ)′ = n/x − n²/(1−x) = 0 → x = 1/(n+1)', d:''},
+    {k:'calc', t:'Mₙ = (n/(n+1))^{n(n+1)}', d:''},
+    {k:'thm',  t:'근 판정: Mₙ^{1/n} = (1 + 1/n)^{−(n+1)} → 1/e', d:'R = e'},
+    {k:'calc', t:'(1 + 1/n)^{n+1} > e → Mₙ < e⁻ⁿ', d:''},
+    {k:'goal', t:'R = e, Σ fₙ 고른수렴 (M-판정법)', d:''}
+  ],
+  concepts:[C.mtest, C.unif],
+  methods:[
+    {name:'최댓값 → 근판정·M-판정', steps:[
+      {t:'최댓값', b:R`$0<x<1$에서 $\ln f_n=n\ln n+n\ln x+n^2\ln(1-x)$, 미분 $\frac nx-\frac{n^2}{1-x}=0$ → $1-x=nx$ → $x=\frac1{n+1}$ (끝점은 값 0).
+$$M_n=\left(\frac n{n+1}\right)^n\left(\frac n{n+1}\right)^{n^2}=\left(\frac n{n+1}\right)^{n(n+1)}$$`},
+      {t:'수렴반경', b:R`$\sqrt[n]{M_n}=\left(\frac n{n+1}\right)^{n+1}=\left(1+\frac1n\right)^{-(n+1)}\to e^{-1}$. 코시–아다마르: $\frac1R=\frac1e$ → $R=e$.`},
+      {t:'고른수렴', b:R`$\left(1+\frac1n\right)^{n+1}$은 감소하며 $e$로 가므로 항상 $>e$ → $M_n=\left[\left(1+\frac1n\right)^{n+1}\right]^{-n}<e^{-n}$.
+$0\le f_n\le M_n<e^{-n}$, $\sum e^{-n}<\infty$ → M-판정법 → **고른수렴**.`,
+       why:R`사실 $R=e>1$이라 $x=1$을 넣은 $\sum M_n$도 수렴해요. 그게 바로 M-판정법의 $\sum M_n<\infty$ — 앞 질문이 뒷 질문의 힌트.`}
+    ]}
+  ],
+  answer:R`수렴반경 $R=e$, $\sum f_n$은 $[0,1]$에서 고른수렴`,
+  half:[R`**$M_n=\left(\frac n{n+1}\right)^{n(n+1)}$** (최댓값 위치 $\frac1{n+1}$).`, R`**$\sqrt[n]{M_n}\to\frac1e$ → $R=e$**, **$\sum M_n<\infty$ → M-판정법**.`],
+  traps:[R`$M_n$의 지수를 $n^2$만 쓰고 $n$을 빼먹으면 근판정 극한이 달라져요(그래도 $\frac1e$이지만 과정 감점).`]
+},
+
+// ═══════════════════════════════════════
+'2022b10': {
+  kind:'서술형',
+  title:R`$f_n=\frac{8\sin^{2n-1}x\cos x}{1+\sin^{2n}x}$: $\sum\frac{a_n}{n+2}$, $[0,\frac\pi2]$ 고른수렴 판별`,
+  problem:R`자연수 $n$에 대하여 함수 $f_n:\mathbb{R}\to\mathbb{R}$를
+$$f_n(x)=\frac{8(\sin x)^{2n-1}\cos x}{1+(\sin x)^{2n}}$$
+로 정의하자. $a_n=\displaystyle\int_0^{\frac\pi2}f_n(x)\,dx$일 때, $\displaystyle\sum_{n=1}^\infty\frac{a_n}{n+2}$의 값을 풀이 과정과 함께 쓰시오.
+또한, 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 닫힌구간 $\left[0,\frac\pi2\right]$에서 균등수렴(평등수렴, 고른수렴, uniform convergence)하는지를 판별하고 그 이유를 쓰시오. [4점]`,
+  idea: R`$u=\sin^{2n}x$로 치환: $du=2n\sin^{2n-1}x\cos x\,dx$ → $a_n=\frac4n\int_0^1\frac{du}{1+u}=\frac{4\ln2}n$. $\sum\frac{4\ln2}{n(n+2)}=4\ln2\cdot\frac34=3\ln2$. 고른수렴: $x=\frac\pi2$에서 합은 0인데 그 근처에서 합 $\ge\frac{4\sin x}{\cos x}\to\infty$ → 극한함수가 불연속 → **고른수렴 아님**.`,
+  flow:[
+    {k:'calc', t:'u = sin²ⁿx 치환 → aₙ = (4/n) ln 2', d:''},
+    {k:'calc', t:'Σ 1/(n(n+2)) = ½(1 + ½) = ¾', d:'망원급수'},
+    {k:'calc', t:'Σ aₙ/(n+2) = 3 ln 2', d:''},
+    {k:'calc', t:'x = π/2: 모든 fₙ = 0 → 합 0', d:''},
+    {k:'calc', t:'0 < x < π/2: 합 ≥ 4 sin x / cos x → ∞ (x → π/2⁻)', d:'합이 불연속'},
+    {k:'goal', t:'3 ln 2, 고른수렴하지 않음', d:'연속함수의 고른수렴 합은 연속'}
+  ],
+  concepts:[C.unifcont, C.geom, C.unif],
+  methods:[
+    {name:'치환 + 연속성 논법', steps:[
+      {t:R`$a_n$`, b:R`$u=\sin^{2n}x$, $du=2n\sin^{2n-1}x\cos x\,dx$, $x:0\to\frac\pi2$ ↔ $u:0\to1$.
+$$a_n=\frac{8}{2n}\int_0^1\frac{du}{1+u}=\frac{4\ln2}n$$`},
+      {t:'급수 합', b:R`$\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$ → $\sum=\frac12\left(1+\frac12\right)=\frac34$. $\sum\frac{a_n}{n+2}=4\ln2\cdot\frac34=3\ln2$.`},
+      {t:'합함수', b:R`$s=\sin x$, $c=\cos x$. $x=\frac\pi2$이면 $c=0$ → 모든 항 0 → 합 $0$.
+$0\le x<\frac\pi2$: $0\le s<1$, $1+s^{2n}\le2$이므로
+$$\sum f_n(x)\ge\sum4s^{2n-1}c=\frac{4sc}{1-s^2}=\frac{4s}{c}$$
+$x\to\frac\pi2^-$이면 $\frac{4s}c\to\infty$. 즉 합 $S(x)$는 $\frac\pi2$에서 불연속(유계도 아님).`},
+      {t:'판별', b:R`각 $f_n$은 연속인데 합 $S$가 $\left[0,\frac\pi2\right]$에서 불연속 → **고른수렴하지 않는다**.`,
+       why:R`고르게 수렴하는 연속함수 급수의 합은 연속이어야 해요. 그 대우.`}
+    ]}
+  ],
+  answer:R`$\sum\frac{a_n}{n+2}=3\ln2$, $\sum f_n$은 $\left[0,\frac\pi2\right]$에서 고른수렴하지 않는다`,
+  half:[R`**$a_n=\frac{4\ln2}n$** (치환) → $3\ln2$.`, R`**$S(\frac\pi2)=0$, $S(x)\ge\frac{4\sin x}{\cos x}\to\infty$** → 불연속 → 고른수렴 ✗.`],
+  traps:[R`$f_n\to0$이 고르게 된다(실제로 $\sup f_n\to0$)고 해서 **급수**가 고르게 수렴하는 건 아니에요.`, R`$\sum a_n$이 수렴하는 걸로 고른수렴을 판단하면 안 돼요($\sum\frac{4\ln2}n$은 발산이기도).`]
+},
+
+// ═══════════════════════════════════════
+'2021a12': {
+  kind:'서술형',
+  title:R`$f_0=e^x$, $f_n=\int_0^xf_{n-1}$: $\sum f_n$ 고른수렴과 합 $(x+1)e^x$`,
+  problem:R`음이 아닌 정수 $n$에 대하여 함수 $f_n:[0,1]\to\mathbb{R}$를 다음과 같이 정의하자.
+$$f_0(x)=e^x,\quad f_n(x)=\int_0^xf_{n-1}(t)\,dt\ (n\ge1)$$
+$\displaystyle\sum_{n=0}^\infty f_n(x)$는 $[0,1]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이고, $\displaystyle\sum_{n=0}^\infty f_n(x)$를 구하시오. [4점]
+※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
+함수 $g(x)$가 미분가능하면 $\displaystyle\int_0^xg(t)e^{-t}dt=\left[-g(t)e^{-t}\right]_0^x+\int_0^xg'(t)e^{-t}dt$이다.`,
+  idea: R`$f_1=e^x-1$, $f_2=e^x-1-x$, … $f_n=e^x-\sum_{k<n}\frac{x^k}{k!}$ = 테일러 나머지 $\frac{e^c}{n!}x^n\le\frac e{n!}$ → M-판정법. 합 $S$는 $S=e^x+\int_0^xS$ → $S'=e^x+S$, $S(0)=1$ → $S=(x+1)e^x$.`,
+  flow:[
+    {k:'calc', t:'귀납: fₙ(x) = eˣ − Σ_{k<n} xᵏ/k!', d:''},
+    {k:'thm',  t:'테일러 나머지: 0 ≤ fₙ ≤ e·xⁿ/n! ≤ e/n!', d:''},
+    {k:'thm',  t:'Σ e/n! < ∞ → M-판정법', d:'고른수렴'},
+    {k:'calc', t:'S = e^x + ∫₀ˣ S (고른수렴이라 적분·합 교환)', d:''},
+    {k:'goal', t:'S′ = eˣ + S, S(0) = 1 → S = (x + 1)eˣ', d:''}
+  ],
+  concepts:[C.taylorrem, C.mtest, C.intlim],
+  methods:[
+    {name:'테일러 나머지 + 미분방정식', steps:[
+      {t:'일반항', b:R`귀납법: $f_n=e^x-\sum_{k=0}^{n-1}\frac{x^k}{k!}$이면 $f_{n+1}=\int_0^xf_n=e^x-1-\sum_{k=0}^{n-1}\frac{x^{k+1}}{(k+1)!}=e^x-\sum_{k=0}^{n}\frac{x^k}{k!}$ ✓`},
+      {t:'고른수렴', b:R`라그랑주 나머지: $f_n(x)=\frac{e^c}{n!}x^n$ ($0<c<x$) → $0\le f_n(x)\le\frac e{n!}$ on $[0,1]$. $\sum\frac e{n!}=e^2<\infty$ → M-판정법 → **고른수렴**.`},
+      {t:'합', b:R`$S=\sum_{n\ge0}f_n$. 고른수렴이라 항별 적분 가능:
+$$S(x)=f_0+\sum_{n\ge1}\int_0^xf_{n-1}=e^x+\int_0^xS(t)dt$$
+양변 미분 $S'=e^x+S$, $S(0)=1$. $(Se^{-x})'=1$ → $Se^{-x}=x+1$ → $S=(x+1)e^x$.`,
+       why:R`주어진 부분적분 공식은 $\int_0^xS(t)e^{-t}dt$를 계산하는 다른 길을 위한 힌트예요. 미분방정식으로 풀면 $(Se^{-x})'=1$ 한 줄로 끝나요.`}
+    ]},
+    {name:'이중합 순서 바꾸기', steps:[
+      {t:'직접', b:R`$f_n=\sum_{k\ge n}\frac{x^k}{k!}$ → $\sum_nf_n=\sum_k\frac{x^k}{k!}\cdot(k+1)=x\sum_{k\ge1}\frac{x^{k-1}}{(k-1)!}+e^x=(x+1)e^x$. (양항이라 순서 교환 가능)`}
+    ]}
+  ],
+  answer:R`고른수렴 ($0\le f_n\le\frac e{n!}$), $\sum f_n=(x+1)e^x$`,
+  half:[R`**$f_n=e^x-\sum_{k<n}\frac{x^k}{k!}\le\frac e{n!}$** + M-판정법.`, R`**$S=e^x+\int_0^xS$ → $S=(x+1)e^x$**.`],
+  traps:[R`$f_n\le\frac{x^n}{n!}$로 쓰면 틀려요 — $e^c$ 때문에 상한은 $\frac{e}{n!}$.`]
+},
+
+// ═══════════════════════════════════════
+'2018b7': {
+  kind:'서술형',
+  title:R`$f(x)=\sum\frac1n\tan^{-1}\frac xn$: $\mathbb{R}$에서 점별수렴, 고른연속`,
+  problem:R`함수항 급수 $\displaystyle\sum_{n=1}^\infty\frac1n\tan^{-1}\frac xn$가 실수 전체의 집합 $\mathbb{R}$에서 점별수렴(pointwise convergence)함을 보이시오. 또 함수 $f(x)=\displaystyle\sum_{n=1}^\infty\frac1n\tan^{-1}\frac xn$는 균등연속(고른연속, 평등연속, uniformly continuous)임을 보이시오. (단, $\tan^{-1}:\mathbb{R}\to\left(-\frac\pi2,\frac\pi2\right)$는 탄젠트함수의 역함수이다.) [5점]`,
+  idea: R`$|\tan^{-1}t|\le|t|$ → $\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$ → 절대수렴. 고른연속은 립시츠: $|\tan^{-1}a-\tan^{-1}b|\le|a-b|$ → $|f(x)-f(y)|\le\sum\frac1n\cdot\frac{|x-y|}n=\frac{\pi^2}6|x-y|$.`,
+  flow:[
+    {k:'thm',  t:'평균값 정리: |tan⁻¹a − tan⁻¹b| ≤ |a − b|', d:'(tan⁻¹)′ = 1/(1+t²) ≤ 1'},
+    {k:'calc', t:'|n번째 항| ≤ |x|/n²', d:'비교판정 → 점별(절대)수렴'},
+    {k:'calc', t:'|f(x) − f(y)| ≤ Σ |x − y|/n² = (π²/6)|x − y|', d:'립시츠'},
+    {k:'goal', t:'δ = 6ε/π² → 고른연속', d:''}
+  ],
+  concepts:[C.mvt, C.lips, C.mtest],
+  methods:[
+    {name:'립시츠 (가장 짧음)', steps:[
+      {t:'기본 부등식', b:R`$(\tan^{-1})'(t)=\frac1{1+t^2}\le1$ → 평균값 정리로 $|\tan^{-1}a-\tan^{-1}b|\le|a-b|$, 특히 $|\tan^{-1}t|\le|t|$.`},
+      {t:'점별수렴', b:R`$x$ 고정: $\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$, $\sum\frac{|x|}{n^2}<\infty$ → 절대수렴 → 수렴.`},
+      {t:'고른연속', b:R`$$|f(x)-f(y)|\le\sum\frac1n\left|\tan^{-1}\frac xn-\tan^{-1}\frac yn\right|\le\sum\frac1n\cdot\frac{|x-y|}n=\frac{\pi^2}6|x-y|$$
+$\varepsilon>0$에 대해 $\delta=\frac{6\varepsilon}{\pi^2}$이면 $|x-y|<\delta$ ⇒ $|f(x)-f(y)|<\varepsilon$. ∎`}
+    ]},
+    {name:'항별 미분', steps:[
+      {t:'도함수 급수', b:R`$\left(\frac1n\tan^{-1}\frac xn\right)'=\frac1{n^2+x^2}\le\frac1{n^2}$ → M-판정법으로 $\mathbb{R}$에서 고른수렴, $x=0$에서 원래 급수 수렴 → (각 $[a,b]$에서) 항별 미분 정리: $f'(x)=\sum\frac1{n^2+x^2}\le\frac{\pi^2}6$.`},
+      {t:'결론', b:R`$|f'|\le\frac{\pi^2}6$ → 평균값 정리로 립시츠 → 고른연속.`}
+    ]}
+  ],
+  answer:R`$\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$로 점별수렴, $|f(x)-f(y)|\le\frac{\pi^2}6|x-y|$로 고른연속`,
+  half:[R`**$|\tan^{-1}t|\le|t|$ → 항 $\le\frac{|x|}{n^2}$** → 점별수렴.`, R`**$|f(x)-f(y)|\le\frac{\pi^2}6|x-y|$** (립시츠) → 고른연속.`],
+  traps:[R`$|\tan^{-1}|<\frac\pi2$로 누르면 $\sum\frac{\pi}{2n}$이 발산해서 실패해요.`, R`$\mathbb{R}$에서 $\sum$ 자체는 고른수렴이 아니에요($x$ 클수록 상한 커짐). 그래서 "고른수렴 → 연속"이 아니라 립시츠로 가야 해요.`]
+},
+
+// ═══════════════════════════════════════
+'2016b4': {
+  kind:'서술형',
+  title:R`$\sum\left(e^{x/n^2}-\cos\frac x{n^2}\right)$이 $[-1,1]$에서 미분가능 함수로 고른수렴`,
+  problem:R`양의 정수 $n$에 대하여 함수 $f_n:[-1,1]\to\mathbb{R}$를
+$$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$
+로 정의할 때, 함수급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 구간 $[-1,1]$에서 미분가능한 함수로 평등수렴(균등수렴, 고른수렴, uniform convergence)함을 보이시오. [4점]
+※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
+<정리> 구간 $[a,b]$에서 정의된 미분가능한 함수열 $\{f_n\}$에 대하여, 다음 두 조건 (가), (나)를 모두 만족하는 함수급수 $\sum f_n(x)$는 $[a,b]$에서 미분가능한 함수로 평등수렴한다.
+(가) 급수 $\sum f_n(x_0)$가 수렴하는 점 $x_0\in[a,b]$가 존재한다.
+(나) 함수급수 $\sum f_n'(x)$가 $[a,b]$에서 평등수렴한다.`,
+  idea: R`정리의 (가)(나)만 확인. (가) $x_0=0$: $f_n(0)=1-1=0$ → 수렴. (나) $f_n'=\frac1{n^2}\left(e^{x/n^2}+\sin\frac x{n^2}\right)$, $|f_n'|\le\frac{e+1}{n^2}$ → M-판정법.`,
+  flow:[
+    {k:'calc', t:'(가) fₙ(0) = 1 − 1 = 0', d:'Σ fₙ(0) = 0 수렴'},
+    {k:'calc', t:'fₙ′ = (1/n²)(e^{x/n²} + sin(x/n²))', d:''},
+    {k:'calc', t:'|fₙ′| ≤ (e + 1)/n² on [−1, 1]', d:''},
+    {k:'thm',  t:'M-판정법 → (나)', d:''},
+    {k:'goal', t:'정리에 의해 미분가능 함수로 고른수렴', d:''}
+  ],
+  concepts:[C.termdiff, C.mtest],
+  methods:[
+    {name:'정리 조건 확인', steps:[
+      {t:'(가)', b:R`$x_0=0$: $f_n(0)=e^0-\cos0=0$ → $\sum f_n(0)=0$ 수렴.`},
+      {t:'(나)', b:R`$f_n'(x)=\frac1{n^2}e^{x/n^2}+\frac1{n^2}\sin\frac x{n^2}$. $|x|\le1$이면 $e^{x/n^2}\le e$, $|\sin|\le1$ → $|f_n'(x)|\le\frac{e+1}{n^2}$. $\sum\frac{e+1}{n^2}<\infty$ → M-판정법 → $\sum f_n'$ 고른수렴.`},
+      {t:'결론', b:R`각 $f_n$은 미분가능하고 (가)(나)를 만족 → 정리에 의해 $\sum f_n$은 $[-1,1]$에서 미분가능한 함수로 고른수렴. ∎`}
+    ]},
+    {name:'직접 M-판정 (고른수렴 부분만)', steps:[
+      {t:'평균값 정리', b:R`$f_n(x)=f_n(x)-f_n(0)=f_n'(c)x$ → $|f_n(x)|\le\frac{e+1}{n^2}$ → $\sum f_n$ 자체도 M-판정법으로 고른수렴. (미분가능성은 여전히 정리가 필요)`}
+    ]}
+  ],
+  answer:R`(가) $\sum f_n(0)=0$, (나) $|f_n'|\le\frac{e+1}{n^2}$ → 정리에 의해 미분가능 함수로 고른수렴`,
+  half:[R`**$f_n(0)=0$** (조건 가).`, R`**$|f_n'|\le\frac{e+1}{n^2}$ + M-판정법** (조건 나).`],
+  traps:[R`$\cos$의 미분 부호: $\left(-\cos\frac x{n^2}\right)'=+\frac1{n^2}\sin\frac x{n^2}$.`]
 }
+
 
 };
 })();
