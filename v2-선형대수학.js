@@ -47,6 +47,22 @@ const C = {
     easy:R`대각행렬은 거듭제곱이 쉬워요(대각성분만 $n$제곱). 성분 하나만 필요하면 그 열에 해당하는 벡터를 고유벡터로 분해해서 $A^n$을 곱하는 게 빨라요.`,
     formal:R`$A=PDP^{-1}$ ⇒ $A^n=PD^nP^{-1}$. $\mathbf x=\sum c_i\mathbf v_i$ ⇒ $A^n\mathbf x=\sum c_i\lambda_i^n\mathbf v_i$.`,
     ex:R`$(A^n)_{23}$ = $A^n\mathbf e_3$의 2번째 성분.`},
+  spectral:{name:'대칭행렬의 직교대각화 (스펙트럼 정리)',
+    easy:R`실대칭행렬은 고윳값이 모두 실수이고, **서로 다른 고윳값의 고유벡터끼리는 수직**이에요. 그래서 정규직교 고유벡터로 $P$를 만들면 $P^T=P^{-1}$, $D=P^TAP$.`,
+    formal:R`$A^T=A$ ⇒ $\exists$ 직교행렬 $P$: $P^TAP=D$. $A\mathbf u=\lambda\mathbf u$, $A\mathbf v=\mu\mathbf v$, $\lambda\neq\mu$ ⇒ $\mathbf u\cdot\mathbf v=0$.`,
+    ex:R`3×3에서 두 고유공간을 알면 나머지 고유벡터는 그 둘에 **수직인 방향**(외적).`},
+  gs:{name:'그람–슈미트 정규직교화',
+    easy:R`같은 고유공간 안의 두 벡터가 수직이 아니면, 두 번째에서 첫 번째 방향 성분을 빼서 수직으로 만들고 길이를 1로 맞춰요.`,
+    formal:R`$\mathbf w_2=\mathbf v_2-\frac{\mathbf v_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1$, 그다음 각각 $\frac{\mathbf w}{|\mathbf w|}$.`,
+    ex:R`$(1,2,-3)-\frac{-6}{6}(1,-2,1)=(2,0,-2)$.`},
+  cross:{name:'외적으로 수직 벡터 구하기',
+    easy:R`$\mathbb{R}^3$에서 두 벡터 모두에 수직인 방향은 외적 $\mathbf a\times\mathbf b$ 한 번으로 나와요.`,
+    formal:R`$\mathbf a\times\mathbf b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$.`,
+    ex:R`$(1,-2,1)\times(1,2,-3)=(4,4,4)\parallel(1,1,1)$.`},
+  invev:{name:R`역행렬·스칼라배의 고윳값`,
+    easy:R`$A\mathbf v=\lambda\mathbf v$이면 $A^{-1}\mathbf v=\frac1\lambda\mathbf v$. 고유벡터는 그대로, 고윳값만 역수. $cA$면 $c\lambda$.`,
+    formal:R`$A$ 가역, $\lambda\neq0$. $\mathrm{Null}(A^{-1}-\mu I)=\mathrm{Null}(A-\frac1\mu I)$.`,
+    ex:R`$A^{-1}-\frac12I$의 영공간 = $A$의 고윳값 2의 고유공간.`},
 };
 
 window.V2['선형대수학'] = {
@@ -315,6 +331,81 @@ $\lambda=-1$: $6x+3y-3z=0,\ 2y-2z=0$ → $y=z$, $x=0$ → $(0,1,1)$.`},
   answer:R`고윳값 $5,1,-1$; $B=\{(1,0,0),(-3,4,0),(0,1,1)\}$ (각 벡터 상수배 가능)`,
   half:[R`**고윳값 5, 1, −1** (상삼각).`, R`**고유벡터 세 개 = 기저 $B$** + 이유(고유벡터 기저 ⟺ 대각).`],
   traps:[R`다른 해설과 벡터 부호가 달라도(예: $(3,-4,0)$ vs $(-3,4,0)$) **상수배면 같은 기저 조건**을 만족해요.`, R`$\lambda=-1$에서 $x$를 빼먹기 쉬워요: $6x+3y-3z=0$에 $y=z$ 넣으면 $x=0$.`]
+},
+
+// ═══════════════════════════════════════
+'2026a9': {
+  kind:'서술형',
+  title:R`$A$의 고윳값(두 고유벡터 + $\det=800$), $AB=2\det(B)I$인 대칭 $B$의 고윳값과 정규직교 고유기저`,
+  problem:R`모든 성분이 실수인 $3\times3$ 행렬 $A$가
+$$A\begin{pmatrix}1\\2\\2\end{pmatrix}=\begin{pmatrix}4\\8\\8\end{pmatrix},\quad A\begin{pmatrix}2\\-2\\1\end{pmatrix}=\begin{pmatrix}20\\-20\\10\end{pmatrix},\quad\det(A)=800$$
+을 만족시킬 때, $A$의 모든 고윳값(eigenvalue)을 구하시오.
+또한 가역 대칭행렬(symmetric matrix) $B$가
+$$AB=2\det(B)I,\qquad\mathrm{tr}(B)<0$$
+을 만족시킬 때, $B$의 모든 고윳값과, $B$의 고유벡터(eigenvector)로 구성된 $\mathbb{R}^3$의 정규 직교 기저(orthonormal basis)를 풀이 과정과 함께 쓰시오. (단, $\det(M)$은 행렬 $M$의 행렬식(determinant), $\mathrm{tr}(M)$은 $M$의 대각합(trace)이고, $I$는 $3\times3$ 단위행렬이다.) [4점]`,
+  idea: R`$A$: 고윳값 4, 10, 그리고 $\det$로 $\frac{800}{40}=20$. $d=\det B$라 두면 $B=2dA^{-1}$ → $B$의 고윳값 $\frac{2d}4,\frac{2d}{10},\frac{2d}{20}$ = $\frac d2,\frac d5,\frac d{10}$. 곱 $=d$ → $d^2=100$, $\mathrm{tr}<0$ → $d=-10$ → $-5,-2,-1$. $B$ 대칭 → 고유벡터 직교 → 셋째는 외적 $(2,1,-2)$.`,
+  flow:[
+    {k:'calc', t:'A(1,2,2) = 4(1,2,2), A(2,−2,1) = 10(2,−2,1)', d:'고윳값 4, 10'},
+    {k:'calc', t:'det A = 4·10·λ₃ = 800 → λ₃ = 20', d:''},
+    {k:'thm',  t:'B = 2d·A⁻¹ (d = det B)', d:'고윳값 2d/λ, 고유벡터 공유'},
+    {k:'calc', t:'(d/2)(d/5)(d/10) = d → d² = 100', d:'tr < 0 → d = −10'},
+    {k:'calc', t:'B의 고윳값 −5, −2, −1', d:''},
+    {k:'thm',  t:'B 대칭, 서로 다른 고윳값 → 고유벡터 직교', d:'셋째 = (1,2,2) × (2,−2,1) ∥ (2,1,−2)'},
+    {k:'goal', t:'{(1,2,2)/3, (2,−2,1)/3, (2,1,−2)/3}', d:''}
+  ],
+  concepts:[C.eig, C.trdet, C.invev, C.spectral, C.cross],
+  methods:[
+    {name:R`$B=2dA^{-1}$`, steps:[
+      {t:R`$A$의 고윳값`, b:R`$(4,8,8)=4(1,2,2)$, $(20,-20,10)=10(2,-2,1)$ → 고윳값 4, 10. $\det A=4\cdot10\cdot\lambda_3=800$ → $\lambda_3=20$. 고윳값 $4,10,20$.`},
+      {t:R`$B$와 $A$의 관계`, b:R`$d=\det B\neq0$ ($B$ 가역). $AB=2dI$ → $B=2dA^{-1}$. $A\mathbf v=\lambda\mathbf v$이면 $B\mathbf v=\frac{2d}\lambda\mathbf v$ → $B$의 고윳값 $\frac d2,\frac d5,\frac d{10}$ (고유벡터는 $A$와 같음).`},
+      {t:R`$d$ 정하기`, b:R`$\det B=\frac d2\cdot\frac d5\cdot\frac d{10}=\frac{d^3}{100}=d$ → $d^2=100$ → $d=\pm10$.
+$\mathrm{tr}B=\frac d2+\frac d5+\frac d{10}=\frac{4d}5<0$ → $d=-10$. 고윳값 $-5,-2,-1$.`},
+      {t:'정규직교 기저', b:R`$B$는 대칭이고 고윳값이 모두 달라 고유벡터끼리 수직. $(1,2,2)\cdot(2,-2,1)=0$ ✓. 셋째 고유벡터(고윳값 $-1$ ↔ $A$의 20)는 둘 다에 수직:
+$(1,2,2)\times(2,-2,1)=(6,3,-6)\parallel(2,1,-2)$. 길이는 모두 3 →
+$$\left\{\tfrac13(1,2,2),\ \tfrac13(2,-2,1),\ \tfrac13(2,1,-2)\right\}$$`,
+       why:R`$A$가 대칭이라는 조건은 없지만, $B$가 대칭이므로 $B$의 고유벡터(= $A$의 고유벡터)가 서로 수직이에요. 그래서 셋째 방향은 외적 하나로 정해져요.`}
+    ]}
+  ],
+  answer:R`$A$: $4,10,20$. $B$: $-5,-2,-1$, 정규직교 기저 $\left\{\frac13(1,2,2),\frac13(2,-2,1),\frac13(2,1,-2)\right\}$`,
+  half:[R`**$A$의 고윳값 4, 10, 20** (det으로 셋째).`, R`**$B=2dA^{-1}$ → $d^3/100=d$, tr<0 → $-5,-2,-1$** + 외적으로 셋째 고유벡터.`],
+  traps:[R`$d=+10$도 $d^2=100$을 만족해요. **tr<0 조건으로 버리는 과정**을 꼭 쓰기.`, R`정규직교: 길이 1로 나누는 것(÷3) 빠뜨리지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2025a8': {
+  kind:'서술형',
+  title:R`대칭 $A$: $\det A=32$, $\mathrm{Null}(A^{-1}-\frac12I)=\langle(1,-2,1),(1,2,-3)\rangle$ → $D=P^TAP$`,
+  problem:R`모든 성분이 실수인 $3\times3$ 대칭행렬(symmetric matrix) $A$가 다음 <조건>을 만족시킨다.
+<조건>
+(가) 행렬 $A$의 행렬식(determinant)은 32이다.
+(나) 행렬 $A^{-1}-\frac12I$의 영공간(null space)은 두 벡터 $(1,-2,1)$, $(1,2,-3)$으로 생성된다.
+대각행렬(diagonal matrix) $D=(d_{ij})$와 직교행렬(orthogonal matrix) $P$가 $D=P^TAP$를 만족시킬 때, $D$와 $P$를 각각 풀이 과정과 함께 쓰시오. (단, $A^{-1}$은 $A$의 역행렬, $I$는 $3\times3$ 단위행렬, $P^T$는 $P$의 전치행렬(transpose matrix)이고 $d_{11}\le d_{22}\le d_{33}$이다.) [4점]`,
+  idea: R`(나) → $A^{-1}$의 고윳값 $\frac12$의 고유공간이 2차원 → $A$의 고윳값 2 (중복 2). (가) → 셋째 $=\frac{32}{4}=8$. 8의 고유벡터는 2의 고유공간에 수직 → 외적 $(1,1,1)$. 2의 고유공간은 그람–슈미트로 $(1,-2,1),(1,0,-1)$. $D=\mathrm{diag}(2,2,8)$.`,
+  flow:[
+    {k:'thm',  t:'Null(A⁻¹ − ½I) = A의 고윳값 2의 고유공간 (2차원)', d:''},
+    {k:'calc', t:'det A = 2·2·λ₃ = 32 → λ₃ = 8', d:'2의 공간이 정확히 2차원이라 λ₃ ≠ 2'},
+    {k:'calc', t:'(1,−2,1) × (1,2,−3) = (4,4,4) ∥ (1,1,1)', d:'8의 고유벡터'},
+    {k:'calc', t:'그람–슈미트: (1,2,−3) + (1,−2,1) = (2,0,−2) ∥ (1,0,−1)', d:''},
+    {k:'goal', t:'D = diag(2,2,8), P = [(1,−2,1)/√6, (1,0,−1)/√2, (1,1,1)/√3]', d:''}
+  ],
+  concepts:[C.invev, C.spectral, C.gs, C.cross, C.trdet],
+  methods:[
+    {name:'고유공간 → 정규직교', steps:[
+      {t:'고윳값', b:R`$\mathrm{Null}(A^{-1}-\frac12I)=\mathrm{Null}(A-2I)$ (양변에 $A$를 곱하면 $\frac12(2I-A)$). 두 생성 벡터는 일차독립 → 고윳값 2, 고유공간 2차원.
+$\det A=2\cdot2\cdot\lambda_3=32$ → $\lambda_3=8$. 고윳값 $2,2,8$ → $D=\mathrm{diag}(2,2,8)$.`},
+      {t:'8의 고유벡터', b:R`대칭이라 8의 고유벡터는 2의 고유공간에 수직: $(1,-2,1)\times(1,2,-3)=(4,4,4)$ → $\frac1{\sqrt3}(1,1,1)$.`},
+      {t:'2의 고유공간 정규직교화', b:R`$\mathbf v_1=(1,-2,1)$, $\mathbf v_2=(1,2,-3)$, $\mathbf v_2\cdot\mathbf v_1=-6$, $|\mathbf v_1|^2=6$.
+$\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0,-1)$. 그리고 $\frac1{\sqrt6}(1,-2,1)$.`},
+      {t:R`$P$`, b:R`$$P=\begin{pmatrix}\frac1{\sqrt6}&\frac1{\sqrt2}&\frac1{\sqrt3}\\-\frac2{\sqrt6}&0&\frac1{\sqrt3}\\\frac1{\sqrt6}&-\frac1{\sqrt2}&\frac1{\sqrt3}\end{pmatrix}$$
+(앞 두 열은 2의 고유공간의 어떤 정규직교 기저여도 정답, 각 열 부호도 자유)`}
+    ]},
+    {name:'검산', steps:[
+      {t:R`$A$ 복원`, b:R`$PDP^T=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}$: 대칭, $\det=32$, $A(1,1,1)^T=8(1,1,1)^T$ ✓`}
+    ]}
+  ],
+  answer:R`$D=\mathrm{diag}(2,2,8)$, $P=\left[\frac1{\sqrt6}(1,-2,1)^T\ \ \frac1{\sqrt2}(1,0,-1)^T\ \ \frac1{\sqrt3}(1,1,1)^T\right]$`,
+  half:[R`**(나) → 고윳값 2 (2차원), (가) → 8** → $D=\mathrm{diag}(2,2,8)$.`, R`**외적 $(1,1,1)$ + 그람–슈미트 $(1,0,-1)$** → $P$.`],
+  traps:[R`$(1,-2,1)$과 $(1,2,-3)$은 **수직이 아니에요** ($-6$). 그대로 정규화만 하면 $P$가 직교행렬이 안 돼요.`, R`(나)의 $\frac12$을 $A$의 고윳값으로 착각 → 역수 2가 맞아요.`]
 }
 
 
