@@ -63,6 +63,18 @@ const C = {
     easy:R`$A\mathbf v=\lambda\mathbf v$이면 $A^{-1}\mathbf v=\frac1\lambda\mathbf v$. 고유벡터는 그대로, 고윳값만 역수. $cA$면 $c\lambda$.`,
     formal:R`$A$ 가역, $\lambda\neq0$. $\mathrm{Null}(A^{-1}-\mu I)=\mathrm{Null}(A-\frac1\mu I)$.`,
     ex:R`$A^{-1}-\frac12I$의 영공간 = $A$의 고윳값 2의 고유공간.`},
+  proj:{name:'부분공간 위로의 정사영',
+    easy:R`부분공간의 **직교기저** $\{\mathbf w_1,\mathbf w_2\}$를 알면, 정사영은 각 방향 성분을 따로 구해 더한 것: $\mathrm{proj}_W\mathbf u=\sum\frac{\mathbf u\cdot\mathbf w_i}{\mathbf w_i\cdot\mathbf w_i}\mathbf w_i$. 주어진 생성벡터가 수직이 아니면 먼저 그람–슈미트.`,
+    formal:R`$W=\langle\mathbf w_1,\dots\rangle$ 직교기저 ⇒ $\mathrm{proj}_W=\sum P_{\mathbf w_i}$, $P_{\mathbf w}=\frac{\mathbf w\mathbf w^T}{\mathbf w^T\mathbf w}$. 일반: $A(A^TA)^{-1}A^T$.`,
+    ex:R`$\langle(1,0,0),(1,1,1)\rangle=\langle(1,0,0),(0,1,1)\rangle$ — 수직인 기저로 바꿔서 계산.`},
+  rank:{name:'랭크와 가역성',
+    easy:R`랭크 = 독립인 열의 개수 = $n-$(영공간 차원). $n\times n$ 행렬은 랭크가 $n$일 때만 가역(역변환 존재). 대각행렬이면 0이 아닌 대각성분 개수.`,
+    formal:R`$\mathrm{rank}T+\dim\ker T=n$. $T$ 가역 ⟺ $\ker T=\{0\}$ ⟺ $\det\neq0$.`,
+    ex:R`$\mathrm{diag}(0,-1,-1)$: 랭크 2, $\mathrm{diag}(1,0,0)$: 랭크 1.`},
+  reflect:{name:R`반사변환 $T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$`,
+    easy:R`단위벡터 $\mathbf u$에 수직인 직선(평면)을 거울로 삼아 뒤집는 변환. 길이를 보존하고, $\mathbf u$ 방향은 $-1$배, 수직 방향은 그대로.`,
+    formal:R`$|\mathbf u|=1$ ⇒ $\|T\mathbf x\|^2=\|\mathbf x\|^2-4(\mathbf x\cdot\mathbf u)^2+4(\mathbf x\cdot\mathbf u)^2=\|\mathbf x\|^2$. 행렬 $I-2\mathbf u\mathbf u^T$.`,
+    ex:R`$\mathbf u=\frac1{\sqrt2}(1,1)$: 직선 $y=-x$에 대한 대칭, $T(x,y)=(-y,-x)$.`},
 };
 
 window.V2['선형대수학'] = {
@@ -406,6 +418,75 @@ $\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0
   answer:R`$D=\mathrm{diag}(2,2,8)$, $P=\left[\frac1{\sqrt6}(1,-2,1)^T\ \ \frac1{\sqrt2}(1,0,-1)^T\ \ \frac1{\sqrt3}(1,1,1)^T\right]$`,
   half:[R`**(나) → 고윳값 2 (2차원), (가) → 8** → $D=\mathrm{diag}(2,2,8)$.`, R`**외적 $(1,1,1)$ + 그람–슈미트 $(1,0,-1)$** → $P$.`],
   traps:[R`$(1,-2,1)$과 $(1,2,-3)$은 **수직이 아니에요** ($-6$). 그대로 정규화만 하면 $P$가 직교행렬이 안 돼요.`, R`(나)의 $\frac12$을 $A$의 고윳값으로 착각 → 역수 2가 맞아요.`]
+},
+
+// ═══════════════════════════════════════
+'2019a13': {
+  kind:'서술형',
+  title:R`$T_k=\mathrm{proj}_{W_{12}}+\mathrm{proj}_{W_{13}}+kI$: 비가역인 $k$, 랭크 2인 $k$`,
+  problem:R`3차원 유클리드 내적 공간 $\mathbb{R}^3$의 세 벡터 $\mathbf v_1=(1,0,0)$, $\mathbf v_2=(1,1,1)$, $\mathbf v_3=(0,-1,1)$에 대하여, 두 벡터 $\mathbf v_1,\mathbf v_2$로 생성된 부분공간을 $W_{12}$라 하고 두 벡터 $\mathbf v_1,\mathbf v_3$으로 생성된 부분공간을 $W_{13}$이라 하자. $\mathbb{R}^3$의 벡터 $\mathbf u$에 대하여 부분공간 $W$ 위로의 $\mathbf u$의 정사영(orthogonal projection)을 $\mathrm{proj}_W\mathbf u$라 하고, 실수 $k$에 대하여 선형변환 $T_k:\mathbb{R}^3\to\mathbb{R}^3$을
+$$T_k(\mathbf u)=\mathrm{proj}_{W_{12}}\mathbf u+\mathrm{proj}_{W_{13}}\mathbf u+k\mathbf u$$
+로 정의하자. $T_k$의 역변환(inverse transformation)이 존재하지 않도록 하는 모든 $k$의 값을 풀이 과정과 함께 쓰시오. 또한 $T_k$의 랭크(계수, 계급수, 유효차수, rank)가 2인 $k$의 값을 구하시오. (단, 두 벡터 $\mathbf u_1=(a_1,a_2,a_3)$, $\mathbf u_2=(b_1,b_2,b_3)$의 유클리드 내적은 $\mathbf u_1\cdot\mathbf u_2=\sum a_ib_i$이다.) [4점]`,
+  idea: R`$\mathbf v_2$에서 $\mathbf v_1$ 성분을 빼면 $(0,1,1)$ → $W_{12}=\langle\mathbf e_1,(0,1,1)\rangle$ (직교기저). $W_{13}=\langle\mathbf e_1,(0,-1,1)\rangle$ (이미 직교). $(0,1,1)\perp(0,-1,1)$이라 두 정사영의 합 $=2P_{\mathbf e_1}+P_{yz\text{평면}}=\mathrm{diag}(2,1,1)$. $T_k=\mathrm{diag}(2+k,1+k,1+k)$ → 비가역 $k=-2,-1$, 랭크 2는 $k=-2$.`,
+  flow:[
+    {k:'calc', t:'W₁₂ = ⟨e₁, (0,1,1)⟩, W₁₃ = ⟨e₁, (0,−1,1)⟩', d:'직교기저로 바꾸기'},
+    {k:'calc', t:'proj_W₁₂ + proj_W₁₃ = 2P_e₁ + P_(0,1,1) + P_(0,−1,1)', d:''},
+    {k:'thm',  t:'(0,1,1) ⊥ (0,−1,1) → 두 정사영 합 = yz평면 정사영', d:''},
+    {k:'calc', t:'T_k = diag(2 + k, 1 + k, 1 + k)', d:''},
+    {k:'goal', t:'비가역: k = −2, −1 / 랭크 2: k = −2', d:'k = −1이면 랭크 1'}
+  ],
+  concepts:[C.proj, C.gs, C.rank],
+  methods:[
+    {name:'직교기저로 정사영 분해', steps:[
+      {t:'직교기저', b:R`$\mathbf v_2-(\mathbf v_2\cdot\mathbf e_1)\mathbf e_1=(0,1,1)$ → $W_{12}=\langle\mathbf e_1,\mathbf a\rangle$, $\mathbf a=(0,1,1)$. $\mathbf v_1\cdot\mathbf v_3=0$ → $W_{13}=\langle\mathbf e_1,\mathbf b\rangle$, $\mathbf b=(0,-1,1)$.`},
+      {t:'정사영 합', b:R`$\mathrm{proj}_{W_{12}}+\mathrm{proj}_{W_{13}}=2P_{\mathbf e_1}+P_{\mathbf a}+P_{\mathbf b}$. $\mathbf a\perp\mathbf b$이고 둘이 $yz$평면을 생성 → $P_{\mathbf a}+P_{\mathbf b}=P_{yz}$.
+표준행렬: $2\,\mathrm{diag}(1,0,0)+\mathrm{diag}(0,1,1)=\mathrm{diag}(2,1,1)$.`},
+      {t:R`$T_k$`, b:R`$[T_k]=\mathrm{diag}(2+k,\ 1+k,\ 1+k)$, $\det=(k+2)(k+1)^2$.
+역변환 없음 ⟺ $\det=0$ ⟺ $k=-2$ 또는 $k=-1$.
+$k=-2$: $\mathrm{diag}(0,-1,-1)$ → 랭크 2. $k=-1$: $\mathrm{diag}(1,0,0)$ → 랭크 1. 따라서 랭크 2인 $k=-2$.`,
+       why:R`정사영 공식 $\frac{\mathbf u\cdot\mathbf w}{\mathbf w\cdot\mathbf w}\mathbf w$의 합은 **직교기저**에서만 성립해요. $\mathbf v_1,\mathbf v_2$는 수직이 아니라서 그대로 쓰면 틀려요.`}
+    ]},
+    {name:'고윳값으로', steps:[
+      {t:'고유벡터', b:R`$\mathbf e_1\in W_{12}\cap W_{13}$ → 두 정사영 모두 $\mathbf e_1$ 그대로 → 고윳값 2. $\mathbf a$: $W_{12}$에선 그대로, $W_{13}$에선 0 → 고윳값 1. $\mathbf b$도 1. $T_k$의 고윳값 $2+k,1+k,1+k$.`}
+    ]}
+  ],
+  answer:R`역변환이 없는 $k=-2,\ -1$; 랭크 2인 $k=-2$`,
+  half:[R`**직교기저로 바꿔 $[T_k]=\mathrm{diag}(2+k,1+k,1+k)$**.`, R`**$\det=0$ → $k=-2,-1$, 랭크 비교 → $k=-2$**.`],
+  traps:[R`$k=-1$도 비가역이지만 랭크는 **1**이라 둘째 답에서 제외.`, R`$\mathbf v_1,\mathbf v_2$에 정사영 공식을 바로 쓰는 실수(직교 아님).`]
+},
+
+// ═══════════════════════════════════════
+'2016b3': {
+  kind:'서술형',
+  title:R`반사변환 $T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$: 길이 보존, 기저 $\{(1,0),(1,1)\}$에 대한 $[T]_B$`,
+  problem:R`2차원 유클리드 공간 $\mathbb{R}^2$의 단위벡터(unit vector) $\mathbf u$에 대하여 선형사상 $T:\mathbb{R}^2\to\mathbb{R}^2$을
+$$T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$$
+로 정의하자. 모든 벡터 $\mathbf x$에 대하여 $\|T(\mathbf x)\|=\|\mathbf x\|$임을 보이시오. 또한 $\mathbf u=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$일 때, $\mathbb{R}^2$의 기저(basis) $B=\{(1,0),(1,1)\}$에 대한 $T$의 행렬 $[T]_B$를 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf x,\mathbf y$에 대하여 $\mathbf x\cdot\mathbf y$는 $\mathbf x$와 $\mathbf y$의 점곱(유클리드 내적, dot product, Euclidean inner product)이고, $\|\mathbf x\|$은 $\mathbf x$의 유클리드 노름(Euclidean norm)이다.) [4점]`,
+  idea: R`$\|T\mathbf x\|^2=\|\mathbf x\|^2-4(\mathbf x\cdot\mathbf u)^2+4(\mathbf x\cdot\mathbf u)^2\|\mathbf u\|^2=\|\mathbf x\|^2$. $T(1,0)=(0,-1)=1\cdot(1,0)-1\cdot(1,1)$, $T(1,1)=(-1,-1)=-(1,1)$ → $[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$.`,
+  flow:[
+    {k:'calc', t:'‖Tx‖² = (x − 2tu)·(x − 2tu), t = x·u', d:''},
+    {k:'calc', t:'= ‖x‖² − 4t² + 4t²‖u‖² = ‖x‖²', d:'‖u‖ = 1'},
+    {k:'calc', t:'T(1,0) = (0,−1) = (1,0) − (1,1)', d:'1열 (1, −1)'},
+    {k:'calc', t:'T(1,1) = (−1,−1) = −(1,1)', d:'2열 (0, −1)'},
+    {k:'goal', t:'[T]_B = (1 0 / −1 −1)', d:''}
+  ],
+  concepts:[C.reflect, C.matrep],
+  methods:[
+    {name:'내적 전개 + 기저 대입', steps:[
+      {t:'길이 보존', b:R`$t=\mathbf x\cdot\mathbf u$라 두면
+$$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf x\|^2-4t(\mathbf x\cdot\mathbf u)+4t^2\|\mathbf u\|^2$$ $$=\|\mathbf x\|^2-4t^2+4t^2=\|\mathbf x\|^2$$
+노름은 음이 아니므로 $\|T\mathbf x\|=\|\mathbf x\|$. ∎`},
+      {t:'1열', b:R`$(1,0)\cdot\mathbf u=\frac1{\sqrt2}$ → $T(1,0)=(1,0)-2\cdot\frac1{\sqrt2}\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(0,-1)$. $a(1,0)+b(1,1)=(0,-1)$ → $b=-1$, $a=1$ → $(1,-1)$.`},
+      {t:'2열', b:R`$(1,1)\cdot\mathbf u=\sqrt2$ → $T(1,1)=(1,1)-2\sqrt2\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(-1,-1)=0\cdot(1,0)-1\cdot(1,1)$ → $(0,-1)$.`},
+      {t:'행렬', b:R`$$[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$$`}
+    ]},
+    {name:'검산: 표준행렬로', steps:[
+      {t:R`$P^{-1}AP$`, b:R`$A=I-2\mathbf u\mathbf u^T=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$, $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ → $P^{-1}AP=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$ ✓. 대각합 0, 행렬식 $-1$ (반사의 특징).`}
+    ]}
+  ],
+  answer:R`$\|T\mathbf x\|^2=\|\mathbf x\|^2$ (전개); $[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$`,
+  half:[R`**$\|T\mathbf x\|^2$ 전개에서 $\|\mathbf u\|=1$ 사용**.`, R`**$T(1,0)$, $T(1,1)$을 $B$-좌표로 → 열**.`],
+  traps:[R`$T(1,0)=(0,-1)$을 그대로 1열에 쓰는 실수 — $B$-좌표 $(1,-1)$로 바꿔야 해요.`]
 }
 
 
