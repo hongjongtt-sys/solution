@@ -31,6 +31,22 @@ const C = {
     easy:R`$\frac1{2\pi i}\oint\frac{f'}{f}dz$ = 곡선 안의 (영점 개수) − (극 개수), 중복도 포함. 정함수면 극이 없으니 영점만 세요.`,
     formal:R`$\oint_C\frac{f'}{f}dz=2\pi i(Z-P)$.`,
     ex:R`다항식의 영점 중 원 $|z-(1-3i)|<2$ 안에 있는 것만 셈.`},
+  harmonic:{name:'조화함수와 라플라스 방정식',
+    easy:R`$u_{xx}+u_{yy}=0$을 만족하면 조화함수예요. 해석함수 $f=u+iv$의 실부·허부는 반드시 조화함수라서, "정함수가 되려면?"이라는 질문은 먼저 "$u$가 조화인가?"로 바꿀 수 있어요.`,
+    formal:R`$f=u+iv$가 해석적 ⇒ $u_x=v_y$, $u_y=-v_x$ ⇒ $\Delta u=u_{xx}+u_{yy}=0$, $\Delta v=0$. (단순연결 영역에서는 역으로 조화함수 $u$는 어떤 해석함수의 실부.)`,
+    ex:R`$u=x^2-y^2$: $2-2=0$ ✓ → $u=\mathrm{Re}(z^2)$.`},
+  harmconj:{name:'조화켤레 구하기 → $f(z)$ 닫힌 꼴',
+    easy:R`$u$를 알면 $v_y=u_x$를 $y$로 적분하고, $v_x=-u_y$로 남은 $g(x)$를 정해요. 그다음 $y=0$을 넣어 $f(x)$를 보고 $x\to z$로 바꾸면 닫힌 꼴이 바로 보여요.`,
+    formal:R`$v=\int u_x\,dy+g(x)$, $g'(x)=-u_y-\partial_x\!\int u_x\,dy$. 지름길: $f(x)=u(x,0)+iv(x,0)$ ⇒ $f(z)$ (항등정리).`,
+    ex:R`$u=e^{-3y}\cos3x+4x^2-4y^2$ → $f(x)=e^{3ix}+4x^2$ → $f(z)=e^{3iz}+4z^2$.`},
+  meanval:{name:'평균값 성질 (원 위 평균 = 중심값)',
+    easy:R`조화함수(또는 해석함수)는 원 위에서 평균을 내면 정확히 중심에서의 값이에요. 그래서 원둘레 적분은 "중심값 × $2\pi$"로 끝나요.`,
+    formal:R`$u$가 닫힌 원판 $|z-z_0|\le r$을 포함하는 곳에서 조화 ⇒ $\int_0^{2\pi}u(z_0+re^{i\theta})\,d\theta=2\pi\,u(z_0)$.`,
+    ex:R`$\int_0^{2\pi}u(1+2\cos\theta,2\sin\theta)d\theta$: 중심 $(1,0)$, 반지름 2 → $2\pi u(1,0)$.`},
+  quadmin:{name:'이변수 이차함수의 최솟값 (임계점·헤시안 / 완전제곱)',
+    easy:R`이차항이 양의 정부호($u_{xx}>0$, 헤시안 행렬식 $>0$)이면 그릇 모양이라 임계점이 곧 전역 최솟점이에요. 완전제곱식으로 바꿔도 같아요.`,
+    formal:R`$u=\mathbf x^TA\mathbf x+\mathbf b^T\mathbf x+c$, $A$ 양의 정부호 ⇒ $\nabla u=0$의 유일한 해에서 전역 최소.`,
+    ex:R`$x^2-2xy+2y^2=(x-y)^2+y^2$ → 양의 정부호.`}
 };
 
 window.V2['복소해석학'] = {
@@ -215,6 +231,118 @@ $$|f(z)|\le1+\ln\left(\frac{1+|z|}{2|z|}\right)$$
   answer:R`$\lim_{z\to0}zf(z)=0$이므로 제거가능; $f\equiv1$, $f\left(\frac{1+i}3\right)=1$`,
   half:[R`**$|zf(z)|\to0$ → 제거가능 특이점**.`, R`**$r\to1$에서 상한 1 → 최대 절댓값 원리 → $f\equiv1$**.`],
   traps:[R`$|z|=1$은 정의역 밖이라 바로 대입할 수 없어요. $r<1$에서 쓰고 $r\to1$ 극한을 취해야 해요.`]
+},
+// ═══════════════════════════════════════
+// 조화함수·코시–리만·평균값 성질
+// ═══════════════════════════════════════
+'2023a7': {
+  kind:'서술형',
+  title:R`$u=x^2-2xy+ay^2+4x-6y$: $a=-1$일 때 원둘레 적분, $a=2$일 때 최솟값`,
+  problem:R`실수 $a$에 대하여 함수 $u:\mathbb R^2\to\mathbb R$를
+$$u(x,y)=x^2-2xy+ay^2+4x-6y$$
+라 하자. $a=-1$일 때 적분 $\displaystyle\int_0^{2\pi}u(1+2\cos\theta,\,2\sin\theta)\,d\theta$의 값을 풀이 과정과 함께 쓰시오. 또한 $a=2$일 때 $u(x,y)$의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$a=-1$이면 $\Delta u=2-2=0$ → 조화함수 → 평균값 성질: 적분 $=2\pi u(1,0)=2\pi\cdot5=10\pi$. $a=2$이면 $\nabla u=0$에서 $(-1,1)$, 이차항 $(x-y)^2+y^2$가 양의 정부호 → 최솟값 $u(-1,1)=-5$.`,
+  flow:[
+    {k:'calc', t:'a = −1: uₓₓ + u_yy = 2 + (−2) = 0', d:'조화함수'},
+    {k:'thm',  t:'평균값 성질: ∫u(중심 + 2e^(iθ))dθ = 2π·u(중심)', d:'중심 (1, 0), 반지름 2'},
+    {k:'calc', t:'u(1, 0) = 1 + 4 = 5 → 10π', d:''},
+    {k:'calc', t:'a = 2: uₓ = 2x − 2y + 4 = 0, u_y = −2x + 4y − 6 = 0', d:'임계점 (−1, 1)'},
+    {k:'thm',  t:'x² − 2xy + 2y² = (x − y)² + y² > 0', d:'양의 정부호 → 전역 최소'},
+    {k:'goal', t:'적분 10π, 최솟값 −5', d:''}
+  ],
+  concepts:[C.harmonic, C.meanval, C.quadmin],
+  methods:[
+    {name:'평균값 성질 + 임계점', steps:[
+      {t:'조화 확인', b:R`$a=-1$: $u_{xx}=2$, $u_{yy}=2a=-2$ → $\Delta u=0$. $u$는 $\mathbb R^2$ 전체에서 조화함수.`,
+       why:R`"원 위의 매개변수 적분"이 보이면 평균값 성질을 떠올리고, 그 전제인 "조화함수인가"를 먼저 확인해요. $a=-1$이 정확히 그 조건을 만드는 값이에요.`},
+      {t:'평균값 성질', b:R`$(1+2\cos\theta,2\sin\theta)$는 중심 $(1,0)$, 반지름 2인 원. $\int_0^{2\pi}u\,d\theta=2\pi\,u(1,0)=2\pi(1+4)=10\pi$.`},
+      {t:'임계점', b:R`$a=2$: $u_x=2x-2y+4=0$, $u_y=-2x+4y-6=0$ → 더하면 $2y-2=0$, $y=1$, $x=-1$.`},
+      {t:'최소 판정', b:R`헤시안 $\begin{pmatrix}2&-2\\-2&4\end{pmatrix}$: $2>0$, 행렬식 $8-4=4>0$ → 양의 정부호. 이차함수라 임계점이 전역 최솟점. $u(-1,1)=1+2+2-4-6=-5$.`,
+       why:R`이차함수는 헤시안이 상수 행렬이라 "국소 최소"가 곧 "전역 최소"예요. 일반 함수와 달리 경계·무한대 확인이 따로 필요 없어요.`}
+    ]},
+    {name:'직접 적분 (검산)', steps:[
+      {t:'전개', b:R`$x=1+2\cos\theta$, $y=2\sin\theta$: $x^2=1+4\cos\theta+4\cos^2\theta$, $-2xy=-4\sin\theta-8\sin\theta\cos\theta$, $-y^2=-4\sin^2\theta$, $4x=4+8\cos\theta$, $-6y=-12\sin\theta$. 한 주기 평균은 $\cos\theta,\sin\theta,\sin\theta\cos\theta\to0$, $\cos^2\theta,\sin^2\theta\to\frac12$ → 평균 $1+2-2+4=5$ → 적분 $10\pi$ ✓`}
+    ]},
+    {name:'완전제곱 (최솟값)', steps:[
+      {t:'정리', b:R`$u=(x-y+2)^2+(y-1)^2-5$. 확인: $(x-y+2)^2=x^2-2xy+y^2+4x-4y+4$, $(y-1)^2=y^2-2y+1$, 합 $-5$ → $x^2-2xy+2y^2+4x-6y$ ✓. 최솟값 $-5$.`}
+    ]}
+  ],
+  answer:R`적분값 $10\pi$, 최솟값 $-5$`,
+  half:[R`**$a=-1$이면 $\Delta u=0$ → 평균값 성질 → $2\pi u(1,0)=10\pi$**.`, R`**임계점 $(-1,1)$, 양의 정부호 → 최솟값 $-5$**.`],
+  traps:[R`평균값 성질의 중심은 원점이 아니라 $(1,0)$이에요. $2\pi u(0,0)=0$으로 쓰면 틀려요.`, R`$u$가 조화함수가 아니면($a\ne-1$) 평균값 성질을 쓸 수 없어요. 조화 확인을 답안에 꼭 적으세요.`]
+},
+
+// ═══════════════════════════════════════
+'2022b11': {
+  kind:'서술형',
+  title:R`$f=e^{-3y}\cos(ax)+bx^2-4y^2+iv$가 정함수 → $a,b$와 $f''(\frac\pi2)$`,
+  problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
+$$f(z)=e^{-3y}\cos(ax)+bx^2-4y^2+iv(x,y)$$
+가 정함수(entire function)가 되도록 하는 양의 실수 $a$, $b$의 값과, 이때의 $f''\!\left(\frac\pi2\right)$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $v(x,y)$는 실숫값 함수이다.) [4점]`,
+  idea: R`실부 $u$가 조화: $(9-a^2)e^{-3y}\cos ax+(2b-8)=0$ 항등 → $a=3$, $b=4$. $f(x)=u(x,0)+iv(x,0)$ 꼴로 보면 $f(z)=e^{3iz}+4z^2$ ($+$ 허수 상수). $f''=-9e^{3iz}+8$ → $f''(\frac\pi2)=8+9i$.`,
+  flow:[
+    {k:'thm',  t:'정함수의 실부 u는 조화: uₓₓ + u_yy = 0', d:''},
+    {k:'calc', t:'(9 − a²)e^(−3y)cos ax + (2b − 8) = 0 (항등)', d:''},
+    {k:'calc', t:'a = 3, b = 4', d:'양수 조건'},
+    {k:'calc', t:'f(z) = e^(3iz) + 4z² + ic', d:'CR로 v 결정'},
+    {k:'goal', t:'f″(π/2) = −9e^(3πi/2) + 8 = 8 + 9i', d:''}
+  ],
+  concepts:[C.harmonic, C.cr, C.harmconj],
+  methods:[
+    {name:'조화 조건 → 조화켤레', steps:[
+      {t:'조화 조건', b:R`$u_{xx}=-a^2e^{-3y}\cos ax+2b$, $u_{yy}=9e^{-3y}\cos ax-8$. 합 $=(9-a^2)e^{-3y}\cos ax+(2b-8)=0$이 모든 $(x,y)$에서 성립 → $a^2=9$, $b=4$. $a>0$ → $a=3$.`,
+       why:R`$v$를 모르는데 "정함수가 되게"라는 조건만 있어요. 해석함수의 실부는 반드시 조화라는 사실로 $v$ 없이 $u$만으로 $a,b$를 잡을 수 있어요.`},
+      {t:R`$v$`, b:R`$v_y=u_x=-3e^{-3y}\sin3x+8x$ → $v=e^{-3y}\sin3x+8xy+g(x)$. $v_x=3e^{-3y}\cos3x+8y+g'(x)$와 $-u_y=3e^{-3y}\cos3x+8y$ 비교 → $g'=0$, $g=c$.`},
+      {t:'닫힌 꼴', b:R`$e^{-3y}(\cos3x+i\sin3x)=e^{3i(x+iy)}=e^{3iz}$, $4(x^2-y^2)+8ixy=4z^2$. $f(z)=e^{3iz}+4z^2+ic$.`,
+       why:R`$f''$을 구하려면 $u,v$를 각각 편미분하는 것보다 $z$에 대한 식으로 묶어 바로 미분하는 게 훨씬 빠르고 실수가 적어요.`},
+      {t:R`$f''$`, b:R`$f''(z)=-9e^{3iz}+8$. $e^{3i\pi/2}=-i$ → $f''(\frac\pi2)=9i+8$.`}
+    ]},
+    {name:R`$f'=u_x-iu_y$ 이용 (지름길)`, steps:[
+      {t:'공식', b:R`해석함수면 $f'=u_x+iv_x=u_x-iu_y$. $u_x=-3e^{-3y}\sin3x+8x$, $u_y=-3e^{-3y}\cos3x-8y$ → $f'=-3e^{-3y}\sin3x+8x+i(3e^{-3y}\cos3x+8y)$.`},
+      {t:R`$y=0$`, b:R`$f'(x)=-3\sin3x+8x+3i\cos3x=3ie^{3ix}+8x$ → $f'(z)=3ie^{3iz}+8z$, $f''=-9e^{3iz}+8$ ✓`}
+    ]}
+  ],
+  answer:R`$a=3$, $b=4$, $f''\!\left(\dfrac\pi2\right)=8+9i$`,
+  half:[R`**실부가 조화 → $(9-a^2)e^{-3y}\cos ax+2b-8\equiv0$ → $a=3,b=4$**.`, R`**$f=e^{3iz}+4z^2$ (+상수) → $f''(\frac\pi2)=8+9i$**.`],
+  traps:[R`$e^{3i\pi/2}=-i$ (부호 주의: $\cos\frac{3\pi}2=0$, $\sin\frac{3\pi}2=-1$).`, R`$v$에 붙는 상수 $ic$는 $f''$에 영향이 없어요.`]
+},
+
+// ═══════════════════════════════════════
+'2019b4': {
+  kind:'서술형',
+  title:R`$v=e^{-y}(x\cos x-y\sin x)$, $\oint_C -yu\,dx+xu\,dy=6\pi$ → $f(0)$과 $u$`,
+  problem:R`실숫값을 갖는 두 함수 $u(x,y)$, $v(x,y)=e^{-y}(x\cos x-y\sin x)$와 복소수 $z=x+iy$ ($x,y$는 실수)에 대하여, $f(z)=u(x,y)+iv(x,y)$가 정함수(entire function)이다. 곡선 $C$가 $x=\cos t$, $y=\sin t$ $(0\le t\le2\pi)$로 정의된 원일 때,
+$$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$
+이다. $f(0)$의 값과 함수 $u(x,y)$를 각각 풀이 과정과 함께 쓰시오. [4점]
+※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
+복소평면의 열린 집합 $D$에서 해석적인 함수 $f:D\to\mathbb C$에 대하여, $r>0$이고 $\{z\in\mathbb C\mid|z-z_0|\le r\}\subset D$이면 $f(z_0)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(z_0+re^{it})\,dt$이다.`,
+  idea: R`$v(x,0)=x\cos x$. $ze^{iz}$의 허부가 $e^{-y}(x\sin x+y\cos x)$, 실부가 $e^{-y}(x\cos x-y\sin x)=v$ → $f=ize^{iz}+c$ ($c$ 실수). 단위원에서 $-y\,dx+x\,dy=dt$ → $\int_0^{2\pi}u\,dt=6\pi$ → 평균값 성질의 실부: $2\pi u(0,0)=6\pi$, $u(0,0)=3$. $v(0,0)=0$ → $f(0)=3$, $u=3-e^{-y}(x\sin x+y\cos x)$.`,
+  flow:[
+    {k:'calc', t:'단위원: −y dx + x dy = (sin²t + cos²t)dt = dt', d:''},
+    {k:'calc', t:'∫₀^(2π) u(cos t, sin t) dt = 6π', d:''},
+    {k:'thm',  t:'평균값 정리의 실부: = 2π·u(0, 0)', d:'Re f = u'},
+    {k:'calc', t:'u(0, 0) = 3, v(0, 0) = 0 → f(0) = 3', d:''},
+    {k:'calc', t:'v = Re(z e^(iz)) → f = i z e^(iz) + 3', d:'CR / 닫힌 꼴'},
+    {k:'goal', t:'u = 3 − e^(−y)(x sin x + y cos x)', d:''}
+  ],
+  concepts:[C.meanval, C.cr, C.harmconj],
+  methods:[
+    {name:'평균값 성질 → 닫힌 꼴', steps:[
+      {t:'선적분 정리', b:R`$x=\cos t$, $y=\sin t$: $dx=-\sin t\,dt$, $dy=\cos t\,dt$ → $-y\,dx+x\,dy=(\sin^2t+\cos^2t)dt=dt$. 따라서 $\int_0^{2\pi}u(\cos t,\sin t)\,dt=6\pi$.`,
+       why:R`주어진 정리는 원 위의 "$dt$ 적분"이에요. 선적분을 $dt$ 적분으로 바꿔야 정리를 쓸 수 있어서, 단위원에서 $x\,dy-y\,dx=dt$가 되는 것을 먼저 보여요.`},
+      {t:R`$f(0)$`, b:R`정리에서 $z_0=0$, $r=1$: $f(0)=\frac1{2\pi}\int_0^{2\pi}f(e^{it})dt$. 실부만 보면 $u(0,0)=\frac1{2\pi}\cdot6\pi=3$. $v(0,0)=e^0(0-0)=0$ → $f(0)=3$.`},
+      {t:R`$f$의 닫힌 꼴`, b:R`$ze^{iz}=(x+iy)e^{-y}(\cos x+i\sin x)=e^{-y}(x\cos x-y\sin x)+ie^{-y}(x\sin x+y\cos x)$. 실부가 바로 $v$예요. $i$를 곱하면 실부·허부가 자리를 바꿔요: $ize^{iz}=-e^{-y}(x\sin x+y\cos x)+i\,e^{-y}(x\cos x-y\sin x)$. 허부가 $v$와 같아요.`,
+       why:R`정함수는 허부가 같으면 실수 상수 차이밖에 없어요($g=f-ize^{iz}$는 허부가 0인 정함수 → CR로 상수). 그래서 $f=ize^{iz}+c$, $c$는 실수.`},
+      {t:R`$u$`, b:R`$f(0)=c=3$ → $f=ize^{iz}+3$, $u=3-e^{-y}(x\sin x+y\cos x)$.`}
+    ]},
+    {name:'CR 방정식으로 직접 $u$', steps:[
+      {t:R`$u_x=v_y$`, b:R`$v_y=e^{-y}(-x\cos x+y\sin x-\sin x)$. $u_y=-v_x=-e^{-y}(\cos x-x\sin x-y\cos x)$.`},
+      {t:'적분·검산', b:R`$u=-e^{-y}(x\sin x+y\cos x)+c$를 미분하면 두 식을 모두 만족 ✓. $c=u(0,0)=3$.`}
+    ]}
+  ],
+  answer:R`$f(0)=3$, $u(x,y)=3-e^{-y}(x\sin x+y\cos x)$`,
+  half:[R`**단위원에서 $-y\,dx+x\,dy=dt$ → 평균값 정리 → $u(0,0)=3$, $f(0)=3$**.`, R`**$f=ize^{iz}+3$ (또는 CR 적분) → $u=3-e^{-y}(x\sin x+y\cos x)$**.`],
+  traps:[R`$f(0)=u(0,0)+iv(0,0)$인데 $v(0,0)=0$임을 꼭 계산해 적으세요.`, R`CR로 구한 $u$에는 상수 $c$가 남아요. 이 상수를 정하는 것이 선적분 조건의 역할이에요.`]
 }
 
 };
