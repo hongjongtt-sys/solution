@@ -46,7 +46,27 @@ const C = {
   quadmin:{name:'이변수 이차함수의 최솟값 (임계점·헤시안 / 완전제곱)',
     easy:R`이차항이 양의 정부호($u_{xx}>0$, 헤시안 행렬식 $>0$)이면 그릇 모양이라 임계점이 곧 전역 최솟점이에요. 완전제곱식으로 바꿔도 같아요.`,
     formal:R`$u=\mathbf x^TA\mathbf x+\mathbf b^T\mathbf x+c$, $A$ 양의 정부호 ⇒ $\nabla u=0$의 유일한 해에서 전역 최소.`,
-    ex:R`$x^2-2xy+2y^2=(x-y)^2+y^2$ → 양의 정부호.`}
+    ex:R`$x^2-2xy+2y^2=(x-y)^2+y^2$ → 양의 정부호.`},
+  resthm:{name:'유수 정리와 극점의 유수 공식',
+    easy:R`닫힌 곡선 적분은 "안에 있는 특이점들의 유수 합 × $2\pi i$"예요. 그래서 할 일은 ① 특이점 찾기 ② 곡선 안/밖 판정 ③ 유수 계산, 이 세 가지뿐이에요.`,
+    formal:R`$\oint_Cf\,dz=2\pi i\sum_{z_k\text{ 내부}}\mathrm{Res}_{z_k}f$. 단순극 $f=\frac gh$ ($h(z_0)=0\ne h'(z_0)$): $\mathrm{Res}=\frac{g(z_0)}{h'(z_0)}$. $m$차 극: $\mathrm{Res}=\frac1{(m-1)!}\lim\frac{d^{m-1}}{dz^{m-1}}\left[(z-z_0)^mf\right]$.`,
+    ex:R`$\frac{4e^{-iz}}{(z+6i)(z-2i)}$의 $2i$에서 유수 $=\frac{4e^{2}}{8i}$.`},
+  ressum:{name:'유수의 총합 (무한대 유수)',
+    easy:R`분모 차수가 분자보다 2 이상 크면 모든 유수의 합이 0이에요. 그래서 특이점을 전부 둘러싸는 큰 원 위의 적분은 0이에요.`,
+    formal:R`$f=\frac PQ$, $\deg Q\ge\deg P+2$ ⇒ $\sum_{\text{모든 극}}\mathrm{Res}f=0$ ($|z|=R\to\infty$에서 $|\oint f|\le2\pi R\cdot\frac{M}{R^2}\to0$).`,
+    ex:R`$\frac1{(z-1)^3(z-1+2i)}$: 유수 $\frac i8$, $-\frac i8$, 합 0.`},
+  jordan:{name:'조던 보조정리 (큰 반원 적분 → 0)',
+    easy:R`$e^{ibz}$ ($b>0$)는 위쪽 반평면에서 $|e^{ibz}|=e^{-b\,\mathrm{Im}z}\le1$로 줄어들어요. $\sin t\ge\frac{2t}\pi$를 쓰면 $\int_0^\pi e^{-bR\sin t}dt<\frac\pi{bR}$이라 분모가 $R$의 1차만 커도 반원 적분이 0으로 가요.`,
+    formal:R`$\int_0^\pi e^{-bR\sin t}\,dt<\frac{\pi}{bR}$. $|g(z)|\le M_R\to0$이면 $\int_{C_R}g(z)e^{ibz}dz\to0$.`,
+    ex:R`$\left|\int_{C_R}\frac{ze^{ibz}}{z^2+a^2}dz\right|\le\frac{R}{R^2-a^2}\cdot R\cdot\frac\pi{bR}\to0$.`},
+  zbarint:{name:R`$\oint_C\bar z\,dz=2i\times(\text{넓이})$`,
+    easy:R`$\bar z$는 해석적이 아니라 코시 정리를 못 써요. 대신 그린 정리로 넓이가 나와요. 원 $|z-z_0|=r$이면 직접 $\bar z=\bar z_0+\frac{r^2}{z-z_0}$로 바꿔도 돼요.`,
+    formal:R`$\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx)$ ⇒ $\oint_C\bar z\,dz=i\oint(x\,dy-y\,dx)=2i\,|D|$ (반시계).`,
+    ex:R`$|z-i|=2$: $2i\cdot4\pi=8\pi i$.`},
+  laurentres:{name:R`로랑 급수로 유수 ($z^{-1}$의 계수)`,
+    easy:R`진성 특이점처럼 극점 공식이 안 통할 때는 로랑 급수를 펼쳐 $\frac1z$ 앞의 계수를 읽어요.`,
+    formal:R`$f=\sum_{n\in\mathbb Z}c_n(z-z_0)^n$ ⇒ $\mathrm{Res}_{z_0}f=c_{-1}$.`,
+    ex:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\cdots$ → 유수 1.`}
 };
 
 window.V2['복소해석학'] = {
@@ -343,6 +363,141 @@ $$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$
   answer:R`$f(0)=3$, $u(x,y)=3-e^{-y}(x\sin x+y\cos x)$`,
   half:[R`**단위원에서 $-y\,dx+x\,dy=dt$ → 평균값 정리 → $u(0,0)=3$, $f(0)=3$**.`, R`**$f=ize^{iz}+3$ (또는 CR 적분) → $u=3-e^{-y}(x\sin x+y\cos x)$**.`],
   traps:[R`$f(0)=u(0,0)+iv(0,0)$인데 $v(0,0)=0$임을 꼭 계산해 적으세요.`, R`CR로 구한 $u$에는 상수 $c$가 남아요. 이 상수를 정하는 것이 선적분 조건의 역할이에요.`]
+},
+// ═══════════════════════════════════════
+// 유수정리·실적분
+// ═══════════════════════════════════════
+'2027a7': {
+  isNew:true, year:2027, type:'전공A', cat:'residue', pts:4,
+  kind:'서술형',
+  title:R`$f=\frac1{(z^2-(2-2i)z+1-2i)(z^2-2z+1)}$의 모든 유수, $\oint_{C(2)}f$, $\oint_{C(3)}f$`,
+  problem:R`복소함수
+$$f(z)=\frac{1}{\left(z^2-(2-2i)z+1-2i\right)\left(z^2-2z+1\right)}$$
+에 대하여 모든 특이점(singular point)에 대한 유수(residue)를 풀이 과정과 함께 쓰시오. 또한 복소평면에서 중심이 원점이고 반지름의 길이가 $r$인 원을 시계반대방향으로 한 바퀴 도는 곡선을 $C(r)$이라 할 때, $\displaystyle\int_{C(2)}f(z)\,dz$와 $\displaystyle\int_{C(3)}f(z)\,dz$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$z^2-(2-2i)z+1-2i=(z-1)(z-1+2i)$ → $f=\frac1{(z-1)^3(z-1+2i)}$. $z=1$: 3차 극, 유수 $\frac12\left(\frac1{z-1+2i}\right)''\Big|_{1}=\frac1{(2i)^3}=\frac i8$. $z=1-2i$: 단순극, 유수 $\frac1{(-2i)^3}=-\frac i8$. $|1-2i|=\sqrt5$ → $C(2)$ 안엔 $z=1$만: $2\pi i\cdot\frac i8=-\frac\pi4$. $C(3)$엔 둘 다: 합 0 → $0$.`,
+  flow:[
+    {k:'calc', t:'z² − (2−2i)z + 1 − 2i = (z − 1)(z − 1 + 2i)', d:'z = 1 대입 시 0'},
+    {k:'calc', t:'f = 1/((z − 1)³(z − 1 + 2i))', d:''},
+    {k:'thm',  t:'3차 극 z = 1: Res = ½·g″(1), g = 1/(z − 1 + 2i)', d:''},
+    {k:'calc', t:'Res(1) = 1/(2i)³ = i/8, Res(1 − 2i) = 1/(−2i)³ = −i/8', d:''},
+    {k:'calc', t:'|1| = 1 < 2 < √5 = |1 − 2i| < 3', d:'내부 판정'},
+    {k:'goal', t:'∮C(2) = 2πi·(i/8) = −π/4, ∮C(3) = 0', d:''}
+  ],
+  concepts:[C.resthm, C.ressum],
+  methods:[
+    {name:'인수분해 → 극의 유수', steps:[
+      {t:'인수분해', b:R`$z=1$ 대입: $1-(2-2i)+1-2i=0$ → $(z-1)$이 인수. 두 근의 합 $2-2i$ → 다른 근 $1-2i$. $f=\frac1{(z-1)^3(z-(1-2i))}$.`,
+       why:R`두 번째 이차식 $(z-1)^2$와 공통인 근이 있는지 먼저 대입해 보는 게 요령이에요. 공통근이 있으면 극의 차수가 올라가 유수 계산법이 바뀌어요.`},
+      {t:R`$z=1$ (3차 극)`, b:R`$g(z)=(z-1+2i)^{-1}$, $g''(z)=2(z-1+2i)^{-3}$. $\mathrm{Res}_{1}f=\frac{g''(1)}{2!}=\frac1{(2i)^3}=\frac1{-8i}=\frac i8$.`,
+       why:R`$m$차 극에서는 $(z-z_0)^mf$를 $m-1$번 미분해 $(m-1)!$로 나눠요. 여기선 $m=3$이라 2번 미분, $2!$로 나눠요.`},
+      {t:R`$z=1-2i$ (단순극)`, b:R`$\mathrm{Res}=\frac1{(z-1)^3}\Big|_{1-2i}=\frac1{(-2i)^3}=\frac1{8i}=-\frac i8$.`},
+      {t:'적분', b:R`$|1|=1$, $|1-2i|=\sqrt5\approx2.24$. $C(2)$: $z=1$만 내부 → $2\pi i\cdot\frac i8=-\frac\pi4$. $C(3)$: 둘 다 내부 → $2\pi i\left(\frac i8-\frac i8\right)=0$.`}
+    ]},
+    {name:'유수 총합으로 검산', steps:[
+      {t:'차수', b:R`분모 4차, 분자 0차 → 모든 유수의 합 $=0$. 실제로 $\frac i8+\left(-\frac i8\right)=0$ ✓. 그래서 모든 극을 감싸는 $C(3)$ 적분은 계산 없이 0.`}
+    ]}
+  ],
+  answer:R`$\mathrm{Res}_{z=1}f=\dfrac i8$, $\mathrm{Res}_{z=1-2i}f=-\dfrac i8$; $\displaystyle\int_{C(2)}f\,dz=-\frac\pi4$, $\displaystyle\int_{C(3)}f\,dz=0$`,
+  half:[R`**인수분해 $f=\frac1{(z-1)^3(z-1+2i)}$, 3차 극·단순극 구분**.`, R`**유수 $\pm\frac i8$, 내부 판정($\sqrt5$) → $-\frac\pi4$, $0$**.`],
+  traps:[R`$z=1$을 2차 극으로 보면 유수를 잘못 구해요. 첫 이차식에도 $(z-1)$이 들어 있어 3차예요.`, R`$(2i)^3=-8i$, $\frac1{-8i}=\frac i8$ — 부호 주의.`]
+},
+
+// ═══════════════════════════════════════
+'2022a10': {
+  kind:'서술형',
+  title:R`$\oint_{|z-i|=2}\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$`,
+  problem:R`복소평면에서 중심이 $i$이고 반지름의 길이가 $2$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분
+$$\int_C\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$$
+의 값을 풀이 과정과 함께 쓰시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [4점]`,
+  idea: R`해석적 부분은 유수 정리: 내부 극 $2i$ ($|2i-i|=1<2$), $-6i$는 외부 → $2\pi i\cdot\frac{4e^2}{8i}=\pi e^2$. $\bar z$ 부분은 해석적이 아니라 따로: $\oint\bar z\,dz=2i\times$넓이 $=8\pi i$. 합 $\pi e^2+8\pi i$.`,
+  flow:[
+    {k:'calc', t:'극 2i: |2i − i| = 1 < 2 (내부), −6i: 7 > 2 (외부)', d:''},
+    {k:'calc', t:'Res(2i) = 4e^(2)/(8i) = e²/(2i)', d:'e^(−i·2i) = e²'},
+    {k:'calc', t:'첫 항 적분 = 2πi·e²/(2i) = πe²', d:''},
+    {k:'thm',  t:'∮ z̄ dz = 2i·(넓이) = 2i·4π', d:'z̄는 비해석 → 그린 정리'},
+    {k:'goal', t:'πe² + 8πi', d:''}
+  ],
+  concepts:[C.resthm, C.zbarint],
+  methods:[
+    {name:'유수 정리 + 넓이 공식', steps:[
+      {t:'해석적 부분', b:R`극 $2i$(내부), $-6i$(외부). $\mathrm{Res}_{2i}=\frac{4e^{-i(2i)}}{2i+6i}=\frac{4e^2}{8i}$ → $2\pi i\cdot\frac{e^2}{2i}=\pi e^2$.`},
+      {t:R`$\bar z$ 부분`, b:R`$\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx)$. 앞은 완전미분이라 0, 뒤는 그린 정리로 $2\times$넓이 → $\oint\bar z\,dz=2i\cdot4\pi=8\pi i$.`,
+       why:R`$\bar z$는 코시–리만을 만족하지 않아(비해석) 유수 정리를 쓸 수 없어요. 두 항을 분리해 각자 맞는 도구로 처리하는 게 핵심이에요.`},
+      {t:'합', b:R`$\pi e^2+8\pi i$.`}
+    ]},
+    {name:R`$\bar z$를 원 위에서 바꾸기`, steps:[
+      {t:'치환', b:R`$|z-i|=2$이면 $(z-i)\overline{(z-i)}=4$ → $\bar z+i=\frac4{z-i}$ → $\bar z=\frac4{z-i}-i$. $\oint\left(\frac4{z-i}-i\right)dz=4\cdot2\pi i-0=8\pi i$ ✓`,
+       why:R`곡선 위에서만 성립하는 식으로 $\bar z$를 해석함수로 바꾸면 유수 정리를 쓸 수 있어요. 원 위의 $\bar z$ 적분에서 자주 쓰는 기술이에요.`}
+    ]}
+  ],
+  answer:R`$\pi e^2+8\pi i$`,
+  half:[R`**내부 극 $2i$만, 유수 $\frac{e^2}{2i}$ → $\pi e^2$**.`, R`**$\oint\bar z\,dz=2i\cdot$넓이$=8\pi i$** (또는 $\bar z=\frac4{z-i}-i$).`],
+  traps:[R`$\bar z$에 유수 정리를 쓰거나, 코시 정리로 0이라 하면 틀려요.`, R`$e^{-i\cdot2i}=e^{2}$ (부호 주의).`]
+},
+
+// ═══════════════════════════════════════
+'2015a3': {
+  kind:'서술형',
+  title:R`[서술형 3번] $\lim\int_{C_R}\frac{ze^{ibz}}{z^2+a^2}dz=0$ 증명, $\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx$`,
+  problem:R`(2015학년도 전공A 서술형 3번) 복소평면 $\mathbb C$에서 반지름의 길이가 $R$인 반원을 $C_R=\{Re^{it}\in\mathbb C\mid0\le t\le\pi\}$라고 할 때, $a>0$과 $b>0$에 대하여 $\displaystyle\lim_{R\to\infty}\int_{C_R}\frac{ze^{ibz}}{z^2+a^2}\,dz=0$임을 보이고 $\displaystyle\int_{-\infty}^{\infty}\frac{xe^{ibx}}{x^2+a^2}\,dx$의 값을 풀이 과정과 함께 쓰시오. [5점]`,
+  idea: R`$C_R$ 위 $|e^{ibz}|=e^{-bR\sin t}$, $|z^2+a^2|\ge R^2-a^2$ → 조던 부등식으로 $\le\frac{R^2}{R^2-a^2}\cdot\frac\pi{bR}\to0$. 상반평면의 극은 $ia$뿐, 유수 $\frac{ia\,e^{-ab}}{2ia}=\frac{e^{-ab}}2$ → 적분 $\pi i\,e^{-ab}$.`,
+  flow:[
+    {k:'calc', t:'z = Re^(it): |e^(ibz)| = e^(−bR sin t), |z² + a²| ≥ R² − a²', d:''},
+    {k:'thm',  t:'조던: ∫₀^π e^(−bR sin t)dt < π/(bR)', d:'sin t ≥ 2t/π'},
+    {k:'calc', t:'|∫C_R| ≤ R²/(R² − a²) · π/(bR) → 0', d:''},
+    {k:'calc', t:'상반평면 극 ia: Res = e^(−ab)/2', d:'g/h′'},
+    {k:'goal', t:'∫ = 2πi·e^(−ab)/2 = πi e^(−ab)', d:''}
+  ],
+  concepts:[C.jordan, C.resthm],
+  methods:[
+    {name:'반원 경로 + 조던 부등식', steps:[
+      {t:'크기 추정', b:R`$z=Re^{it}$, $dz=iRe^{it}dt$. $|e^{ibz}|=|e^{ibR\cos t}|e^{-bR\sin t}=e^{-bR\sin t}$. $R>a$에서 $|z^2+a^2|\ge R^2-a^2$.
+$$\left|\int_{C_R}\right|\le\frac{R\cdot R}{R^2-a^2}\int_0^\pi e^{-bR\sin t}dt$$`},
+      {t:'조던 부등식', b:R`$\int_0^\pi e^{-bR\sin t}dt=2\int_0^{\pi/2}e^{-bR\sin t}dt\le2\int_0^{\pi/2}e^{-2bRt/\pi}dt<\frac{\pi}{bR}$. 따라서 $\left|\int_{C_R}\right|<\frac{\pi R}{b(R^2-a^2)}\to0$.`,
+       why:R`ML 부등식만 쓰면 $\frac{R\cdot\pi R}{R^2-a^2}\to\pi$로 0이 안 나와요. 분자가 $z$(1차)라 분모와 차수 차이가 1뿐이기 때문이에요. 그래서 $e^{ibz}$의 감쇠를 조던 부등식으로 정밀하게 써야 해요.`},
+      {t:'유수', b:R`상반평면의 극은 $ia$ (단순). $\mathrm{Res}_{ia}=\frac{ze^{ibz}}{2z}\Big|_{ia}=\frac{e^{ib\cdot ia}}2=\frac{e^{-ab}}2$.`},
+      {t:'실적분', b:R`$\int_{-R}^R+\int_{C_R}=2\pi i\cdot\frac{e^{-ab}}2$, $R\to\infty$: $\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx=\pi i\,e^{-ab}$.`}
+    ]},
+    {name:'실부·허부로 검산', steps:[
+      {t:'대칭', b:R`$\frac{x\cos bx}{x^2+a^2}$은 홀함수 → 실부 0 ✓. 허부 $\int\frac{x\sin bx}{x^2+a^2}dx=\pi e^{-ab}$ (잘 알려진 값) ✓`}
+    ]}
+  ],
+  answer:R`$\displaystyle\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx=\pi i\,e^{-ab}$`,
+  half:[R`**$|e^{ibz}|=e^{-bR\sin t}$ + 조던 부등식 → $C_R$ 적분 $\to0$**.`, R`**극 $ia$의 유수 $\frac{e^{-ab}}2$ → $\pi i e^{-ab}$**.`],
+  traps:[R`단순 ML 부등식으로는 0이 안 나와요(차수 차이 1). 조던 부등식이 필수예요.`, R`하반평면 극 $-ia$는 포함하지 않아요($b>0$이라 위로 닫음).`]
+},
+
+// ═══════════════════════════════════════
+'2014b2': {
+  kind:'서술형',
+  title:R`[서술형 2번] $T(f)=\oint_{|z|=1}f\,dz$의 선형성, $\ker T$의 기저, $T^{-1}(2)$`,
+  problem:R`(2014학년도 전공B 서술형 2번) 다음 4개의 복소함수
+$$f_1(z)=z,\quad f_2(z)=\bar z,\quad f_3(z)=e^z,\quad f_4(z)=e^{\bar z}$$
+로 생성되는 복소 벡터 공간 $\{a_1f_1+a_2f_2+a_3f_3+a_4f_4\mid a_1,a_2,a_3,a_4\in\mathbb C\}$를 $V$라 하자. 여기서 $\bar z$는 $z$의 켤레복소수이다. 복소평면 $\mathbb C$ 상의 시계반대방향의 단위원 $C:|z|=1$에 대하여 사상(map) $T:V\to\mathbb C$를 $T(f)=\displaystyle\int_Cf(z)\,dz$로 정의하자.
+$T$가 선형사상임을 증명하시오. 선형사상 $T$의 핵(kernel) $\ker(T)$의 기저를 구하고, $\ker(T)$를 이용하여 $T^{-1}(2)=\{f\in V\mid T(f)=2\}$를 나타내시오. [10점]`,
+  idea: R`적분의 선형성 → $T$ 선형. $|z|=1$에서 $\bar z=\frac1z$: $T(f_1)=T(f_3)=0$ (코시), $T(f_2)=\oint\frac{dz}z=2\pi i$, $T(f_4)=\oint e^{1/z}dz=2\pi i\cdot1$. $T(f)=2\pi i(a_2+a_4)$ → $\ker T=\mathrm{span}\{z,e^z,\bar z-e^{\bar z}\}$, $T^{-1}(2)=-\frac i\pi\bar z+\ker T$.`,
+  flow:[
+    {k:'thm',  t:'T(αf + g) = αT(f) + T(g)', d:'적분의 선형성'},
+    {k:'calc', t:'|z| = 1 ⇒ z̄ = 1/z', d:''},
+    {k:'calc', t:'T(z) = T(eᶻ) = 0, T(z̄) = 2πi, T(e^(z̄)) = 2πi', d:'코시 / 유수 / 로랑'},
+    {k:'calc', t:'T(f) = 2πi(a₂ + a₄)', d:''},
+    {k:'calc', t:'ker T = span{z, eᶻ, z̄ − e^(z̄)}', d:'dim = 4 − 1 = 3'},
+    {k:'goal', t:'T⁻¹(2) = −(i/π)z̄ + ker T', d:'특수해 + 핵'}
+  ],
+  concepts:[C.resthm, C.laurentres],
+  methods:[
+    {name:'기저별 값 → 핵 → 해집합', steps:[
+      {t:'선형성', b:R`$f,g\in V$, $\alpha\in\mathbb C$: $T(\alpha f+g)=\int_C(\alpha f+g)dz=\alpha\int_Cf\,dz+\int_Cg\,dz=\alpha T(f)+T(g)$. $\blacksquare$`},
+      {t:'기저 값', b:R`$z$, $e^z$는 정함수 → 코시 정리로 $T(f_1)=T(f_3)=0$. $C$ 위에서 $\bar z=\frac1z$ → $T(f_2)=\oint\frac{dz}{z}=2\pi i$. $T(f_4)=\oint e^{1/z}dz$, $e^{1/z}=\sum\frac{1}{n!z^n}$의 $z^{-1}$ 계수 1 → $2\pi i$.`,
+       why:R`$\bar z$, $e^{\bar z}$는 해석적이 아니지만, 곡선 위에서는 $\bar z=\frac1z$라 해석함수(원점에서만 특이)로 바꿀 수 있어요. 적분은 곡선 위 값만 쓰니 이 치환이 정당해요.`},
+      {t:'핵', b:R`$T(f)=2\pi i(a_2+a_4)=0$ ⇔ $a_4=-a_2$. $\ker T=\{a_1z+a_3e^z+a_2(\bar z-e^{\bar z})\}$, 기저 $\{z,\ e^z,\ \bar z-e^{\bar z}\}$ (차원정리 $4-1=3$과 일치).`},
+      {t:R`$T^{-1}(2)$`, b:R`특수해: $T(c\bar z)=2\pi ic=2$ → $c=\frac1{\pi i}=-\frac i\pi$. $T^{-1}(2)=-\frac i\pi\bar z+\ker T=\left\{-\frac i\pi\bar z+b_1z+b_2e^z+b_3(\bar z-e^{\bar z})\mid b_j\in\mathbb C\right\}$.`,
+       why:R`선형사상의 역상은 "특수해 하나 + 핵" 꼴이에요(연립방정식 해집합과 같은 구조). 문제가 "$\ker T$를 이용하여"라고 한 이유예요.`}
+    ]}
+  ],
+  answer:R`$\ker T$의 기저 $\{z,\ e^z,\ \bar z-e^{\bar z}\}$, $T^{-1}(2)=-\dfrac i\pi\bar z+\ker T$`,
+  half:[R`**$|z|=1$에서 $\bar z=\frac1z$ → $T(\bar z)=T(e^{\bar z})=2\pi i$, 나머지 0**.`, R`**$\ker T$ 기저, 역상 $=$ 특수해 $+\ker T$**.`],
+  traps:[R`$f_1,\dots,f_4$가 일차독립이라는 전제(차원 4)가 있어야 $\dim\ker T=3$이 맞아요.`, R`특수해는 $-\frac i\pi e^{\bar z}$ 등 다른 것을 써도 같은 집합이에요.`]
 }
 
 };
