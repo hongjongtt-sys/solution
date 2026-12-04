@@ -66,7 +66,15 @@ const C = {
   laurentres:{name:R`로랑 급수로 유수 ($z^{-1}$의 계수)`,
     easy:R`진성 특이점처럼 극점 공식이 안 통할 때는 로랑 급수를 펼쳐 $\frac1z$ 앞의 계수를 읽어요.`,
     formal:R`$f=\sum_{n\in\mathbb Z}c_n(z-z_0)^n$ ⇒ $\mathrm{Res}_{z_0}f=c_{-1}$.`,
-    ex:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\cdots$ → 유수 1.`}
+    ex:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\cdots$ → 유수 1.`},
+  cauchy:{name:'코시 적분 정리 (해석함수의 닫힌 곡선 적분 = 0)',
+    easy:R`곡선 위와 안쪽에서 해석적인 함수는 닫힌 곡선을 한 바퀴 돌면 적분이 0이에요. 그래서 피적분함수를 "해석적인 부분 + $\bar z$ 같은 나머지"로 나누면 해석적인 부분은 바로 지워져요.`,
+    formal:R`$f$가 단순연결 영역 $D$에서 해석적, $C\subset D$ 닫힌 곡선 ⇒ $\oint_Cf\,dz=0$.`,
+    ex:R`$\oint_Cz^2dz=0$.`},
+  analpt:{name:'"한 점에서 해석적"의 의미',
+    easy:R`"$z_0$에서 해석적"은 그 점 하나가 아니라 $z_0$ 주위의 작은 원판 전체에서 미분가능하다는 뜻이에요. 그래서 조화 조건이나 코시–리만이 그 근방 전체에서 성립해야 해요.`,
+    formal:R`$f$가 $z_0$에서 해석적 ⇔ $\exists r>0$, $f$가 $|z-z_0|<r$에서 복소미분가능. 그 근방에서 $u,v$는 조화이고 $f'=u_x+iv_x=u_x-iu_y$.`,
+    ex:R`$x^{n-2}y+xy^{n-2}\equiv0$이 $z=1$ 근방에서 성립해야 함.`}
 };
 
 window.V2['복소해석학'] = {
@@ -498,6 +506,104 @@ $T$가 선형사상임을 증명하시오. 선형사상 $T$의 핵(kernel) $\ker
   answer:R`$\ker T$의 기저 $\{z,\ e^z,\ \bar z-e^{\bar z}\}$, $T^{-1}(2)=-\dfrac i\pi\bar z+\ker T$`,
   half:[R`**$|z|=1$에서 $\bar z=\frac1z$ → $T(\bar z)=T(e^{\bar z})=2\pi i$, 나머지 0**.`, R`**$\ker T$ 기저, 역상 $=$ 특수해 $+\ker T$**.`],
   traps:[R`$f_1,\dots,f_4$가 일차독립이라는 전제(차원 4)가 있어야 $\dim\ker T=3$이 맞아요.`, R`특수해는 $-\frac i\pi e^{\bar z}$ 등 다른 것을 써도 같은 집합이에요.`]
+},
+// ═══════════════════════════════════════
+// 해석성 조건 · 켤레 z̄가 든 선적분
+// ═══════════════════════════════════════
+'2017a6': {
+  kind:'기입형',
+  title:R`$f=(x^ny+xy^n+x+y)+iv$가 $z=1$에서 해석적인 $n$과 $f'(1)$`,
+  problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
+$$f(z)=(x^ny+xy^n+x+y)+iv(x,y)$$
+가 $z=1$에서 해석적(analytic)이 되도록 하는 자연수 $n$의 값과 이때의 $f'(1)$의 값을 각각 구하시오. (단, $v(x,y)$는 실숫값 함수이다.) [2점]`,
+  idea: R`$z=1$ 근방에서 $u$가 조화: $\Delta u=n(n-1)(x^{n-2}y+xy^{n-2})\equiv0$ → $n=1$. $u=2xy+x+y$, $f'=u_x-iu_y=(2y+1)-i(2x+1)$ → $f'(1)=1-3i$.`,
+  flow:[
+    {k:'thm',  t:'z = 1에서 해석적 → 그 근방에서 u는 조화', d:''},
+    {k:'calc', t:'Δu = n(n − 1)(x^(n−2)y + xy^(n−2))', d:''},
+    {k:'calc', t:'근방에서 ≡ 0 → n(n − 1) = 0 → n = 1', d:'n = 2면 2(x + y) ≠ 0'},
+    {k:'calc', t:'u = 2xy + x + y, f′ = uₓ − iu_y', d:''},
+    {k:'goal', t:'f′(1) = 1 − 3i', d:''}
+  ],
+  concepts:[C.analpt, C.harmonic, C.cr],
+  methods:[
+    {name:R`조화 조건 → $f'=u_x-iu_y$`, steps:[
+      {t:R`$n$`, b:R`$u_{xx}=n(n-1)x^{n-2}y$, $u_{yy}=n(n-1)xy^{n-2}$. $z=1$ 근방(열린 원판)에서 $\Delta u=0$이어야 하는데, $n\ge2$면 $x^{n-2}y+xy^{n-2}$는 그 근방에서 항등적으로 0이 아님 (예: $n=2$이면 $2(x+y)$, $z=1$에서 2) → $n=1$.`,
+       why:R`"한 점에서 해석적"은 근방 전체에서 미분가능이라는 뜻이라 조화 조건을 근방 전체에 요구할 수 있어요. 한 점에서만 CR을 만족하는 것("미분가능")과 구분하는 게 핵심이에요.`},
+      {t:R`$f'(1)$`, b:R`$n=1$: $u=2xy+x+y$. $f'=u_x+iv_x=u_x-iu_y=(2y+1)-i(2x+1)$. $(1,0)$: $1-3i$.`,
+       why:R`$v$를 구하지 않아도 CR($v_x=-u_y$)로 $f'$을 $u$만으로 쓸 수 있어요. 기입형에서는 이 지름길이 시간을 많이 아껴줘요.`}
+    ]},
+    {name:'닫힌 꼴로 검산', steps:[
+      {t:R`$f(z)$`, b:R`$2xy=\mathrm{Im}(z^2)$ → $u=\mathrm{Re}(-iz^2)+\mathrm{Re}((1-i)z)$. $f=-iz^2+(1-i)z+ic$, $f'(1)=-2i+1-i=1-3i$ ✓`}
+    ]}
+  ],
+  answer:R`$n=1$, $f'(1)=1-3i$`,
+  check:[R`$f'=u_x-iu_y$의 부호: $f'=u_x+iv_x$, $v_x=-u_y$.`, R`$n=2$도 $(1,0)$에서는 $\Delta u=2$로 0이 아니니 확실히 제외돼요.`],
+  traps:[R`$f'=u_x+iu_y$로 쓰면 $1+3i$로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2024a2': {
+  kind:'기입형',
+  title:R`$\oint_{|z|=1}\bar z\,dz-\frac1{\bar z}\,d\bar z$`,
+  problem:R`복소평면에서 중심이 원점이고 반지름의 길이가 $1$인 원을 시계 반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 적분
+$$\int_C\bar z\,dz-\frac1{\bar z}\,d\bar z$$
+의 값을 구하시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [2점]`,
+  idea: R`$z=e^{i\theta}$: $\bar z\,dz=i\,d\theta$ → $2\pi i$. $\frac{d\bar z}{\bar z}=-i\,d\theta$ → $-2\pi i$. 차 $4\pi i$.`,
+  flow:[
+    {k:'calc', t:'z = e^(iθ), z̄ = e^(−iθ)', d:'0 ≤ θ ≤ 2π'},
+    {k:'calc', t:'z̄ dz = e^(−iθ)·ie^(iθ)dθ = i dθ → 2πi', d:''},
+    {k:'calc', t:'dz̄/z̄ = −ie^(−iθ)dθ/e^(−iθ) = −i dθ → −2πi', d:''},
+    {k:'goal', t:'2πi − (−2πi) = 4πi', d:''}
+  ],
+  concepts:[C.zbarint],
+  methods:[
+    {name:'매개변수화', steps:[
+      {t:'첫째 항', b:R`$\int_0^{2\pi}e^{-i\theta}\cdot ie^{i\theta}d\theta=2\pi i$.`},
+      {t:'둘째 항', b:R`$d\bar z=-ie^{-i\theta}d\theta$ → $\int_0^{2\pi}\frac{-ie^{-i\theta}}{e^{-i\theta}}d\theta=-2\pi i$.`,
+       why:R`$d\bar z$는 $dz$가 아니에요. $\bar z(\theta)=e^{-i\theta}$를 $\theta$로 미분해 $-ie^{-i\theta}d\theta$로 써야 해요. $\bar z$는 반대 방향으로 도는 원이라 $\oint\frac{d\bar z}{\bar z}=-2\pi i$.`},
+      {t:'답', b:R`$2\pi i-(-2\pi i)=4\pi i$.`}
+    ]},
+    {name:R`$\bar z=\frac1z$ 치환`, steps:[
+      {t:'변환', b:R`$|z|=1$에서 $\bar z=\frac1z$, $d\bar z=-\frac{dz}{z^2}$. 첫째 $\oint\frac{dz}z=2\pi i$, 둘째 $\oint z\cdot\left(-\frac{dz}{z^2}\right)=-2\pi i$ → $4\pi i$ ✓`}
+    ]}
+  ],
+  answer:R`$4\pi i$`,
+  check:[R`$\oint\bar z\,dz=2i\times$넓이$=2\pi i$ ✓`, R`둘째 항 부호($-$)와 $d\bar z$의 부호($-$)가 겹쳐 $+2\pi i$가 돼요.`],
+  traps:[R`$\frac1{\bar z}d\bar z$를 $\frac{dz}{z}$처럼 $2\pi i$로 보면 답이 0으로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2019a5': {
+  kind:'기입형',
+  title:R`위쪽 반원 + 실선분 $C$ 위 $\int_C(x^2-y^2-y)+i(2xy-x)\,dz$`,
+  problem:R`복소평면에서 곡선 $C$가
+$$C:z(t)=\begin{cases}e^{i\pi t}, & 0\le t\le1\\ t-2, & 1<t\le3\end{cases}$$
+일 때, 복소적분
+$$\int_C(x^2-y^2-y)+i(2xy-x)\,dz$$
+의 값을 구하시오. (단, $x,y$는 실수이고 $z=x+iy$는 복소수이다.) [2점]`,
+  idea: R`피적분함수 $=z^2-i\bar z$. $C$는 위쪽 반원판의 경계(반시계, 닫힘). $\oint z^2=0$, $\oint\bar z\,dz=2i\cdot\frac\pi2=\pi i$ → $0-i\cdot\pi i=\pi$.`,
+  flow:[
+    {k:'calc', t:'(x² − y²) + i·2xy = z², −y − ix = −i(x − iy) = −iz̄', d:''},
+    {k:'calc', t:'C: 1 → −1 (위 반원) → 1 (실축): 닫힌 곡선, 반시계', d:''},
+    {k:'thm',  t:'∮z² dz = 0 (코시)', d:''},
+    {k:'thm',  t:'∮z̄ dz = 2i·(반원판 넓이 π/2) = πi', d:''},
+    {k:'goal', t:'0 − i·πi = π', d:''}
+  ],
+  concepts:[C.cauchy, C.zbarint],
+  methods:[
+    {name:R`$z^2-i\bar z$로 분해`, steps:[
+      {t:'변형', b:R`$z^2=(x^2-y^2)+2ixy$, $i\bar z=i(x-iy)=y+ix$ → 피적분함수 $=z^2-i\bar z$.`,
+       why:R`$x,y$로 주어진 식은 먼저 $z$와 $\bar z$로 다시 써 봐요. 해석적인 부분($z^2$)과 아닌 부분($\bar z$)이 갈라져서 각각 맞는 도구를 쓸 수 있어요.`},
+      {t:'곡선', b:R`$t:0\to1$ 위쪽 반원 $1\to-1$, $t:1\to3$ 실축 $-1\to1$. 시작=끝 → 반원판을 반시계로 도는 닫힌 곡선.`},
+      {t:'계산', b:R`$\oint z^2dz=0$. $\oint\bar z\,dz$: 반원 $\int_0^1e^{-i\pi t}\cdot i\pi e^{i\pi t}dt=i\pi$, 실축 $\int_{-1}^1x\,dx=0$ → $i\pi$. 결과 $0-i(i\pi)=\pi$.`}
+    ]},
+    {name:'넓이 공식', steps:[
+      {t:'검산', b:R`$\oint\bar z\,dz=2i\times\frac\pi2=\pi i$ ✓`}
+    ]}
+  ],
+  answer:R`$\pi$`,
+  check:[R`$-i\cdot i\pi=\pi$ (부호: $-i^2=1$).`, R`곡선이 닫혀 있는지($z(0)=z(3)=1$) 먼저 확인해야 코시 정리를 써요.`],
+  traps:[R`$-y-ix$를 $-i\bar z$가 아니라 $-iz$로 보면 해석적이라 답이 0으로 틀려요.`]
 }
 
 };
