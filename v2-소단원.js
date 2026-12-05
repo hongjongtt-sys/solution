@@ -632,4 +632,15 @@ window.V2ALGO['이산수학'] = {
     ]
   }
 };
+window.V2ALGO['미분기하학'] = {
+  frenet:{
+    when:R`곡선의 곡률·비틀림률, $\alpha\cdot N$·$\alpha\cdot B$ 같은 조건식, 새로 정의된 곡선 $\beta$`,
+    steps:[
+      R`**단위속력인가?** 예 → 프레네 공식, 아니오 → $\kappa=\frac{|r'\times r''|}{|r'|^3}$, $\tau=\frac{\det(r',r'',r''')}{|r'\times r''|^2}$.`,
+      R`**조건식**: 양변 미분 → $T'=\kappa N$, $N'=-\kappa T+\tau B$, $B'=-\tau N$ 대입 → 수직인 내적 지우기.`,
+      R`**구면 곡선**: $\alpha\cdot T=0$, $\alpha\cdot N=-\frac1\kappa$; $\tau=0$이면 원.`,
+      R`**새 곡선 $\beta$**: $\beta'$, $\beta''$을 $T,N,B$로 쓰고 일반 공식. 주어지지 않은 양은 약분되는지 확인.`
+    ]
+  }
+};
 })();
