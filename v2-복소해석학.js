@@ -94,7 +94,11 @@ const C = {
   essential:{name:'진성 특이점과 $f(1/z)$의 로랑 급수',
     easy:R`$e^{1/z}$처럼 음의 차수 항이 끝없이 나오면 진성 특이점이에요. 극점 공식은 못 쓰고, 급수를 직접 펼쳐 $z^{-1}$ 계수를 읽어요. 두 급수를 곱할 땐 "지수 합이 $-1$"인 짝을 모두 모아요.`,
     formal:R`$e^{w/z}=\sum_{n\ge0}\frac{w^n}{n!z^n}$ ($z\ne0$). $\mathrm{Res}_0e^{-1/z}=-1$. $\mathrm{Res}_0\left[e^{1/z}(z^{-1}+z^2)\right]=1+\frac1{3!}$.`,
-    ex:R`$\oint_{|z|=1}e^{-1/z}dz=-2\pi i$.`}
+    ex:R`$\oint_{|z|=1}e^{-1/z}dz=-2\pi i$.`},
+  mobius:{name:'일차분수변환: 세 점 결정과 원·직선 보존',
+    easy:R`$T(z)=\frac{az+b}{cz+d}$ ($ad-bc\ne0$)는 세 점의 상만 알면 하나로 정해져요. 원이나 직선은 원이나 직선으로 가는데, 극($T=\infty$가 되는 점)을 지나는 원은 직선이 돼요.`,
+    formal:R`$T(\infty)=\frac ac$, $T\left(-\frac dc\right)=\infty$. 원/직선 $\to$ 원/직선. 복비 $(z,z_1,z_2,z_3)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}$는 $T$에 대해 불변 ($z_3=\infty$이면 $\frac{z-z_1}{z_2-z_1}$).`,
+    ex:R`$T=\frac{z+1}{z-1}$: 극 $z=1$이 단위원 위 → 단위원의 상은 직선(허수축).`}
 };
 
 window.V2['복소해석학'] = {
@@ -858,6 +862,71 @@ $$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
   answer:R`$f(-z)=f(z)$이므로 $a_{2n+1}=0$; $\displaystyle\int_C\frac{f(z)}{z^3}dz=-\frac{\pi i}{2}$`,
   half:[R`**$f=\frac1{e^z+e^{-z}}$ 우함수 → 계수 비교로 $a_{2n+1}=0$**.`, R`**$a_2=-\frac14$, 단위원 안 극 없음 → $-\frac{\pi i}2$**.`],
   traps:[R`$a_2$를 $\frac14$로 쓰는 부호 실수 주의($\frac1{1+t}=1-t+\cdots$).`]
+},
+// ═══════════════════════════════════════
+// 일차분수변환
+// ═══════════════════════════════════════
+'2025a7': {
+  kind:'서술형',
+  title:R`$T(0)=-1,T(i)=-i,T(2)=3$인 $T$와 단위원의 상 $W$에서 $1+i$까지 최소 거리`,
+  problem:R`확장 복소평면(extended complex plane) $\mathbb C\cup\{\infty\}$에서 정의된 일차분수변환(선형분수변환, linear fractional transformation, bilinear transformation) $T$가
+$$T(0)=-1,\quad T(i)=-i,\quad T(2)=3$$
+을 만족시킬 때, $T(z)$를 풀이 과정과 함께 쓰시오. 또한 $W=\{T(z)\mid|z|=1,\ z\in\mathbb C\}$라고 할 때, $W$의 원소와 복소수 $1+i$ 사이의 거리의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$T=\frac{az+b}{cz+1}$로 놓고 대입 → $T(z)=\frac{z+1}{z-1}$. 극 $z=1$이 단위원 위 → 상은 직선. $T(-1)=0$, $T(\pm i)=\mp i$ → $W$ = 허수축. $1+i$에서 허수축까지 거리 1 ($w=i=T(-i)$에서 달성).`,
+  flow:[
+    {k:'calc', t:'T = (az + b)/(cz + 1), T(0) = b = −1', d:'d ≠ 0이라 d = 1로'},
+    {k:'calc', t:'T(i) = −i → ai − 1 = c − i → a = −1, c = −1', d:''},
+    {k:'calc', t:'T = (z + 1)/(z − 1), T(2) = 3 ✓', d:''},
+    {k:'thm',  t:'극 z = 1이 |z| = 1 위 → 상은 직선', d:'원·직선 보존'},
+    {k:'calc', t:'T(−1) = 0, T(i) = −i, T(−i) = i → W = 허수축', d:''},
+    {k:'goal', t:'최소 거리 = |Re(1 + i)| = 1', d:'w = i에서'}
+  ],
+  concepts:[C.mobius],
+  methods:[
+    {name:'계수 결정 → 상의 모양', steps:[
+      {t:R`$T$`, b:R`$T(0)=-1$이 유한이라 $d\ne0$, $d=1$로 두면 $b=-1$. $T(i)=\frac{ai-1}{ci+1}=-i$ → $ai-1=c-i$ → $c=-1$, $a=-1$. $T(z)=\frac{-z-1}{-z+1}=\frac{z+1}{z-1}$. 검산 $T(2)=3$ ✓, $ad-bc=-1-1\ne0$ ✓.`},
+      {t:'상의 모양', b:R`$T(1)=\infty$이고 $1$은 단위원 위 → 단위원의 상은 $\infty$를 지나는 "원" = 직선. 세 점: $T(-1)=0$, $T(i)=-i$, $T(-i)=\frac{1-i}{-1-i}=i$ → 허수축.`,
+       why:R`일차분수변환은 원을 원 또는 직선으로 보내요. 어느 쪽인지는 "극이 원 위에 있는가"로 바로 판별돼요. 직선이면 세 점 중 두 점만으로도 직선이 정해지고 셋째로 검산해요.`},
+      {t:'최소 거리', b:R`$W=\{iy\mid y\in\mathbb R\}$ ($z=1$은 $T(1)=\infty$라 빠지지만 $W$는 허수축 전체). $1+i$에서 허수축까지 거리 $=|\mathrm{Re}(1+i)|=1$, $w=i$에서 달성.`}
+    ]},
+    {name:R`$|z|=1$을 직접 변환`, steps:[
+      {t:'역변환', b:R`$w=\frac{z+1}{z-1}$ ⇔ $z=\frac{w+1}{w-1}$. $|z|=1$ ⇔ $|w+1|=|w-1|$ ⇔ $w$는 $-1$과 $1$의 수직이등분선 = 허수축 ✓`}
+    ]}
+  ],
+  answer:R`$T(z)=\dfrac{z+1}{z-1}$, 최솟값 $1$`,
+  half:[R`**$T=\frac{z+1}{z-1}$** (세 점 대입·검산).`, R`**극 $1$이 단위원 위 → $W$=허수축 → 거리 1**.`],
+  traps:[R`$W$를 원으로 착각해 중심·반지름을 구하려 하면 막혀요. 극이 원 위에 있는지 먼저 보세요.`]
+},
+
+// ═══════════════════════════════════════
+'2018a5': {
+  kind:'기입형',
+  title:R`$T(0)=2,\ T(1)=2i,\ T(\infty)=-2$인 일차분수변환의 $T(2i)$`,
+  problem:R`확장 복소평면(extended complex plane) $\mathbb C\cup\{\infty\}$에서 정의된 일차분수변환(선형분수변환, linear fractional transformation, bilinear transformation) $T$가
+$$T(0)=2,\quad T(1)=2i,\quad T(\infty)=-2$$
+를 만족시킬 때, $T(2i)$의 값을 구하시오. [2점]`,
+  idea: R`$T(\infty)=\frac ac=-2$, $T(0)=\frac bd=2$. $c=1$: $T=\frac{-2z+2d}{z+d}$, $T(1)=2i$ → $d=i$. $T(z)=\frac{-2z+2i}{z+i}$, $T(2i)=\frac{-2i}{3i}=-\frac23$.`,
+  flow:[
+    {k:'calc', t:'T(∞) = a/c = −2, T(0) = b/d = 2', d:''},
+    {k:'calc', t:'c = 1: T = (−2z + 2d)/(z + d)', d:''},
+    {k:'calc', t:'T(1) = 2i → d = (1 + i)/(1 − i) = i', d:''},
+    {k:'goal', t:'T(2i) = (−4i + 2i)/(3i) = −2/3', d:''}
+  ],
+  concepts:[C.mobius],
+  methods:[
+    {name:'계수 결정', steps:[
+      {t:'조건', b:R`$T(\infty)=\frac ac=-2$ → $c=1$, $a=-2$. $T(0)=\frac bd=2$ → $b=2d$.`,
+       why:R`$T(\infty)$는 최고차 계수의 비, $T(0)$은 상수항의 비예요. 이 둘로 미지수가 하나($d$)로 줄어요.`},
+      {t:R`$d$`, b:R`$\frac{-2+2d}{1+d}=2i$ → $-2+2d=2i+2id$ → $d(1-i)=1+i$ → $d=\frac{1+i}{1-i}=i$.`},
+      {t:'값', b:R`$T(z)=\frac{-2z+2i}{z+i}$, $T(2i)=\frac{-4i+2i}{3i}=-\frac23$.`}
+    ]},
+    {name:'복비 불변', steps:[
+      {t:'복비', b:R`$z_3=\infty$: $(z,0,1,\infty)=z$. $(w,2,2i,-2)=\frac{(w-2)(2i+2)}{(w+2)(2i-2)}=-i\frac{w-2}{w+2}$. $z=2i$: $-i\frac{w-2}{w+2}=2i$ → $\frac{w-2}{w+2}=-2$ → $w=-\frac23$ ✓`}
+    ]}
+  ],
+  answer:R`$-\dfrac23$`,
+  check:[R`$T(1)=\frac{-2+2i}{1+i}=2i$ ✓ (분모 유리화).`, R`$\frac{1+i}{1-i}=\frac{(1+i)^2}{2}=i$.`],
+  traps:[R`$T(\infty)=-2$를 $\frac bd$로 착각하면 안 돼요. $\infty$에서는 $z$의 계수 비 $\frac ac$.`]
 }
 
 };
