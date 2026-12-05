@@ -140,6 +140,143 @@ $$M=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$$
   answer:R`$a(s)=0$, $b(s)=\dfrac{2\sqrt3}{3}$`,
   check:[R`$n=-\gamma$로 잡아도 $\tau=0$, 평면 거리 $\frac12$로 같은 답.`, R`답 순서: 비틀림률 $a$ → 곡률 $b$.`],
   traps:[R`곡률을 대원의 곡률 1로 쓰면 틀려요. 평면이 원점에서 $\frac12$ 떨어져 있어 작은 원이에요.`]
+},
+// ═══════════════════════════════════════
+'2020a3': {
+  kind:'기입형',
+  title:R`$\gamma=(2t-\cos t,\ t+\sin t,\ 2t+1)$, 접벡터 $\parallel(6,2,4)$인 $t_0$와 비틀림률`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선
+$$\gamma(t)=(2t-\cos t,\ t+\sin t,\ 2t+1)\quad(0<t<2\pi)$$
+위의 점 $\gamma(t_0)$에서의 접벡터(tangent vector)가 벡터 $(6,2,4)$와 평행하다. $t_0$의 값과 $t=t_0$일 때 곡선 $\gamma$의 비틀림률(열률, 꼬임률, torsion)을 각각 구하시오. [2점]`,
+  idea: R`$\gamma'=(2+\sin t,1+\cos t,2)=k(3,1,2)$ → $k=1$, $\sin t=1$, $\cos t=0$ → $t_0=\frac\pi2$. $\gamma'=(3,1,2)$, $\gamma''=(0,-1,0)$, $\gamma'''=(-1,0,0)$. $\gamma'\times\gamma''=(2,0,-3)$ → $\tau=\frac{-2}{13}$.`,
+  flow:[
+    {k:'calc', t:'γ′ = (2 + sin t, 1 + cos t, 2) = k(3, 1, 2)', d:'z성분 → k = 1'},
+    {k:'calc', t:'sin t = 1, cos t = 0 → t₀ = π/2', d:''},
+    {k:'calc', t:'γ′ = (3,1,2), γ″ = (0,−1,0), γ‴ = (−1,0,0)', d:''},
+    {k:'thm',  t:'τ = (γ′×γ″)·γ‴ / |γ′×γ″|²', d:''},
+    {k:'goal', t:'(2,0,−3)·(−1,0,0)/13 = −2/13', d:''}
+  ],
+  concepts:[C.kformula],
+  methods:[
+    {name:'일반 공식', steps:[
+      {t:R`$t_0$`, b:R`$(6,2,4)=2(3,1,2)$. $z$성분이 2로 고정 → $\gamma'=(3,1,2)$ → $\sin t=1$, $\cos t=0$ → $t_0=\frac\pi2$.`,
+       why:R`$z$성분이 상수(2)라서 비례상수가 바로 정해져요. 평행 조건은 가장 단순한 성분부터 비교하세요.`},
+      {t:R`$\tau$`, b:R`$\gamma''=(\cos t,-\sin t,0)\to(0,-1,0)$, $\gamma'''=(-\sin t,-\cos t,0)\to(-1,0,0)$. $\gamma'\times\gamma''=(1\cdot0-2\cdot(-1),\ 2\cdot0-3\cdot0,\ 3\cdot(-1)-0)=(2,0,-3)$. $\tau=\frac{-2}{4+9}=-\frac2{13}$.`}
+    ]}
+  ],
+  answer:R`$t_0=\dfrac\pi2$, $\tau=-\dfrac2{13}$`,
+  check:[R`외적 성분 순서 $(y_1z_2-z_1y_2,\ z_1x_2-x_1z_2,\ x_1y_2-y_1x_2)$.`, R`분모는 $|\gamma'\times\gamma''|^2$ (제곱, 루트 없음).`],
+  traps:[R`비틀림률 분모를 $|\gamma'|^3$으로 쓰는 실수(그건 곡률 공식).`]
+},
+
+// ═══════════════════════════════════════
+'2019a6': {
+  kind:'기입형',
+  title:R`$C:y=x^3-ax+a,\ z=x-1$의 비틀림률과 $(1,1,0)$에서 곡률 3이 되는 $a$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $C$가
+$$C=\{(x,y,z)\in\mathbb R^3\mid y=x^3-ax+a,\ z=x-1\}$$
+일 때, 이 곡선의 비틀림률(열률, 꼬임률, torsion) $\tau$를 구하시오. 또한 점 $(1,1,0)$에서 곡선 $C$의 곡률(curvature)이 3이 되도록 하는 $a$의 값을 구하시오. (단, $a$는 상수이다.) [2점]`,
+  idea: R`$C$는 평면 $z=x-1$ 위 → $\tau=0$. $r=(t,t^3-at+a,t-1)$, $t=1$: $r'=(1,3-a,1)$, $r''=(0,6,0)$, $|r'\times r''|=6\sqrt2$. $\kappa=\frac{6\sqrt2}{(2+(3-a)^2)^{3/2}}=3$ → $a=3$.`,
+  flow:[
+    {k:'thm',  t:'평면 z − x = −1 위의 곡선 → τ = 0', d:''},
+    {k:'calc', t:'r = (t, t³ − at + a, t − 1), t = 1', d:''},
+    {k:'calc', t:'r′ × r″ = (−6, 0, 6), |·| = 6√2', d:''},
+    {k:'calc', t:'κ = 6√2 / (2 + (3 − a)²)^(3/2) = 3', d:''},
+    {k:'goal', t:'(3 − a)² = 0 → a = 3', d:''}
+  ],
+  concepts:[C.kformula],
+  methods:[
+    {name:'평면곡선 + 곡률 공식', steps:[
+      {t:R`$\tau$`, b:R`$z=x-1$은 평면이고 $C$가 그 위에 있음 → 평면곡선 → $\tau=0$.`,
+       why:R`비틀림률은 "평면에서 벗어나는 정도"예요. 곡선이 평면 안에 있으면 계산 없이 0이에요. (확인: $r'''=(0,6,0)\perp r'\times r''$.)`},
+      {t:'곡률', b:R`$r'(1)=(1,3-a,1)$, $r''(1)=(0,6,0)$, $r'\times r''=(-6,0,6)$. $\kappa=\frac{6\sqrt2}{(2+(3-a)^2)^{3/2}}=3$ → $(2+(3-a)^2)^{3/2}=2\sqrt2=2^{3/2}$ → $(3-a)^2=0$ → $a=3$.`}
+    ]}
+  ],
+  answer:R`$\tau=0$, $a=3$`,
+  check:[R`$(1,1,0)$은 모든 $a$에서 $C$ 위에 있음($y=1-a+a=1$).`, R`$2^{3/2}=2\sqrt2$.`],
+  traps:[R`곡률 최댓값이 3이라는 점: $(3-a)^2\ge0$이라 $\kappa\le3$, 등호일 때만.`]
+},
+
+// ═══════════════════════════════════════
+'2018a6': {
+  kind:'기입형',
+  title:R`$\beta=\int_2^t(\alpha+s^2N)ds$, $\alpha'(2)\perp\beta''(2)$일 때 $\kappa(2)$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 $\alpha(2)=(0,0,0)$인 단위속력곡선(unit speed curve) $\alpha:\mathbb R\to\mathbb R^3$에 대하여 곡선 $\beta:\mathbb R\to\mathbb R^3$을
+$$\beta(t)=\int_2^t\left(\alpha(s)+s^2\boldsymbol N(s)\right)ds$$
+라 하자. 두 벡터 $\alpha'(2)$, $\beta''(2)$가 서로 수직일 때, $t=2$에서 $\alpha$의 곡률(curvature) $\kappa$의 값을 구하시오. (단, $\boldsymbol N(s)$는 곡선 $\alpha$의 주법벡터장(principal normal vector field)이다.) [2점]`,
+  idea: R`$\beta'=\alpha+t^2N$, $\beta''=T+2tN+t^2(-\kappa T+\tau B)$. $T\cdot\beta''(2)=1-4\kappa(2)=0$ → $\kappa=\frac14$.`,
+  flow:[
+    {k:'calc', t:'β′ = α + t²N', d:'미적분 기본정리'},
+    {k:'calc', t:'β″ = T + 2tN + t²(−κT + τB)', d:'프레네'},
+    {k:'calc', t:'T·β″(2) = 1 − 4κ(2)', d:'T ⊥ N, B'},
+    {k:'goal', t:'= 0 → κ = 1/4', d:''}
+  ],
+  concepts:[C.frenet],
+  methods:[
+    {name:R`$T$ 성분만 보기`, steps:[
+      {t:R`$\beta''$`, b:R`$\beta''=\alpha'+2tN+t^2N'=(1-t^2\kappa)T+2tN+t^2\tau B$.`},
+      {t:'수직', b:R`$\alpha'(2)=T(2)$와 내적하면 $T$ 성분만 남음: $1-4\kappa(2)=0$ → $\kappa=\frac14$.`,
+       why:R`$T$와 수직이라는 조건은 "$T$ 성분이 0"과 같은 말이에요. 프레네 틀은 정규직교라 다른 성분은 볼 필요가 없어요.`}
+    ]}
+  ],
+  answer:R`$\kappa=\dfrac14$`,
+  check:[R`$\alpha(2)=0$ 조건은 $\beta''$의 $T$ 성분에 영향 없음 ($\alpha'$만 나타남).`, R`$N'$에서 $-\kappa T$를 빠뜨리지 않기.`],
+  traps:[R`$N'=\tau B$만 쓰면 $1=0$이 되어 막혀요. $N'=-\kappa T+\tau B$.`]
+},
+
+// ═══════════════════════════════════════
+'2016a6': {
+  kind:'기입형',
+  title:R`$\kappa=\sqrt{s^4+4s^2+3}$, $\alpha=\gamma+\gamma'$의 $0\le t\le1$ 길이`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 단위속력곡선(unit speed curve) $\gamma:\mathbb R\to\mathbb R^3$의 점 $\gamma(s)$에서의 곡률(curvature) $\kappa(s)$는 $\kappa(s)=\sqrt{s^4+4s^2+3}$이다. 곡선 $\alpha:\mathbb R\to\mathbb R^3$을
+$$\alpha(t)=\gamma(t)+\gamma'(t)$$
+로 정의할 때, $t=0$에서 $t=1$까지 곡선 $\alpha$의 길이를 구하시오. [2점]`,
+  idea: R`$\alpha'=T+\kappa N$, $|\alpha'|=\sqrt{1+\kappa^2}=t^2+2$. 길이 $\int_0^1(t^2+2)dt=\frac73$.`,
+  flow:[
+    {k:'calc', t:'α′ = T + κN', d:'γ″ = κN'},
+    {k:'calc', t:'|α′|² = 1 + κ² = (t² + 2)²', d:'T ⊥ N'},
+    {k:'goal', t:'∫₀¹ (t² + 2) dt = 7/3', d:''}
+  ],
+  concepts:[C.frenet],
+  methods:[
+    {name:'속력 → 길이', steps:[
+      {t:'속력', b:R`$\alpha'=\gamma'+\gamma''=T+\kappa N$, $|\alpha'|^2=1+\kappa^2=t^4+4t^2+4=(t^2+2)^2$.`,
+       why:R`$\kappa$가 근호 안 4차식으로 주어진 이유예요. $1+\kappa^2$가 완전제곱이 되도록 설계돼 있어요.`},
+      {t:'길이', b:R`$\int_0^1(t^2+2)dt=\frac13+2=\frac73$.`}
+    ]}
+  ],
+  answer:R`$\dfrac73$`,
+  check:[R`$T\perp N$, 둘 다 단위벡터 → 피타고라스.`, R`$t^2+2>0$이라 절댓값 처리 불필요.`],
+  traps:[R`$|\alpha'|=1+\kappa$로 더하면 틀려요(수직 성분은 제곱합의 루트).`]
+},
+
+// ═══════════════════════════════════════
+'2014a11': {
+  kind:'기입형',
+  title:R`[기입형 11번] $\kappa=1$, $\tau$ 상수, $\beta=\int_0^sN$의 $\kappa_\beta+\tau_\beta$`,
+  problem:R`(2014학년도 전공A 기입형 11번) 3차원 유클리드 공간 $\mathbb R^3$에서 비틀림률(열률, 꼬임률, torsion)과 곡률(curvature)이 각각 상수 $\tau$, 1인 단위속력 곡선 $\alpha$에 대하여, 곡선 $\beta$를 다음과 같이 정의하자.
+$$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
+여기서 $\boldsymbol N(t)$는 곡선 $\alpha$의 주법벡터장(단위주법벡터장, principal normal vector field, unit principal normal vector field)이다. 곡선 $\beta$의 곡률과 비틀림률을 각각 $\kappa_\beta(>0)$, $\tau_\beta$라 할 때, $\kappa_\beta+\tau_\beta$의 값을 구하시오. [2점]`,
+  idea: R`$\beta'=N$ (단위속력), $\beta''=-T+\tau B$ → $\kappa_\beta=\sqrt{1+\tau^2}$. $\beta'''=-(1+\tau^2)N\parallel\beta'$ → $\det(\beta',\beta'',\beta''')=0$ → $\tau_\beta=0$. 합 $\sqrt{1+\tau^2}$.`,
+  flow:[
+    {k:'calc', t:'β′ = N (|β′| = 1)', d:''},
+    {k:'calc', t:'β″ = −T + τB → κ_β = √(1 + τ²)', d:''},
+    {k:'calc', t:'β‴ = −κN − τ²N = −(1 + τ²)N', d:'κ = 1'},
+    {k:'thm',  t:'β‴ ∥ β′ → det = 0 → τ_β = 0', d:''},
+    {k:'goal', t:'κ_β + τ_β = √(1 + τ²)', d:''}
+  ],
+  concepts:[C.frenet, C.kformula],
+  methods:[
+    {name:'단위속력 곡선 β', steps:[
+      {t:R`$\kappa_\beta$`, b:R`$\beta'=N$이므로 단위속력. $\beta''=N'=-T+\tau B$, $\kappa_\beta=|\beta''|=\sqrt{1+\tau^2}$.`},
+      {t:R`$\tau_\beta$`, b:R`$\beta'''=-T'+\tau B'=-N-\tau^2N=-(1+\tau^2)N$. $\beta'$과 평행 → $(\beta'\times\beta'')\cdot\beta'''=0$ → $\tau_\beta=0$.`,
+       why:R`$\beta'''$이 $\beta'$ 방향이면 세 벡터가 한 평면에 있어 행렬식이 0이에요. 기하적으로 $N(s)$가 고정된 평면 안에서 일정 속도로 도는 원이라 $\beta$도 평면 원이에요.`},
+      {t:'답', b:R`$\kappa_\beta+\tau_\beta=\sqrt{1+\tau^2}$.`}
+    ]}
+  ],
+  answer:R`$\sqrt{1+\tau^2}$`,
+  check:[R`$\kappa=1$을 $N'=-\kappa T+\tau B$에 대입.`, R`$\tau$가 상수라 $\beta'''$에 $\tau'$ 항이 없음.`],
+  traps:[R`$\tau_\beta=\tau$로 착각하기 쉬워요. 계산하면 0이에요.`]
 }
 
 };
