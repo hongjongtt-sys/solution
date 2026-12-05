@@ -82,7 +82,19 @@ const C = {
   rouche:{name:'루셰 정리 (근의 개수 세기)',
     easy:R`곡선 위에서 큰 쪽 $|f|$이 작은 쪽 $|g|$보다 항상 크면, $f+g$의 근 개수는 큰 쪽 $f$의 근 개수와 같아요. 보통 $|z|=r$ 위에서 최고차항이나 가장 큰 항을 $f$로 잡아요.`,
     formal:R`$C$와 내부에서 $f,g$ 해석, $C$ 위에서 $|g|<|f|$ ⇒ $f$와 $f+g$의 $C$ 내부 영점 개수(중복 포함)가 같다.`,
-    ex:R`$|z|=2$: $|z^3|=8>|{-z-4}|\le6$ → 근 3개 모두 $|z|<2$.`}
+    ex:R`$|z|=2$: $|z^3|=8>|{-z-4}|\le6$ → 근 3개 모두 $|z|<2$.`},
+  seriesmul:{name:'멱급수의 곱·나눗셈으로 계수 구하기',
+    easy:R`알려진 급수($e^z$, $\frac1{1-z}$ 등)끼리 곱하거나 나눠서 필요한 차수까지만 계수를 구해요. $\frac{g(z)}{z^k}$의 유수는 $g$의 $z^{k-1}$ 계수예요.`,
+    formal:R`$\left(\sum b_nz^n\right)\left(\sum c_nz^n\right)=\sum\left(\sum_{k=0}^nb_kc_{n-k}\right)z^n$. $g$가 $0$에서 해석적이면 $\mathrm{Res}_0\frac{g(z)}{z^k}=\frac{g^{(k-1)}(0)}{(k-1)!}=[z^{k-1}]g$.`,
+    ex:R`$\frac{e^z-1}{1-z}$의 $z^3$ 계수 $1+\frac12+\frac16=\frac53$.`},
+  parity:{name:'우함수·기함수와 테일러 계수',
+    easy:R`$f(-z)=f(z)$이면 테일러 급수에 짝수 차수만 남아요. 계수를 비교하면 홀수 차수 계수가 $a_n=-a_n$이 되어 0이에요.`,
+    formal:R`$f(-z)=f(z)$ ⇒ $\sum a_n(-1)^nz^n=\sum a_nz^n$ ⇒ (유일성) $a_n((-1)^n-1)=0$ ⇒ $a_{2n+1}=0$.`,
+    ex:R`$\frac{e^z}{e^{2z}+1}=\frac1{e^z+e^{-z}}$는 우함수.`},
+  essential:{name:'진성 특이점과 $f(1/z)$의 로랑 급수',
+    easy:R`$e^{1/z}$처럼 음의 차수 항이 끝없이 나오면 진성 특이점이에요. 극점 공식은 못 쓰고, 급수를 직접 펼쳐 $z^{-1}$ 계수를 읽어요. 두 급수를 곱할 땐 "지수 합이 $-1$"인 짝을 모두 모아요.`,
+    formal:R`$e^{w/z}=\sum_{n\ge0}\frac{w^n}{n!z^n}$ ($z\ne0$). $\mathrm{Res}_0e^{-1/z}=-1$. $\mathrm{Res}_0\left[e^{1/z}(z^{-1}+z^2)\right]=1+\frac1{3!}$.`,
+    ex:R`$\oint_{|z|=1}e^{-1/z}dz=-2\pi i$.`}
 };
 
 window.V2['복소해석학'] = {
@@ -710,6 +722,142 @@ $$\int_C\frac{z^3f'(z)}{f(z)}dz$$
   answer:R`$-2\pi i$`,
   half:[R`**내부 영점 $1,e^{\pm i\pi/3}$ (거리 계산)**.`, R`**유수 $z_k^3$ → $1-1-1$ → $-2\pi i$**.`],
   traps:[R`원의 중심이 원점이 아니라 $\frac12$예요. $|z|<1$로 판정하면 안 돼요(단위근은 전부 경계에 걸림).`]
+},
+// ═══════════════════════════════════════
+// 테일러·로랑 급수·특이점
+// ═══════════════════════════════════════
+'2026b8': {
+  kind:'서술형',
+  title:R`$\mathbb C-\{0\}$에서 해석적이 되는 $a,b,c,d$와 $e^{1/z}f(z)$의 로랑 계수 $a_{-1}$`,
+  problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
+$$f(z)=\frac{x+ay}{x^2+y^2}+x^2+by^2+i\left(\frac{cy}{x^2+y^2}+dxy\right)$$
+가 영역 $\mathbb C-\{0\}$에서 해석적(analytic)이 되도록 하는 실수 $a,b,c,d$의 값을 풀이 과정과 함께 쓰시오.
+또한 $e^{\frac1z}f(z)$의 $z=0$을 중심으로 하는 로랑 급수(Laurent series)를 $\displaystyle\sum_{n=-\infty}^\infty a_nz^n$이라 할 때, $a_{-1}$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`CR 방정식을 비교하면 $a=0$, $c=-1$ (분수 부분이 $\frac{x-iy}{x^2+y^2}=\frac1z$), $b=-1$, $d=2$ (다항 부분이 $z^2$). $f=\frac1z+z^2$. $e^{1/z}f$의 $z^{-1}$ 계수: $\frac1z\cdot1+z^2\cdot\frac1{3!z^3}$ → $1+\frac16=\frac76$.`,
+  flow:[
+    {k:'thm',  t:'해석적 ⇔ uₓ = v_y, u_y = −vₓ (ℂ − {0})', d:''},
+    {k:'calc', t:'분수 부분 비교 → a = 0, c = −1', d:'(x − iy)/(x² + y²) = 1/z'},
+    {k:'calc', t:'다항 부분 비교 → d = 2, b = −1', d:'x² − y² + 2ixy = z²'},
+    {k:'calc', t:'f = 1/z + z²', d:''},
+    {k:'calc', t:'e^(1/z) = Σ 1/(n! zⁿ)', d:''},
+    {k:'goal', t:'a₋₁ = 1 (1/z·1) + 1/3! (z²·1/(6z³)) = 7/6', d:''}
+  ],
+  concepts:[C.cr, C.essential],
+  methods:[
+    {name:'CR 계수 비교 → 급수 곱', steps:[
+      {t:'CR 정리', b:R`$r^2=x^2+y^2$. $u=\frac{x+ay}{r^2}+x^2+by^2$, $v=\frac{cy}{r^2}+dxy$.
+$u_x=\frac{y^2-x^2-2axy}{r^4}+2x$, $v_y=\frac{c(x^2-y^2)}{r^4}+dx$.
+$u_y=\frac{a(x^2-y^2)-2xy}{r^4}+2by$, $-v_x=\frac{2cxy}{r^4}-dy$.`},
+      {t:'계수 비교', b:R`$u_x=v_y$: $(y^2-x^2)$항에서 $c=-1$, $xy$항에서 $a=0$, 다항에서 $d=2$. $u_y=-v_x$: $-2xy=2cxy$ ✓, $2b=-d$ → $b=-1$.`,
+       why:R`$\frac1{r^4}$이 붙은 부분과 다항식 부분은 서로 다른 함수라 각각 따로 같아야 해요. 이렇게 "종류별로" 비교하면 미지수 4개가 한 번에 정해져요.`},
+      {t:'닫힌 꼴', b:R`$\frac{x-iy}{x^2+y^2}=\frac{\bar z}{|z|^2}=\frac1z$, $x^2-y^2+2ixy=z^2$ → $f(z)=\frac1z+z^2$.`},
+      {t:R`$a_{-1}$`, b:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\frac1{3!z^3}+\cdots$. $\left(\frac1z+z^2\right)e^{1/z}$에서 $z^{-1}$: $\frac1z\cdot1$과 $z^2\cdot\frac1{6z^3}$ → $a_{-1}=1+\frac16=\frac76$.`,
+       why:R`곱에서 $z^{-1}$이 되는 짝은 "$f$의 항 차수 + $e^{1/z}$의 항 차수 $=-1$"이에요. $z^2$ 쪽 짝($n=3$)을 빠뜨리기 쉬워요.`}
+    ]},
+    {name:R`$\frac1z$·$z^2$을 바로 알아보기`, steps:[
+      {t:'관찰', b:R`$\frac1z=\frac{x-iy}{x^2+y^2}$이니 분수 부분이 $\frac{k}{z}$ 꼴이어야 해요: 실부 $\frac{x+ay}{r^2}$, 허부 $\frac{cy}{r^2}$ → $k=1$, $a=0$, $c=-1$. 다항 부분은 $z^2$ 꼴 → $b=-1$, $d=2$ ✓`}
+    ]}
+  ],
+  answer:R`$a=0,\ b=-1,\ c=-1,\ d=2$ $\left(f(z)=\dfrac1z+z^2\right)$, $a_{-1}=\dfrac76$`,
+  half:[R`**CR로 $a=0,b=-1,c=-1,d=2$, $f=\frac1z+z^2$**.`, R`**$e^{1/z}$ 전개, $z^{-1}$ 짝 두 개 → $\frac76$**.`],
+  traps:[R`$z^2\cdot\frac{1}{3!z^3}$ 항을 놓치면 $a_{-1}=1$로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2025b9': {
+  kind:'서술형',
+  title:R`$u=e^{-x}\cos y$, $f(0)=1$인 정함수 $f$와 $\oint_{|z|=1}f(1/z)\,dz$`,
+  problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
+$$f(z)=e^{-x}\cos y+iv(x,y)\quad(\text{단, }v(x,y)\text{는 실숫값 함수})$$
+가 정함수(전해석함수, entire function)이고 $f(0)=1$을 만족시킬 때, $f(z)$를 풀이 과정과 함께 쓰시오.
+또한 복소평면에서 중심이 원점이고 반지름의 길이가 1인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분 $\displaystyle\int_Cf\!\left(\frac1z\right)dz$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`CR로 $v=-e^{-x}\sin y+k$ → $f=e^{-z}+ik$, $f(0)=1$ → $k=0$, $f=e^{-z}$. $f(1/z)=e^{-1/z}=\sum\frac{(-1)^n}{n!z^n}$, 유수 $-1$ → $-2\pi i$.`,
+  flow:[
+    {k:'calc', t:'v_y = uₓ = −e^(−x)cos y → v = −e^(−x)sin y + g(x)', d:''},
+    {k:'calc', t:'vₓ = −u_y → g′ = 0', d:''},
+    {k:'calc', t:'f = e^(−x)(cos y − i sin y) + ik = e^(−z) + ik, f(0) = 1 → k = 0', d:''},
+    {k:'calc', t:'e^(−1/z) = 1 − 1/z + 1/(2z²) − …', d:'진성 특이점'},
+    {k:'goal', t:'∮ = 2πi·(−1) = −2πi', d:''}
+  ],
+  concepts:[C.harmconj, C.essential],
+  methods:[
+    {name:'조화켤레 → 로랑 급수', steps:[
+      {t:R`$v$`, b:R`$v_y=u_x=-e^{-x}\cos y$ → $v=-e^{-x}\sin y+g(x)$. $v_x=e^{-x}\sin y+g'(x)=-u_y=e^{-x}\sin y$ → $g=k$ (상수).`},
+      {t:R`$f$`, b:R`$f=e^{-x}(\cos y-i\sin y)+ik=e^{-(x+iy)}+ik=e^{-z}+ik$. $f(0)=1+ik=1$ → $k=0$. $f(z)=e^{-z}$.`},
+      {t:'적분', b:R`$f(1/z)=e^{-1/z}=\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-n}$, $z=0$은 진성 특이점, $z^{-1}$ 계수 $-1$. $\oint_C=2\pi i\cdot(-1)=-2\pi i$.`,
+       why:R`$e^{-1/z}$는 $z=0$에서 극점이 아니라 진성 특이점이라 $g/h'$ 같은 공식을 쓸 수 없어요. 로랑 급수를 펼쳐 $c_{-1}$을 읽는 것이 유일한 정석이에요.`}
+    ]},
+    {name:'치환 $w=1/z$ (검산)', steps:[
+      {t:'변환', b:R`$z=\frac1w$, $dz=-\frac{dw}{w^2}$, 방향 반대 → $\oint_{|z|=1}e^{-1/z}dz=\oint_{|w|=1}\frac{e^{-w}}{w^2}dw=2\pi i\cdot(e^{-w})'|_0=-2\pi i$ ✓`}
+    ]}
+  ],
+  answer:R`$f(z)=e^{-z}$, $\displaystyle\int_Cf\!\left(\frac1z\right)dz=-2\pi i$`,
+  half:[R`**CR → $f=e^{-z}$** ($f(0)=1$로 상수 결정).`, R`**$e^{-1/z}$ 로랑 급수 $c_{-1}=-1$ → $-2\pi i$**.`],
+  traps:[R`$e^{-1/z}$의 $z^{-1}$ 계수 부호는 $-1$이에요 ($n=1$: $\frac{(-1)^1}{1!}$).`]
+},
+
+// ═══════════════════════════════════════
+'2020a9': {
+  kind:'서술형',
+  title:R`$\frac{e^x-1}{1-x}$의 3차 테일러 다항식과 $\oint_{|z|=\frac12}\frac{e^z-1}{z^4(1-z)}dz$`,
+  problem:R`정의역이 $\{x\in\mathbb R\mid-1<x<1\}$인 함수 $f(x)=\dfrac{e^x-1}{1-x}$의 $x=0$에서의 3차 테일러 다항식을 구하시오. 또한 복소평면에서 원점을 중심으로 하고 반지름의 길이가 $\frac12$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분
+$$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
+의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$(x+\frac{x^2}2+\frac{x^3}6)(1+x+x^2)$ → $x+\frac32x^2+\frac53x^3$. 피적분함수 $=\frac{g(z)}{z^4}$, $g$는 $|z|<1$에서 해석적이고 같은 급수 → 유수 $=[z^3]g=\frac53$ → $\frac{10\pi i}3$.`,
+  flow:[
+    {k:'calc', t:'e^x − 1 = x + x²/2 + x³/6 + …', d:''},
+    {k:'calc', t:'× (1 + x + x² + …)', d:'코시 곱'},
+    {k:'calc', t:'P₃ = x + (3/2)x² + (5/3)x³', d:''},
+    {k:'thm',  t:'Res₀ g(z)/z⁴ = [z³]g', d:'z = 1은 C 밖'},
+    {k:'goal', t:'2πi·5/3 = 10πi/3', d:''}
+  ],
+  concepts:[C.seriesmul, C.laurentres],
+  methods:[
+    {name:'급수 곱 → 유수', steps:[
+      {t:'곱', b:R`$x^1$: $1$. $x^2$: $\frac12+1=\frac32$. $x^3$: $\frac16+\frac12+1=\frac53$. $P_3(x)=x+\frac32x^2+\frac53x^3$.`,
+       why:R`3차까지 미분해 $f'''(0)$을 구하는 것보다 아는 급수 두 개를 곱하는 게 훨씬 빠르고 실수가 적어요.`},
+      {t:'적분', b:R`$g(z)=\frac{e^z-1}{1-z}$는 $|z|<1$에서 해석적, 테일러 급수는 실수 때와 같은 계수. $C$ 안 특이점은 $z=0$뿐($z=1$은 밖). $\mathrm{Res}_0\frac{g}{z^4}=[z^3]g=\frac53$ → $\frac{10\pi i}3$.`,
+       why:R`문제의 첫 질문(테일러 다항식)이 둘째 질문의 유수를 그대로 주도록 설계돼 있어요. $z^4$로 나누면 $z^3$ 계수가 $z^{-1}$ 계수가 돼요.`}
+    ]},
+    {name:'코시 적분 공식 (검산)', steps:[
+      {t:'공식', b:R`$\oint\frac{g(z)}{z^4}dz=\frac{2\pi i}{3!}g'''(0)$, $g'''(0)=3!\cdot\frac53=10$ → $\frac{2\pi i\cdot10}{6}=\frac{10\pi i}3$ ✓`}
+    ]}
+  ],
+  answer:R`$P_3(x)=x+\dfrac32x^2+\dfrac53x^3$, 적분값 $\dfrac{10\pi i}{3}$`,
+  half:[R`**급수 곱으로 $x+\frac32x^2+\frac53x^3$**.`, R`**$[z^3]g=\frac53$ = 유수 → $\frac{10\pi i}3$** ($z=1$ 외부 언급).`],
+  traps:[R`유수는 $z^4$로 나누니 $z^3$ 계수예요. $z^4$ 계수를 쓰면 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2016b7': {
+  kind:'서술형',
+  title:R`[서술형 7번] $f=\frac{e^z}{e^{2z}+1}$의 홀수 차 계수 $=0$ 증명, $\oint_{|z|=1}\frac{f(z)}{z^3}dz$`,
+  problem:R`(2016학년도 전공B 서술형 7번) 복소함수 $f(z)=\dfrac{e^z}{e^{2z}+1}$ $\left(|z|<\dfrac\pi2\right)$의 점 $z_0=0$에 관한 테일러(Taylor) 급수 전개를 $f(z)=\displaystyle\sum_{n=0}^\infty a_nz^n$이라 하자. 음이 아닌 모든 정수 $n$에 대하여 $a_{2n+1}=0$임을 보이시오. 또한 복소평면에서 시계반대방향의 단위원 $C:|z|=1$에 대하여 $\displaystyle\int_C\frac{f(z)}{z^3}dz$의 값을 풀이 과정과 함께 쓰시오. [5점]`,
+  idea: R`$f=\frac1{e^z+e^{-z}}$는 우함수 → 홀수 계수 0. $f=\frac1{2+z^2+\cdots}=\frac12-\frac{z^2}4+\cdots$, $a_2=-\frac14$. 유수 $a_2$ → $-\frac{\pi i}2$. ($f$의 극 $\pm\frac{\pi i}2$는 단위원 밖.)`,
+  flow:[
+    {k:'calc', t:'f = 1/(eᶻ + e^(−z))', d:'분자·분모 ÷ eᶻ'},
+    {k:'thm',  t:'f(−z) = f(z) → 계수 비교 → a₂ₙ₊₁ = 0', d:''},
+    {k:'calc', t:'eᶻ + e^(−z) = 2 + z² + …', d:''},
+    {k:'calc', t:'f = ½ · 1/(1 + z²/2 + …) = ½ − z²/4 + …', d:'a₂ = −1/4'},
+    {k:'goal', t:'∮ f/z³ = 2πi·a₂ = −πi/2', d:'극 ±πi/2는 |z| = 1 밖'}
+  ],
+  concepts:[C.parity, C.seriesmul],
+  methods:[
+    {name:'우함수 + 급수 나눗셈', steps:[
+      {t:'변형', b:R`분자·분모를 $e^z$로 나누면 $f(z)=\frac1{e^z+e^{-z}}$. $f(-z)=\frac1{e^{-z}+e^z}=f(z)$.`},
+      {t:'증명', b:R`$f(-z)=\sum a_n(-1)^nz^n=\sum a_nz^n$. 테일러 급수의 유일성으로 계수 비교: $a_n(-1)^n=a_n$. $n=2k+1$이면 $-a_n=a_n$ → $a_{2k+1}=0$. $\blacksquare$`,
+       why:R`"모든 홀수 계수가 0"을 하나씩 계산할 수는 없어요. 함수 전체의 대칭(우함수)을 보이고 급수의 유일성으로 한 번에 끝내는 게 핵심이에요.`},
+      {t:R`$a_2$`, b:R`$e^z+e^{-z}=2+z^2+\frac{z^4}{12}+\cdots$ → $f=\frac12\left(1+\frac{z^2}2+\cdots\right)^{-1}=\frac12-\frac{z^2}4+\cdots$, $a_2=-\frac14$.`},
+      {t:'적분', b:R`$e^{2z}+1=0$ ⇔ $z=\frac{(2k+1)\pi i}2$; 가장 가까운 $\pm\frac{\pi i}2$는 $|z|=\frac\pi2>1$ → 단위원 안에서 $f$ 해석적. $\mathrm{Res}_0\frac f{z^3}=a_2$ → $2\pi i\cdot\left(-\frac14\right)=-\frac{\pi i}2$.`,
+       why:R`단위원 안에 $f$의 다른 극이 없음을 꼭 확인해야 "원점 유수 하나"로 끝낼 수 있어요. $\frac\pi2\approx1.57>1$이 그 근거예요.`}
+    ]},
+    {name:R`$a_2=\frac{f''(0)}2$ 직접`, steps:[
+      {t:'미분', b:R`$f=\frac12\mathrm{sech}\,z$, $(\mathrm{sech}\,z)''|_0=-1$ → $f''(0)=-\frac12$, $a_2=-\frac14$ ✓`}
+    ]}
+  ],
+  answer:R`$f(-z)=f(z)$이므로 $a_{2n+1}=0$; $\displaystyle\int_C\frac{f(z)}{z^3}dz=-\frac{\pi i}{2}$`,
+  half:[R`**$f=\frac1{e^z+e^{-z}}$ 우함수 → 계수 비교로 $a_{2n+1}=0$**.`, R`**$a_2=-\frac14$, 단위원 안 극 없음 → $-\frac{\pi i}2$**.`],
+  traps:[R`$a_2$를 $\frac14$로 쓰는 부호 실수 주의($\frac1{1+t}=1-t+\cdots$).`]
 }
 
 };
