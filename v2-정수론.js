@@ -15,6 +15,18 @@ const C = {
     easy:R`$\gcd(k,p-1)=1$이면 $k$제곱은 일대일이라 해가 딱 하나: $x\equiv c^{k'}$ ($kk'\equiv1\bmod p-1$). $d=\gcd(k,p-1)>1$이면 해가 0개 또는 정확히 $d$개예요. 해 하나를 찾으면 1의 $d$제곱근을 곱해 나머지를 얻어요.`,
     formal:R`$\mathbb Z_p^\times$는 위수 $p-1$인 순환군. $x\mapsto x^k$의 핵 크기 $=\gcd(k,p-1)=d$. $c$가 $k$제곱잉여 ⇔ $c^{(p-1)/d}\equiv1$, 그때 해는 $d$개.`,
     ex:R`$x^3\equiv8\ (31)$: $d=3$, $x=2\cdot\{1,5,25\}=2,10,19$.`},
+  linear:{name:R`선형합동식 $ax\equiv b\pmod n$`,
+    easy:R`$d=\gcd(a,n)$이 $b$를 나누면 해가 법 $n$에서 정확히 $d$개, 안 나누면 0개예요. 양변과 법을 $d$로 나눠 하나 구하고 $\frac nd$씩 더해요.`,
+    formal:R`$d\mid b$ ⇔ 해 존재. 그때 $\frac adx\equiv\frac bd\pmod{\frac nd}$의 유일해 $x_0$에 대해 해는 $x_0+k\frac nd$ $(k=0,\dots,d-1)$.`,
+    ex:R`$21x\equiv45\ (66)$: $d=3$ → $7x\equiv15\ (22)$ → $x\equiv21$ → $21,43,65$.`},
+  phifn:{name:'오일러 φ 함수의 성질',
+    easy:R`$\varphi(n)$은 $n$ 이하에서 $n$과 서로소인 수의 개수. 서로소인 곱에서는 곱해지고, 소수 거듭제곱은 $\varphi(p^k)=p^k-p^{k-1}$. "$\gcd(n,N)=d$인 $n$의 개수"는 $\varphi\left(\frac Nd\right)$.`,
+    formal:R`$\varphi(mn)=\varphi(m)\varphi(n)$ ($\gcd=1$), $\varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right)$, $\#\{1\le k\le N:\gcd(k,N)=d\}=\varphi(N/d)$.`,
+    ex:R`$\varphi(150)=150\cdot\frac12\cdot\frac23\cdot\frac45=40$.`},
+  cycsub:{name:R`$x^n\equiv1\pmod p$의 해 = 순환군의 부분군`,
+    easy:R`$\mathbb Z_p^\times$는 위수 $p-1$인 순환군이라 $x^n\equiv1$의 해는 위수 $d=\gcd(n,p-1)$인 유일한 부분군이에요. 순환군의 부분군끼리는 위수가 나누어떨어질 때만 포함관계가 있어요.`,
+    formal:R`$\{x:x^n=1\}=H_d$, $|H_d|=\gcd(n,p-1)$. $H_a\subseteq H_b$ ⇔ $a\mid b$. $H_a\cap H_b=H_{\gcd(a,b)}$.`,
+    ex:R`$p=151$: $x^3\equiv1$ → 3개.`}
 };
 
 window.V2['정수론'] = {
@@ -116,6 +128,69 @@ $$x^3-8\equiv0\pmod{2015}$$
   answer:R`$9$`,
   half:[R`**CRT로 소수별 해의 개수의 곱**.`, R`**$\gcd(3,p-1)$: 5→1개, 13→3개, 31→3개 → 9**.`],
   traps:[R`"3차식이니 해가 최대 3개"는 소수 법에서만. 합성수 법 2015에선 9개까지 가능.`, R`$\gcd(3,p-1)=3$이어도 해가 있는지(8이 세제곱잉여인지) 확인 — 여기선 $x=2$가 바로 해.`]
+},
+// ═══════════════════════════════════════
+// 오일러 φ·선형합동식
+// ═══════════════════════════════════════
+'2026b7': {
+  kind:'서술형',
+  title:R`$|A|$ ($21x\equiv45\bmod66$), $|B|$ ($x^3\equiv1\bmod151$), $|A|=|B\cup C|$인 $n$의 개수`,
+  problem:R`집합 $A$, $B$, $C$가
+$$A=\{x\in\mathbb Z\mid21x\equiv45\ (\mathrm{mod}\,66),\,0\le x\le65\},$$
+$$B=\{x\in\mathbb Z\mid x^3-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\},$$
+$$C=\{x\in\mathbb Z\mid x^n-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\}$$
+이다. $A$와 $B$의 원소의 개수를 순서대로 구하시오. 또한 $|A|=|B\cup C|$를 만족시키는 정수 $n$ $(0\le n\le150)$의 개수를 풀이 과정과 함께 쓰시오. (단, 151은 소수이고 $|X|$는 집합 $X$의 원소의 개수이다.) [4점]`,
+  idea: R`$|A|=\gcd(21,66)=3$ ($3\mid45$). $|B|=\gcd(3,150)=3$. $C=H_d$, $d=\gcd(n,150)$. $|H_3\cup H_d|=3+d-\gcd(3,d)=3$ ⇔ $d\mid3$ ⇔ $d\in\{1,3\}$. 개수 $\varphi(150)+\varphi(50)=40+20=60$.`,
+  flow:[
+    {k:'calc', t:'|A| = gcd(21, 66) = 3 (3 | 45)', d:'선형합동식'},
+    {k:'calc', t:'|B| = gcd(3, 150) = 3', d:'순환군 ℤ₁₅₁ˣ'},
+    {k:'calc', t:'C = H_d, d = gcd(n, 150)', d:'n = 0이면 d = 150'},
+    {k:'calc', t:'|B ∪ C| = 3 + d − gcd(3, d) = 3 ⇔ d | 3', d:''},
+    {k:'calc', t:'d = 1: φ(150) = 40, d = 3: φ(50) = 20', d:''},
+    {k:'goal', t:'|A| = 3, |B| = 3, n의 개수 60', d:''}
+  ],
+  concepts:[C.linear, C.cycsub, C.phifn],
+  methods:[
+    {name:'순환군의 부분군', steps:[
+      {t:R`$|A|$`, b:R`$\gcd(21,66)=3\mid45$ → 해 3개. ($7x\equiv15\pmod{22}$ → $x\equiv21$ → $A=\{21,43,65\}$)`},
+      {t:R`$|B|$, $|C|$`, b:R`$\mathbb Z_{151}^\times$는 위수 150인 순환군. ($x=0$은 $x^3\equiv1$, $x^n\equiv1$ ($n\ge1$)의 해가 아님.) $B=H_3$, $C=H_d$ ($d=\gcd(n,150)$, $n=0$이면 $x^0=1$로 모든 $x$ → $|C|=151$로 제외).`,
+       why:R`"$x^n\equiv1$의 해 집합"은 순환군에서 위수 $\gcd(n,p-1)$인 부분군 하나로 정해져요. 그래서 합집합 크기도 부분군의 교집합 $H_{\gcd(3,d)}$로 계산돼요.`},
+      {t:'조건', b:R`$|H_3\cup H_d|=3+d-\gcd(3,d)$. $3\mid d$: $=d$ → $d=3$. $3\nmid d$: $=d+2$ → $d=1$. 즉 $d\in\{1,3\}$.`},
+      {t:'개수', b:R`$1\le n\le150$에서 $\gcd(n,150)=1$: $\varphi(150)=40$. $\gcd(n,150)=3$: $\varphi(50)=20$. 합 $60$.`}
+    ]}
+  ],
+  answer:R`$|A|=3$, $|B|=3$, $n$의 개수 $60$`,
+  half:[R`**$|A|=\gcd(21,66)=3$, $|B|=\gcd(3,150)=3$**.`, R`**$C=H_{\gcd(n,150)}$, $\gcd\in\{1,3\}$ → $40+20=60$**.`],
+  traps:[R`$|B\cup C|=|B|+|C|$로 더하면 안 돼요. 공통 원소(최소 1)가 있어요.`, R`$n=0$은 $C$가 전체(151개)라 제외.`]
+},
+
+// ═══════════════════════════════════════
+'2019b3': {
+  kind:'서술형',
+  title:R`$|T_m|=4\varphi(m)$ ($T_m=\{a: a^{\varphi(8m)}\equiv1\ (8m)\}$)인 $m\le100$의 개수`,
+  problem:R`자연수 $m$에 대하여 집합 $T_m$을
+$$T_m=\{a\in\mathbb N\mid a^{\varphi(8m)}\equiv1\pmod{8m},\ 1\le a\le8m\}$$
+으로 정의할 때, 집합 $T_m$의 원소의 개수가 $4\varphi(m)$이 되도록 하는 100 이하의 자연수 $m$의 개수를 풀이 과정과 함께 쓰시오. (단, $\mathbb N$은 자연수 전체의 집합이고, $\varphi(n)$ $(n\in\mathbb N)$은 $n$ 이하의 자연수 중에서 $n$과 서로소인 수의 개수로 정의되는 오일러 $\varphi$-함수이다.) [4점]`,
+  idea: R`$T_m=\{a:\gcd(a,8m)=1\}$ (오일러 정리 + 역) → $|T_m|=\varphi(8m)$. $m$ 홀수: $\varphi(8m)=4\varphi(m)$ ✓. $m=2^em'$ ($e\ge1$): $\varphi(8m)=8\varphi(m)$ ✗. 홀수 50개.`,
+  flow:[
+    {k:'thm',  t:'gcd(a, 8m) = 1 ⇒ a^φ(8m) ≡ 1 (오일러)', d:''},
+    {k:'calc', t:'gcd > 1이면 aᵏ ≡ 1 불가 → |T_m| = φ(8m)', d:''},
+    {k:'calc', t:'m 홀수: φ(8m) = φ(8)φ(m) = 4φ(m)', d:''},
+    {k:'calc', t:'m 짝수: φ(8m) = 8φ(m)', d:'φ(2ᵏ) = 2^(k−1)'},
+    {k:'goal', t:'m은 홀수 → 50개', d:''}
+  ],
+  concepts:[C.fermat, C.phifn],
+  methods:[
+    {name:R`$|T_m|=\varphi(8m)$로 바꾸기`, steps:[
+      {t:R`$T_m$`, b:R`$\gcd(a,8m)=1$이면 오일러 정리로 $a^{\varphi(8m)}\equiv1$. $\gcd(a,8m)=g>1$이면 $a^k\equiv1$이면 $g\mid a^k-1$과 $g\mid a^k$에서 $g\mid1$ 모순. 따라서 $T_m$은 $8m$과 서로소인 수 전체, $|T_m|=\varphi(8m)$.`,
+       why:R`정의가 복잡해 보여도 "오일러 정리가 성립하는 수 = 서로소인 수"라서 개수는 그냥 $\varphi(8m)$이에요. 역방향(서로소 아니면 불가)까지 써야 감점이 없어요.`},
+      {t:'비교', b:R`$m=2^em'$ ($m'$ 홀수). $e=0$: $\varphi(8m)=\varphi(8)\varphi(m)=4\varphi(m)$ ✓. $e\ge1$: $\varphi(8m)=2^{e+2}\varphi(m')$, $\varphi(m)=2^{e-1}\varphi(m')$ → $\varphi(8m)=8\varphi(m)\ne4\varphi(m)$ ✗.`},
+      {t:'개수', b:R`$1\le m\le100$의 홀수 → $50$개.`}
+    ]}
+  ],
+  answer:R`$50$`,
+  half:[R`**$T_m$ = $8m$과 서로소인 수 → $|T_m|=\varphi(8m)$ (오일러 정리와 역)**.`, R`**$m$ 홀수 ⇔ $\varphi(8m)=4\varphi(m)$ → 50개**.`],
+  traps:[R`$\varphi(8m)=\varphi(8)\varphi(m)$은 $m$이 홀수일 때만. 짝수면 $\gcd(8,m)\ne1$.`]
 }
 
 };

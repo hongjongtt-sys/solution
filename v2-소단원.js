@@ -644,6 +644,15 @@ window.V2ALGO['미분기하학'] = {
   }
 };
 window.V2ALGO['정수론'] = {
+  phi:{
+    when:R`선형합동식의 해의 개수, $x^n\equiv1$의 해 집합, $\varphi$ 값 비교`,
+    steps:[
+      R`**선형**: $\gcd(a,n)=d$, $d\mid b$면 해 $d$개.`,
+      R`**$x^n\equiv1\ (p)$**: 위수 $\gcd(n,p-1)$인 부분군; 합집합·교집합은 $\gcd$로.`,
+      R`**$\varphi$**: 곱셈성, $\varphi(p^k)=p^{k-1}(p-1)$; "$\gcd(n,N)=d$인 $n$ 개수" $=\varphi(N/d)$.`,
+      R`**경계 확인**: $n=0$, $x=0$ 같은 예외값.`
+    ]
+  },
   crt:{
     when:R`법이 합성수인 합동식(거듭제곱·연립·해의 개수)`,
     steps:[
