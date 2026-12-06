@@ -26,7 +26,19 @@ const C = {
   congr:{name:'곡선론의 기본정리 (합동 판정)',
     easy:R`두 공간곡선이 합동(회전·평행이동·반사로 겹침)이면 같은 매개변수에서 속력, 곡률, 비틀림률(반사면 부호만)이 같아요. 역으로 셋이 같으면 합동이에요.`,
     formal:R`단위속력곡선 $\alpha,\beta$가 $\kappa_\alpha=\kappa_\beta>0$, $\tau_\alpha=\tau_\beta$ ⇒ 강체운동 $F$로 $\beta=F\circ\alpha$. (반사 허용 시 $\tau_\beta=\pm\tau_\alpha$.)`,
-    ex:R`$\alpha=(2t,t^2,0)$, $\beta=(t,\sqrt3t,t^2)$: 속력·곡률 일치, $\tau=0$.`}
+    ex:R`$\alpha=(2t,t^2,0)$, $\beta=(t,\sqrt3t,t^2)$: 속력·곡률 일치, $\tau=0$.`},
+  fundform:{name:'제1·제2 기본형식과 $K$, $H$',
+    easy:R`$\mathbf x_u,\mathbf x_v$의 내적으로 $E,F,G$, 2계 도함수와 단위법선 $\mathbf n$의 내적으로 $e,f,g$를 구해요. 그러면 $K=\frac{eg-f^2}{EG-F^2}$, $H=\frac{eG-2fF+gE}{2(EG-F^2)}$.`,
+    formal:R`$E=\mathbf x_u\cdot\mathbf x_u$, $F=\mathbf x_u\cdot\mathbf x_v$, $G=\mathbf x_v\cdot\mathbf x_v$; $\mathbf n=\frac{\mathbf x_u\times\mathbf x_v}{|\mathbf x_u\times\mathbf x_v|}$, $e=\mathbf x_{uu}\cdot\mathbf n$, $f=\mathbf x_{uv}\cdot\mathbf n$, $g=\mathbf x_{vv}\cdot\mathbf n$. $K=k_1k_2$, $H=\frac{k_1+k_2}2$.`,
+    ex:R`$E=9,F=0,G=18$, $e=\sqrt2,f=-\frac1{\sqrt2},g=0$ → $H=\frac{\sqrt2}{18}$.`},
+  monge:{name:R`그래프 곡면 $z=f(x,y)$의 곡률·접평면`,
+    easy:R`그래프 곡면은 공식이 간단해요: 법선 $(f_x,f_y,-1)$, $K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}$. 평면과 접한다 = 점 공유 + 법선 평행.`,
+    formal:R`$K=\dfrac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}$, $H=\dfrac{(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}}{2(1+f_x^2+f_y^2)^{3/2}}$.`,
+    ex:R`$z=\frac14(x^4+y^4)$, $(1,1)$: $K=\frac9{9}=1$.`},
+  eulerf:{name:'오일러 공식 (법곡률과 주곡률)',
+    easy:R`주방향에서 $\theta$만큼 돈 방향의 법곡률은 $\kappa_n=k_1\cos^2\theta+k_2\sin^2\theta$. 그래서 법곡률의 평균은 평균곡률 $H$, 최대·최소는 두 주곡률이에요.`,
+    formal:R`$\kappa_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta$, $\frac1\pi\int_0^\pi\kappa_n\,d\theta=\frac{k_1+k_2}2=H$. $k_1,k_2$는 $x^2-2Hx+K=0$의 두 근.`,
+    ex:R`$k_1+k_2=\frac{11}4$, $k_1k_2=\frac32$ → $2,\frac34$.`}
 };
 
 window.V2['미분기하학'] = {
@@ -403,6 +415,120 @@ $$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
   answer:R`$3$`,
   check:[R`$\beta$는 평면 $y=bx$ 위 → $\tau_\beta=0$ → $\alpha$도 $\tau=0$ 필요 → $a=0$과 일치.`, R`속력만 맞추고 곡률 검산을 생략하지 않기.`],
   traps:[R`대응하는 매개변수가 같다고 가정한 풀이예요(출제 의도). 기입형이라 3만 쓰면 돼요.`]
+},
+// ═══════════════════════════════════════
+// 기본형식·가우스곡률·평균곡률 (+ 2027 B2 교선)
+// ═══════════════════════════════════════
+'2027b2': {
+  isNew:true, year:2027, type:'전공B', cat:'curve', pts:2, kind:'기입형',
+  title:R`$x^2+y^2+z^2-2xy-2yz-2zx=0$과 $x+y+z=3$의 교선의 곡률·비틀림률`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면
+$$x^2+y^2+z^2-2xy-2yz-2zx=0$$
+(단, $(x,y,z)\ne(0,0,0)$)
+과 평면 $x+y+z=3$의 교선을 $C$라 하자. 점 $\left(\frac32,\frac32,0\right)$에서 곡선 $C$의 곡률(curvature)과 비틀림률(열률, 꼬임률, torsion)을 구하여 순서대로 쓰시오. [2점]`,
+  idea: R`평면 위에서 $x^2+y^2+z^2=9-2S$ ($S=xy+yz+zx$) → $9-4S=0$, $S=\frac94$, $x^2+y^2+z^2=\frac92$. 교선 = 구(반지름 $\frac3{\sqrt2}$) ∩ 평면(원점 거리 $\sqrt3$) = 반지름 $\sqrt{\frac92-3}=\sqrt{\frac32}$인 원. $\kappa=\sqrt{\frac23}=\frac{\sqrt6}3$, $\tau=0$.`,
+  flow:[
+    {k:'calc', t:'x + y + z = 3 ⇒ x² + y² + z² = 9 − 2S', d:'S = xy + yz + zx'},
+    {k:'calc', t:'곡면식: 9 − 2S − 2S = 0 → S = 9/4 → x² + y² + z² = 9/2', d:''},
+    {k:'thm',  t:'C = 구 ∩ 평면 = 원', d:'평면곡선 → τ = 0'},
+    {k:'calc', t:'평면까지 거리 √3, 반지름 √(9/2 − 3) = √(3/2)', d:''},
+    {k:'goal', t:'κ = √6/3, τ = 0', d:''}
+  ],
+  concepts:[C.sphcurve, C.planek],
+  methods:[
+    {name:'구와 평면의 교선으로 바꾸기', steps:[
+      {t:'변형', b:R`평면 위에서 $(x+y+z)^2=9$ → $x^2+y^2+z^2=9-2S$. 곡면식 $=x^2+y^2+z^2-2S=9-4S=0$ → $S=\frac94$, $x^2+y^2+z^2=\frac92$.`,
+       why:R`곡면 자체는 원뿔이라 다루기 어렵지만, 평면과 함께 쓰면 "$x+y+z$"와 "$x^2+y^2+z^2$"의 관계로 구면 방정식이 돼요. 교선이 원이라는 게 바로 보여요.`},
+      {t:'원', b:R`원점에서 평면 $x+y+z=3$까지 거리 $\frac3{\sqrt3}=\sqrt3$. 원의 반지름 $\rho=\sqrt{\frac92-3}=\sqrt{\frac32}$. (점 $\left(\frac32,\frac32,0\right)$: $\frac94+\frac94=\frac92$ ✓)`},
+      {t:'답', b:R`원 → $\kappa=\frac1\rho=\sqrt{\frac23}=\frac{\sqrt6}3$, 평면곡선 → $\tau=0$.`}
+    ]}
+  ],
+  answer:R`곡률 $\dfrac{\sqrt6}3$, 비틀림률 $0$`,
+  check:[R`원의 중심 $(1,1,1)$: $\left|\left(\frac12,\frac12,-1\right)\right|=\sqrt{\frac32}$ ✓`, R`답 순서: 곡률 → 비틀림률.`],
+  traps:[R`구의 반지름 $\frac3{\sqrt2}$를 곡률반경으로 쓰면 틀려요. 작은 원이에요.`]
+},
+
+// ═══════════════════════════════════════
+'2022b2': {
+  kind:'기입형',
+  title:R`$\int_0^\pi\kappa_n(\theta)d\theta=\frac{11\pi}8$, $K=\frac32$일 때 주곡률`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에 놓인 곡면 $M$ 위의 점 $\mathbf p$에서 모든 접벡터(tangent vector)의 집합을 $T_{\mathbf p}(M)$, $\mathbf p$에서의 주벡터(principal vector) 중 하나를 $\mathbf e$라 하자. $T_{\mathbf p}(M)$에 속하는 단위접벡터(unit tangent vector) $\mathbf v$와 $\mathbf e$의 사잇각을 $\theta$라 할 때, $\mathbf p$에서 $\mathbf v$ 방향으로의 법곡률(normal curvature) $\kappa_n(\theta)$가
+$$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
+를 만족한다고 하자. 점 $\mathbf p$에서 곡면 $M$의 가우스곡률(Gaussian curvature)이 $\frac32$일 때, $\mathbf p$에서 $M$의 주곡률(principal curvature)의 값을 모두 쓰시오. (단, 주벡터는 주곡률방향(주방향, principal direction)의 단위접벡터이다.) [2점]`,
+  idea: R`오일러 공식 적분 → $\frac\pi2(k_1+k_2)=\frac{11\pi}8$ → $k_1+k_2=\frac{11}4$. $k_1k_2=\frac32$ → $4x^2-11x+6=0$ → $2,\frac34$.`,
+  flow:[
+    {k:'thm',  t:'κ_n(θ) = k₁cos²θ + k₂sin²θ', d:'오일러 공식'},
+    {k:'calc', t:'∫₀^π = (π/2)(k₁ + k₂) = 11π/8 → k₁ + k₂ = 11/4', d:''},
+    {k:'calc', t:'k₁k₂ = K = 3/2', d:''},
+    {k:'goal', t:'4x² − 11x + 6 = 0 → 2, 3/4', d:''}
+  ],
+  concepts:[C.eulerf],
+  methods:[
+    {name:'오일러 공식 + 근과 계수', steps:[
+      {t:'적분', b:R`$\int_0^\pi\cos^2\theta=\int_0^\pi\sin^2\theta=\frac\pi2$ → $\frac\pi2(k_1+k_2)=\frac{11\pi}8$ → $k_1+k_2=\frac{11}4$.`,
+       why:R`법곡률을 한 바퀴(반 바퀴) 평균내면 평균곡률 $H$가 나와요. 적분 조건은 "$H$를 알려준다"는 뜻이에요.`},
+      {t:'주곡률', b:R`$x^2-\frac{11}4x+\frac32=0$ → $4x^2-11x+6=(x-2)(4x-3)=0$ → $2$, $\frac34$.`}
+    ]}
+  ],
+  answer:R`$2$, $\dfrac34$`,
+  check:[R`$2\cdot\frac34=\frac32$ ✓, $2+\frac34=\frac{11}4$ ✓`, R`"모두 쓰시오" → 두 값 다.`],
+  traps:[R`$\int_0^\pi\cos^2\theta\,d\theta$를 $\pi$로 쓰면 $k_1+k_2=\frac{11}8$로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2020b8': {
+  kind:'서술형',
+  title:R`$\mathbf x(u,v)=(u^2+v,\ u-v^2,\ uv)$의 $(1,2)$에서 접평면과 평균곡률`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면 $\mathbf x(u,v)=(u^2+v,\ u-v^2,\ uv)$ 위의 $u=1$, $v=2$인 점 P에서의 접평면(tangent plane)의 방정식을 구하시오. 또한 점 P에서 곡면 $\mathbf x$의 평균곡률(mean curvature) $H$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`P$=(3,-3,2)$, $\mathbf x_u=(2,1,2)$, $\mathbf x_v=(1,-4,1)$, 외적 $(9,0,-9)$ → 접평면 $x-z=1$. $E=9,F=0,G=18$; $\mathbf n=\frac{(1,0,-1)}{\sqrt2}$, $e=\sqrt2$, $f=-\frac1{\sqrt2}$, $g=0$ → $H=\frac{\sqrt2\cdot18}{2\cdot162}=\frac{\sqrt2}{18}$.`,
+  flow:[
+    {k:'calc', t:'P = (3, −3, 2), x_u = (2, 1, 2), x_v = (1, −4, 1)', d:''},
+    {k:'calc', t:'x_u × x_v = (9, 0, −9) → 접평면 x − z = 1', d:''},
+    {k:'calc', t:'E = 9, F = 0, G = 18', d:''},
+    {k:'calc', t:'n = (1, 0, −1)/√2: e = √2, f = −1/√2, g = 0', d:'x_uu = (2,0,0), x_uv = (0,0,1), x_vv = (0,−2,0)'},
+    {k:'goal', t:'H = (eG − 2fF + gE)/(2(EG − F²)) = √2/18', d:''}
+  ],
+  concepts:[C.fundform],
+  methods:[
+    {name:'기본형식 공식', steps:[
+      {t:'접평면', b:R`$\mathbf x_u=(2u,1,v)\to(2,1,2)$, $\mathbf x_v=(1,-2v,u)\to(1,-4,1)$. $\mathbf x_u\times\mathbf x_v=(1\cdot1-2\cdot(-4),\ 2\cdot1-2\cdot1,\ 2\cdot(-4)-1\cdot1)=(9,0,-9)$. 접평면: $(x-3)-(z-2)=0$ → $x-z=1$.`},
+      {t:'계수', b:R`$E=9$, $F=2-4+2=0$, $G=18$. $\mathbf n=\frac1{\sqrt2}(1,0,-1)$. $e=(2,0,0)\cdot\mathbf n=\sqrt2$, $f=(0,0,1)\cdot\mathbf n=-\frac1{\sqrt2}$, $g=(0,-2,0)\cdot\mathbf n=0$.`,
+       why:R`$F=0$이라 $f$는 $H$에 영향을 주지 않아요(공식의 $-2fF$ 항). 계산 전에 $F=0$을 먼저 확인하면 실수를 줄일 수 있어요.`},
+      {t:R`$H$`, b:R`$H=\frac{eG-2fF+gE}{2(EG-F^2)}=\frac{18\sqrt2}{2\cdot162}=\frac{\sqrt2}{18}$.`}
+    ]},
+    {name:'모양 연산자 행렬로 (검산)', steps:[
+      {t:'행렬', b:R`$F=0$이라 $S=\begin{pmatrix}e/E&f/E\\f/G&g/G\end{pmatrix}$의 대각합 $\frac{e}{E}+\frac gG=\frac{\sqrt2}9$ → $H=\frac12\cdot\frac{\sqrt2}9=\frac{\sqrt2}{18}$ ✓`}
+    ]}
+  ],
+  answer:R`접평면 $x-z=1$, $H=\dfrac{\sqrt2}{18}$`,
+  half:[R`**$\mathbf x_u\times\mathbf x_v=(9,0,-9)$ → $x-z=1$**.`, R`**$E,F,G=9,0,18$, $e,f,g=\sqrt2,-\frac1{\sqrt2},0$ → $H=\frac{\sqrt2}{18}$**.`],
+  traps:[R`법선의 방향($\pm$)에 따라 $H$의 부호가 바뀌어요. $\mathbf x_u\times\mathbf x_v$ 방향을 쓰면 $+\frac{\sqrt2}{18}$.`]
+},
+
+// ═══════════════════════════════════════
+'2019b5': {
+  kind:'서술형',
+  title:R`$z=\frac14(x^4+y^4)$과 평면 $x+y-z=d$가 접할 때 $d$와 접점의 $K$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면 $M:z=\frac14(x^4+y^4)$과 평면 $H:x+y-z=d$가 한 점 $p$에서 접할 때, 상수 $d$의 값을 구하시오. 또한 접점 $p$에서 곡면 $M$의 가우스곡률(Gaussian curvature) $K$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`법선 $(x^3,y^3,-1)\parallel(1,1,-1)$ → $(1,1)$, $p=\left(1,1,\frac12\right)$, $d=\frac32$. $K=\frac{3\cdot3-0}{(1+1+1)^2}=1$.`,
+  flow:[
+    {k:'calc', t:'M의 법선 (fₓ, f_y, −1) = (x³, y³, −1)', d:''},
+    {k:'calc', t:'∥ (1, 1, −1) → x = y = 1, p = (1, 1, 1/2)', d:''},
+    {k:'calc', t:'d = 1 + 1 − 1/2 = 3/2', d:''},
+    {k:'thm',  t:'K = (fₓₓf_yy − fₓ_y²)/(1 + fₓ² + f_y²)²', d:''},
+    {k:'goal', t:'K = 9/9 = 1', d:''}
+  ],
+  concepts:[C.monge],
+  methods:[
+    {name:'그래프 곡면 공식', steps:[
+      {t:'접점', b:R`$f=\frac14(x^4+y^4)$: 법선 $(x^3,y^3,-1)$. 평면 법선 $(1,1,-1)$과 평행 → ($z$성분이 같으니 비례상수 1) $x^3=y^3=1$ → $x=y=1$. $p=\left(1,1,\frac12\right)$, $d=1+1-\frac12=\frac32$.`,
+       why:R`"접한다" = 점을 공유 + 법선이 평행. 실수 범위에서 $x^3=1$의 해는 1뿐이라 접점이 유일해요.`},
+      {t:R`$K$`, b:R`$f_{xx}=3x^2=3$, $f_{yy}=3$, $f_{xy}=0$, $f_x=f_y=1$. $K=\frac{9}{(1+1+1)^2}=1$.`}
+    ]}
+  ],
+  answer:R`$d=\dfrac32$, $K=1$`,
+  half:[R`**법선 평행 → $p=(1,1,\frac12)$, $d=\frac32$**.`, R`**그래프 공식 $K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}=1$**.`],
+  traps:[R`분모 지수는 2 (평균곡률은 $\frac32$). 헷갈리면 $K$는 "길이²"의 역수 단위라 2제곱이라고 기억해요.`]
 }
 
 };
