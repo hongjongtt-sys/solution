@@ -633,6 +633,22 @@ window.V2ALGO['이산수학'] = {
   }
 };
 window.V2ALGO['미분기하학'] = {
+  plane:{
+    when:R`평면곡선의 곡률·접촉원, 극곡선 길이·전곡률, 길이 조건`,
+    steps:[
+      R`**부호 곡률**: $\kappa=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}$; 중심 $\alpha+\frac{|\alpha'|^2}{x'y''-y'x''}(-y',x')$.`,
+      R`**극곡선**: $ds=\sqrt{r^2+r'^2}d\theta$, $\kappa ds$는 묶어서 약분.`,
+      R`**평면 위 공간곡선**: $\tau=0$ → $N'=-\kappa T$.`,
+      R`**길이 조건**: 미분해서 속력 조건으로.`
+    ]
+  },
+  congr:{
+    when:R`두 곡선이 합동이 되는 조건`,
+    steps:[
+      R`**속력 비교**로 미지수 결정 (다항식 계수 비교).`,
+      R`**곡률·비틀림률**로 검산 (기본정리).`
+    ]
+  },
   frenet:{
     when:R`곡선의 곡률·비틀림률, $\alpha\cdot N$·$\alpha\cdot B$ 같은 조건식, 새로 정의된 곡선 $\beta$`,
     steps:[

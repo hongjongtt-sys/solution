@@ -15,6 +15,18 @@ const C = {
     easy:R`$|\alpha|$가 일정하면 $\alpha\cdot T=0$이고, 한 번 더 미분하면 $\alpha\cdot N=-\frac1\kappa$가 나와요. 반지름 $R$ 구면이면 $\kappa\ge\frac1R$이고, $\tau=0$이면 구면 위 평면곡선 = 원이에요.`,
     formal:R`$\alpha\cdot\alpha=R^2$ ⇒ $\alpha\cdot T=0$ ⇒ $\alpha\cdot N=-\frac1\kappa$. 원점에서 거리 $d$인 평면과 구의 교선은 반지름 $\sqrt{R^2-d^2}$인 원.`,
     ex:R`단위구, 평면 거리 $\frac12$ → 반지름 $\frac{\sqrt3}2$, $\kappa=\frac2{\sqrt3}$.`},
+  planek:{name:'평면곡선의 부호 있는 곡률과 접촉원',
+    easy:R`평면곡선 $(x(t),y(t))$의 곡률은 $\kappa=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}$ (부호는 휘는 방향). 접촉원은 반지름 $\frac1{|\kappa|}$, 중심은 곡선이 휘는 쪽 법선 방향으로 그만큼 간 점이에요.`,
+    formal:R`중심 $C=\alpha+\dfrac{x'^2+y'^2}{x'y''-y'x''}(-y',x')$, 반지름 $\rho=\dfrac1{|\kappa|}$.`,
+    ex:R`$\alpha'=(2,-2)$, $\alpha''=(-2,-4)$: $x'y''-y'x''=-12$.`},
+  polark:{name:'극곡선의 길이와 전곡률',
+    easy:R`$r=r(\theta)$면 $ds=\sqrt{r^2+r'^2}\,d\theta$, $\kappa\,ds=\frac{r^2+2r'^2-rr''}{r^2+r'^2}d\theta$. 전곡률 $\int\kappa\,ds$는 접선이 도는 총 각도예요. 매끄러운 단순닫힌곡선이면 $2\pi$인데, 첨점이 있으면 달라져요.`,
+    formal:R`$L=\int\sqrt{r^2+r'^2}\,d\theta$, $\int\kappa\,ds=\int\frac{r^2+2r'^2-rr''}{r^2+r'^2}d\theta$. 회전($\theta\to\theta-c$)에 불변.`,
+    ex:R`$r=1-\cos\theta$: $L=8$, 전곡률 $3\pi$.`},
+  congr:{name:'곡선론의 기본정리 (합동 판정)',
+    easy:R`두 공간곡선이 합동(회전·평행이동·반사로 겹침)이면 같은 매개변수에서 속력, 곡률, 비틀림률(반사면 부호만)이 같아요. 역으로 셋이 같으면 합동이에요.`,
+    formal:R`단위속력곡선 $\alpha,\beta$가 $\kappa_\alpha=\kappa_\beta>0$, $\tau_\alpha=\tau_\beta$ ⇒ 강체운동 $F$로 $\beta=F\circ\alpha$. (반사 허용 시 $\tau_\beta=\pm\tau_\alpha$.)`,
+    ex:R`$\alpha=(2t,t^2,0)$, $\beta=(t,\sqrt3t,t^2)$: 속력·곡률 일치, $\tau=0$.`}
 };
 
 window.V2['미분기하학'] = {
@@ -277,6 +289,120 @@ $$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
   answer:R`$\sqrt{1+\tau^2}$`,
   check:[R`$\kappa=1$을 $N'=-\kappa T+\tau B$에 대입.`, R`$\tau$가 상수라 $\beta'''$에 $\tau'$ 항이 없음.`],
   traps:[R`$\tau_\beta=\tau$로 착각하기 쉬워요. 계산하면 0이에요.`]
+},
+// ═══════════════════════════════════════
+// 평면곡선 · 곡선의 합동
+// ═══════════════════════════════════════
+'2025b2': {
+  kind:'기입형',
+  title:R`극곡선 $r=1-\cos(\theta-\frac\pi3)$의 길이와 전곡률`,
+  problem:R`극방정식(polar equation) $r=1-\cos\left(\theta-\frac\pi3\right)$ $(0\le\theta\le2\pi)$로 주어진 평면곡선(plane curve)의 길이와 전곡률(total curvature)의 값을 순서대로 구하시오. (단, 곡선의 방향은 시계반대방향으로 주어져 있다.) [2점]`,
+  idea: R`회전이라 $r=1-\cos\varphi$로 계산. $r^2+r'^2=2-2\cos\varphi=4\sin^2\frac\varphi2$ → $L=\int_0^{2\pi}2\sin\frac\varphi2d\varphi=8$. $\kappa ds=\frac{3r}{2r}d\varphi=\frac32d\varphi$ → 전곡률 $3\pi$.`,
+  flow:[
+    {k:'calc', t:'φ = θ − π/3: 회전일 뿐 → r = 1 − cos φ', d:''},
+    {k:'calc', t:'r² + r′² = 4 sin²(φ/2) → L = 8', d:''},
+    {k:'calc', t:'r² + 2r′² − rr″ = 3(1 − cos φ)', d:''},
+    {k:'calc', t:'κ ds = 3r/(2r) dφ = (3/2) dφ', d:''},
+    {k:'goal', t:'길이 8, 전곡률 3π', d:''}
+  ],
+  concepts:[C.polark],
+  methods:[
+    {name:'극좌표 공식', steps:[
+      {t:'길이', b:R`$r'=\sin\varphi$. $r^2+r'^2=1-2\cos\varphi+1=4\sin^2\frac\varphi2$. $\sin\frac\varphi2\ge0$ → $L=\int_0^{2\pi}2\sin\frac\varphi2\,d\varphi=\left[-4\cos\frac\varphi2\right]_0^{2\pi}=8$.`},
+      {t:'전곡률', b:R`$r''=\cos\varphi$. 분자 $(1-\cos\varphi)^2+2\sin^2\varphi-(1-\cos\varphi)\cos\varphi=1-2\cos\varphi+\cos^2\varphi+2-2\cos^2\varphi-\cos\varphi+\cos^2\varphi=3-3\cos\varphi$. $\kappa\,ds=\frac{3(1-\cos\varphi)}{2(1-\cos\varphi)}d\varphi=\frac32d\varphi$ → $3\pi$.`,
+       why:R`$\kappa$와 $ds$를 따로 구하면 첨점($r=0$)에서 분모가 0이 돼요. 곱 $\kappa\,ds$로 묶으면 $(1-\cos\varphi)$가 약분되어 깔끔해져요.`}
+    ]},
+    {name:'접선 회전각으로 해석', steps:[
+      {t:'의미', b:R`전곡률 = 접선의 총 회전각. 카디오이드는 첨점에서 접선이 반대로 꺾이므로 매끄러운 닫힌곡선의 $2\pi$보다 $\pi$ 큰 $3\pi$ ✓`}
+    ]}
+  ],
+  answer:R`길이 $8$, 전곡률 $3\pi$`,
+  check:[R`$\sqrt{4\sin^2\frac\varphi2}=2\left|\sin\frac\varphi2\right|$, $[0,2\pi]$에서 양수.`, R`위상 $\frac\pi3$은 회전이라 길이·곡률 불변.`],
+  traps:[R`단순닫힌곡선이라고 전곡률을 $2\pi$로 쓰면 틀려요. 첨점이 있어요.`]
+},
+
+// ═══════════════════════════════════════
+'2023a3': {
+  kind:'기입형',
+  title:R`$\alpha=(2\sin t-\sin2t,\ 2\cos t-\cos2t)$의 $t=\frac\pi2$ 접촉원 중심·반지름`,
+  problem:R`2차원 유클리드 평면에 곡선
+$$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
+가 있다. 곡선 $\alpha$의 $t=\frac\pi2$에서의 접촉원(osculating circle)의 중심(곡률중심, center of curvature)과 반지름(곡률반경, radius of curvature)을 구하시오. [2점]`,
+  idea: R`$t=\frac\pi2$: $\alpha=(2,1)$, $\alpha'=(2,-2)$, $\alpha''=(-2,-4)$. $x'y''-y'x''=-12$, $|\alpha'|^2=8$. 반지름 $\frac{8^{3/2}}{12}=\frac{4\sqrt2}3$. 중심 $(2,1)+\frac8{-12}(2,2)=\left(\frac23,-\frac13\right)$.`,
+  flow:[
+    {k:'calc', t:'α = (2, 1), α′ = (2, −2), α″ = (−2, −4)', d:''},
+    {k:'calc', t:'x′y″ − y′x″ = −8 − 4 = −12, |α′|² = 8', d:''},
+    {k:'calc', t:'ρ = 8^(3/2)/12 = 4√2/3', d:''},
+    {k:'calc', t:'C = α + (8/(−12))(−y′, x′) = (2,1) − (2/3)(2, 2)', d:''},
+    {k:'goal', t:'중심 (2/3, −1/3), 반지름 4√2/3', d:''}
+  ],
+  concepts:[C.planek],
+  methods:[
+    {name:'곡률중심 공식', steps:[
+      {t:'값', b:R`$\alpha'=(2\cos t-2\cos2t,\ -2\sin t+2\sin2t)\to(2,-2)$, $\alpha''=(-2\sin t+4\sin2t,\ -2\cos t+4\cos2t)\to(-2,-4)$.`},
+      {t:'반지름', b:R`$x'y''-y'x''=2(-4)-(-2)(-2)=-12$. $\rho=\frac{(x'^2+y'^2)^{3/2}}{|x'y''-y'x''|}=\frac{16\sqrt2}{12}=\frac{4\sqrt2}3$.`},
+      {t:'중심', b:R`$C=(2,1)+\frac8{-12}(2,2)=\left(\frac23,-\frac13\right)$. 검산 $|C-\alpha|=\frac43\sqrt2$ ✓`,
+       why:R`$(-y',x')$는 접선을 반시계 90° 돌린 법선이에요. 부호 있는 곡률이 음수면 곡선이 시계방향으로 휘니, 공식이 자동으로 반대쪽(곡선이 휘는 쪽)으로 보내줘요.`}
+    ]},
+    {name:'단위법선으로', steps:[
+      {t:R`$N$`, b:R`$T=\frac1{\sqrt2}(1,-1)$, $\alpha''$의 $T$에 수직인 성분 $(-2,-4)-\frac{(-2,-4)\cdot(2,-2)}{8}(2,-2)=(-2,-4)-\frac48(2,-2)=(-3,-3)$ → $N=-\frac1{\sqrt2}(1,1)$. $C=\alpha+\rho N=(2,1)-\frac43(1,1)$ ✓`}
+    ]}
+  ],
+  answer:R`중심 $\left(\dfrac23,-\dfrac13\right)$, 반지름 $\dfrac{4\sqrt2}3$`,
+  check:[R`$|C-\alpha|=\rho$로 검산.`, R`$8^{3/2}=16\sqrt2$.`],
+  traps:[R`법선 방향 부호를 반대로 잡으면 중심이 $\left(\frac{10}3,\frac73\right)$로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2017a8': {
+  kind:'기입형',
+  title:R`평면 위 $\gamma$, $\beta=\frac12T+N$의 길이가 항상 $3t$일 때 $\kappa(1)$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$의 한 평면에 있고 곡률(curvature)이 양인 단위속력곡선(unit speed curve) $\gamma:\mathbb R\to\mathbb R^3$에 대하여, 점 $\gamma(s)$에서의 접선벡터(tangent vector)를 $\boldsymbol T(s)$, 주법선벡터(principal normal vector)를 $\boldsymbol N(s)$라 하자. 곡선 $\beta:\mathbb R\to\mathbb R^3$을 $\beta(s)=\frac12\boldsymbol T(s)+\boldsymbol N(s)$로 정의할 때, 모든 양수 $t$에 대하여 $s=0$에서 $s=t$까지 곡선 $\beta$의 길이는 $3t$이다. $s=1$일 때, 곡선 $\gamma$의 곡률을 구하시오. [2점]`,
+  idea: R`평면 → $\tau=0$, $N'=-\kappa T$. $\beta'=-\kappa T+\frac\kappa2N$, $|\beta'|=\frac{\sqrt5}2\kappa=3$ → $\kappa=\frac6{\sqrt5}$.`,
+  flow:[
+    {k:'thm',  t:'평면곡선 → τ = 0 → N′ = −κT', d:''},
+    {k:'calc', t:'β′ = (κ/2)N − κT', d:''},
+    {k:'calc', t:'|β′| = (√5/2)κ', d:''},
+    {k:'calc', t:'∫₀ᵗ|β′| = 3t (∀t) → |β′| ≡ 3', d:'미분'},
+    {k:'goal', t:'κ = 6/√5 = 6√5/5', d:''}
+  ],
+  concepts:[C.frenet],
+  methods:[
+    {name:'속력 일정', steps:[
+      {t:R`$\beta'$`, b:R`$\tau=0$ → $T'=\kappa N$, $N'=-\kappa T$. $\beta'=\frac\kappa2N-\kappa T$, $|\beta'|^2=\kappa^2+\frac{\kappa^2}4=\frac54\kappa^2$.`},
+      {t:'조건', b:R`$\int_0^t|\beta'(s)|ds=3t$를 $t$로 미분 → $|\beta'(t)|=3$ → $\frac{\sqrt5}2\kappa=3$ → $\kappa=\frac6{\sqrt5}=\frac{6\sqrt5}5$ (모든 $s$에서 상수).`,
+       why:R`"모든 $t$에 대해 길이가 $3t$"는 속력이 항상 3이라는 뜻이에요. 미적분 기본정리로 적분 조건을 점별 조건으로 바꿔요.`}
+    ]}
+  ],
+  answer:R`$\dfrac{6\sqrt5}{5}$`,
+  check:[R`평면이 아니면 $N'$에 $\tau B$가 붙어 답이 달라져요 — "한 평면에 있고" 조건 사용.`, R`$\kappa>0$이라 양수 근.`],
+  traps:[R`$|\beta'|=\frac32\kappa$처럼 성분을 그냥 더하면 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2015a7': {
+  kind:'기입형',
+  title:R`[기입형 7번] $\alpha=(2t,t^2,at^3)$와 $\beta=(t,bt,t^2)$가 합동일 때 $a^2+b^2$`,
+  problem:R`(2015학년도 전공A 기입형 7번) 좌표공간 $\mathbb R^3$에서 두 곡선 $\alpha(t)=(2t,\ t^2,\ at^3)$, $\beta(t)=(t,\ bt,\ t^2)$이 합동이 되도록 하는 두 상수 $a$, $b$에 대하여, $a^2+b^2$의 값을 구하시오. [2점]`,
+  idea: R`합동 ⇒ 속력·곡률·비틀림률 일치. $|\alpha'|^2=4+4t^2+9a^2t^4$, $|\beta'|^2=1+b^2+4t^2$ → $a=0$, $b^2=3$. 곡률 둘 다 $\frac1{2(1+t^2)^{3/2}}$, $\tau=0$ ✓. $a^2+b^2=3$.`,
+  flow:[
+    {k:'thm',  t:'합동 ⇒ 속력·κ·τ 일치 (기본정리)', d:''},
+    {k:'calc', t:'|α′|² = 4 + 4t² + 9a²t⁴, |β′|² = 1 + b² + 4t²', d:''},
+    {k:'calc', t:'t⁴: a = 0, 상수: b² = 3', d:''},
+    {k:'calc', t:'κ_α = κ_β = 1/(2(1 + t²)^(3/2)), τ = 0', d:'검산'},
+    {k:'goal', t:'a² + b² = 3', d:''}
+  ],
+  concepts:[C.congr, C.kformula],
+  methods:[
+    {name:'불변량 비교', steps:[
+      {t:'속력', b:R`$\alpha'=(2,2t,3at^2)$, $\beta'=(1,b,2t)$. 항등 비교: $9a^2=0$, $4=1+b^2$ → $a=0$, $b^2=3$.`,
+       why:R`강체운동은 거리를 보존하니 속력이 같아야 해요. 다항식 항등이라 계수 비교로 바로 결정돼요.`},
+      {t:'검산', b:R`$a=0$: $\alpha=(2t,t^2,0)$, $\kappa_\alpha=\frac{|(2,2t,0)\times(0,2,0)|}{(4+4t^2)^{3/2}}=\frac4{8(1+t^2)^{3/2}}$. $\beta$: $|\beta'\times\beta''|=|(1,b,2t)\times(0,0,2)|=2\sqrt{1+b^2}=4$ → 같은 값. 둘 다 평면곡선 $\tau=0$ ✓`}
+    ]}
+  ],
+  answer:R`$3$`,
+  check:[R`$\beta$는 평면 $y=bx$ 위 → $\tau_\beta=0$ → $\alpha$도 $\tau=0$ 필요 → $a=0$과 일치.`, R`속력만 맞추고 곡률 검산을 생략하지 않기.`],
+  traps:[R`대응하는 매개변수가 같다고 가정한 풀이예요(출제 의도). 기입형이라 3만 쓰면 돼요.`]
 }
 
 };
