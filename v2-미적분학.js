@@ -38,7 +38,11 @@ const C = {
   slicing:{name:'단면 적분 (삼중적분 = 단면 이중적분의 적분)',
     easy:R`삼중적분 영역의 $z$ 단면이 원판처럼 단순하면, 먼저 단면에서 이중적분을 구한 뒤 $z$로 적분해요. 앞 문항(이중적분)이 그 단면값을 주는 경우가 많아요.`,
     formal:R`$\iiint_\Omega F\,dV=\int_a^b\left(\iint_{\Omega_z}F\,dA\right)dz$.`,
-    ex:R`$\Omega_z$: 반지름 $1+z$ 원판 → $\iint(x^2+y^2)=\frac\pi2(1+z)^4$.`}
+    ex:R`$\Omega_z$: 반지름 $1+z$ 원판 → $\iint(x^2+y^2)=\frac\pi2(1+z)^4$.`},
+  green:{name:R`그린 정리 $\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$`,
+    easy:R`닫힌 곡선을 따라 도는 선적분은, 안쪽 영역에서 $Q_x-P_y$를 적분한 것과 같아요. $Q_x-P_y$가 상수면 "상수 × 넓이"로 끝나요. 반시계 방향이 기준(시계 방향이면 부호 반대).`,
+    formal:R`$C$: 양의 방향(반시계) 조각별 매끄러운 단순닫힌곡선, $P,Q\in C^1$ 이면 $\oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$.`,
+    ex:R`$\oint_C-y\,dx+x\,dy=2|D|$.`}
 };
 
 window.V2['미적분학'] = {
@@ -371,6 +375,80 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   answer:R`$e-\dfrac1e$`,
   check:[R`야코비안 절댓값 $\frac12$를 잊지 않기.`, R`$e-\frac1e=2\sinh1\approx2.35$.`],
   traps:[R`$\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=2$와 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$를 혼동하면 4배 차이.`]
+},
+// ═══════════════════════════════════════
+// 그린 정리
+// ═══════════════════════════════════════
+'2025a2': {
+  kind:'기입형',
+  title:R`$-1\le xy\le1$, $a\le x\le a+1$의 넓이 $2\ln2$와 $\oint(2x-y)dx+(2x-y)dy$`,
+  idea: R`$x>0$이라 $|y|\le\frac1x$ → 넓이 $\int_a^{a+1}\frac2xdx=2\ln\frac{a+1}a=2\ln2$ → $a=1$. $Q_x-P_y=2+1=3$ → $3\cdot2\ln2=6\ln2$.`,
+  flow:[
+    {k:'calc', t:'x > 0: −1/x ≤ y ≤ 1/x, 세로 길이 2/x', d:''},
+    {k:'calc', t:'넓이 = 2 ln((a+1)/a) = 2 ln 2 → a = 1', d:''},
+    {k:'thm',  t:'그린: Q_x − P_y = 2 − (−1) = 3', d:'상수'},
+    {k:'goal', t:'a = 1, 선적분 = 3 · 2ln2 = 6 ln 2', d:''}
+  ],
+  concepts:[C.green],
+  methods:[
+    {name:'넓이 → 그린', steps:[
+      {t:'넓이', b:R`$a>0$이므로 $x>0$, $-1\le xy\le1$ ⇔ $|y|\le\frac1x$. 넓이 $=\int_a^{a+1}\frac2x\,dx=2\ln\frac{a+1}a=2\ln2$ → $a=1$.`},
+      {t:'선적분', b:R`$P=Q=2x-y$: $Q_x-P_y=2-(-1)=3$. $\oint_C=\iint_D3\,dA=6\ln2$.`,
+       why:R`경계가 쌍곡선 2개 + 수직선 2개라 직접 선적분하면 네 조각을 따로 해야 해요. $Q_x-P_y$가 상수라서 **넓이를 먼저 물은 것**이 바로 이 계산을 위한 준비예요.`}
+    ]}
+  ],
+  answer:R`$a=1$, 선적분 $6\ln2$`,
+  check:[R`$P_y=-1$이므로 $Q_x-P_y=3$ (부호 주의, $1$이 아님).`, R`반시계 방향 확인 → 부호 그대로.`],
+  traps:[R`$Q_x-P_y=2-1=1$로 계산하면 $2\ln2$로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2020a2': {
+  kind:'기입형',
+  title:R`$y^3=x^2$와 $y=1$로 둘러싸인 넓이와 $\oint_C-y\,dx+x\,dy$`,
+  idea: R`$|x|\le y^{3/2}$, $0\le y\le1$ → 넓이 $\int_0^12y^{3/2}dy=\frac45$. $Q_x-P_y=2$ → $\frac85$.`,
+  flow:[
+    {k:'calc', t:'y³ = x² ⇔ x = ±y^(3/2), 교점 (±1, 1)', d:'원점 첨점'},
+    {k:'calc', t:'넓이 = ∫₀¹ 2y^(3/2) dy = 4/5', d:''},
+    {k:'thm',  t:'Q_x − P_y = 1 − (−1) = 2', d:'그린'},
+    {k:'goal', t:'4/5, 8/5', d:''}
+  ],
+  concepts:[C.green],
+  methods:[
+    {name:'가로로 자르기 + 그린', steps:[
+      {t:'넓이', b:R`$y$ 고정 시 $-y^{3/2}\le x\le y^{3/2}$ → $\int_0^12y^{3/2}dy=2\cdot\frac25=\frac45$.`,
+       why:R`$y=x^{2/3}$로 세로로 자르면 $\int_{-1}^1(1-|x|^{2/3})dx$로도 되지만, $y$로 자르면 절댓값 없이 한 번에 끝나요.`},
+      {t:'선적분', b:R`$P=-y$, $Q=x$: $Q_x-P_y=2$ → $2\cdot\frac45=\frac85$.`,
+       why:R`$-y\,dx+x\,dy$는 "넓이의 2배" 공식 그 자체예요. 그래서 두 질문이 한 세트로 나온 거예요.`}
+    ]}
+  ],
+  answer:R`넓이 $\dfrac45$, 선적분 $\dfrac85$`,
+  check:[R`세로 확인: $\int_{-1}^1(1-|x|^{2/3})dx=2\left(1-\frac35\right)=\frac45$.`],
+  traps:[R`$\oint-y\,dx+x\,dy$를 넓이 자체로 착각해 $\frac45$로 쓰는 실수(2배).`]
+},
+
+// ═══════════════════════════════════════
+'2015a2': {
+  kind:'기입형',
+  title:R`[기입형 2번] 원 $x^2+y^2=4$에서 $\oint(e^{\sin x}-4x^2y)dx+(e^{\cos y}+4xy^2)dy$`,
+  idea: R`$Q_x-P_y=4y^2+4x^2$ (지수 항 소거). 극좌표 $\int_0^{2\pi}\int_0^24r^3dr\,d\theta=32\pi$.`,
+  flow:[
+    {k:'thm',  t:'그린 정리 (반시계, 원판 D)', d:''},
+    {k:'calc', t:'Q_x = 4y², P_y = −4x² → Q_x − P_y = 4(x² + y²)', d:'e^(sin x), e^(cos y) 소거'},
+    {k:'calc', t:'∫₀^(2π)∫₀² 4r²·r dr dθ = 2π·16', d:'극좌표'},
+    {k:'goal', t:'32π', d:''}
+  ],
+  concepts:[C.green, C.polar],
+  methods:[
+    {name:'그린 + 극좌표', steps:[
+      {t:'회전량', b:R`$Q_x=\frac{\partial}{\partial x}(e^{\cos y}+4xy^2)=4y^2$, $P_y=\frac\partial{\partial y}(e^{\sin x}-4x^2y)=-4x^2$ → $4(x^2+y^2)$.`,
+       why:R`$e^{\sin x}$는 $x$만, $e^{\cos y}$는 $y$만의 함수라 교차 미분에서 사라져요. 적분 불가능해 보이는 항은 "그린 정리를 쓰라"는 신호예요.`},
+      {t:'적분', b:R`$\int_0^{2\pi}\int_0^24r^3\,dr\,d\theta=2\pi\cdot[r^4]_0^2=32\pi$.`}
+    ]}
+  ],
+  answer:R`$32\pi$`,
+  check:[R`$\int_0^24r^3dr=16$, $\times2\pi=32\pi$.`, R`방향이 반시계인지 그림으로 확인.`],
+  traps:[R`극좌표에서 $r$을 빠뜨리면 $\frac{64\pi}3$으로 틀려요.`]
 }
 
 };
