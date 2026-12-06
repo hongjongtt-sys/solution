@@ -752,4 +752,15 @@ window.V2ALGO['미적분학'] = {
     ]
   }
 };
+window.V2ALGO['위상수학'] = {
+  prod:{
+    when:R`특수 위상(유도·여가산·아래끝·시에르핀스키)과 적공간에서 폐포·내부·경계·도집합`,
+    steps:[
+      R`**최소 근방 그리기**: 각 점의 기본근방이 어떤 모양인지 먼저 적기.`,
+      R`**곱집합이면** 성분별: $\overline{A\times B}=\overline A\times\overline B$, $(A\times B)^\circ=A^\circ\times B^\circ$.`,
+      R`**일반 집합이면** 점마다 기본근방 $U\times V$로 판정 (방향성 있는 근방 주의).`,
+      R`**경계** $=\overline E\setminus E^\circ$, **도집합**은 자기 자신 제외. 섬세한 위상이면 보통위상의 닫힌집합은 여전히 닫힘.`
+    ]
+  }
+};
 })();
