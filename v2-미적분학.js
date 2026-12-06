@@ -30,7 +30,15 @@ const C = {
   maxsplit:{name:R`조각정의(최댓값) 함수의 적분 정리`,
     easy:R`$f=\max(y,g)$ 같은 함수는 영역을 둘로 나눠 적분해요. 문제에서 일부러 더해 준 보정 항이 한쪽을 상쇄해서 아주 단순한 적분만 남는 경우가 많아요.`,
     formal:R`$\max(y,g)+(y-g)\mathbf 1_{y<g}=y$ (모든 점에서).`,
-    ex:R`$\iint_Dy\,dA=2\cdot\frac{81}2=81$.`}
+    ex:R`$\iint_Dy\,dA=2\cdot\frac{81}2=81$.`},
+  greenarea:{name:R`매개곡선으로 둘러싼 넓이 $\frac12\oint(x\,dy-y\,dx)$`,
+    easy:R`닫힌 곡선이 매개변수로 주어지면 넓이는 $\frac12\oint(x\,dy-y\,dx)$. 특히 $y=tx$로 매개화하면 $x\,dy-y\,dx=x^2dt$로 아주 간단해져요.`,
+    formal:R`그린 정리: $|D|=\frac12\oint_{\partial D}(x\,dy-y\,dx)$. $y=tx$ ⇒ $dy=t\,dx+x\,dt$ ⇒ $x\,dy-y\,dx=x^2dt$.`,
+    ex:R`$x=\frac{t^2}{1+t^4}$: $|D|=\frac12\int_0^\infty\frac{t^4}{(1+t^4)^2}dt$.`},
+  slicing:{name:'단면 적분 (삼중적분 = 단면 이중적분의 적분)',
+    easy:R`삼중적분 영역의 $z$ 단면이 원판처럼 단순하면, 먼저 단면에서 이중적분을 구한 뒤 $z$로 적분해요. 앞 문항(이중적분)이 그 단면값을 주는 경우가 많아요.`,
+    formal:R`$\iiint_\Omega F\,dV=\int_a^b\left(\iint_{\Omega_z}F\,dA\right)dz$.`,
+    ex:R`$\Omega_z$: 반지름 $1+z$ 원판 → $\iint(x^2+y^2)=\frac\pi2(1+z)^4$.`}
 };
 
 window.V2['미적분학'] = {
@@ -272,6 +280,97 @@ $$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqr
   answer:R`$\dfrac{1-\cos1}{3}$`,
   check:[R`$\frac73\cdot\frac17=\frac13$.`, R`영역 그림: 포물선 $y=x^2$ 아래, $0\le x\le1$.`],
   traps:[R`순서를 바꿀 때 범위를 $\sqrt y$ 그대로 두면 틀려요.`]
+},
+// ═══════════════════════════════════════
+// 변수변환·극좌표·넓이
+// ═══════════════════════════════════════
+'2026a8': {
+  kind:'서술형',
+  title:R`$x^4+y^4-xy^2=0$과 $y=tx$의 교점, $\{f\le0,\ y\ge0\}$의 넓이`,
+  problem:R`함수 $f:\mathbb R^2\to\mathbb R$을 $f(x,y)=x^4+y^4-xy^2$이라 하자. $t\ne0$인 상수 $t$에 대하여 직선 $y=tx$와 등위곡선(level curve) $f(x,y)=0$의 원점 이외의 교점을 구하시오. 또한 영역 $\{(x,y)\in\mathbb R^2\mid f(x,y)\le0,\ y\ge0\}$의 넓이를 풀이 과정과 함께 쓰시오. [4점]
+※ 다음은 필요하면 사용할 수 있다. $\displaystyle\int_0^\infty\frac{dt}{1+t^4}=\frac{\sqrt2\pi}4$`,
+  idea: R`$y=tx$ 대입: $x^4(1+t^4)=t^2x^3$ → $x=\frac{t^2}{1+t^4}$, $y=\frac{t^3}{1+t^4}$. 경계를 $t\in[0,\infty)$로 매개화, $x\,dy-y\,dx=x^2dt$ → 넓이 $\frac12\int_0^\infty\frac{t^4}{(1+t^4)^2}dt=\frac12\cdot\frac14\cdot\frac{\sqrt2\pi}4=\frac{\sqrt2\pi}{32}$.`,
+  flow:[
+    {k:'calc', t:'y = tx: x⁴(1 + t⁴) − t²x³ = 0 → x = t²/(1 + t⁴)', d:'x ≠ 0'},
+    {k:'calc', t:'교점 (t²/(1+t⁴), t³/(1+t⁴))', d:''},
+    {k:'thm',  t:'넓이 = ½∮(x dy − y dx), y = tx면 x dy − y dx = x² dt', d:'그린'},
+    {k:'calc', t:'y ≥ 0 ↔ t: 0 → ∞ (원점에서 출발해 원점으로)', d:''},
+    {k:'calc', t:'∫₀^∞ t⁴/(1+t⁴)² dt = (1/4)∫₀^∞ dt/(1+t⁴) = √2π/16', d:'부분적분'},
+    {k:'goal', t:'넓이 = √2π/32', d:''}
+  ],
+  concepts:[C.greenarea],
+  methods:[
+    {name:R`$y=tx$ 매개화 + 넓이 공식`, steps:[
+      {t:'교점', b:R`$x^4+t^4x^4-t^2x^3=x^3\left((1+t^4)x-t^2\right)=0$, $x\ne0$ → $x=\frac{t^2}{1+t^4}$, $y=\frac{t^3}{1+t^4}$.`,
+       why:R`$f$의 항 차수가 $4,4,3$으로 섞여 있어, 원점을 지나는 직선으로 자르면 $x^3$으로 묶이고 한 점만 남아요. 그래서 $t$ 하나로 곡선 전체를 매개화할 수 있어요.`},
+      {t:'영역', b:R`$f\le0$ ⇒ $xy^2\ge x^4+y^4\ge0$ ⇒ $x\ge0$. $y\ge0$ ⇒ $t\ge0$. $t:0\to\infty$이면 곡선이 원점에서 출발해 원점으로 돌아오며 영역을 반시계로 감쌈.`},
+      {t:'넓이', b:R`$\frac12\int_0^\infty x^2dt=\frac12\int_0^\infty\frac{t^4}{(1+t^4)^2}dt$. 부분적분: $\frac{t^4}{(1+t^4)^2}=t\cdot\frac{t^3}{(1+t^4)^2}$, $\int\frac{t^3}{(1+t^4)^2}=-\frac1{4(1+t^4)}$ → $\left[-\frac{t}{4(1+t^4)}\right]_0^\infty+\frac14\int_0^\infty\frac{dt}{1+t^4}=\frac{\sqrt2\pi}{16}$. 넓이 $\frac{\sqrt2\pi}{32}$.`}
+    ]}
+  ],
+  answer:R`교점 $\left(\dfrac{t^2}{1+t^4},\ \dfrac{t^3}{1+t^4}\right)$, 넓이 $\dfrac{\sqrt2\pi}{32}$`,
+  half:[R`**$y=tx$ 대입 → 교점 (곡선의 매개화)**.`, R`**$\frac12\oint(x\,dy-y\,dx)=\frac12\int x^2dt$, 부분적분 → $\frac{\sqrt2\pi}{32}$**.`],
+  traps:[R`$y\ge0$ 조건 때문에 $t\ge0$ 반쪽만 써요. $t\in\mathbb R$ 전체로 하면 두 배.`]
+},
+
+// ═══════════════════════════════════════
+'2023a2': {
+  kind:'기입형',
+  title:R`$\iint_{r\le|1+a|}(x^2+y^2)dA$와 원뿔대 $\Omega$의 $\iiint z(x^2+y^2)dV$`,
+  problem:R`실수 $a$에 대하여 좌표평면의 영역 $D(a)$를
+$$D(a)=\{(x,y)\mid x^2+y^2\le(1+a)^2\}$$
+이라 할 때, 중적분 $\displaystyle\iint_{D(a)}(x^2+y^2)\,dA$를 구하시오. 또한 좌표공간의 영역 $\Omega$를
+$$\Omega=\{(x,y,z)\mid x^2+y^2\le(1+z)^2,\ 0\le z\le1\}$$
+이라 할 때, 삼중적분 $\displaystyle\iiint_\Omega z(x^2+y^2)\,dV$의 값을 구하시오. [2점]`,
+  idea: R`극좌표 $2\pi\int_0^{|1+a|}r^3dr=\frac\pi2(1+a)^4$. $\Omega$의 $z$ 단면은 $D(z)$ → $\int_0^1z\cdot\frac\pi2(1+z)^4dz=\frac\pi2\cdot\frac{43}{10}=\frac{43\pi}{20}$.`,
+  flow:[
+    {k:'calc', t:'∬ r²·r dr dθ = 2π·|1+a|⁴/4 = (π/2)(1+a)⁴', d:''},
+    {k:'thm',  t:'Ω의 z 단면 = D(z)', d:'단면 적분'},
+    {k:'calc', t:'∭ = ∫₀¹ z·(π/2)(1+z)⁴ dz', d:''},
+    {k:'calc', t:'w = 1+z: ∫₁²(w−1)w⁴ dw = 63/6 − 31/5 = 43/10', d:''},
+    {k:'goal', t:'(π/2)(1+a)⁴, 43π/20', d:''}
+  ],
+  concepts:[C.polar, C.slicing],
+  methods:[
+    {name:'극좌표 → 단면', steps:[
+      {t:'이중적분', b:R`$\int_0^{2\pi}\int_0^{|1+a|}r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac{(1+a)^4}4=\frac\pi2(1+a)^4$.`},
+      {t:'삼중적분', b:R`$z$ 고정 단면 $=D(z)$ → $\iiint=\int_0^1z\cdot\frac\pi2(1+z)^4dz$. $w=1+z$: $\int_1^2(w^5-w^4)dw=\left[\frac{w^6}6-\frac{w^5}5\right]_1^2=\frac{63}6-\frac{31}5=\frac{43}{10}$ → $\frac{43\pi}{20}$.`,
+       why:R`첫 질문의 답이 $a$에 대한 식으로 주어진 이유예요. $a$ 자리에 $z$를 넣으면 바로 단면 적분이 돼요.`}
+    ]}
+  ],
+  answer:R`$\displaystyle\iint_{D(a)}=\frac\pi2(1+a)^4$, $\displaystyle\iiint_\Omega=\frac{43\pi}{20}$`,
+  check:[R`반지름 $|1+a|$이지만 4제곱이라 절댓값 불필요.`, R`$\frac{63}6-\frac{31}5=\frac{315-186}{30}=\frac{129}{30}=\frac{43}{10}$.`],
+  traps:[R`극좌표에서 $r$ 하나 빠뜨리면 $\frac{2\pi}3(1+a)^3$으로 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2018a4': {
+  kind:'기입형',
+  title:R`$2x=u+v$, $2y=u-v$로 $\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}dA$ ($1\le x+y\le3$, 1사분면)`,
+  problem:R`좌표평면에서 영역 $A$가
+$$A=\{(x,y)\in\mathbb R^2\mid x\ge0,\ y\ge0,\ 1\le x+y\le3\}$$
+일 때, 변수변환 $2x=u+v$, $2y=u-v$를 사용하여 중적분
+$$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
+의 값을 구하시오. [2점]`,
+  idea: R`$u=x+y$, $v=x-y$, $dx\,dy=\frac12du\,dv$. 영역 $1\le u\le3$, $|v|\le u$. $\frac12\int_1^3\frac1u\int_{-u}^ue^{v/u}dv\,du=\frac12\int_1^3(e-e^{-1})du=e-\frac1e$.`,
+  flow:[
+    {k:'calc', t:'u = x + y, v = x − y', d:''},
+    {k:'calc', t:'|∂(x,y)/∂(u,v)| = |det[[½,½],[½,−½]]| = ½', d:''},
+    {k:'calc', t:'x, y ≥ 0 ⇔ |v| ≤ u; 1 ≤ u ≤ 3', d:''},
+    {k:'calc', t:'(1/u)∫₋ᵤᵘ e^(v/u) dv = e − e⁻¹', d:'w = v/u'},
+    {k:'goal', t:'½·2·(e − 1/e) = e − 1/e', d:''}
+  ],
+  concepts:[C.jacobian],
+  methods:[
+    {name:'주어진 변수변환', steps:[
+      {t:'야코비안', b:R`$x=\frac{u+v}2$, $y=\frac{u-v}2$: $\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac12&\frac12\\\frac12&-\frac12\end{vmatrix}=-\frac12$ → $dx\,dy=\frac12du\,dv$.`},
+      {t:'영역', b:R`$x\ge0$ ⇔ $v\ge-u$, $y\ge0$ ⇔ $v\le u$, $1\le u\le3$.`,
+       why:R`지수의 $\frac{x-y}{x+y}=\frac vu$가 $u$를 고정하면 $v$의 일차식이라 안쪽 적분이 바로 돼요. 그리고 $\frac1u$와 $dv$ 길이가 상쇄되도록 설계돼 있어요.`},
+      {t:'계산', b:R`$\frac12\int_1^3\frac1u\left[ue^{v/u}\right]_{-u}^{u}du=\frac12\int_1^3(e-e^{-1})du=e-\frac1e$.`}
+    ]}
+  ],
+  answer:R`$e-\dfrac1e$`,
+  check:[R`야코비안 절댓값 $\frac12$를 잊지 않기.`, R`$e-\frac1e=2\sinh1\approx2.35$.`],
+  traps:[R`$\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=2$와 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$를 혼동하면 4배 차이.`]
 }
 
 };
