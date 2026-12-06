@@ -145,6 +145,7 @@ const C = {
     ex:R`$f=\mathbf 1_{[1/2,1]}$: $F=\max(x-\frac12,0)$은 $\frac12$에서 미분 불가.`},
 };
 
+window.V2C = window.V2C || {}; window.V2C['해석학'] = C;
 window.V2['해석학'] = {
 
 // ═══════════════════════════════════════

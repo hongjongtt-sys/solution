@@ -85,6 +85,7 @@ const C = {
     ex:R`직교 틀 $\{\alpha',N_X,N_Y\}$: $N_Y=\pm\alpha'\times N_X$.`}
 };
 
+window.V2C = window.V2C || {}; window.V2C['위상수학'] = C;
 window.V2['위상수학'] = {
 
 // ═══════════════════════════════════════

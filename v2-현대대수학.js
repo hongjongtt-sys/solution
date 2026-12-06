@@ -292,6 +292,7 @@ const C = {
     formal:R`$G=\langle g\rangle$, $|G|=n$ ⟹ 각 $d\mid n$에 유일한 부분군 $\langle g^{n/d}\rangle$.`,
     ex:R`$\mathbb{Z}_{12}$의 부분군은 6개.`}
 };
+window.V2C = window.V2C || {}; window.V2C['현대대수학'] = C;
 window.V2['현대대수학'] = {
 
 // ═══════════════════════════════════════

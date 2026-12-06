@@ -66,7 +66,7 @@ window.printSheet = function(mode) {
   if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
   const title = `${CUR_SUBJ} ${mode==='q'?'문제지':'해설지'} (${ps.length}문항)`;
   root.innerHTML = `<div class="pp-cover">${esc(title)}</div>` + (mode==='q' ? problemSheet(ps) : solutionSheet(ps));
-  renderMath(root);
+  renderMath(root); fitPrint(root);
   document.body.classList.add('printing');
   const old = document.title; document.title = title;
   setTimeout(()=>{ window.print(); }, 300);

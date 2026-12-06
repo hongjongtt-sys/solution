@@ -109,6 +109,7 @@ const C = {
     ex:R`$z\sin\frac1z$ 진성, $\frac{\sin z}{e^z-1}\to1$ 제거가능, $\frac1{\sin z}$ 단순극.`}
 };
 
+window.V2C = window.V2C || {}; window.V2C['복소해석학'] = C;
 window.V2['복소해석학'] = {
 
 // ═══════════════════════════════════════

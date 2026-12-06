@@ -53,6 +53,7 @@ const C = {
     ex:R`$\left(\frac5p\right)=\left(\frac p5\right)$ ($5\equiv1\bmod4$).`}
 };
 
+window.V2C = window.V2C || {}; window.V2C['정수론'] = C;
 window.V2['정수론'] = {
 
 // ═══════════════════════════════════════

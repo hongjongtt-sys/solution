@@ -118,6 +118,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);
 .step-body{font-size:13px;line-height:1.95;color:var(--t1);white-space:pre-wrap}
 
 /* KaTeX display blocks */
+.prob-text,.step-body,.cc-body,.cc-row,.idea,.why-b,.fold-body,.algo,.ans-val,.th-intro,.th-wf,.th-ww,.card-title,.fd,.ft,#print-root{word-break:keep-all;overflow-wrap:break-word}
+.katex{white-space:nowrap}
+.katex.fit-wrap{white-space:normal}
+.th-wf .wl{display:block;margin:1px 0}
 .katex-display{background:var(--s3);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;border:1px solid var(--b1)}
 
 .ans-box{background:var(--acc-bg);border:1px solid var(--acc-bd);border-radius:10px;padding:11px 14px;margin-top:14px}
@@ -167,6 +171,8 @@ details.algo-wrap>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:
   .pp-why{white-space:pre-wrap;font-size:9.5pt;color:#333;border-left:2px solid #999;padding-left:2.5mm;margin-top:1.5mm}
   .pp-ans{border:1.5px solid #000;border-radius:2mm;padding:2mm 3mm;margin:3mm 0}
   .pp-dia{margin:2mm 0}.pp-dia svg{max-width:100%}
+  .pp-ways{margin-top:1.5mm;padding-left:2mm;border-left:2px solid #6a9}.pp-ways div{white-space:pre-wrap}
+  .pp-first{break-before:auto;page-break-before:auto}
   .pp-key{border-collapse:collapse;width:100%}.pp-key td,.pp-key th{border:1px solid #999;padding:1.5mm 2mm;text-align:left}
   .algo{background:none}
   .katex-display{overflow:visible!important}
@@ -210,6 +216,26 @@ details.fold>.fold-body{padding:2px 12px 12px}
 .fnode.goal .fk{color:var(--acc)}
 .fk{font-size:9px;font-weight:700;letter-spacing:.05em;margin-right:6px}
 .farrow{text-align:center;color:var(--t4);font-size:13px;line-height:1.3}
+/* 이론서 */
+.th-intro{margin:12px 14px 4px;font-size:12px;color:var(--t2);line-height:1.7}
+.th-nk{display:inline-block;background:#b4471f;color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:1px 7px;margin-right:6px}
+.th-n{margin-left:auto;font-size:10.5px;color:var(--t3);font-weight:500;white-space:nowrap}
+.th-sec{margin:14px 14px 18px;border-left:3px solid #888;padding-left:10px}
+.th-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.th-sec-t{font-size:15px;font-weight:700}
+.th-sec-n{font-size:11px;color:var(--t3)}
+.th-sec details.algo-wrap{margin:4px 0 8px}
+.th-cards details.cc{margin-bottom:6px}
+.th-links{margin-top:8px;padding-top:8px;border-top:1px dashed var(--b2)}
+.th-lk{display:block;font-size:11px;font-weight:700;color:var(--t2);margin-bottom:5px}
+.th-also{margin-top:6px;font-size:11px;color:var(--t2)}
+.th-see{margin-top:8px;padding:8px 10px;background:var(--s1);border:1px dashed var(--b2);border-radius:9px}
+.th-sub-btn{margin:2px 4px 2px 0;padding:3px 9px;border-radius:12px;border:1px solid var(--b2);background:#fff;font-family:inherit;font-size:11px;color:var(--t1);cursor:pointer}
+.th-ways{margin-top:8px;border:1px solid rgba(26,107,64,.25);background:#f3f8f4;border-radius:9px;padding:8px 10px}
+.th-ways-h{font-size:11.5px;font-weight:700;color:#1a6b40;margin-bottom:4px}
+.th-way{padding:6px 0;border-top:1px solid rgba(26,107,64,.15)}.th-way:first-of-type{border-top:none}
+.th-wn{font-weight:700;font-size:12px}.th-wf{font-size:12.5px;margin:2px 0;white-space:pre-wrap}.th-ww{font-size:11.5px;color:var(--t2);white-space:pre-wrap}
+.cc-k.t{background:#fde8ec;color:#a0294a}
 details.cc{border:1px solid var(--b1);border-radius:9px;margin-bottom:6px;background:var(--s1)}
 details.cc>summary{cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
 details.cc>summary::-webkit-details-marker{display:none}
@@ -264,6 +290,7 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
   <div class="view-bar">
     <button class="view-btn on" onclick="switchView('year',this)">📅 연도순</button>
     <button class="view-btn"   onclick="switchView('freq',this)">⭐ 빈도순</button>
+    <button class="view-btn"   onclick="switchView('theory',this)">📚 이론서</button>
   </div>
 </div>
 
@@ -297,6 +324,9 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
 <script src="v2-위상수학.js"></script>
 <script src="v2-소단원.js"></script>
 <script src="print.js"></script>
+<script src="th-현대대수학.js"></script>
+<script src="th-확률과통계.js"></script>
+<script src="theory.js"></script>
 <script>
 // ── state ──
 let V2_ONLY = false;
@@ -325,6 +355,36 @@ function renderMath(el) {
     delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
     throwOnError:false, strict:false
   });
+  requestAnimationFrame(()=>fitMath(el || document.getElementById('content-area')));
+}
+// 폭보다 긴 수식: 스크롤 대신 글자 크기를 줄여 맞춤(인라인 최소 75%, 그래도 넘치면 = , 뒤에서만 줄바꿈)
+function fitMath(root, opt) {
+  if (!root) return;
+  const minInline = 0.75, minDisp = (opt&&opt.print) ? 0.3 : 0.6;
+  try {
+    root.querySelectorAll('.katex').forEach(k => {
+      if (k.offsetParent === null && !(opt&&opt.print)) return;   // 접힌(안 보이는) 카드는 펼칠 때 다시
+      k.style.fontSize = ''; k.classList.remove('fit-wrap');
+      const disp = k.parentElement && k.parentElement.classList.contains('katex-display');
+      const box = disp ? k.parentElement : (k.closest('div,li,td,summary') || k.parentElement);
+      if (!box) return;
+      const cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft||0) - parseFloat(cs.paddingRight||0);
+      const w = disp ? k.scrollWidth : k.getBoundingClientRect().width;
+      if (!avail || !w || w <= avail) return;
+      const r = avail / w;
+      if (disp) { k.style.fontSize = (1.21 * Math.max(r, minDisp)) + 'em'; return; }
+      if (r >= minInline) k.style.fontSize = (1.21 * r) + 'em';
+      else { k.style.fontSize = (1.21 * minInline) + 'em'; k.classList.add('fit-wrap'); }
+    });
+  } catch(e) {}
+}
+// 인쇄용: 화면 밖에서 A4 폭(180mm)으로 펼쳐 놓고 맞춘다
+function fitPrint(root) {
+  const old = root.style.cssText;
+  root.style.cssText = 'display:block;position:absolute;left:-9999px;top:0;width:180mm;font-size:10.5pt;line-height:1.75';
+  fitMath(root, {print:true});
+  root.style.cssText = old;
 }
 
 // ── init ──
@@ -373,6 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function selSubj(key, btn) {
   CUR_SUBJ = key;
   CUR_YEAR = null; CUR_CAT = null; CUR_SUB = null;
+  if (window.thReset) thReset();
   const s = window.SUBJECTS[key];
   CUR_FCAT = s.freqGroups?.[0]?.id || null;
   const nV2 = (s.problems||[]).filter(p=>p.v2).length;
@@ -402,6 +463,7 @@ function renderNav() {
   const el = document.getElementById('nav-area');
   const s = window.SUBJECTS[CUR_SUBJ];
   const cats = s.categories || [];
+  if (CUR_VIEW === 'theory') { el.innerHTML = thNav(); return; }
 
   const v2t = `<div class="print-btns"><button onclick="printSheet('q')">🖨 문제지</button><button onclick="printSheet('s')">🖨 해설지</button></div><label class="v2-only"><input type="checkbox" ${V2_ONLY?'checked':''} onchange="V2_ONLY=this.checked;renderContent();setTimeout(()=>renderMath(),80)"> 새 해설만 보기</label>`;
   if (CUR_VIEW === 'year') {
@@ -477,7 +539,7 @@ function renderContent() {
   const el = document.getElementById('content-area');
   if (!CUR_SUBJ) { el.innerHTML=''; return; }
   const s = window.SUBJECTS[CUR_SUBJ];
-  el.innerHTML = CUR_VIEW==='year' ? buildYear(s) : buildFreq(s);
+  el.innerHTML = CUR_VIEW==='theory' ? thContent() : CUR_VIEW==='year' ? buildYear(s) : buildFreq(s);
 }
 
 function buildYear(s) {
