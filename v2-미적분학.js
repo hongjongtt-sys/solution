@@ -19,6 +19,18 @@ const C = {
     easy:R`$g(0)=1$이고 지수가 $\frac1t\to\infty$이면 로그를 취해 $\frac{\ln g(t)}t\to g'(0)$. 그래서 답은 $e^{g'(0)}$이에요.`,
     formal:R`$g(0)=1$, $g$ 미분가능 ⇒ $\lim_{t\to0}g(t)^{1/t}=\exp\left(\lim\frac{\ln g(t)-\ln g(0)}{t}\right)=e^{g'(0)/g(0)}$.`,
     ex:R`$g(t)=\int_1^2u^tdu$ → $g'(0)=\int_1^2\ln u\,du=2\ln2-1$ → $\frac4e$.`},
+  fubini:{name:'적분 순서 바꾸기 (푸비니)',
+    easy:R`안쪽 적분이 초등함수로 안 풀리면($\sin(x^7)$, $\cos(x^3)$ 등) 영역을 그려서 순서를 바꿔요. 바꾸면 안쪽 적분이 그 함수와 무관한 변수에 대해 되어서 "함수 × 길이"가 되고, 그 길이가 치환에 딱 맞는 인수($x^6$, $x^2$)를 만들어 줘요.`,
+    formal:R`$\int_a^b\!\int_{g_1(y)}^{g_2(y)}f\,dx\,dy=\iint_Df\,dA=\int_c^d\!\int_{h_1(x)}^{h_2(x)}f\,dy\,dx$ (연속 $f$, 같은 영역 $D$).`,
+    ex:R`$\sqrt y\le x\le1,\ 0\le y\le1$ ⇔ $0\le y\le x^2,\ 0\le x\le1$.`},
+  regionmerge:{name:'여러 반복적분 → 한 영역으로 합치기',
+    easy:R`반복적분이 여러 개 나란히 있으면 대개 한 영역을 조각낸 거예요. 각 조각의 경계식(원, 직선)을 읽어 원래 영역을 복원하면 극좌표 하나로 끝나는 경우가 많아요.`,
+    formal:R`$\sum_i\iint_{D_i}f=\iint_{\cup D_i}f$ ($D_i$ 내부가 서로소).`,
+    ex:R`단위원·$x=y$·반지름 2 원 → $1\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$.`},
+  maxsplit:{name:R`조각정의(최댓값) 함수의 적분 정리`,
+    easy:R`$f=\max(y,g)$ 같은 함수는 영역을 둘로 나눠 적분해요. 문제에서 일부러 더해 준 보정 항이 한쪽을 상쇄해서 아주 단순한 적분만 남는 경우가 많아요.`,
+    formal:R`$\max(y,g)+(y-g)\mathbf 1_{y<g}=y$ (모든 점에서).`,
+    ex:R`$\iint_Dy\,dA=2\cdot\frac{81}2=81$.`}
 };
 
 window.V2['미적분학'] = {
@@ -147,6 +159,119 @@ $$\lim_{n\to\infty}\iint_{D_n}e^{-\lfloor(x-y)^2+x^2\rfloor}dx\,dy$$
   answer:R`$\dfrac{\pi e}{e-1}$`,
   check:[R`고리 넓이가 $k$에 무관하게 $\pi$ (반지름 제곱이 1씩 증가).`, R`등비급수 첫째항 $e^0=1$.`],
   traps:[R`야코비안을 확인하지 않고 생략하면 감점 소지. 여기선 1이라 결과는 같아요.`]
+},
+// ═══════════════════════════════════════
+// 적분 순서 바꾸기·반복적분
+// ═══════════════════════════════════════
+'2021a5': {
+  kind:'서술형',
+  title:R`세 반복적분의 합 (단위원~반지름 2 원, $x\le y$) $f=\frac{x^2}{r^3}$와 $\lfloor x+y\rfloor$`,
+  problem:R`함수 $f(x,y)=\dfrac{x^2}{\left(\sqrt{x^2+y^2}\right)^3}$에 대하여 다음 적분의 값을 풀이 과정과 함께 쓰시오.
+$$\int_{\frac1{\sqrt2}}^1\!\int_{\sqrt{1-y^2}}^y\big(f(x,y)-\lfloor x+y\rfloor\big)dx\,dy$$
+$$+\int_1^{\sqrt2}\!\int_0^yf(x,y)\,dx\,dy+\int_{\sqrt2}^2\!\int_0^{\sqrt{4-y^2}}f(x,y)\,dx\,dy$$
+(단, $\lfloor x\rfloor$는 $x$보다 크지 않은 최대 정수이다.) [4점]`,
+  idea: R`세 조각 = $\{1\le r\le2,\ \frac\pi4\le\theta\le\frac\pi2\}$. $\iint f=\int_{\pi/4}^{\pi/2}\cos^2\theta\,d\theta\int_1^2dr=\frac\pi8-\frac14$. 첫 조각에서 $1\le x+y<2$ → $\lfloor x+y\rfloor=1$ → 그 넓이 $\frac12-\frac\pi8$를 뺌. 답 $\frac{\pi-3}4$.`,
+  flow:[
+    {k:'calc', t:'조각 경계: x² + y² = 1, x = y, x² + y² = 4, x = 0', d:''},
+    {k:'calc', t:'합친 영역: 1 ≤ r ≤ 2, π/4 ≤ θ ≤ π/2', d:''},
+    {k:'calc', t:'∬f = ∫cos²θ dθ · ∫₁² dr = π/8 − 1/4', d:'f·r = cos²θ'},
+    {k:'calc', t:'첫 조각: √(1−y²) + y ≥ 1, x + y ≤ 2y ≤ 2 → ⌊x+y⌋ = 1', d:''},
+    {k:'calc', t:'첫 조각 넓이 = 1/4 − (π/8 − 1/4) = 1/2 − π/8', d:''},
+    {k:'goal', t:'(π/8 − 1/4) − (1/2 − π/8) = (π − 3)/4', d:''}
+  ],
+  concepts:[C.regionmerge, C.polar],
+  methods:[
+    {name:'영역 복원 + 극좌표', steps:[
+      {t:'영역', b:R`첫째: $\frac1{\sqrt2}\le y\le1$, 단위원 바깥 $\sim$ 직선 $x=y$. 둘째: $1\le y\le\sqrt2$, $0\le x\le y$. 셋째: $\sqrt2\le y\le2$, $0\le x\le\sqrt{4-y^2}$. 합치면 $x\ge0$, $x\le y$, $1\le x^2+y^2\le4$ → 극좌표 $1\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$.`,
+       why:R`세 적분이 나란히 주어지면 "한 영역을 쪼갠 것"이라는 신호예요. $f$가 $\frac{x^2}{r^3}$로 극좌표에 딱 맞으니 영역도 극좌표로 복원하면 한 번에 계산돼요.`},
+      {t:R`$f$ 부분`, b:R`$f\,dA=\frac{r^2\cos^2\theta}{r^3}r\,dr\,d\theta=\cos^2\theta\,dr\,d\theta$ → $\int_{\pi/4}^{\pi/2}\cos^2\theta\,d\theta\cdot1=\left[\frac\theta2+\frac{\sin2\theta}4\right]_{\pi/4}^{\pi/2}=\frac\pi8-\frac14$.`},
+      {t:'바닥함수 부분', b:R`첫 조각에서 $x\ge\sqrt{1-y^2}$ → $x+y\ge\sqrt{1-y^2}+y\ge1$, $x+y\le2y\le2$ (등호는 한 점) → $\lfloor x+y\rfloor=1$. 넓이 $=\int_{1/\sqrt2}^1(y-\sqrt{1-y^2})dy=\frac14-\left(\frac\pi8-\frac14\right)=\frac12-\frac\pi8$.`},
+      {t:'답', b:R`$\left(\frac\pi8-\frac14\right)-\left(\frac12-\frac\pi8\right)=\frac\pi4-\frac34=\frac{\pi-3}4$.`}
+    ]}
+  ],
+  answer:R`$\dfrac{\pi-3}{4}$`,
+  half:[R`**세 조각 = $1\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$ → $\iint f=\frac\pi8-\frac14$**.`, R`**첫 조각에서 $\lfloor x+y\rfloor=1$, 넓이 $\frac12-\frac\pi8$ 빼기 → $\frac{\pi-3}4$**.`],
+  traps:[R`바닥함수는 첫 조각에만 있어요. 전체 넓이를 빼면 틀려요.`]
+},
+
+// ═══════════════════════════════════════
+'2017a4': {
+  kind:'기입형',
+  title:R`$\iint_D3\cos(x^3)\,dA$, $D:0\le x\le1,\ 0\le y\le x^2$`,
+  problem:R`좌표평면에서 영역 $D$가
+$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le1,\ 0\le y\le x^2\}$$
+일 때, 중적분 $\displaystyle\iint_D3\cos(x^3)\,dA$의 값을 구하시오. [2점]`,
+  idea: R`$y$ 먼저: $\int_0^{x^2}dy=x^2$ → $\int_0^13x^2\cos(x^3)dx=[\sin x^3]_0^1=\sin1$.`,
+  flow:[
+    {k:'calc', t:'∫₀^(x²) 3cos(x³) dy = 3x² cos(x³)', d:'y와 무관'},
+    {k:'calc', t:'u = x³: ∫₀¹ cos u du', d:''},
+    {k:'goal', t:'sin 1', d:''}
+  ],
+  concepts:[C.fubini],
+  methods:[
+    {name:R`$y$ 먼저 적분`, steps:[
+      {t:'계산', b:R`$\int_0^1\int_0^{x^2}3\cos(x^3)\,dy\,dx=\int_0^13x^2\cos(x^3)\,dx=[\sin(x^3)]_0^1=\sin1$.`,
+       why:R`피적분함수가 $y$와 무관하니 $y$ 적분은 길이 $x^2$을 곱하는 일이에요. 그 $x^2$이 $\cos(x^3)$의 치환에 필요한 인수와 정확히 맞아요.`}
+    ]}
+  ],
+  answer:R`$\sin1$`,
+  check:[R`$(x^3)'=3x^2$ → 계수 3이 딱 맞음.`, R`$x$를 먼저 적분하면 $\cos(x^3)$의 부정적분이 없어 막혀요.`],
+  traps:[R`라디안 $\sin1$을 $\sin1^\circ$로 착각하지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2016a5': {
+  kind:'기입형',
+  title:R`$f=\max(y,\sin\sqrt x)$ 적분 + 보정 반복적분의 합`,
+  problem:R`좌표평면에서 영역 $D$가
+$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le2,\ 0\le y\le9\}$$
+일 때, 함수 $f:D\to\mathbb R$를 다음과 같이 정의하자.
+$$f(x,y)=\begin{cases}y, & y\ge\sin\sqrt x\\\sin\sqrt x, & y<\sin\sqrt x\end{cases}$$
+두 반복적분의 합
+$$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqrt x\big)dy\,dx$$
+의 값을 구하시오. [2점]`,
+  idea: R`$y<\sin\sqrt x$ 부분에서 $f+(y-\sin\sqrt x)=y$, 나머지에서 $f=y$ → 합 $=\iint_Dy\,dA=2\cdot\frac{81}2=81$.`,
+  flow:[
+    {k:'calc', t:'sin √x ≥ 0 (0 ≤ x ≤ 2, √2 < π)', d:'둘째 적분 영역 ⊂ D'},
+    {k:'calc', t:'y < sin√x: f + (y − sin√x) = y', d:''},
+    {k:'calc', t:'y ≥ sin√x: f = y', d:''},
+    {k:'goal', t:'∬_D y dA = 2 · 81/2 = 81', d:''}
+  ],
+  concepts:[C.maxsplit],
+  methods:[
+    {name:'점별 합치기', steps:[
+      {t:'정리', b:R`둘째 적분 영역 $\{0\le y<\sin\sqrt x\}$는 $D$ 안 ($0\le\sin\sqrt x\le1<9$). 그 영역에서 $f+(y-\sin\sqrt x)=\sin\sqrt x+y-\sin\sqrt x=y$, 나머지에서 $f=y$. 따라서 합 $=\int_0^2\int_0^9y\,dy\,dx=2\cdot\frac{81}2=81$.`,
+       why:R`$\sin\sqrt x$의 적분은 계산할 필요가 없어요. 보정 항이 정확히 "$f$가 $y$와 달라지는 부분"을 지우도록 설계돼 있어요.`}
+    ]}
+  ],
+  answer:R`$81$`,
+  check:[R`$\sqrt2\approx1.41<\pi$라 $\sin\sqrt x\ge0$.`, R`$\int_0^9y\,dy=\frac{81}2$.`],
+  traps:[R`$\int\sin\sqrt x\,dx$를 직접 계산하려다 시간을 쓰는 실수.`]
+},
+
+// ═══════════════════════════════════════
+'2014a7': {
+  kind:'기입형',
+  title:R`[기입형 7번] $\int_0^1\int_{\sqrt y}^17y^2\sin(x^7)\,dx\,dy$`,
+  problem:R`(2014학년도 전공A 기입형 7번) 반복적분 $\displaystyle\int_0^1\!\int_{\sqrt y}^17y^2\sin(x^7)\,dx\,dy$의 값을 구하시오. [2점]`,
+  idea: R`영역 $\sqrt y\le x\le1$ ⇔ $0\le y\le x^2$. 순서 바꿔 $\int_0^1\sin(x^7)\cdot\frac73x^6dx=\frac13(1-\cos1)$.`,
+  flow:[
+    {k:'calc', t:'√y ≤ x ≤ 1, 0 ≤ y ≤ 1 ⇔ 0 ≤ y ≤ x², 0 ≤ x ≤ 1', d:''},
+    {k:'calc', t:'∫₀^(x²) 7y² dy = (7/3)x⁶', d:''},
+    {k:'calc', t:'∫₀¹ (7/3)x⁶ sin(x⁷) dx, u = x⁷', d:''},
+    {k:'goal', t:'(1/3)(1 − cos 1)', d:''}
+  ],
+  concepts:[C.fubini],
+  methods:[
+    {name:'순서 바꾸기', steps:[
+      {t:'영역', b:R`$0\le y\le1$, $\sqrt y\le x\le1$ ⇔ $0\le x\le1$, $0\le y\le x^2$.`},
+      {t:'계산', b:R`$\int_0^1\sin(x^7)\left(\int_0^{x^2}7y^2dy\right)dx=\int_0^1\frac73x^6\sin(x^7)dx=\frac13[-\cos u]_0^1=\frac{1-\cos1}3$.`,
+       why:R`$\sin(x^7)$은 부정적분이 없으니 순서를 바꾸라는 신호예요. 바꾸면 $y$ 적분에서 $x^6$이 나와 $u=x^7$ 치환이 딱 맞아요.`}
+    ]}
+  ],
+  answer:R`$\dfrac{1-\cos1}{3}$`,
+  check:[R`$\frac73\cdot\frac17=\frac13$.`, R`영역 그림: 포물선 $y=x^2$ 아래, $0\le x\le1$.`],
+  traps:[R`순서를 바꿀 때 범위를 $\sqrt y$ 그대로 두면 틀려요.`]
 }
 
 };
