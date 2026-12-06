@@ -26,7 +26,15 @@ const C = {
   cycsub:{name:R`$x^n\equiv1\pmod p$의 해 = 순환군의 부분군`,
     easy:R`$\mathbb Z_p^\times$는 위수 $p-1$인 순환군이라 $x^n\equiv1$의 해는 위수 $d=\gcd(n,p-1)$인 유일한 부분군이에요. 순환군의 부분군끼리는 위수가 나누어떨어질 때만 포함관계가 있어요.`,
     formal:R`$\{x:x^n=1\}=H_d$, $|H_d|=\gcd(n,p-1)$. $H_a\subseteq H_b$ ⇔ $a\mid b$. $H_a\cap H_b=H_{\gcd(a,b)}$.`,
-    ex:R`$p=151$: $x^3\equiv1$ → 3개.`}
+    ex:R`$p=151$: $x^3\equiv1$ → 3개.`},
+  order:{name:'위수(order)와 지수 비교',
+    easy:R`$a$의 위수 $d$는 $a^d\equiv1$이 되는 가장 작은 양수예요. $a^k\equiv1$ ⇔ $d\mid k$라서 큰 지수는 $d$로 나눈 나머지만 보면 돼요. 그리고 $a^x\equiv a^y$ ⇔ $x\equiv y\pmod d$.`,
+    formal:R`$\mathrm{ord}_n(a)=d$ ⇒ ($a^k\equiv1\Leftrightarrow d\mid k$), $\mathrm{ord}(a^k)=\frac{d}{\gcd(k,d)}$, $d\mid\varphi(n)$.`,
+    ex:R`$m^{10}\equiv1\ (100)$ → $m^{294}\equiv m^4$.`},
+  primroot:{name:'원시근과 이산로그(지수)',
+    easy:R`원시근 $r$은 위수가 $p-1$이라 $1,\dots,p-1$을 모두 $r^k$로 나타내요. 그래서 곱셈 문제를 지수의 덧셈(법 $p-1$) 문제로 바꿀 수 있어요. $r^m$이 원시근 ⇔ $\gcd(m,p-1)=1$, 원시근 개수 $\varphi(p-1)$.`,
+    formal:R`$r^x\equiv r^y\ (p)$ ⇔ $x\equiv y\ (p-1)$. $\mathrm{ord}(r^m)=\frac{p-1}{\gcd(m,p-1)}$.`,
+    ex:R`$23^{41n}\equiv23$ ⇔ $41n\equiv1\ (88)$.`}
 };
 
 window.V2['정수론'] = {
@@ -191,6 +199,128 @@ $$T_m=\{a\in\mathbb N\mid a^{\varphi(8m)}\equiv1\pmod{8m},\ 1\le a\le8m\}$$
   answer:R`$50$`,
   half:[R`**$T_m$ = $8m$과 서로소인 수 → $|T_m|=\varphi(8m)$ (오일러 정리와 역)**.`, R`**$m$ 홀수 ⇔ $\varphi(8m)=4\varphi(m)$ → 50개**.`],
   traps:[R`$\varphi(8m)=\varphi(8)\varphi(m)$은 $m$이 홀수일 때만. 짝수면 $\gcd(8,m)\ne1$.`]
+},
+// ═══════════════════════════════════════
+// 위수·원시근
+// ═══════════════════════════════════════
+'2027b9': {
+  isNew:true, year:2027, type:'전공B', cat:'primroot', pts:4, kind:'서술형',
+  title:R`$f(k)=[x^3\equiv k\ (35)$ 해 존재$]$: 법 5·7 공통 원시근 $r$의 $f(r)$, $\sum_{k=0}^{34}f(k)$`,
+  problem:R`정수 $k$에 대하여 함수 $f(k)$를
+$$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
+(가) 합동식 $x^3\equiv k\pmod{35}$가 정수해를 가질 때
+(나) 합동식 $x^3\equiv k\pmod{35}$가 정수해를 갖지 않을 때
+라 하자. 정수 $r$이 법(modulo) 5와 법 7에 대하여 동시에 원시근(primitive root)일 때, $f(r)$의 값을 구하시오. 또한 $\displaystyle\sum_{k=0}^{34}f(k)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`CRT: $x^3\equiv k\ (35)$ 해 존재 ⇔ mod 5, mod 7 각각 해 존재. mod 5: $\gcd(3,4)=1$ → 모든 $k$. mod 7: $\gcd(3,6)=3$ → 세제곱잉여는 $0$과 $\{1,6\}$ (원시근은 아님) → $f(r)=0$. 합 $=5\times3=15$.`,
+  flow:[
+    {k:'thm',  t:'CRT: 해 존재 ⇔ mod 5와 mod 7에서 각각 해 존재', d:''},
+    {k:'calc', t:'mod 5: gcd(3, 4) = 1 → 세제곱 전단사 → 모든 k', d:''},
+    {k:'calc', t:'mod 7: gcd(3, 6) = 3 → 0이 아닌 세제곱 = {1, 6} (2개)', d:'(7−1)/3'},
+    {k:'calc', t:'원시근 r (mod 7): r ≡ 3, 5 → 세제곱 아님 → f(r) = 0', d:''},
+    {k:'goal', t:'Σf = 5 × (1 + 2) = 15', d:'0 포함'}
+  ],
+  concepts:[C.crt, C.kroot, C.primroot],
+  methods:[
+    {name:'CRT + 세제곱잉여 세기', steps:[
+      {t:'분해', b:R`$\gcd(5,7)=1$ → $x^3\equiv k\ (35)$ 해 존재 ⇔ $x^3\equiv k\ (5)$와 $x^3\equiv k\ (7)$ 모두 해 존재.`},
+      {t:R`$f(r)$`, b:R`mod 7에서 $r$이 원시근이면 $r^{(7-1)/3}=r^2\not\equiv1$ → $r$은 세제곱잉여가 아님(오일러 판정). 따라서 $f(r)=0$.`,
+       why:R`원시근 $r$이 세제곱이라면 $r=y^3$이고 $r^2=y^6\equiv1$이 되어 위수가 2 이하가 돼요. 위수가 6이어야 하는 원시근과 모순이니 원시근은 절대 세제곱잉여가 될 수 없어요.`},
+      {t:'개수', b:R`mod 5: $x\mapsto x^3$이 $\mathbb Z_5$에서 전단사 → 5개 모두. mod 7: $x^3\in\{0,1,6\}$ → 3개. CRT로 $5\times3=15$.`}
+    ]},
+    {name:'직접 표 (검산)', steps:[
+      {t:'mod 7', b:R`$0^3=0$, $1^3=1$, $2^3=8\equiv1$, $3^3=27\equiv6$, $4^3=64\equiv1$, $5^3=125\equiv6$, $6^3\equiv6$ → $\{0,1,6\}$ ✓. 원시근 3, 5는 없음 ✓`}
+    ]}
+  ],
+  answer:R`$f(r)=0$, $\displaystyle\sum_{k=0}^{34}f(k)=15$`,
+  half:[R`**CRT 분해 + mod 7에서 원시근은 세제곱잉여 아님 → $f(r)=0$**.`, R`**mod 5: 5개, mod 7: 3개 ($0,1,6$) → 15**.`],
+  traps:[R`$k=0$도 세야 해요($x=0$). 0을 빼면 $4\times2=8$로 틀려요.`, R`mod 5에서도 제한이 있다고 착각하면 안 돼요($\gcd(3,4)=1$).`]
+},
+
+// ═══════════════════════════════════════
+'2024b9': {
+  kind:'서술형',
+  title:R`$r^{ab}$이 원시근임을 증명, $r^{ab}\equiv r^a$ 또는 $r^b$인 $(a,b)$ 개수 $=15$인 소수 $p$`,
+  problem:R`$r$을 홀수인 소수 $p$의 원시근(primitive root)이라 하고 $X=\{k\in\mathbb N\mid1\le k<p-1,\ \gcd(k,p-1)=1\}$이라 하자. 임의의 $a,b\in X$에 대하여 $r^{ab}$이 $p$의 원시근임을 보이시오.
+또한, $a,b\in X$에 대하여 $r^{ab}\equiv r^a\pmod p$ 또는 $r^{ab}\equiv r^b\pmod p$를 만족시키는 순서쌍 $(a,b)$의 개수를 $|X|$의 식으로 나타내고, 이러한 순서쌍의 개수가 15가 되도록 하는 모든 소수 $p$의 값을 풀이 과정과 함께 쓰시오. (단, $|X|$는 집합 $X$의 원소의 개수이다.) [4점]`,
+  idea: R`$\gcd(ab,p-1)=1$ → $r^{ab}$ 원시근. $r^{ab}\equiv r^a$ ⇔ $a(b-1)\equiv0\ (p-1)$ ⇔ $b=1$. 개수 $2|X|-1=15$ → $\varphi(p-1)=8$ → $p-1\in\{15,16,20,24,30\}$ → 소수 $p=17,31$.`,
+  flow:[
+    {k:'thm',  t:'r^m 원시근 ⇔ gcd(m, p − 1) = 1', d:''},
+    {k:'calc', t:'gcd(a, p−1) = gcd(b, p−1) = 1 → gcd(ab, p−1) = 1', d:''},
+    {k:'calc', t:'r^(ab) ≡ r^a ⇔ ab ≡ a (p−1) ⇔ b ≡ 1 ⇔ b = 1', d:'a 가역'},
+    {k:'calc', t:'개수 = |X| + |X| − 1 = 2|X| − 1', d:'포함배제'},
+    {k:'calc', t:'|X| = φ(p−1) = 8 → p − 1 ∈ {15, 16, 20, 24, 30}', d:''},
+    {k:'goal', t:'p = 17, 31', d:'16, 21, 25는 소수 아님'}
+  ],
+  concepts:[C.primroot, C.order, C.phifn],
+  methods:[
+    {name:'지수(이산로그)로 바꾸기', steps:[
+      {t:'증명', b:R`$\mathrm{ord}(r^{ab})=\frac{p-1}{\gcd(ab,p-1)}$. 소수 $q\mid p-1$이 $ab$를 나누면 $q\mid a$ 또는 $q\mid b$ → 모순. 따라서 $\gcd(ab,p-1)=1$, 위수 $p-1$ → 원시근. $\blacksquare$`},
+      {t:'조건', b:R`$r^{ab}\equiv r^a$ ⇔ $ab\equiv a\pmod{p-1}$ ⇔ $a(b-1)\equiv0$; $a$가 법 $p-1$에서 가역 → $b\equiv1$ → $b=1$ ($1\le b<p-1$). 마찬가지로 $r^{ab}\equiv r^b$ ⇔ $a=1$.`,
+       why:R`원시근의 거듭제곱끼리 비교는 지수를 법 $p-1$로 비교하는 것과 같아요. 그러면 곱셈 합동식이 선형 합동식으로 바뀌어 소거가 가능해져요.`},
+      {t:'개수', b:R`"$a=1$ 또는 $b=1$": $|X|+|X|-1=2|X|-1$.`},
+      {t:R`$p$`, b:R`$2|X|-1=15$ → $|X|=8$. $1\le k<p-1$이지만 $k=p-1$은 $\gcd\ne1$ ($p\ge5$)이라 $|X|=\varphi(p-1)=8$. $\varphi(n)=8$ ⇔ $n\in\{15,16,20,24,30\}$ → $p\in\{16,17,21,25,31\}$ 중 소수 $17$, $31$.`}
+    ]},
+    {name:R`$\varphi(n)=8$ 찾기`, steps:[
+      {t:'후보', b:R`$\varphi(n)=8$이면 $n$의 소인수 $q$는 $q-1\mid8$ → $q\in\{2,3,5\}$. $2^a3^b5^c$ 조합 중 $\varphi=8$: $15,16,20,24,30$ ✓`}
+    ]}
+  ],
+  answer:R`$r^{ab}$은 원시근 ($\gcd(ab,p-1)=1$); 개수 $2|X|-1$; $p=17,\ 31$`,
+  half:[R`**$\gcd(ab,p-1)=1$ → $r^{ab}$ 원시근**.`, R`**$b=1$ 또는 $a=1$ → $2|X|-1$, $\varphi(p-1)=8$ → $p=17,31$**.`],
+  traps:[R`$\varphi(n)=8$인 $n$을 하나라도 빠뜨리면 $p$를 놓쳐요(특히 30).`, R`$a=b=1$을 두 번 세지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2016a13': {
+  kind:'서술형',
+  title:R`$23$이 법 89의 원시근, $a=23^{41}$, $a^n\equiv23$인 최소 $n$`,
+  problem:R`정수 23은 법(modulo) 89에 대한 원시근(primitive root)이고, 89는 소수이다. 정수 $a=23^{41}$에 대하여 $a^n\equiv23\pmod{89}$를 만족하는 가장 작은 양의 정수 $n$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$23^{41n}\equiv23^1$ ⇔ $41n\equiv1\pmod{88}$. 유클리드 호제법: $1=7\cdot88-15\cdot41$ → $41^{-1}\equiv-15\equiv73$. $n=73$.`,
+  flow:[
+    {k:'thm',  t:'원시근: r^x ≡ r^y ⇔ x ≡ y (mod 88)', d:''},
+    {k:'calc', t:'41n ≡ 1 (mod 88)', d:''},
+    {k:'calc', t:'88 = 2·41 + 6, 41 = 6·6 + 5, 6 = 5 + 1', d:''},
+    {k:'calc', t:'1 = 7·88 − 15·41', d:'역대입'},
+    {k:'goal', t:'n ≡ −15 ≡ 73 → n = 73', d:''}
+  ],
+  concepts:[C.primroot],
+  methods:[
+    {name:'지수 비교 + 역원', steps:[
+      {t:'변환', b:R`$a^n=23^{41n}\equiv23^1$. 23의 위수 88 → $41n\equiv1\pmod{88}$.`,
+       why:R`밑이 원시근이면 "같은 값 ⇔ 지수가 법 $p-1$로 같음"이라, 지수 방정식이 일차 합동식으로 바뀌어요.`},
+      {t:'역원', b:R`$88=2\cdot41+6$, $41=6\cdot6+5$, $6=1\cdot5+1$. $1=6-5=6-(41-6\cdot6)=7\cdot6-41=7(88-2\cdot41)-41=7\cdot88-15\cdot41$. $41^{-1}\equiv-15\equiv73$.`},
+      {t:'답', b:R`$n=73$. 검산 $41\cdot73=2993=34\cdot88+1$ ✓`}
+    ]}
+  ],
+  answer:R`$73$`,
+  half:[R`**원시근이라 $41n\equiv1\pmod{88}$**.`, R`**호제법으로 $41^{-1}\equiv73$ → $n=73$**.`],
+  traps:[R`지수를 법 89로 비교하면 틀려요. 법 $p-1=88$.`]
+},
+
+// ═══════════════════════════════════════
+'2014a5': {
+  kind:'기입형',
+  title:R`[기입형 5번] $m^{18}$의 끝 두 자리 21 → $m^{294}$의 끝 두 자리`,
+  problem:R`(2014학년도 전공A 기입형 5번) 10과 서로소인 양의 정수 $m$에 대하여 $m^{18}$의 마지막 두 자리 수가 21이다. $m^{294}$의 마지막 두 자리 수를 구하시오. [2점]`,
+  idea: R`$m^{40}\equiv1\ (100)$. $\gcd(18,40)=2$: $2=9\cdot18-4\cdot40$ → $m^2\equiv21^9\equiv81$. $81^5\equiv1$ → $m^{10}\equiv1$ → $m^{294}\equiv m^4\equiv81^2\equiv61$.`,
+  flow:[
+    {k:'thm',  t:'오일러: m^40 ≡ 1 (mod 100)', d:'φ(100) = 40'},
+    {k:'calc', t:'2 = 9·18 − 4·40 → m² ≡ 21⁹ ≡ 81', d:''},
+    {k:'calc', t:'81⁵ ≡ 1 → m^10 ≡ 1', d:''},
+    {k:'calc', t:'294 ≡ 4 (mod 10) → m^294 ≡ m⁴ = 81²', d:''},
+    {k:'goal', t:'61', d:''}
+  ],
+  concepts:[C.fermat, C.order],
+  methods:[
+    {name:R`$m^2$ 복원`, steps:[
+      {t:R`$m^2$`, b:R`$9\cdot18-4\cdot40=2$ → $m^2=(m^{18})^9(m^{40})^{-4}\equiv21^9$. $21^2\equiv41$, $21^4\equiv81$, $21^8\equiv61$, $21^9\equiv61\cdot21=1281\equiv81$.`,
+       why:R`$m$ 자체는 몰라도 $m^{18}$과 $m^{40}(\equiv1)$을 조합하면 지수 $\gcd(18,40)=2$를 만들 수 있어요(베주 항등식). 그래서 $m^2$가 확정돼요.`},
+      {t:'위수', b:R`$81^2\equiv61$, $81^4\equiv21$, $81^5\equiv21\cdot81=1701\equiv1$ → $m^{10}\equiv1$.`},
+      {t:'답', b:R`$m^{294}=m^{290}m^4\equiv m^4=(m^2)^2\equiv81^2\equiv61$.`}
+    ]}
+  ],
+  answer:R`$61$`,
+  check:[R`$m^{18}\equiv m^8$이므로 $m^8\equiv21$: $61^2=3721\equiv21$ ✓ ($m^4\equiv61$과 일치).`, R`이항정리 $21^5=(1+20)^5\equiv1\pmod{100}$.`],
+  traps:[R`$m^{294}\equiv m^{294\bmod40}=m^{14}$으로만 줄이고 멈추면 계산이 막혀요. 위수 10까지 줄여야 해요.`]
 }
 
 };

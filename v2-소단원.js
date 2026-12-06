@@ -660,6 +660,15 @@ window.V2ALGO['미분기하학'] = {
   }
 };
 window.V2ALGO['정수론'] = {
+  order:{
+    when:R`원시근·위수, 큰 지수, 거듭제곱잉여 여부`,
+    steps:[
+      R`**지수로 바꾸기**: 원시근 $r$이면 $r^x\equiv r^y\Leftrightarrow x\equiv y\ (p-1)$.`,
+      R`**위수 줄이기**: $\varphi(n)$ → 베주로 $\gcd$ 지수 → 실제 위수까지.`,
+      R`**잉여 판정**: $c^{(p-1)/d}\equiv1$; 원시근은 어떤 $d>1$에서도 $d$제곱잉여 아님.`,
+      R`**개수**: 원시근 $\varphi(p-1)$개, $\varphi(n)=k$ 역추적은 소인수 $q-1\mid k$.`
+    ]
+  },
   phi:{
     when:R`선형합동식의 해의 개수, $x^n\equiv1$의 해 집합, $\varphi$ 값 비교`,
     steps:[
