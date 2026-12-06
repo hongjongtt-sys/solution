@@ -42,7 +42,19 @@ const C = {
   green:{name:R`그린 정리 $\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA$`,
     easy:R`닫힌 곡선을 따라 도는 선적분은, 안쪽 영역에서 $Q_x-P_y$를 적분한 것과 같아요. $Q_x-P_y$가 상수면 "상수 × 넓이"로 끝나요. 반시계 방향이 기준(시계 방향이면 부호 반대).`,
     formal:R`$C$: 양의 방향(반시계) 조각별 매끄러운 단순닫힌곡선, $P,Q\in C^1$ 이면 $\oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$.`,
-    ex:R`$\oint_C-y\,dx+x\,dy=2|D|$.`}
+    ex:R`$\oint_C-y\,dx+x\,dy=2|D|$.`},
+  pathlim:{name:'이변수 극한: 경로로 반례, 부등식으로 증명',
+    easy:R`극한이 **없음**을 보일 땐 경로 하나(예: $y=x$)에서 값이 $0$이 아님을 보이면 끝. 극한이 **있음**을 보일 땐 $|f|\le$ ($0$으로 가는 식)으로 눌러요(조임 정리). 산술–기하 $a+b\ge2\sqrt{ab}$가 단골 도구.`,
+    formal:R`$\lim_{(x,y)\to0}f=L$ ⇒ 모든 경로에서 $L$. $|f-L|\le g\to0$ ⇒ $\lim f=L$.`,
+    ex:R`$x^{30}+y^{30}\ge2|xy|^{15}$ → $\left|\frac{x^{16}y^{16}}{x^{30}+y^{30}}\right|\le\frac{|xy|}2$.`},
+  scalesub:{name:R`$\lim\int$: $t=nx$ 치환으로 $n$ 몰아내기`,
+    easy:R`적분 안에 $n$이 $nx$ 꼴로 붙어 있으면 $t=nx$로 바꿔 $n$을 적분 범위로 보내요. 극한을 적분 안에 바로 넣으면 틀릴 수 있어요.`,
+    formal:R`$\int_0^1n^2xe^{-2nx}dx=\frac14\int_0^{2n}te^{-t}dt\to\frac14\int_0^\infty te^{-t}dt$.`,
+    ex:R`점별 극한은 $0$이지만 적분의 극한은 $\frac14$.`},
+  consv:{name:'보존장과 퍼텐셜: 선적분 = 끝점 값 − 시작점 값',
+    easy:R`$P_y=Q_x$이고 정의역이 구멍 없는 평면이면 보존장. 퍼텐셜 $f$($f_x=P$, $f_y=Q$)를 찾으면 경로가 아무리 꼬여도 $f(\text{끝})-f(\text{시작})$.`,
+    formal:R`$\mathbf F=\nabla f$ ⇒ $\int_C\mathbf F\cdot d\mathbf r=f(B)-f(A)$. 단순연결 영역에서 $P_y=Q_x$ ⇔ 보존장.`,
+    ex:R`$(3+ye^x,\ e^x)=\nabla(3x+ye^x)$.`}
 };
 
 window.V2['미적분학'] = {
@@ -449,6 +461,86 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   answer:R`$32\pi$`,
   check:[R`$\int_0^24r^3dr=16$, $\times2\pi=32\pi$.`, R`방향이 반시계인지 그림으로 확인.`],
   traps:[R`극좌표에서 $r$을 빠뜨리면 $\frac{64\pi}3$으로 틀려요.`]
+},
+// ═══════════════════════════════════════
+// 극한·연속
+// ═══════════════════════════════════════
+'2019a3': {
+  kind:'기입형',
+  title:R`$\dfrac{x^ny^n}{x^{30}+y^{30}}$이 원점에서 연속이 되는 최소 자연수 $n$`,
+  idea: R`$y=x$: $\frac{x^{2n-30}}2\to0$ ⇔ $n\ge16$. $n=16$: $x^{30}+y^{30}\ge2|xy|^{15}$ → $|f|\le\frac{|xy|}2\to0$. 최소 $16$.`,
+  flow:[
+    {k:'calc', t:'y = x: f = x^(2n−30)/2', d:'경로 대입'},
+    {k:'calc', t:'n = 15면 ½, n ≤ 14면 발산 → n ≥ 16 필요', d:''},
+    {k:'thm',  t:'산술–기하: x³⁰ + y³⁰ ≥ 2|xy|¹⁵', d:''},
+    {k:'calc', t:'n = 16: |f| ≤ |xy|/2 → 0', d:'조임 정리'},
+    {k:'goal', t:'n = 16', d:''}
+  ],
+  concepts:[C.pathlim],
+  methods:[
+    {name:'경로로 거르고, 부등식으로 확정', steps:[
+      {t:'필요조건', b:R`$f(x,x)=\frac{x^{2n}}{2x^{30}}=\frac{x^{2n-30}}2$. $x\to0$에서 $0$이려면 $2n>30$, $n\ge16$.`,
+       why:R`분자·분모가 모두 동차식이라 $y=x$에서 가장 크게 나와요. 차수 비교(분자 $2n$ vs 분모 $30$)가 핵심이에요.`},
+      {t:'충분조건', b:R`$x^{30}+y^{30}\ge2|x|^{15}|y|^{15}$ → $|f|\le\frac{|x|^{16}|y|^{16}}{2|x|^{15}|y|^{15}}=\frac{|xy|}2\to0=f(0,0)$.`}
+    ]}
+  ],
+  answer:R`$16$`,
+  check:[R`$n=15$: $y=x$에서 $\frac12$ → 불연속 확인.`, R`차수 비교: 분자 $2n>30$.`],
+  traps:[R`$x$축·$y$축 경로만 보면 항상 $0$이라 $n=1$로 착각해요. 대각선 경로가 결정적.`]
+},
+
+// ═══════════════════════════════════════
+'2014a10': {
+  kind:'기입형',
+  title:R`[기입형 10번] $\lim_{n\to\infty}\int_0^1n^2xe^{-2nx}dx$`,
+  idea: R`$t=2nx$: $\frac14\int_0^{2n}te^{-t}dt=\frac14\left(1-(2n+1)e^{-2n}\right)\to\frac14$.`,
+  flow:[
+    {k:'calc', t:'t = 2nx, dx = dt/(2n)', d:'n을 적분 밖으로'},
+    {k:'calc', t:'= ¼∫₀^(2n) t e^(−t) dt', d:''},
+    {k:'calc', t:'∫₀^T t e^(−t) dt = 1 − (T+1)e^(−T)', d:'부분적분'},
+    {k:'goal', t:'→ ¼', d:''}
+  ],
+  concepts:[C.scalesub],
+  methods:[
+    {name:'치환으로 n 분리', steps:[
+      {t:'치환', b:R`$t=2nx$: $n^2\int_0^{2n}\frac t{2n}e^{-t}\frac{dt}{2n}=\frac14\int_0^{2n}te^{-t}dt$.`,
+       why:R`피적분함수가 $x=\frac1{2n}$ 근처에 점점 뾰족하게 몰리는 모양이라, 그 폭 $\frac1n$으로 잡아당기면 $n$이 모두 사라지고 고정된 적분 $\int_0^\infty te^{-t}dt=1$이 남아요.`},
+      {t:'극한', b:R`$\frac14\left(1-(2n+1)e^{-2n}\right)\to\frac14$.`}
+    ]}
+  ],
+  answer:R`$\dfrac14$`,
+  check:[R`$\int_0^\infty te^{-t}dt=\Gamma(2)=1$.`],
+  traps:[R`극한을 먼저 적분 안에 넣으면 각 $x>0$에서 $n^2xe^{-2nx}\to0$이라 $0$으로 틀려요(극한·적분 교환 불가).`]
+},
+
+// ═══════════════════════════════════════
+// 보존장
+// ═══════════════════════════════════════
+'2016a4': {
+  kind:'기입형',
+  title:R`[기입형 4번] 꺾인 선분 경로에서 $\int_C(3+ye^x)dx+e^x\,dy$`,
+  idea: R`$P_y=e^x=Q_x$ → 보존장, 퍼텐셜 $f=3x+ye^x$. $f(0,2)-f(-2,0)=2-(-6)=8$.`,
+  flow:[
+    {k:'calc', t:'P_y = e^x = Q_x, 정의역 ℝ²', d:'보존장'},
+    {k:'calc', t:'f = 3x + y e^x', d:'퍼텐셜'},
+    {k:'thm',  t:'선적분 = f(끝) − f(시작)', d:'경로 무관'},
+    {k:'goal', t:'f(0,2) − f(−2,0) = 2 + 6 = 8', d:''}
+  ],
+  concepts:[C.consv],
+  methods:[
+    {name:'퍼텐셜', steps:[
+      {t:'판정', b:R`$P=3+ye^x$, $Q=e^x$: $P_y=e^x=Q_x$, $\mathbb R^2$ 단순연결 → 보존장.`,
+       why:R`경로가 선분 세 개라 직접 하면 세 번 계산해야 해요. 이렇게 꺾인 경로를 주는 건 "경로는 중요하지 않다"는 출제 신호예요.`},
+      {t:'퍼텐셜', b:R`$f=\int P\,dx=3x+ye^x+g(y)$, $f_y=e^x+g'=e^x$ → $f=3x+ye^x$.`},
+      {t:'계산', b:R`$f(0,2)-f(-2,0)=2-(-6)=8$.`}
+    ]},
+    {name:'그린 정리로 닫기', steps:[
+      {t:'선분으로 닫기', b:R`$(0,2)\to(-2,0)$ 선분을 더하면 닫힌 경로, $Q_x-P_y=0$이라 전체 $0$. 따라서 $\int_C=\int_{(-2,0)\to(0,2)\text{ 직선}}$, 이것도 $f$ 차이 $8$.`}
+    ]}
+  ],
+  answer:R`$8$`,
+  check:[R`시작 $(-2,0)$, 끝 $(0,2)$ 순서 확인 (반대면 $-8$).`],
+  traps:[R`중간 점 $(0,-2)$, $(2,0)$을 끝점으로 착각하는 실수.`]
 }
 
 };
