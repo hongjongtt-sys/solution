@@ -62,7 +62,27 @@ const C = {
   conncomp:{name:'연결성분 세기: 열린닫힌집합으로 자르고, 연속상으로 붙이기',
     easy:R`$\varnothing$, $X$가 아닌 **열린닫힌집합(clopen)** 이 있으면 비연결. 조각을 clopen으로 잘라내고, 각 조각이 연결인지(연결집합의 연속상, 여유한위상의 무한집합 등) 확인해 개수를 세요.`,
     formal:R`$X$ 비연결 ⇔ $\exists$ clopen $C\ne\varnothing,X$. $f$ 연속, $A$ 연결 ⇒ $f(A)$ 연결. 연결이면서 clopen인 집합은 연결성분.`,
-    ex:R`무한집합 위 여유한위상은 연결.`}
+    ex:R`무한집합 위 여유한위상은 연결.`},
+  subtop:{name:'상대위상: 열린집합마다 교집합',
+    easy:R`부분집합 $Y$의 열린집합은 $G\cap Y$ ($G$는 원래 열린집합). 원래 위상을 하나씩 $Y$와 교차시키면 끝. 내부는 그 안에서 $A$에 들어가는 가장 큰 열린집합.`,
+    formal:R`$\mathfrak J_Y=\{G\cap Y\mid G\in\mathfrak J\}$, $A^\circ=\bigcup\{U\in\mathfrak J_Y\mid U\subseteq A\}$.`,
+    ex:R`$(-1,5)\cap\mathbb Z=\{0,1,2,3,4\}$.`},
+  relcount:{name:'관계의 성질·가산성 판정',
+    easy:R`반사·대칭·추이는 정의에 바로 대입, 추이는 반례 하나로 깨요. 가산성: 가산의 가산 합집합·유한곱은 가산, 비가산 집합을 품거나 비가산에 대응되면 비가산.`,
+    formal:R`$\mathbb Q$ 가산, $\mathbb R-\mathbb Q$ 비가산. $\bigcup_{n}(\text{가산})$ 가산. $\mathbb R/\mathbb Q$: 각 동치류 가산 → 동치류 개수 비가산.`,
+    ex:R`$A\cap B\ne\varnothing$ 관계: $\{1\}\sim\{1,2\}\sim\{2\}$, $\{1\}\not\sim\{2\}$.`},
+  intcl:{name:'내부·폐포의 항등식',
+    easy:R`항상 참: $X-\overline A=(X-A)^\circ$, $\overline{A\cup B}=\overline A\cup\overline B$. 일반적으로 거짓: $\overline{A\cap B}=\overline A\cap\overline B$, $\overline{(\overline A)^\circ}=\overline A$. 반례는 $\mathbb R$의 한 점, 붙은 두 구간.`,
+    formal:R`$(X-A)^\circ=X-\overline A$. $\overline{A\cap B}\subseteq\overline A\cap\overline B$ (등호 X).`,
+    ex:R`$A=(0,1)$, $B=(1,2)$: $\overline{A\cap B}=\varnothing$, $\overline A\cap\overline B=\{1\}$.`},
+  dense:{name:'조밀집합과 "닫힌집합 위에서 같으면 전체에서 같다"',
+    easy:R`$A$가 조밀 ⇔ 공집합 아닌 모든 열린집합이 $A$와 만남. 연속함수 $f,g$가 하우스도르프 공간으로 가면 $\{f=g\}$는 닫힘 → 조밀집합에서 같으면 전체에서 같아요.`,
+    formal:R`$\overline A=X$ ⇔ $\forall U\ne\varnothing$ 열림, $U\cap A\ne\varnothing$. $Y$가 $T_2$면 $\{f=g\}$ 닫힘.`,
+    ex:R`조밀하고 고립점이 비가산이면 분리가능 아님.`},
+  princ:{name:'주요곡선·법벡터 미분 (가우스 곡률 0 판정)',
+    easy:R`$N'=k\alpha'$이면 $\alpha'$는 주요방향(정리). 곡면 위에서 $N_Y'=0$이면 그 방향의 주곡률이 $0$ → 가우스 곡률 $K=\kappa_1\kappa_2=0$.`,
+    formal:R`$dN_p(\alpha')=-S(\alpha')$. $S(\alpha')=0$ ⇒ $\det S=K=0$.`,
+    ex:R`직교 틀 $\{\alpha',N_X,N_Y\}$: $N_Y=\pm\alpha'\times N_X$.`}
 };
 
 window.V2['위상수학'] = {
@@ -692,6 +712,332 @@ $$f(x)=\begin{cases}x, & 0\le x<1\\ x+2, & 1\le x\le2\\ |x-4|+6, & 3\le x<5\end{
   answer:R`$7$`,
   check:[R`$k=6$: $(1,5),\dots,(5,1)$ 모두 $m\le11$, $n\le5$ → 빈 섬유 ✓.`, R`$k=7$: $(1,6)\in X$ ✓.`],
   traps:[R`경계를 $m\ge12$ 쪽으로 착각해 $k\le12$ 근처로 세는 실수. "또는"이라 $n\ge6$ 하나만 맞아도 $X$ 안이에요.`]
+},
+// ═══════════════════════════════════════
+// 상대위상
+// ═══════════════════════════════════════
+'2026b2': {
+  kind:'기입형',
+  title:R`$\mathfrak J=\{\varnothing,(-1,1),(-1,3),(-1,5),\mathbb R\}$의 $\mathbb Z$ 상대위상과 $\{0,1,2,3\}$의 내부`,
+  idea: R`교집합: $\{0\}$, $\{0,1,2\}$, $\{0,1,2,3,4\}$, $\mathbb Z$. $A=\{0,1,2,3\}$ 안에 들어가는 최대 열린집합 $\{0,1,2\}$.`,
+  flow:[
+    {k:'thm',  t:'상대위상 = {G ∩ ℤ}', d:''},
+    {k:'calc', t:'(−1,1)∩ℤ = {0}, (−1,3)∩ℤ = {0,1,2}, (−1,5)∩ℤ = {0,…,4}', d:''},
+    {k:'calc', t:'A = {0,1,2,3}에 포함: ∅, {0}, {0,1,2}', d:'{0,…,4}는 4 때문에 ✗'},
+    {k:'goal', t:'A° = {0,1,2}', d:''}
+  ],
+  concepts:[C.subtop],
+  methods:[
+    {name:'교집합 나열', steps:[
+      {t:'상대위상', b:R`$\mathfrak J_{\mathbb Z}=\{\varnothing,\{0\},\{0,1,2\},\{0,1,2,3,4\},\mathbb Z\}$.`,
+       why:R`열린구간의 왼쪽 끝이 모두 $-1$로 같아서 정수와 겹치면 항상 $0$부터 시작하는 사슬이 돼요.`},
+      {t:'내부', b:R`$A$에 포함되는 열린집합 중 최대는 $\{0,1,2\}$. $3$을 품는 열린집합은 $\{0,..,4\}$, $\mathbb Z$뿐이라 $3$은 내점이 아님.`}
+    ]}
+  ],
+  answer:R`$\mathfrak J_{\mathbb Z}=\{\varnothing,\{0\},\{0,1,2\},\{0,1,2,3,4\},\mathbb Z\}$, $A^\circ=\{0,1,2\}$`,
+  check:[R`$(-1,1)$은 열린구간이라 $-1$, $1$ 제외 → $\{0\}$.`],
+  traps:[R`$(-1,3)\cap\mathbb Z$에 $-1$이나 $3$을 넣는 실수.`]
+},
+
+// ═══════════════════════════════════════
+// 2012·2013 (구 객관식)
+// ═══════════════════════════════════════
+'2012a30': {
+  isNew:true, year:2012, type:'1차', cat:'basic', pts:1.5, kind:'객관식',
+  title:R`[1차 30번] $A\sim B\iff A\cap B\ne\varnothing$ 관계의 반사·대칭·추이`,
+  problem:R`(2012학년도 1차 30번) 실수 전체의 집합 $\mathbb R$의 멱집합(power set) $P(\mathbb R)$에 대하여 $X=P(\mathbb R)-\{\varnothing\}$이라 하자. 집합 $X$에서의 관계(relation) $\sim$을
+$$A\sim B\iff A\cap B\ne\varnothing\quad(A,B\in X)$$
+로 정의할 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은? [1.5점]
+<보기>
+ㄱ. 관계 $\sim$은 반사적(reflexive)이다.
+ㄴ. 관계 $\sim$은 대칭적(symmetric)이다.
+ㄷ. 관계 $\sim$은 추이적(transitive)이다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`$A\ne\varnothing$이라 $A\cap A=A\ne\varnothing$ (반사 ✓). $\cap$은 교환 (대칭 ✓). $\{1\}\sim\{1,2\}\sim\{2\}$인데 $\{1\}\cap\{2\}=\varnothing$ (추이 ✗). 답 ④.`,
+  flow:[
+    {k:'calc', t:'ㄱ: A ∩ A = A ≠ ∅ (공집합 제외했으므로)', d:'✓'},
+    {k:'calc', t:'ㄴ: A ∩ B = B ∩ A', d:'✓'},
+    {k:'calc', t:'ㄷ: {1} ∼ {1,2} ∼ {2}, {1} ≁ {2}', d:'✗'},
+    {k:'goal', t:'④ ㄱ, ㄴ', d:''}
+  ],
+  concepts:[C.relcount],
+  methods:[
+    {name:'정의 대입 + 반례', steps:[
+      {t:'반사·대칭', b:R`$X$에서 공집합을 뺐으므로 $A\cap A=A\ne\varnothing$. 교집합은 교환법칙.`,
+       why:R`$\varnothing$을 뺀 이유가 바로 반사성을 살리기 위해서예요.`},
+      {t:'추이', b:R`$A=\{1\}$, $B=\{1,2\}$, $C=\{2\}$: $A\sim B$, $B\sim C$, $A\not\sim C$.`}
+    ]}
+  ],
+  answer:R`④ ㄱ, ㄴ`,
+  check:[R`추이 반례는 "가운데 집합이 양쪽과 각각 한 점씩 겹치게".`],
+  traps:[R`$\varnothing$이 빠진 걸 놓쳐 반사성을 부정하는 실수.`]
+},
+
+'2012a31': {
+  isNew:true, year:2012, type:'1차', cat:'basic', pts:2, kind:'객관식',
+  title:R`[1차 31번] 내부·폐포 항등식 참·거짓`,
+  problem:R`(2012학년도 1차 31번) 위상공간 $X$에서 부분집합 $A$의 내부(interior)와 폐포(closure)를 각각 $\mathrm{int}(A)$, $\overline A$로 나타낼 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $\mathrm{int}(X-A)=X-\overline A$
+ㄴ. $\overline{\mathrm{int}(\overline A)}=\overline A$
+ㄷ. $X-\overline{A\cap B}=(X-\overline A)\cup(X-\overline B)$
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄷ`,
+  idea: R`ㄱ 참(여집합 쌍대). ㄴ 거짓: $A=\{0\}\subseteq\mathbb R$ → $\overline A=\{0\}$, 내부 $\varnothing$, 폐포 $\varnothing$. ㄷ: 우변 $=X-(\overline A\cap\overline B)$, 그런데 $\overline{A\cap B}\ne\overline A\cap\overline B$ ($A=(0,1)$, $B=(1,2)$) → 거짓. 답 ①.`,
+  flow:[
+    {k:'thm',  t:'ㄱ: (X − A)° = X − Ā (여집합 쌍대)', d:'✓'},
+    {k:'calc', t:'ㄴ: A = {0}: cl(int(Ā)) = ∅ ≠ {0}', d:'✗'},
+    {k:'calc', t:'ㄷ: 우변 = X − (Ā ∩ B̄); A = (0,1), B = (1,2): cl(A∩B) = ∅, Ā∩B̄ = {1}', d:'✗'},
+    {k:'goal', t:'① ㄱ', d:''}
+  ],
+  concepts:[C.intcl],
+  methods:[
+    {name:'증명 + 반례', steps:[
+      {t:'ㄱ', b:R`$x\in(X-A)^\circ$ ⇔ $x$의 근방 $U\subseteq X-A$ ⇔ $U\cap A=\varnothing$ ⇔ $x\notin\overline A$.`},
+      {t:'ㄴ', b:R`$\mathbb R$에서 $A=\{0\}$: $\overline A=\{0\}$, $\mathrm{int}=\varnothing$, $\overline\varnothing=\varnothing\ne\{0\}$.`,
+       why:R`"속이 빈" 닫힌집합(한 점, 선분)은 내부가 없어서 폐포를 다시 해도 복원이 안 돼요.`},
+      {t:'ㄷ', b:R`드모르간으로 우변 $=X-(\overline A\cap\overline B)$. $A=(0,1)$, $B=(1,2)$에서 $\overline{A\cap B}=\varnothing$, $\overline A\cap\overline B=\{1\}$ → 좌변 $\mathbb R$, 우변 $\mathbb R-\{1\}$.`}
+    ]}
+  ],
+  answer:R`① ㄱ`,
+  check:[R`ㄷ을 $\overline{A\cup B}$ 공식과 혼동하지 않기 (합집합은 등호).`],
+  traps:[R`$\overline{A\cap B}=\overline A\cap\overline B$를 참으로 외우는 실수.`]
+},
+
+'2012a32': {
+  isNew:true, year:2012, type:'1차', cat:'basic', pts:2.5, kind:'객관식',
+  title:R`[1차 32번] $f(x)=x$ ($\mathbb Q$), $0$ (무리수)의 역상 위상 $\mathfrak J_0$: 옳지 않은 것`,
+  problem:R`(2012학년도 1차 32번) 실수 전체의 집합 $\mathbb R$에서 함수 $f:\mathbb R\to\mathbb R$를
+$$f(x)=\begin{cases}x, & x\in\mathbb Q\\ 0, & x\in\mathbb R-\mathbb Q\end{cases}$$
+로 정의하자. $\mathbb R$ 위의 보통위상(usual topology) $\mathfrak J$에 대하여 $\{f^{-1}(G)\mid G\in\mathfrak J\}$로 정의된 $\mathbb R$ 위의 위상을 $\mathfrak J_0$이라 하자. 위상공간 $(\mathbb R,\mathfrak J_0)$에 대하여 옳지 않은 것은? (단, $\mathbb Q$는 유리수 전체의 집합이다.) [2.5점]
+① $(\mathbb R,\mathfrak J_0)$에서 $\sqrt2$는 $\mathbb R-\mathbb Q$의 내점(interior point)이다.
+② $(\mathbb R,\mathfrak J_0)$에서 $\mathbb Q$의 경계(boundary)는 $(\mathbb R-\mathbb Q)\cup\{0\}$이다.
+③ 구간 $(-1,1)$에 대하여 $(-1,1)\cup(\mathbb R-\mathbb Q)$는 $(\mathbb R,\mathfrak J_0)$에서 열린집합(open set)이다.
+④ 구간 $[-1,1]$에 대하여 $[-1,1]\cup(\mathbb R-\mathbb Q)$는 $(\mathbb R,\mathfrak J_0)$에서 닫힌집합(closed set)이다.
+⑤ $(\mathbb R,\mathfrak J_0)$에서 $0$은 $\mathbb R-\mathbb Q$의 집적점(극한점, accumulation point, cluster point, limit point)이다.`,
+  idea: R`$0\in G$이면 $f^{-1}(G)=(G\cap\mathbb Q)\cup(\mathbb R-\mathbb Q)$, 아니면 $G\cap\mathbb Q$. 무리수를 품는 열린집합은 반드시 $0$도 품음 → $\sqrt2$는 $\mathbb R-\mathbb Q$의 내점 아님. ①이 거짓, 나머지는 참. 답 ①.`,
+  flow:[
+    {k:'calc', t:'0 ∈ G: f⁻¹(G) = (G∩ℚ) ∪ (ℝ−ℚ); 0 ∉ G: f⁻¹(G) = G∩ℚ', d:'열린집합 꼴'},
+    {k:'calc', t:'무리수를 품는 열린집합 ∋ 0 (유리수) → ① 거짓', d:''},
+    {k:'calc', t:'② int ℚ = ℚ − {0}, cl ℚ = ℝ → 경계 (ℝ−ℚ)∪{0} ✓', d:''},
+    {k:'calc', t:'③ = f⁻¹((−1,1)) ✓, ④ 여집합 = f⁻¹(ℝ−[−1,1]) ✓, ⑤ 0의 근방 ⊇ ℝ−ℚ ✓', d:''},
+    {k:'goal', t:'①', d:''}
+  ],
+  concepts:[C.quotop],
+  methods:[
+    {name:'열린집합의 꼴 파악', steps:[
+      {t:'열린집합', b:R`$x\in\mathbb R-\mathbb Q$ ⇒ $f(x)=0$. 따라서 $f^{-1}(G)$는 $0\in G$일 때 무리수 전체를 포함하고(동시에 $0\in f^{-1}(G)$), $0\notin G$일 때 유리수만.`,
+       why:R`무리수가 모두 $0$으로 보내지니 위상에서 "무리수 전체 + 0"이 한 덩어리처럼 움직여요.`},
+      {t:'①', b:R`$\sqrt2$를 품는 열린집합은 $0$도 품으므로 $\mathbb R-\mathbb Q$에 포함될 수 없음 → 내점 아님. 거짓.`},
+      {t:'②~⑤', b:R`② $q\ne0$ 유리수: $q$ 근처 $0$ 안 품는 $G$ → $\mathbb Q$의 내점; $0$과 무리수는 아님. 모든 비공 열린집합이 $\mathbb Q$와 만나 $\overline{\mathbb Q}=\mathbb R$. 경계 $=(\mathbb R-\mathbb Q)\cup\{0\}$. ③ $f^{-1}((-1,1))$. ④ 여집합 $\mathbb Q-[-1,1]=f^{-1}(\mathbb R-[-1,1])$ 열림. ⑤ $0$의 모든 근방이 무리수 전체 포함.`}
+    ]}
+  ],
+  answer:R`①`,
+  check:[R`"옳지 않은 것" 고르기임을 확인.`],
+  traps:[R`보통위상 습관으로 ⑤를 거짓이라 판단하는 실수.`]
+},
+
+'2012a33': {
+  isNew:true, year:2012, type:'1차', cat:'cpt', pts:2, kind:'객관식',
+  title:R`[1차 33번] $x$축 $A$ + 점 $q$의 한점 컴팩트화: 콤팩트·정규·분리가능`,
+  problem:R`(2012학년도 1차 33번) $\mathbb R^2$ 위의 점 $q=(0,1)$과 집합 $A=\{(x,y)\in\mathbb R^2\mid y=0\}$에 대하여 $X=A\cup\{q\}$라 하자. $X$ 위의 위상 $\mathfrak J$를
+$$\mathfrak J=P(A)\cup\{U\subseteq X\mid q\in U,\ A-U\text{가 유한집합}\}$$
+으로 정의할 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, $P(A)=\{U\mid U\subseteq A\}$이다.)
+<보기>
+ㄱ. $(X,\mathfrak J)$는 콤팩트공간(compact space)이다.
+ㄴ. $(X,\mathfrak J)$는 정규공간(normal space)이다.
+ㄷ. $(X,\mathfrak J)$는 분리가능공간(가분공간, separable space)이다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄴ, ㄷ`,
+  idea: R`$A$의 점은 모두 고립점, $q$의 근방은 $A$의 유한개만 빼고 전부(한점 컴팩트화). ㄱ $q$ 덮으면 유한개 남음 ✓. ㄴ $T_2$ + 컴팩트 → 정규 ✓. ㄷ 고립점이 비가산이라 가산 조밀집합 없음 ✗. 답 ④.`,
+  flow:[
+    {k:'calc', t:'a ∈ A: {a} 열림 (고립점); q의 근방 ⊇ X − (유한)', d:''},
+    {k:'calc', t:'ㄱ: q를 덮는 U₀ → 남은 유한개 → 컴팩트', d:'✓'},
+    {k:'calc', t:'ㄴ: a, q 분리: {a}, X − {a} → T₂; 컴팩트 T₂ → 정규', d:'✓'},
+    {k:'calc', t:'ㄷ: 조밀집합 ⊇ A (고립점), A 비가산', d:'✗'},
+    {k:'goal', t:'④ ㄱ, ㄴ', d:''}
+  ],
+  concepts:[C.bigopen, C.sepax, C.dense],
+  methods:[
+    {name:'점별 근방', steps:[
+      {t:'ㄱ', b:R`열린덮개에서 $q\in U_0$ → $A-U_0$ 유한 → 하나씩 덮기 → 유한부분덮개.`},
+      {t:'ㄴ', b:R`$a\ne b\in A$: $\{a\}$, $\{b\}$. $a$, $q$: $\{a\}$, $X-\{a\}$(열림: $q$ 포함, $A$에서 한 점만 빠짐). $T_2$·컴팩트 → 정규.`},
+      {t:'ㄷ', b:R`$D$ 조밀 ⇒ 모든 $\{a\}$ ($a\in A$)와 만남 ⇒ $A\subseteq D$ → $D$ 비가산. 분리가능 아님.`,
+       why:R`고립점은 자기 자신만 품는 열린집합이 있어서 조밀집합에 반드시 들어가야 해요. $x$축은 비가산이라 가산 조밀집합이 불가능해요.`}
+    ]}
+  ],
+  answer:R`④ ㄱ, ㄴ`,
+  check:[R`$X-\{a\}$가 열린집합인지: $q$ 포함, $A-(X-\{a\})=\{a\}$ 유한 ✓.`],
+  traps:[R`$\mathbb R^2$의 보통위상처럼 생각해 분리가능이라 판단하는 실수.`]
+},
+
+'2013a29': {
+  isNew:true, year:2013, type:'1차', cat:'basic', pts:1.5, kind:'객관식',
+  title:R`[1차 29번] 가산집합 고르기: $\mathbb Q\times(\mathbb R-\mathbb Q)$, $\mathbb Q$의 유한부분집합족, $\mathbb R/\mathbb Q$`,
+  problem:R`(2013학년도 1차 29번) 실수 전체의 집합을 $\mathbb R$, 유리수 전체의 집합을 $\mathbb Q$라 할 때, 가산집합(countable set)만을 <보기>에서 있는 대로 고른 것은? [1.5점]
+<보기>
+ㄱ. $\mathbb Q\times(\mathbb R-\mathbb Q)$
+ㄴ. $\{F\mid F\text{는 }\mathbb Q\text{의 유한부분집합}\}$
+ㄷ. 상집합(quotient set) $\mathbb R/\!\sim$ (단, $\sim$은 $\mathbb R$에서 $x\sim y\iff x-y\in\mathbb Q$로 정의된 동치관계(equivalence relation)이다.)
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ $\{1\}\times(\mathbb R-\mathbb Q)$ 비가산 포함 ✗. ㄴ $\bigcup_n\{\text{크기 }n\}$, 각각 $\mathbb Q^n$에 단사 → 가산 ✓. ㄷ 각 동치류 $x+\mathbb Q$ 가산, 합이 $\mathbb R$ → 동치류 비가산 ✗. 답 ②.`,
+  flow:[
+    {k:'calc', t:'ㄱ ⊇ {1} × (ℝ−ℚ): 비가산', d:'✗'},
+    {k:'calc', t:'ㄴ = ⋃ₙ {크기 n인 부분집합}, 각각 ↪ ℚⁿ', d:'✓'},
+    {k:'calc', t:'ㄷ: 동치류 x + ℚ 가산, 가산 개면 ℝ 가산 → 모순', d:'✗'},
+    {k:'goal', t:'② ㄴ', d:''}
+  ],
+  concepts:[C.relcount],
+  methods:[
+    {name:'가산의 합·곱 + 귀류', steps:[
+      {t:'ㄱ', b:R`$\mathbb R-\mathbb Q$가 비가산이고 $\{1\}\times(\mathbb R-\mathbb Q)$와 대응 → 비가산.`},
+      {t:'ㄴ', b:R`크기 $n$인 부분집합 $\{q_1<\dots<q_n\}\mapsto(q_1,\dots,q_n)\in\mathbb Q^n$ 단사, $\mathbb Q^n$ 가산 → 가산의 가산 합집합 → 가산.`,
+       why:R`"모든 부분집합"이면 비가산이지만 "유한" 부분집합만이면 가산이에요. 이 차이를 묻는 보기예요.`},
+      {t:'ㄷ', b:R`각 동치류 $x+\mathbb Q$는 가산. 동치류가 가산 개면 $\mathbb R=\bigcup(\text{가산})$이 가산 → 모순. 비가산.`}
+    ]}
+  ],
+  answer:R`② ㄴ`,
+  check:[R`$\mathcal P(\mathbb Q)$ 전체는 비가산(칸토어).`],
+  traps:[R`ㄷ을 "$\mathbb Q$로 나눴으니 작다"고 가산으로 착각하는 실수.`]
+},
+
+'2013a30': {
+  isNew:true, year:2013, type:'1차', cat:'basic', pts:2, kind:'객관식',
+  title:R`[1차 30번] 하한위상에 $|x|$를 당긴 위상: $(-2,1)$, $[1,2)$의 내부`,
+  problem:R`(2013학년도 1차 30번) 실수 전체의 집합 $\mathbb R$에 대하여 $\{[a,b)\mid a,b\in\mathbb R\}$를 기저(base)로 하는 $\mathbb R$ 위의 위상을 $\mathfrak J$라 하자. 함수 $f:\mathbb R\to\mathbb R$를 $f(x)=|x|$로 정의하고,
+$$\mathfrak J_1=\{f^{-1}(G)\mid G\in\mathfrak J\}$$
+라 하자. 위상공간 $(\mathbb R,\mathfrak J_1)$에서 집합 $(-2,1)$의 내부(interior) $A$와 집합 $[1,2)$의 내부 $B$를 옳게 나타낸 것은? (단, $|x|$는 $x$의 절댓값이고, $(a,b)=\{x\in\mathbb R\mid a<x<b\}$, $[a,b)=\{x\in\mathbb R\mid a\le x<b\}$이다.)
+① $A=\varnothing$, $B=\varnothing$　② $A=\varnothing$, $B=(1,2)$　③ $A=(-1,1)$, $B=\varnothing$　④ $A=(-1,1)$, $B=(1,2)$　⑤ $A=(-1,1)$, $B=[1,2)$`,
+  idea: R`$f^{-1}(G)$는 항상 $0$에 대해 대칭. $(-2,1)$ 안의 최대 대칭 열린집합: $f^{-1}([0,1))=(-1,1)$. $[1,2)$ 안의 비공 대칭집합 없음 → $\varnothing$. 답 ③.`,
+  flow:[
+    {k:'thm',  t:'f(x) = |x| → 모든 열린집합이 0에 대해 대칭', d:''},
+    {k:'calc', t:'(−2,1) 안 대칭집합 ⊆ (−1,1), f⁻¹([0,1)) = (−1,1) 열림', d:'A = (−1,1)'},
+    {k:'calc', t:'[1,2)의 대칭 부분집합 = ∅', d:'B = ∅'},
+    {k:'goal', t:'③', d:''}
+  ],
+  concepts:[C.quotop],
+  methods:[
+    {name:'대칭성', steps:[
+      {t:'대칭', b:R`$x\in f^{-1}(G)$ ⇔ $|x|\in G$ ⇔ $-x\in f^{-1}(G)$.`,
+       why:R`절댓값으로 당긴 위상이라 $x$와 $-x$를 구분하지 못해요. 그래서 내부는 "대칭인 부분"만 남아요.`},
+      {t:'$A$', b:R`대칭 $U\subseteq(-2,1)$ ⇒ $U\subseteq(-1,1)$. $f^{-1}([0,1))=(-1,1)$ 열림 → $A=(-1,1)$.`},
+      {t:'$B$', b:R`$x\in U\subseteq[1,2)$이면 $-x\in U$인데 $-x<0$ → 모순. $B=\varnothing$.`}
+    ]}
+  ],
+  answer:R`③ $A=(-1,1)$, $B=\varnothing$`,
+  check:[R`$f^{-1}([0,1))=\{x:0\le|x|<1\}=(-1,1)$.`],
+  traps:[R`하한위상만 생각해 $B=[1,2)$(⑤)를 고르는 실수.`]
+},
+
+'2013a31': {
+  isNew:true, year:2013, type:'1차', cat:'cpt', pts:2, kind:'객관식',
+  title:R`[1차 31번] $A_n=\{k\ge n\}$ 기저의 $\mathbb N$과 $[0,1]$의 곱: 조밀·연속·콤팩트`,
+  problem:R`(2013학년도 1차 31번) 자연수 전체의 집합 $\mathbb N$과 자연수 $n$에 대하여 $A_n=\{k\in\mathbb N\mid k\ge n\}$이라 하고, $\{A_n\mid n\in\mathbb N\}$을 기저(base)로 하는 $\mathbb N$ 위의 위상을 $\mathfrak J$라 하자. $X=(\mathbb N,\mathfrak J)$라 하고, $Y=[0,1]$을 $(\mathbb R,\mathfrak J_u)$의 부분공간(subspace)이라 할 때, 적공간(product space) $X\times Y$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, $[0,1]=\{x\in\mathbb R\mid0\le x\le1\}$이고, $\mathfrak J_u$는 실수 전체의 집합 $\mathbb R$ 위의 보통위상(usual topology)이다.)
+<보기>
+ㄱ. 집합 $\{2n\mid n\in\mathbb N\}\times(Y\cap\mathbb Q)$는 $X\times Y$에서 조밀(dense)하다. (단, $\mathbb Q$는 유리수 전체의 집합이다.)
+ㄴ. 함수 $f:X\to X\times Y$를 $f(n)=\left(2n,\dfrac1n\right)$로 정의하면 $f$는 연속함수이다.
+ㄷ. $X\times Y$는 콤팩트공간이다.
+① ㄱ　② ㄷ　③ ㄱ, ㄴ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`$X$의 열린집합: $\varnothing$, $A_n$(꼬리). ㄱ 기저 $A_n\times V$는 짝수·유리수를 품음 ✓. ㄴ 둘째 성분 $n\mapsto\frac1n$: $(\frac12,1]$의 역상 $\{1\}$은 꼬리가 아님 → 불연속 ✗. ㄷ $X$: $1$을 덮는 열린집합은 $\mathbb N$뿐 → 컴팩트, $Y$ 컴팩트 → 곱 컴팩트 ✓. 답 ④.`,
+  flow:[
+    {k:'calc', t:'X의 열린집합 = ∅, A_n (꼬리)', d:''},
+    {k:'calc', t:'ㄱ: A_n × V ∩ (짝수 × 유리수) ≠ ∅', d:'✓'},
+    {k:'calc', t:'ㄴ: n ↦ 1/n, (½,1]의 역상 = {1} 열림 아님', d:'✗'},
+    {k:'calc', t:'ㄷ: 1 ∈ U ⇒ U = ℕ → X 컴팩트, Y 컴팩트', d:'✓ (곱)'},
+    {k:'goal', t:'④ ㄱ, ㄷ', d:''}
+  ],
+  concepts:[C.mintop, C.prodtop, C.bigopen],
+  methods:[
+    {name:'꼬리 위상', steps:[
+      {t:'ㄱ', b:R`$X\times Y$의 기저 $A_n\times V$ ($V$ 비공 열림): $A_n$에 짝수, $V$에 유리수 → 만남 → 조밀.`},
+      {t:'ㄴ', b:R`$\pi_2\circ f(n)=\frac1n$. $V=(\frac12,1]$ ($Y$에서 열림): 역상 $\{1\}$, $X$의 열린집합은 꼬리뿐이라 열림 아님 → $f$ 불연속.`,
+       why:R`$X$에서 연속이려면 역상이 항상 "꼬리"여야 해요. 그런데 $\frac1n$은 작은 $n$일수록 크니, 위쪽 구간의 역상이 "머리"가 돼 버려요.`},
+      {t:'ㄷ', b:R`$1$을 포함하는 열린집합은 $A_1=\mathbb N$뿐 → 덮개에 $\mathbb N$이 있음 → $X$ 컴팩트. 티호노프(유한곱) → $X\times Y$ 컴팩트.`}
+    ]}
+  ],
+  answer:R`④ ㄱ, ㄷ`,
+  check:[R`첫째 성분 $n\mapsto2n$은 연속(역상 $A_{\lceil m/2\rceil}$)이니 문제는 둘째 성분.`],
+  traps:[R`$X$를 이산공간처럼 생각해 ㄴ을 참으로 고르는 실수.`]
+},
+
+'2013a32': {
+  isNew:true, year:2013, type:'1차', cat:'cpt', pts:2.5, kind:'객관식',
+  title:R`[1차 32번] $\mathbb Q$의 연결성, $(-2,-1)\cup(0,1)\cup\{\sqrt2\}$의 성분 수, $\mathbb R\to\{1,2,3,4\}$ 연속함수`,
+  problem:R`(2013학년도 1차 32번) 실수 전체의 집합 $\mathbb R$ 위의 보통위상(usual topology) $\mathfrak J_u$에 대하여 $X=(\mathbb R,\mathfrak J_u)$라 할 때, 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, $(a,b)=\{x\in\mathbb R\mid a<x<b\}$이다.) [2.5점]
+<보기>
+ㄱ. $X$의 부분공간(subspace) $\mathbb Q$는 연결(connected)공간이다. (단, $\mathbb Q$는 유리수 전체의 집합이다.)
+ㄴ. $X$의 부분공간 $(-2,-1)\cup(0,1)\cup\{\sqrt2\}$의 성분(component)의 개수는 $3$이다.
+ㄷ. $Y=\{1,2,3,4\}$가 $X$의 부분공간일 때, $f(5)\ne f(6)$인 연속함수 $f:X\to Y$가 존재한다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ $\mathbb Q=(\mathbb Q\cap(-\infty,\sqrt2))\cup(\mathbb Q\cap(\sqrt2,\infty))$ 분리 ✗. ㄴ 구간 2개 + 한 점 = 3 ✓. ㄷ $\mathbb R$ 연결 → 상 연결, $Y$는 이산 → 상수함수뿐 ✗. 답 ②.`,
+  flow:[
+    {k:'calc', t:'ㄱ: √2에서 자르면 ℚ 분리', d:'✗'},
+    {k:'calc', t:'ㄴ: (−2,−1), (0,1), {√2} 각각 연결·서로 분리', d:'✓ 3개'},
+    {k:'calc', t:'ㄷ: f(ℝ) 연결 ⊆ 이산 Y → 한 점 → f(5) = f(6)', d:'✗'},
+    {k:'goal', t:'② ㄴ', d:''}
+  ],
+  concepts:[C.conncomp],
+  methods:[
+    {name:'연결의 정의와 연속상', steps:[
+      {t:'ㄱ', b:R`$U=(-\infty,\sqrt2)\cap\mathbb Q$, $V=(\sqrt2,\infty)\cap\mathbb Q$: 서로소 비공 열린집합, 합 $\mathbb Q$ → 비연결.`},
+      {t:'ㄴ', b:R`세 조각 각각 연결이고, 각각이 부분공간에서 열린·닫힌집합 → 성분 3개.`},
+      {t:'ㄷ', b:R`$Y$는 $\mathbb R$의 부분공간으로 이산. $f(\mathbb R)$는 연결인데 이산공간의 연결집합은 한 점 → $f$ 상수.`,
+       why:R`"연결 공간에서 이산 공간으로 가는 연속함수는 상수"는 자주 쓰는 도구예요.`}
+    ]}
+  ],
+  answer:R`② ㄴ`,
+  check:[R`$\{\sqrt2\}$ 한 점도 연결성분 하나.`],
+  traps:[R`$\mathbb Q$가 "빽빽하다"고 연결로 착각하는 실수.`]
+},
+
+// ═══════════════════════════════════════
+// 2012 2차 (구형)
+// ═══════════════════════════════════════
+'2012b4': {
+  isNew:true, old:true, year:2012, type:'2차', cat:'cpt', pts:20, kind:'서술형',
+  title:R`[2차 4번] 수직으로 만나는 두 곡면: (Ⅰ) $Y$의 가우스 곡률 $0$ (Ⅱ) $A$ 조밀 (Ⅲ) $f|_A$ 상수면 $f$ 상수`,
+  problem:R`(2012학년도 2차 2교시 4번) $\mathbb R^3$ 안의 두 곡면 $X$와 $Y$가 구간 $I$에서 정의된 단위속력곡선 $\alpha:I\to X\cap Y$를 따라 수직으로 만난다.
+
+집합 $A=\{\alpha(t)\mid t\in I\}$ 위의 위상 $\mathfrak J_A$가 $\mathbb R^3$ 위의 보통위상(usual topology)에 대한 상대위상(relative topology)일 때, 곡선 $\alpha$와 집합 $A$는 다음 조건을 만족한다.
+<조건>
+(가) 곡선 $\alpha$는 $X$의 주요곡선이다.
+(나) 모든 $t\in I$에 대하여 $\alpha''(t)$는 $X$와 수직이다.
+(다) 위상공간 $(A,\mathfrak J_A)$는 콤팩트(compact)가 아니다.
+
+위상 $\mathfrak J_A$를 이용하여 집합 $X$ 위의 위상 $\mathfrak J$를 다음과 같이 정의하자.
+$$\mathfrak J=\mathfrak J_A\ \cup$$ $$\{X-F\mid F\text{는 }(A,\mathfrak J_A)\text{에서 콤팩트 부분집합}\}$$
+아래의 명제는 조건 (가), (나)로부터 얻을 수 있는 기하학적 성질 (Ⅰ)과 조건 (다)로부터 얻을 수 있는 위상적 성질 (Ⅱ), (Ⅲ)을 나타낸 것이다. 명제 (Ⅰ), (Ⅱ), (Ⅲ)이 참임을 각각 증명하시오. [20점]
+
+(Ⅰ) 곡선 $\alpha$ 위의 모든 점에서 $Y$의 가우스 곡률(Gaussian curvature)은 $0$이다.
+(Ⅱ) $A$는 $(X,\mathfrak J)$에서 조밀한 부분집합(dense subset)이다.
+(Ⅲ) 연속함수 $f:(X,\mathfrak J)\to Y$에 대하여 $f|_A:A\to Y$가 상수함수이면 $f$는 상수함수이다. (단, $Y$ 위의 위상은 $\mathbb R^3$ 위의 보통위상에 대한 상대위상이다.)
+
+※ 아래의 정리는 증명 없이 사용한다.
+[정리 1] 곡면 $X$ 위의 정칙곡선 $\alpha:I\to X$ 위에서 정의된 $X$의 미분가능한 단위법벡터장(unit normal vector field)을 $\mathbf N_X(t)$라 하자 (단, $t\in I$). $\alpha'(t)$가 점 $\alpha(t)$에서 $X$의 주요방향이면, 실수 $k$가 존재하여 $\mathbf N_X'(t)=k\alpha'(t)$를 만족한다. 또한 그 역도 성립한다.
+[정리 2] $X$가 위상공간이고 $Y$가 $T_2$ 공간(Hausdorff 공간)일 때, 두 연속함수 $f,g:X\to Y$에 대하여 집합 $\{x\in X\mid f(x)=g(x)\}$는 $X$의 닫힌 부분집합(closed subset)이다.
+<참고> 단위속력곡선(unit speed curve): 곡선 위의 각 점에서 속력이 1인 정칙곡선(regular curve). 주요곡선(principal curve): 곡선 위의 각 점에서 접선방향이 주요방향(principal direction)인, 곡면 위의 정칙곡선.`,
+  idea: R`(Ⅰ) $\{\alpha',\mathbf N_X,\mathbf N_Y\}$ 정규직교 → $\mathbf N_Y=\pm\alpha'\times\mathbf N_X$. 미분: $\alpha''\times\mathbf N_X+\alpha'\times k\alpha'=0$ ($\alpha''\parallel\mathbf N_X$) → $\mathbf N_Y'=0$ → $Y$의 모양연산자에 고윳값 $0$ → $K=0$. (Ⅱ) 비공 열린집합 $X-F$가 $A$와 안 만나면 $A\subseteq F\subseteq A$ → $A$ 컴팩트, (다)에 모순. (Ⅲ) $g\equiv c$와 $\{f=g\}$ 닫힘(정리 2) ⊇ $A$ 조밀 → $X$ 전체.`,
+  flow:[
+    {k:'calc', t:'수직으로 만남 → {α′, N_X, N_Y} 정규직교', d:''},
+    {k:'calc', t:'(가) N_X′ = kα′ (정리 1), (나) α″ ∥ N_X', d:''},
+    {k:'calc', t:'N_Y = ±α′ × N_X → N_Y′ = ±(α″ × N_X + α′ × kα′) = 0', d:''},
+    {k:'goal', t:'(Ⅰ) S_Y(α′) = 0 → 주곡률 0 → K = 0', d:''},
+    {k:'calc', t:'(Ⅱ) 비공 열린집합 X − F가 A와 서로소면 A ⊆ F → A 컴팩트 (모순)', d:'(다)'},
+    {k:'goal', t:'(Ⅲ) {f = c} 닫힘 ⊇ A, Ā = X → f ≡ c', d:'정리 2'}
+  ],
+  concepts:[C.princ, C.dense],
+  methods:[
+    {name:'정규직교 틀 + 조밀성', steps:[
+      {t:'(Ⅰ) 틀', b:R`$\alpha$는 $X$, $Y$ 위에 있으므로 $\alpha'\perp\mathbf N_X$, $\alpha'\perp\mathbf N_Y$. 수직으로 만나므로 $\mathbf N_X\perp\mathbf N_Y$. 단위속력이라 $\{\alpha',\mathbf N_X,\mathbf N_Y\}$ 정규직교 → $\mathbf N_Y=\pm\alpha'\times\mathbf N_X$.`},
+      {t:'(Ⅰ) 미분', b:R`$\mathbf N_Y'=\pm(\alpha''\times\mathbf N_X+\alpha'\times\mathbf N_X')$. (나)로 $\alpha''\parallel\mathbf N_X$ → 첫 항 $0$. (가)와 정리 1로 $\mathbf N_X'=k\alpha'$ → 둘째 항 $0$. 따라서 $\mathbf N_Y'(t)=0$.`,
+       why:R`$\mathbf N_Y'=d\mathbf N_Y(\alpha')=-S_Y(\alpha')=0$: $\alpha'$가 $Y$의 주요방향이고 주곡률이 $0$이에요. 가우스 곡률은 두 주곡률의 곱이니 $0$.`},
+      {t:'(Ⅰ) 결론', b:R`$S_Y(\alpha')=0$, $\alpha'\ne0$ → $S_Y$의 고윳값 $0$ → $K_Y=\det S_Y=0$.`},
+      {t:'(Ⅱ)', b:R`$U\in\mathfrak J$, $U\ne\varnothing$. $U\in\mathfrak J_A$면 $U\subseteq A$라 $U\cap A=U\ne\varnothing$. $U=X-F$이고 $U\cap A=\varnothing$이면 $A\subseteq F\subseteq A$ → $A=F$ 컴팩트, (다)에 모순. 따라서 모든 비공 열린집합이 $A$와 만남 → $\overline A=X$.`,
+       why:R`$\mathfrak J$는 $A$에 "무한대 점" 역할로 $X-A$를 붙인 구조예요. $A$가 컴팩트가 아니라서 그 점들이 $A$에서 떨어지지 못하고 $A$의 폐포에 들어와요.`},
+      {t:'(Ⅲ)', b:R`$f|_A\equiv c$. $g:X\to Y$, $g\equiv c$는 연속. $Y\subseteq\mathbb R^3$는 $T_2$ → 정리 2로 $E=\{x\mid f(x)=g(x)\}$ 닫힘. $A\subseteq E$이므로 $X=\overline A\subseteq E$ → $f\equiv c$.`}
+    ]}
+  ],
+  answer:R`(Ⅰ) $\mathbf N_Y'=\pm(\alpha''\times\mathbf N_X+\alpha'\times k\alpha')=0$ → 주곡률 $0$ → $K_Y=0$; (Ⅱ) $A$와 서로소인 비공 열린집합이 있으면 $A$가 컴팩트 → 모순; (Ⅲ) $\{f=c\}$는 닫히고 조밀집합 $A$를 포함 → $X$ 전체`,
+  half:[R`**$\{\alpha',\mathbf N_X,\mathbf N_Y\}$ 정규직교, $\mathbf N_Y=\pm\alpha'\times\mathbf N_X$ 미분 → $0$ → $K=0$**.`, R`**(Ⅱ) $X-F$가 $A$와 서로소 ⇒ $A=F$ 컴팩트 모순 / (Ⅲ) 정리 2 + 조밀**.`],
+  traps:[R`(Ⅰ)에서 $\alpha$가 $Y$의 측지선이라는 것만으로 $K=0$을 주장하면 감점. $\mathbf N_Y'=0$까지 보여야 해요.`, R`(Ⅱ)에서 $U\in\mathfrak J_A$인 경우(자명)도 빠뜨리지 않기.`]
 }
 
 };
