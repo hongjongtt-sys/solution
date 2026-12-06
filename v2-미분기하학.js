@@ -62,7 +62,19 @@ const C = {
   tube:{name:'관(tube) 곡면의 곡률',
     easy:R`곡선 $\gamma$ 둘레에 반지름 $\rho$인 원을 붙인 관에서 $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$ ($\varphi$는 주법선 $N$에서 잰 각). 곡선의 안쪽($N$ 쪽) 절반은 $K<0$, 바깥 절반은 $K>0$.`,
     formal:R`$X=\gamma+\rho(\cos\varphi N+\sin\varphi B)$, $\tau=0$: $dA=\rho(1-\rho\kappa\cos\varphi)ds\,d\varphi$, $K=-\dfrac{\kappa\cos\varphi}{\rho(1-\rho\kappa\cos\varphi)}$ ($\rho\kappa<1$).`,
-    ex:R`닫힌 볼록 평면곡선: $\oint\kappa\,ds=2\pi$ → 안쪽 절반 $-4\pi$, 바깥 $+4\pi$.`}
+    ex:R`닫힌 볼록 평면곡선: $\oint\kappa\,ds=2\pi$ → 안쪽 절반 $-4\pi$, 바깥 $+4\pi$.`},
+  meusnier:{name:'측지곡률·법곡률 분해 (뫼니에)',
+    easy:R`곡면 위 곡선의 곡률 벡터 $\kappa N$을 곡면의 법선 성분(법곡률 $\kappa_n$)과 접평면 성분(측지곡률 $\kappa_g$)으로 나눠요. 그래서 $\kappa^2=\kappa_n^2+\kappa_g^2$. $\kappa_n$은 방향만으로 정해지고(제2기본형식), $\kappa_n=\kappa\cos\phi$ ($\phi$: $N$과 곡면 법선의 각).`,
+    formal:R`$\kappa N=\kappa_n\mathbf n+\kappa_g(\mathbf n\times T)$, $\kappa_n=\frac{\mathrm{II}(T)}{\mathrm I(T)}$, $\kappa_g=\kappa\sin\phi$. 구(반지름 $R$): 모든 방향 $|\kappa_n|=\frac1R$.`,
+    ex:R`구 위 곡선 $\kappa=\frac{\sqrt5}2$, $R=2$ → $\kappa_g=\sqrt{\frac54-\frac14}=1$.`},
+  geodesic:{name:'측지선과 전개(펼치기)',
+    easy:R`측지선은 $\kappa_g=0$인 곡선 — 곡면 위의 "직선"이에요. 그래서 곡률 전부가 법곡률: $\kappa=|\kappa_n|$. 원뿔·원기둥처럼 펼칠 수 있는 곡면에서는 펼친 평면 위의 직선이 측지선이에요.`,
+    formal:R`$\kappa_g=0$ ⇒ $\kappa=|\kappa_n|=|k_1\cos^2\theta+k_2\sin^2\theta|$. 원뿔(반꼭지각 $\alpha$)은 각 $2\pi\sin\alpha$인 부채꼴로 전개.`,
+    ex:R`모선 4, 밑면 반지름 1 → 중심각 $\frac\pi2$인 부채꼴.`},
+  parallelkg:{name:'회전면 위선(평행원)의 측지곡률',
+    easy:R`반지름 $f(x_0)$인 위선은 곡률 $\frac1f$인 원이에요. 그중 곡면 법선 쪽이 $\frac1{f\sqrt{1+f'^2}}$, 나머지가 측지곡률 $\frac{|f'|}{f\sqrt{1+f'^2}}$. 그래서 위선이 측지선 ⇔ $f'(x_0)=0$.`,
+    formal:R`$\kappa_g=\dfrac{|f'(x_0)|}{f(x_0)\sqrt{1+f'(x_0)^2}}$, $K=-\dfrac{f''}{f(1+f'^2)^2}$.`,
+    ex:R`$f'(1)=2$, $f(1)=c$: $\kappa_g=\frac{2}{c\sqrt5}$.`}
 };
 
 window.V2['미분기하학'] = {
@@ -776,6 +788,127 @@ $$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\p
   answer:R`$\dfrac{\pi}{\sqrt2}=\dfrac{\sqrt2}2\pi$`,
   check:[R`자오선은 측지선 → $\kappa_g=0$.`, R`원점에서 외각 0 (두 자오선이 매끄럽게 이어짐).`],
   traps:[R`원점에도 외각 $\frac\pi2$를 넣으면 $\int\kappa_g=\frac\pi{\sqrt2}-\frac\pi2$로 틀려요.`]
+},
+// ═══════════════════════════════════════
+// 측지선·측지곡률·뫼니에 정리
+// ═══════════════════════════════════════
+'2026b11': {
+  kind:'서술형',
+  title:R`삼차함수 회전면, 위선 $\alpha,\beta,\gamma$의 $\kappa_g=0,0,\frac25$ → $f(0)$, $\alpha$ 위 $K$`,
+  problem:R`최고차항의 계수가 2인 삼차함수 $f(x)$가 $-1<x<2$에서 $f(x)>0$이다. 3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $y=f(x)$, $z=0$ $(-1<x<2)$를 $x$축 둘레로 $360^\circ$ 회전시켜 얻은 회전면(surface of revolution)을 $M$이라 하고, 곡면 $M$이 평면 $x=0$과 만나서 생기는 원을 $\alpha$, 평면 $x=\frac23$와 만나서 생기는 원을 $\beta$, 평면 $x=1$과 만나서 생기는 원을 $\gamma$라 하자. 곡면 $M$에 놓인 곡선으로서 $\alpha$, $\beta$, $\gamma$의 측지곡률(geodesic curvature)이 각각 $0$, $0$, $\frac25$이다. $f(0)$의 값과 곡선 $\alpha$ 위의 점에서 $M$의 가우스 곡률(Gaussian curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`위선 $\kappa_g=\frac{|f'|}{f\sqrt{1+f'^2}}$. $\kappa_g=0$ ⇒ $f'(0)=f'(\frac23)=0$ ⇒ $f'=6x^2-4x$, $f=2x^3-2x^2+c$. $x=1$: $\frac{2}{c\sqrt5}=\frac25$ → $c=\sqrt5$. $K=-\frac{f''}{f(1+f'^2)^2}$, $f''(0)=-4$ → $\frac4{\sqrt5}$.`,
+  flow:[
+    {k:'thm',  t:'위선의 κ_g = |f′|/(f√(1 + f′²))', d:'뫼니에 분해'},
+    {k:'calc', t:'κ_g = 0 at x = 0, 2/3 → f′(0) = f′(2/3) = 0', d:''},
+    {k:'calc', t:'f′ = 6x(x − 2/3) = 6x² − 4x → f = 2x³ − 2x² + c', d:''},
+    {k:'calc', t:'x = 1: f′ = 2, f = c → 2/(c√5) = 2/5 → c = √5', d:''},
+    {k:'thm',  t:'K = −f″/(f(1 + f′²)²)', d:'회전면'},
+    {k:'goal', t:'f(0) = √5, K = 4/√5 = 4√5/5', d:'f″(0) = −4'}
+  ],
+  concepts:[C.parallelkg, C.meusnier, C.revsurf],
+  methods:[
+    {name:'위선의 측지곡률 공식', steps:[
+      {t:R`$\kappa_g$`, b:R`위선(반지름 $f$)의 곡률 $\frac1f$. 곡면 법선 방향 성분 $\kappa_n=\frac1{f\sqrt{1+f'^2}}$ → $\kappa_g=\sqrt{\frac1{f^2}-\kappa_n^2}=\frac{|f'|}{f\sqrt{1+f'^2}}$.`,
+       why:R`위선이 측지선이 되는 건 단면 곡선이 그 점에서 수평($f'=0$)일 때예요 — 곡면의 "허리나 볼록한 부분"을 도는 원만 곡면 위에서 직진해요.`},
+      {t:R`$f$`, b:R`$f'(0)=f'(\frac23)=0$, 최고차 계수 2 → $f'(x)=6x\left(x-\frac23\right)=6x^2-4x$, $f=2x^3-2x^2+c$. $x=1$: $f'(1)=2$, $f(1)=c$ → $\frac{2}{c\sqrt5}=\frac25$ → $c=\sqrt5$. $f(0)=\sqrt5$.`},
+      {t:R`$K$`, b:R`$x$축 회전면: $K=-\frac{f''}{f(1+f'^2)^2}$. $x=0$: $f''(0)=-4$, $f'(0)=0$ → $K=\frac{4}{\sqrt5}=\frac{4\sqrt5}5$.`}
+    ]}
+  ],
+  answer:R`$f(0)=\sqrt5$, $\alpha$ 위에서 $K=\dfrac{4\sqrt5}5$`,
+  half:[R`**위선 $\kappa_g=\frac{|f'|}{f\sqrt{1+f'^2}}$ → $f'(0)=f'(\frac23)=0$, $c=\sqrt5$**.`, R`**$K=-\frac{f''}{f(1+f'^2)^2}=\frac4{\sqrt5}$**.`],
+  traps:[R`$\alpha$에서 $f'=0$이라 $K$ 분모가 $f$뿐이에요. 부호: $f''(0)<0$(볼록하게 튀어나온 곳) → $K>0$.`, R`(참고) 이렇게 정해진 $f$는 $x$가 $-1$ 가까이에서 음수가 되어 문제의 "$f>0$" 조건과 엄밀히는 맞지 않아요. 출제 의도대로 계산한 값이 정답($\sqrt5$)이에요.`]
+},
+
+// ═══════════════════════════════════════
+'2023b9': {
+  kind:'서술형',
+  title:R`$M:z=x^2-y^2$와 평면 $x+y+z=1$의 교선 $\gamma$, $p=(\frac12,\frac12,0)$의 $\kappa_g$, $\kappa_n$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 두 곡면 $M$, $N$을
+$$M=\{(x,y,z)\in\mathbb R^3\mid x^2-y^2-z=0\},$$ $$N=\{(x,y,z)\in\mathbb R^3\mid x+y+z=1\}$$
+이라 하고, 곡선 $\gamma$를 $M$과 $N$의 교선이라 하자. 곡면 $M$에 놓인 곡선으로서 $\gamma$의 점 $p=\left(\frac12,\frac12,0\right)$에서의 측지곡률(geodesic curvature)과 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$T\parallel\nabla M\times\nabla N=(1,-1,-1)\times(1,1,1)\parallel(0,-1,1)$. $\kappa_n=\frac{\mathrm{II}(T)}{\mathrm I(T)}$: $\frac{-(2\cdot0-2\cdot\frac12)}{\sqrt3}=\frac1{\sqrt3}$. $\gamma$는 평면곡선 → 주법선 $\parallel T\times\mathbf n_N\parallel(-2,1,1)$, 곡면 법선과의 $\cos\phi=\frac{2\sqrt2}3$ → $\kappa=\frac{\sqrt6}4$, $\kappa_g=\kappa\sin\phi=\frac{\sqrt6}{12}$.`,
+  flow:[
+    {k:'calc', t:'n_M ∥ (1, −1, −1), n_N ∥ (1, 1, 1) at p', d:''},
+    {k:'calc', t:'T ∥ n_M × n_N ∥ (0, −1, 1)', d:''},
+    {k:'calc', t:'κ_n = −(f_xx a² + f_yy b²)/√(1 + |∇f|²) = 1/√3', d:'n = (1,−1,−1)/√3'},
+    {k:'calc', t:'γ ⊂ 평면 N → 주법선 ∥ T × n_N ∥ (−2, 1, 1)', d:''},
+    {k:'calc', t:'cos φ = |(−2,1,1)·(1,−1,−1)|/(√6√3) = 2√2/3', d:''},
+    {k:'goal', t:'κ = κ_n/cos φ = √6/4, κ_g = κ sin φ = √6/12', d:''}
+  ],
+  concepts:[C.meusnier, C.monge],
+  methods:[
+    {name:'평면곡선의 주법선 이용', steps:[
+      {t:'접선', b:R`$p$에서 $\nabla(x^2-y^2-z)=(1,-1,-1)$, $\nabla(x+y+z)=(1,1,1)$. 외적 $(0,-2,2)$ → $T=\frac1{\sqrt2}(0,-1,1)$.`},
+      {t:R`$\kappa_n$`, b:R`$f=x^2-y^2$, $f_{xx}=2$, $f_{yy}=-2$, $f_{xy}=0$; $\mathbf n=\frac{(f_x,f_y,-1)}{\sqrt3}=\frac{(1,-1,-1)}{\sqrt3}$. 단위 $T=(a,b,c)$에서 $\kappa_n=\frac{-(2a^2-2b^2)}{\sqrt3}=\frac{-(0-1)}{\sqrt3}=\frac{\sqrt3}3$.`,
+       why:R`법곡률은 "곡면과 방향"만으로 정해져서 곡선의 2계 정보가 필요 없어요. 그래프 곡면이면 $f$의 2계 도함수로 바로 계산돼요.`},
+      {t:R`$\kappa$, $\kappa_g$`, b:R`$\gamma$는 평면 $N$ 위 → 주법선 $N_\gamma\perp T$, $\perp\mathbf n_N$ → $N_\gamma\parallel T\times\mathbf n_N\parallel(-2,1,1)$. $\cos\phi=|N_\gamma\cdot\mathbf n_M|=\frac{4}{\sqrt6\sqrt3}=\frac{2\sqrt2}3$, $\sin\phi=\frac13$. $\kappa=\frac{\kappa_n}{\cos\phi}=\frac{1/\sqrt3}{2\sqrt2/3}=\frac{\sqrt6}4$, $\kappa_g=\kappa\sin\phi=\frac{\sqrt6}{12}$.`,
+       why:R`교선의 곡률 $\kappa$를 직접 구하려면 매개화가 필요하지만, "평면 안의 곡선"이라는 사실 하나로 주법선 방향이 결정돼요. 그다음은 뫼니에 분해로 끝나요.`}
+    ]},
+    {name:'매개화 직접 (검산)', steps:[
+      {t:'매개화', b:R`$s=x+y$, $d=x-y$: $s+sd=1$ → $d=\frac{1-s}s$. $s=1$이 $p$. 곡률 공식으로 $\kappa=\frac{\sqrt6}4$, $\kappa_n=\frac{\sqrt3}3$, $\kappa_g=\sqrt{\kappa^2-\kappa_n^2}=\sqrt{\frac38-\frac13}=\frac{\sqrt6}{12}$ ✓`}
+    ]}
+  ],
+  answer:R`측지곡률 $\dfrac{\sqrt6}{12}$, 법곡률 $\dfrac{\sqrt3}3$`,
+  half:[R`**$T\parallel(0,-1,1)$, $\kappa_n=\frac{\mathrm{II}(T)}{\mathrm I(T)}=\frac{\sqrt3}3$**.`, R`**평면곡선 → $N_\gamma\parallel(-2,1,1)$, $\cos\phi=\frac{2\sqrt2}3$ → $\kappa_g=\frac{\sqrt6}{12}$**.`],
+  traps:[R`법곡률 부호는 법선 방향 선택에 따라 바뀌어요. 풀이에 사용한 $\mathbf n$을 명시하세요.`]
+},
+
+// ═══════════════════════════════════════
+'2017b5': {
+  kind:'서술형',
+  title:R`구 $x^2+y^2+z^2=4$와 원기둥 $(x-1)^2+y^2=1$의 교선: $\gamma(\theta)$와 $(0,0,2)$의 $|\kappa_g|$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $\gamma$를 두 곡면
+$$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ z>0\}$$
+의 교선이라 하자. 그림에서의 각 $\theta$ $(0<\theta<2\pi)$를 매개변수로 하는 곡선 $\gamma:(0,2\pi)\to\mathbb R^3$의 매개변수표현(parametrized representation) $\gamma(\theta)$를 하나 구하시오. 또한 곡면 $S_1$ 위에 놓인 곡선으로서 $\gamma$의 점 $(0,0,2)$에서의 측지곡률(geodesic curvature)의 절댓값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$\gamma=(1+\cos\theta,\sin\theta,z)$, $z^2=4-(2+2\cos\theta)=4\sin^2\frac\theta2$ → $z=2\sin\frac\theta2$. $(0,0,2)$: $\theta=\pi$. $\gamma'=(0,-1,0)$, $\gamma''=(1,0,-\frac12)$ → $\kappa=\frac{\sqrt5}2$. 구 반지름 2 → $|\kappa_n|=\frac12$ → $|\kappa_g|=\sqrt{\frac54-\frac14}=1$.`,
+  flow:[
+    {k:'calc', t:'γ(θ) = (1 + cos θ, sin θ, 2 sin(θ/2))', d:'z² = 2 − 2cos θ'},
+    {k:'calc', t:'(0,0,2) ↔ θ = π', d:''},
+    {k:'calc', t:'γ′(π) = (0, −1, 0), γ″(π) = (1, 0, −1/2)', d:''},
+    {k:'calc', t:'κ = |γ′ × γ″|/|γ′|³ = √5/2', d:''},
+    {k:'thm',  t:'구(R = 2): |κ_n| = 1/2 (모든 방향)', d:''},
+    {k:'goal', t:'|κ_g| = √(5/4 − 1/4) = 1', d:''}
+  ],
+  concepts:[C.meusnier, C.kformula],
+  methods:[
+    {name:'곡률 → 뫼니에 분해', steps:[
+      {t:'매개화', b:R`$S_2$ 위: $x=1+\cos\theta$, $y=\sin\theta$. $S_1$: $z^2=4-(1+\cos\theta)^2-\sin^2\theta=2-2\cos\theta=4\sin^2\frac\theta2$, $z>0$, $0<\theta<2\pi$ → $z=2\sin\frac\theta2$.`},
+      {t:R`$\kappa$`, b:R`$\gamma'=(-\sin\theta,\cos\theta,\cos\frac\theta2)\to(0,-1,0)$, $\gamma''=(-\cos\theta,-\sin\theta,-\frac12\sin\frac\theta2)\to(1,0,-\frac12)$. $\gamma'\times\gamma''=\left(\frac12,0,1\right)$, 크기 $\frac{\sqrt5}2$, $|\gamma'|=1$ → $\kappa=\frac{\sqrt5}2$.`},
+      {t:R`$\kappa_g$`, b:R`구는 모든 점·방향에서 $|\kappa_n|=\frac1R=\frac12$. $\kappa^2=\kappa_n^2+\kappa_g^2$ → $|\kappa_g|=\sqrt{\frac54-\frac14}=1$.`,
+       why:R`구면에서는 법곡률이 방향과 상관없이 $\frac1R$이라 계산할 게 없어요. 곡선의 곡률 $\kappa$ 하나만 구하면 측지곡률이 바로 나와요.`}
+    ]}
+  ],
+  answer:R`$\gamma(\theta)=\left(1+\cos\theta,\ \sin\theta,\ 2\sin\frac\theta2\right)$, $|\kappa_g|=1$`,
+  half:[R`**$z^2=4\sin^2\frac\theta2$ → $\gamma(\theta)$**.`, R`**$\kappa=\frac{\sqrt5}2$, 구 $|\kappa_n|=\frac12$ → $|\kappa_g|=1$**.`],
+  traps:[R`$z=2\left|\sin\frac\theta2\right|$인데 $0<\theta<2\pi$라 절댓값이 필요 없어요.`]
+},
+
+// ═══════════════════════════════════════
+'2016b5': {
+  kind:'서술형',
+  title:R`원뿔(반지름 1, 모선 4) 옆면의 측지선: $p$에서 주곡률과 측지선의 곡률`,
+  problem:R`3차원 유클리드 공간에 밑면이 반지름의 길이가 1인 원이고 모선의 길이가 4인 원뿔이 있다. 이 원뿔의 옆면에 있는 점 $p$와 밑면에 있는 점 $q$는 같은 모선 위에 있고, 선분 $pq$의 길이는 1이다. 점 $q$에서 출발하여 원뿔의 옆면을 돌아 점 $p$를 지나는 측지선(geodesic) $\gamma$에 대하여, 점 $p$에서 원뿔의 옆면의 주곡률(principal curvature)을 각각 $\kappa_1$, $\kappa_2$라 하고, 점 $p$에서 측지선 $\gamma$의 곡률(curvature)을 $\kappa$라 하자. $\kappa_1$, $\kappa_2$의 값을 구하고, 이를 이용하여 $\kappa$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`모선 방향 주곡률 0, 위선 방향 $\frac{\cos\alpha}{\rho}$ ($\sin\alpha=\frac14$, $\rho=3\cdot\frac14$) $=\frac{\sqrt{15}}3$. 전개: 중심각 $\frac\pi2$ 부채꼴, $q=(4,0)$, $p=(0,3)$, 직선 방향 $(-4,3)$ → 모선과 $\cos\theta=\frac35$. $\kappa=\frac{\sqrt{15}}3\cdot\frac{16}{25}=\frac{16\sqrt{15}}{75}$.`,
+  flow:[
+    {k:'calc', t:'sin α = 1/4 (반꼭지각), 꼭짓점–p 거리 3', d:''},
+    {k:'calc', t:'모선 방향: κ₁ = 0 (직선)', d:''},
+    {k:'calc', t:'위선 방향: κ₂ = cos α/ρ = (√15/4)/(3/4) = √15/3', d:'ρ = 3 sin α'},
+    {k:'calc', t:'전개: 중심각 2π·(1/4) = π/2, q = (4, 0), p = (0, 3)', d:''},
+    {k:'calc', t:'측지선 = 선분 qp, 모선과 각 θ: cos θ = 3/5', d:''},
+    {k:'goal', t:'κ = |κ_n| = κ₂ sin²θ = (√15/3)(16/25) = 16√15/75', d:'측지선 → κ_g = 0'}
+  ],
+  concepts:[C.geodesic, C.eulerf, C.meusnier],
+  methods:[
+    {name:'전개 + 오일러 공식', steps:[
+      {t:'주곡률', b:R`모선은 직선 → 그 방향 법곡률 0 → 주곡률 $\kappa_1=0$. 위선(반지름 $\rho=3\sin\alpha=\frac34$)의 곡률 $\frac43$, 곡면 법선과 이루는 각이 $\alpha$라 법곡률 $\frac43\cos\alpha=\frac43\cdot\frac{\sqrt{15}}4=\frac{\sqrt{15}}3=\kappa_2$.`,
+       why:R`원뿔은 펼칠 수 있는 곡면이라 $K=0$, 한 주곡률이 0이에요(모선 방향). 나머지는 위선을 뫼니에로 분해해 법곡률만 취하면 돼요.`},
+      {t:'측지선 방향', b:R`옆면을 펼치면 반지름 4, 중심각 $2\pi\cdot\frac14=\frac\pi2$인 부채꼴. $q$는 한 변 위 반지름 4, 한 바퀴 돈 $p$는 다른 변 위 반지름 3: $q=(4,0)$, $p=(0,3)$. 측지선 = 선분, 방향 $(-4,3)/5$. $p$에서 모선(반지름 방향 $(0,1)$)과의 각 $\cos\theta=\frac35$, $\sin\theta=\frac45$.`},
+      {t:R`$\kappa$`, b:R`측지선 → $\kappa_g=0$ → $\kappa=|\kappa_n|=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta=\frac{\sqrt{15}}3\cdot\frac{16}{25}=\frac{16\sqrt{15}}{75}$.`}
+    ]}
+  ],
+  answer:R`$\kappa_1=0$, $\kappa_2=\dfrac{\sqrt{15}}3$, $\kappa=\dfrac{16\sqrt{15}}{75}$`,
+  half:[R`**$\kappa_1=0$ (모선), $\kappa_2=\frac{\cos\alpha}{\rho}=\frac{\sqrt{15}}3$**.`, R`**전개 부채꼴 $\frac\pi2$ → $\cos\theta=\frac35$ → $\kappa=\kappa_2\sin^2\theta=\frac{16\sqrt{15}}{75}$**.`],
+  traps:[R`위선의 곡률 $\frac43$을 그대로 $\kappa_2$로 쓰면 틀려요. 법선 성분 $\cos\alpha$배.`, R`$\sin^2\theta$는 위선 방향과의 각이 아니라 모선과의 각 $\theta$ 기준이에요.`]
 }
 
 };

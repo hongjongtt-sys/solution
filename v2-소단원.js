@@ -633,6 +633,15 @@ window.V2ALGO['이산수학'] = {
   }
 };
 window.V2ALGO['미분기하학'] = {
+  geod:{
+    when:R`곡면 위 곡선의 측지곡률·법곡률, 측지선의 곡률`,
+    steps:[
+      R`**법곡률**: 방향만 필요 — $\frac{\mathrm{II}(T)}{\mathrm I(T)}$ 또는 오일러 공식; 구는 $\frac1R$.`,
+      R`**곡률 $\kappa$**: 매개화해 공식, 또는 평면곡선이면 주법선 방향으로.`,
+      R`**분해**: $\kappa^2=\kappa_n^2+\kappa_g^2$, $\kappa_n=\kappa\cos\phi$.`,
+      R`**측지선**: $\kappa_g=0$ → $\kappa=|\kappa_n|$; 원뿔·원기둥은 전개해 직선. 위선은 $f'=0$일 때 측지선.`
+    ]
+  },
   gb:{
     when:R`$\iint K\,dA$, 경계의 $\int\kappa_g\,ds$, 관·회전면·타원면`,
     steps:[
