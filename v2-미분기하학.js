@@ -46,7 +46,23 @@ const C = {
   minimal:{name:'현수면과 극소곡면 ($H=0$)',
     easy:R`현수선 $y=c\cosh\frac xc$를 돌린 현수면은 어디서나 평균곡률 $H=0$인 극소곡면이에요. 그래서 두 주곡률이 $\pm k$로 부호만 반대이고 $K=-k^2<0$.`,
     formal:R`$X=(cu,\ c\cosh u\cos v,\ c\cosh u\sin v)$: $K=-\dfrac1{c^2\cosh^4u}$, $H=0$.`,
-    ex:R`$c=2$, $u=0$: $K=-\frac14$.`}
+    ex:R`$c=2$, $u=0$: $K=-\frac14$.`},
+  gaussbonnet:{name:'가우스–보네 정리',
+    easy:R`곡면 위 영역에서 "가우스곡률 총합 + 경계의 측지곡률 총합 + 꼭짓점의 외각 합 $=2\pi\chi$"예요. 원판 모양이면 $\chi=1$, 닫힌 곡면이면 구 $\chi=2$, 토러스 $\chi=0$.`,
+    formal:R`$\iint_RK\,dA+\int_{\partial R}\kappa_g\,ds+\sum\theta_i=2\pi\chi(R)$. 닫힌 곡면: $\iint_MK\,dA=2\pi\chi(M)$. 측지선의 $\kappa_g=0$.`,
+    ex:R`포물면 반원판: $\pi\left(1-\frac1{\sqrt2}\right)+\int\kappa_g+\frac\pi2+\frac\pi2=2\pi$.`},
+  gaussimg:{name:R`$\iint K\,dA$ = 가우스 사상의 (부호 있는) 넓이`,
+    easy:R`단위법선을 단위구 위의 점으로 옮기는 게 가우스 사상이에요. $\iint K\,dA$는 그 상의 넓이(방향 고려)예요. 회전면이면 구 위의 띠 넓이 공식 "높이 × 각도"로 바로 계산돼요.`,
+    formal:R`$K\,dA=dA_{S^2}$ (방향 포함). 단위구에서 $a\le n_x\le b$, 경도 폭 $\Delta\phi$인 띠의 넓이 $=(b-a)\Delta\phi$ (아르키메데스).`,
+    ex:R`포물면 $u\le1$: 법선의 $z$성분 $\frac1{\sqrt{1+u^2}}\in\left[\frac1{\sqrt2},1\right]$ → 넓이 $2\pi\left(1-\frac1{\sqrt2}\right)$.`},
+  revK:{name:'회전면의 가우스곡률 적분',
+    easy:R`$z$축 둘레로 반지름 $r(z)$를 돌린 회전면은 $K\,dA=-\frac{r''}{(1+r'^2)^{3/2}}dz\,d\theta=d\!\left(-\frac{r'}{\sqrt{1+r'^2}}\right)d\theta$. 그래서 적분은 양 끝의 $r'$값만으로 끝나요.`,
+    formal:R`$K=-\dfrac{r''}{r(1+r'^2)^2}$, $dA=r\sqrt{1+r'^2}\,dz\,d\theta$ ⇒ $\iint K\,dA=2\pi\left[-\dfrac{r'}{\sqrt{1+r'^2}}\right]_{z_1}^{z_2}$.`,
+    ex:R`$r=z^4-2z^2+5$, $r'(\pm1)=0$ → 0.`},
+  tube:{name:'관(tube) 곡면의 곡률',
+    easy:R`곡선 $\gamma$ 둘레에 반지름 $\rho$인 원을 붙인 관에서 $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$ ($\varphi$는 주법선 $N$에서 잰 각). 곡선의 안쪽($N$ 쪽) 절반은 $K<0$, 바깥 절반은 $K>0$.`,
+    formal:R`$X=\gamma+\rho(\cos\varphi N+\sin\varphi B)$, $\tau=0$: $dA=\rho(1-\rho\kappa\cos\varphi)ds\,d\varphi$, $K=-\dfrac{\kappa\cos\varphi}{\rho(1-\rho\kappa\cos\varphi)}$ ($\rho\kappa<1$).`,
+    ex:R`닫힌 볼록 평면곡선: $\oint\kappa\,ds=2\pi$ → 안쪽 절반 $-4\pi$, 바깥 $+4\pi$.`}
 };
 
 window.V2['미분기하학'] = {
@@ -631,6 +647,135 @@ $$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
   answer:R`$K(u)=\dfrac{3u^4}{(1+u^6)^2}$, $ab=\dfrac3{16}$`,
   half:[R`**회전면 매개화 → $E,G,e,g$ → $K=\frac{3u^4}{(1+u^6)^2}$**.`, R`**$(0,0,1)$이 주방향 → 오일러 공식 → $ab=\frac3{16}$**.`],
   traps:[R`$\mathbf w$와 $(0,0,1)$의 각이 $\frac\pi6$이니 $\cos^2$은 위선 쪽 곡률에 붙어요. 반대로 붙여도 곱은 같지만 서술 과정은 정확히.`]
+},
+// ═══════════════════════════════════════
+// 가우스–보네·전곡률
+// ═══════════════════════════════════════
+'2027a11': {
+  isNew:true, year:2027, type:'전공A', cat:'gauss', pts:4, kind:'서술형',
+  title:R`타원 $(3\cos t,2\sin t,0)$ 둘레 반지름 1인 관 $S$: 안쪽 $S_0$, 바깥 $S_1$의 $\iint K\,dA$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에 곡선
+$$\gamma(t)=(3\cos t,\ 2\sin t,\ 0)\quad(0\le t<2\pi)$$
+가 있다. 실수 $t$ $(0\le t<2\pi)$에 대하여, $\gamma(t)$를 지나고 $\gamma'(t)$에 수직인 평면 위에 놓여 있고 중심이 $\gamma(t)$이고 반지름의 길이가 1인 원을 $C_t$라 할 때, 곡면 $S$를 $S=\bigcup_{t\in[0,2\pi)}C_t$라 하자. 곡면 $S$와 평면 $z=1$, $z=-1$의 교선을 각각 $\Gamma_+$, $\Gamma_-$라 할 때, $S-(\Gamma_+\cup\Gamma_-)$의 연결성분(connected component) 중에서 점 $(2,0,0)$을 포함하는 것을 $S_0$, 다른 것을 $S_1$이라 하자. $S$의 가우스 곡률(Gaussian curvature)을 $K$라 할 때, $\displaystyle\iint_{S_0}K\,dA$, $\displaystyle\iint_{S_1}K\,dA$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $dA$는 $S$의 면적요소이다.) [4점]`,
+  idea: R`관 $X=\gamma+\cos\varphi N+\sin\varphi B$ ($B=e_z$): $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$. $\Gamma_\pm$는 $\varphi=\pm\frac\pi2$. $S_0$(안쪽, $|\varphi|<\frac\pi2$): $-\oint\kappa\,ds\cdot2=-4\pi$. $S_1$: $+4\pi$. (합 0 = 토러스 $2\pi\chi$.)`,
+  flow:[
+    {k:'calc', t:'X(t, φ) = γ + cos φ N + sin φ B, B = (0, 0, 1)', d:'평면곡선 τ = 0'},
+    {k:'calc', t:'z = sin φ = ±1 → Γ± : φ = ±π/2', d:''},
+    {k:'calc', t:'(2,0,0) = γ(0) + N(0) → φ = 0 → S₀: |φ| < π/2 (안쪽)', d:''},
+    {k:'thm',  t:'K dA = −κ cos φ ds dφ', d:'ρκ ≤ 3/4 < 1'},
+    {k:'calc', t:'∮κ ds = 2π (단순닫힌 볼록곡선)', d:'회전지수'},
+    {k:'goal', t:'S₀: −2π·2 = −4π, S₁: +4π', d:''}
+  ],
+  concepts:[C.tube, C.gaussbonnet],
+  methods:[
+    {name:'관 매개화', steps:[
+      {t:'매개화', b:R`$\gamma$는 $xy$평면 위 → $\tau=0$, $B=(0,0,1)$. $C_t$는 $N(t),B$가 펼치는 평면의 원 → $X(t,\varphi)=\gamma(t)+\cos\varphi N(t)+\sin\varphi B$. $z=\sin\varphi$라 $\Gamma_\pm$: $\varphi=\pm\frac\pi2$. $t=0$: $\gamma=(3,0,0)$, $N=(-1,0,0)$ → $\varphi=0$에서 $(2,0,0)$ → $S_0=\{|\varphi|<\frac\pi2\}$ (타원 안쪽 절반).`},
+      {t:R`$K\,dA$`, b:R`호의 길이 $s$로: $X_s=(1-\kappa\cos\varphi)T$, $X_\varphi=-\sin\varphi N+\cos\varphi B$, $\mathbf n=\cos\varphi N+\sin\varphi B$. $e=-\kappa\cos\varphi(1-\kappa\cos\varphi)$, $g=1$, $f=0$, $E=(1-\kappa\cos\varphi)^2$, $G=1$ → $K=\frac{-\kappa\cos\varphi}{1-\kappa\cos\varphi}$, $dA=(1-\kappa\cos\varphi)ds\,d\varphi$ → $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$. (타원 최대곡률 $\frac{3}{4}<1$이라 정칙.)`,
+       why:R`관은 회전면이 아니라 직접 공식을 외우기보다 "프레네 틀로 매개화"하는 게 안전해요. $K\,dA$가 $\kappa$와 $\cos\varphi$의 곱으로 깔끔하게 분리돼서 두 적분이 따로 계산돼요.`},
+      {t:'적분', b:R`$\oint\kappa\,ds=2\pi$ (단순닫힌 볼록 평면곡선의 접선 회전). $\int_{-\pi/2}^{\pi/2}\cos\varphi=2$, $\int_{\pi/2}^{3\pi/2}\cos\varphi=-2$. $\iint_{S_0}=-2\pi\cdot2=-4\pi$, $\iint_{S_1}=4\pi$.`}
+    ]},
+    {name:'가우스 사상·가우스–보네로 검산', steps:[
+      {t:'검산', b:R`바깥 절반의 법선은 위쪽 반구 경계 $\Gamma_+$($\mathbf n=e_z$)부터 아래 $\Gamma_-$까지 구 전체를 한 번 덮음 → 넓이 $4\pi$. 전체 합 $0=2\pi\chi(\text{토러스})$ → 안쪽 $-4\pi$ ✓`}
+    ]}
+  ],
+  answer:R`$\displaystyle\iint_{S_0}K\,dA=-4\pi$, $\displaystyle\iint_{S_1}K\,dA=4\pi$`,
+  half:[R`**관 매개화, $\Gamma_\pm\leftrightarrow\varphi=\pm\frac\pi2$, $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$**.`, R`**$\oint\kappa\,ds=2\pi$ → $-4\pi$, $4\pi$** (합 0 = 토러스 검산).`],
+  traps:[R`$S_0$이 안쪽(구멍 쪽)이라 $K<0$ → 음수. 부호를 바꿔 쓰면 틀려요.`, R`타원이라 $\kappa$가 상수가 아니지만 $\oint\kappa\,ds=2\pi$만 필요해요.`]
+},
+
+// ═══════════════════════════════════════
+'2024b7': {
+  kind:'서술형',
+  title:R`회전타원면 $x^2+4y^2+4z^2=4$ 일부의 $K$와 $\iint_MK\,dA$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면
+$$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$
+위의 점 $\left(\sqrt2,\frac12,\frac12\right)$에서의 가우스곡률(Gaussian curvature) $K$를 구하시오. 또한, 곡면 $M$에서의 가우스 곡률합(가우스 전곡률, total Gaussian curvature) $\displaystyle\iint_MK\,dA$를 풀이 과정과 함께 쓰시오. (단, $dA$는 곡면 $M$의 면적소(area element)이다.) [4점]`,
+  idea: R`$\frac{x^2}4+y^2+z^2=1$: $K=\frac1{a^2b^2c^2\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\right)^2}=\frac1{4(\frac18+\frac12)^2}=\frac{16}{25}$. 가우스 상: 법선 $x$성분 $0\to\frac1{\sqrt2}$, 경도 폭 $\frac\pi3$ → 넓이 $\frac{\pi}3\cdot\frac1{\sqrt2}=\frac{\sqrt2\pi}6$.`,
+  flow:[
+    {k:'calc', t:'x²/4 + y² + z² = 1 (x축 회전타원면)', d:''},
+    {k:'thm',  t:'K = 1/(a²b²c²(x²/a⁴ + y²/b⁴ + z²/c⁴)²)', d:''},
+    {k:'calc', t:'K = 1/(4·(1/8 + 1/2)²) = 16/25', d:''},
+    {k:'thm',  t:'K > 0 → ∬K dA = 가우스 상의 넓이', d:''},
+    {k:'calc', t:'n_x = (x/4)/√(1 − 3x²/16): 0 → 1/√2, 경도 폭 π/3', d:''},
+    {k:'goal', t:'∬K dA = (1/√2)·(π/3) = √2π/6', d:''}
+  ],
+  concepts:[C.gaussimg, C.revsurf],
+  methods:[
+    {name:'타원면 공식 + 가우스 사상', steps:[
+      {t:R`$K$`, b:R`$a=2,b=c=1$: $\frac{x^2}{16}+y^2+z^2=\frac2{16}+\frac14+\frac14=\frac58$. $K=\frac1{4\cdot\frac{25}{64}}=\frac{16}{25}$.`},
+      {t:'가우스 상', b:R`단위법선 $\mathbf n\propto\left(\frac x4,y,z\right)$, $y^2+z^2=1-\frac{x^2}4$ → $n_x=\frac{x/4}{\sqrt{1-\frac{3x^2}{16}}}$: $x=0$에서 0, $x=\frac{4\sqrt5}5$에서 $\frac{1/\sqrt5}{\sqrt{2/5}}=\frac1{\sqrt2}$ (증가). $(n_y,n_z)\parallel(y,z)$라 각도 범위는 그대로 $0<\theta<\frac\pi3$.`,
+       why:R`$K>0$인 곡면에서 가우스 사상은 일대일이라 $\iint K\,dA$는 단위구 위 상의 넓이예요. 회전대칭이라 "높이 차 × 각도" (아르키메데스 띠 공식)로 바로 계산돼요.`},
+      {t:'넓이', b:R`단위구에서 $0<n_x<\frac1{\sqrt2}$, 경도 폭 $\frac\pi3$: 넓이 $=\left(\frac1{\sqrt2}-0\right)\cdot\frac\pi3=\frac{\sqrt2\pi}6$.`}
+    ]},
+    {name:'회전면 공식으로', steps:[
+      {t:'적분', b:R`$x$축 회전, $r(x)=\sqrt{1-\frac{x^2}4}$: $\iint K\,dA=\frac\pi3\left[-\frac{r'}{\sqrt{1+r'^2}}\right]_0^{4\sqrt5/5}$. $-\frac{r'}{\sqrt{1+r'^2}}=n_x$와 같아 $\frac\pi3\cdot\frac1{\sqrt2}$ ✓`}
+    ]}
+  ],
+  answer:R`$K=\dfrac{16}{25}$, $\displaystyle\iint_MK\,dA=\dfrac{\sqrt2\pi}6$`,
+  half:[R`**타원면 $K$ 공식 → $\frac{16}{25}$**.`, R`**가우스 상: $n_x\in(0,\frac1{\sqrt2})$, 각 $\frac\pi3$ → $\frac{\sqrt2\pi}6$**.`],
+  traps:[R`$0<z<\sqrt3y$는 $yz$평면에서 각도 $0<\theta<\frac\pi3$ (전체 $2\pi$가 아님).`]
+},
+
+// ═══════════════════════════════════════
+'2021b10': {
+  kind:'서술형',
+  title:R`$r=u^4-2u^2+5$를 $z$축 회전, $-1\le z\le1$에서 $\iint K\,dA$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $\gamma(u)=(0,\ u^4-2u^2+5,\ u)$ $(u\in\mathbb R)$를 $z$축을 중심으로 $360^\circ$ 회전시켜 얻은 회전체를 $M$이라 하고, $M$의 가우스 곡률(Gaussian curvature)을 $K$라 하자. 영역 $S=\{(x,y,z)\in M\mid-1\le z\le1\}$에 대하여 $\displaystyle\iint_SK\,dA$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`회전면 $K\,dA=d\!\left(-\frac{r'}{\sqrt{1+r'^2}}\right)d\theta$ → $2\pi\left[-\frac{r'}{\sqrt{1+r'^2}}\right]_{-1}^1$. $r'=4u^3-4u$, $r'(\pm1)=0$ → 0.`,
+  flow:[
+    {k:'calc', t:'X(u, θ) = (r cos θ, r sin θ, u), r = u⁴ − 2u² + 5', d:''},
+    {k:'thm',  t:'K = −r″/(r(1 + r′²)²), dA = r√(1 + r′²) du dθ', d:''},
+    {k:'calc', t:'K dA = −r″/(1 + r′²)^(3/2) du dθ = d(−r′/√(1 + r′²)) dθ', d:''},
+    {k:'calc', t:'r′(±1) = 4 − 4 = 0', d:''},
+    {k:'goal', t:'∬K dA = 2π(0 − 0) = 0', d:''}
+  ],
+  concepts:[C.revK, C.gaussbonnet],
+  methods:[
+    {name:'회전면 적분 공식', steps:[
+      {t:'정리', b:R`$E=1+r'^2$, $G=r^2$, $e=-\frac{r''}{\sqrt{1+r'^2}}$, $g=\frac r{\sqrt{1+r'^2}}$ (바깥 법선) → $K=-\frac{r''}{r(1+r'^2)^2}$. $K\,dA=-\frac{r''}{(1+r'^2)^{3/2}}du\,d\theta$.`},
+      {t:'적분', b:R`$\frac{d}{du}\left(\frac{r'}{\sqrt{1+r'^2}}\right)=\frac{r''}{(1+r'^2)^{3/2}}$ → $\iint_SK\,dA=-2\pi\left[\frac{r'}{\sqrt{1+r'^2}}\right]_{-1}^1=0$ ($r'(\pm1)=0$).`,
+       why:R`$K$를 직접 적분하면 복잡하지만, 회전면에서 $K\,dA$는 완전미분이라 경계의 기울기 $r'$만 보면 돼요. 가우스–보네 관점에선 경계 원이 측지선(평행원이 $r'=0$인 곳)이라 $\kappa_g=0$이고 $\chi(\text{원통})=0$이라 0인 것과 같아요.`}
+    ]},
+    {name:'가우스–보네', steps:[
+      {t:'경계', b:R`$z=\pm1$인 평행원은 $r'=0$인 곳 → 측지선, $\kappa_g=0$. $S$는 원통(띠) → $\chi=0$. $\iint K\,dA+0=0$ ✓`}
+    ]}
+  ],
+  answer:R`$0$`,
+  half:[R`**회전면 $K\,dA=-\frac{r''}{(1+r'^2)^{3/2}}du\,d\theta$ (완전미분)**.`, R`**$r'(\pm1)=0$ → 0** (또는 경계 측지선 + $\chi=0$).`],
+  traps:[R`$K$의 부호가 $z$에 따라 바뀌지만 전체 합은 0이에요. 일부만 적분하지 않도록.`]
+},
+
+// ═══════════════════════════════════════
+'2014a12': {
+  kind:'기입형',
+  title:R`[기입형 12번] 포물면 $X=(u\cos v,u\sin v,\frac12u^2)$ 반원판 경계의 $\left|\int\kappa_g\,ds\right|$`,
+  problem:R`(2014학년도 전공A 기입형 12번) 3차원 유클리드 공간 $\mathbb R^3$에 놓인 곡면
+$$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\pi)$$
+에 포함되는 영역 $S=\{X(u,v)\mid0\le u\le1,\ 0\le v\le\pi\}$가 있다. $S$의 경계(boundary) $\partial S$의 측지곡률을 $\kappa_g$라 할 때, $\partial S$의 측지곡률합(전측지곡률, total geodesic curvature) $\int_{\partial S}\kappa_g\,ds$의 절댓값을 구하시오. (단, $s$는 호의 길이를 나타내는 매개변수이다.) [2점]
+○ 도움말: 정칙곡선 $\alpha_1,\dots,\alpha_n$들로 이루어진 조각별 정칙곡선 $\alpha$의 측지곡률합은 $\int_\alpha\kappa_g\,ds=\sum_{i=1}^n\int_{\alpha_i}\kappa_g\,ds$로 정의된다.`,
+  idea: R`가우스–보네: $\iint K+\int\kappa_g+\sum\theta=2\pi$. $\iint K$ = 가우스 상(반쪽 극관) $\pi\left(1-\frac1{\sqrt2}\right)$. 외각: $u=1$ 호 양 끝 직각 $\frac\pi2\times2$, 원점은 두 자오선이 이어진 매끄러운 점(0). → $\int\kappa_g=\frac\pi{\sqrt2}$.`,
+  flow:[
+    {k:'thm',  t:'∬K dA + ∫κ_g ds + Σθᵢ = 2π (원판)', d:''},
+    {k:'calc', t:'∬K dA: 법선 z성분 ∈ [1/√2, 1], 반 바퀴 → π(1 − 1/√2)', d:'가우스 상'},
+    {k:'calc', t:'외각: 자오선⊥위선 → π/2 × 2, 원점 0', d:'v = 0, π 자오선은 한 포물선'},
+    {k:'calc', t:'∫κ_g = 2π − π − π + π/√2', d:''},
+    {k:'goal', t:'|∫κ_g ds| = π/√2 = √2π/2', d:''}
+  ],
+  concepts:[C.gaussbonnet, C.gaussimg],
+  methods:[
+    {name:'가우스–보네', steps:[
+      {t:'곡률합', b:R`$\mathbf n\propto(-u\cos v,-u\sin v,1)$, $n_z=\frac1{\sqrt{1+u^2}}\in\left[\frac1{\sqrt2},1\right]$, 경도 폭 $\pi$ → 가우스 상 넓이 $\pi\left(1-\frac1{\sqrt2}\right)$ ($K>0$).`},
+      {t:'외각', b:R`경계: 위선 호($u=1$)와 자오선 $v=0$, $v=\pi$. 위선과 자오선은 직교 → 두 모서리 외각 각 $\frac\pi2$. 원점에서 $v=0$과 $v=\pi$ 자오선은 하나의 포물선(매끄러움) → 외각 0.`,
+       why:R`원점은 매개변수 $(u,v)$로는 꼭짓점처럼 보이지만, 곡면 위에서는 포물선 $z=\frac12x^2$ ($y=0$) 위의 매끄러운 점이에요. 여기서 외각을 $\frac\pi2$로 잘못 넣는 게 가장 흔한 실수예요.`},
+      {t:'답', b:R`$\int\kappa_g=2\pi-\pi\left(1-\frac1{\sqrt2}\right)-\pi=\frac\pi{\sqrt2}$. (자오선은 측지선이라 기여 0, 전부 위선 호에서 나옴.)`}
+    ]},
+    {name:'위선의 측지곡률 직접', steps:[
+      {t:'계산', b:R`위선 $u=1$: 반지름 1, 곡률 1, 곡면 법선과의 각 → $\kappa_g=\kappa\cos(\text{주법선과 접평면 사이 각})=\frac1{\sqrt2}$, 길이 $\pi$ → $\frac\pi{\sqrt2}$ ✓`}
+    ]}
+  ],
+  answer:R`$\dfrac{\pi}{\sqrt2}=\dfrac{\sqrt2}2\pi$`,
+  check:[R`자오선은 측지선 → $\kappa_g=0$.`, R`원점에서 외각 0 (두 자오선이 매끄럽게 이어짐).`],
+  traps:[R`원점에도 외각 $\frac\pi2$를 넣으면 $\int\kappa_g=\frac\pi{\sqrt2}-\frac\pi2$로 틀려요.`]
 }
 
 };

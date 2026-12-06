@@ -633,6 +633,15 @@ window.V2ALGO['이산수학'] = {
   }
 };
 window.V2ALGO['미분기하학'] = {
+  gb:{
+    when:R`$\iint K\,dA$, 경계의 $\int\kappa_g\,ds$, 관·회전면·타원면`,
+    steps:[
+      R`**가우스 사상**: $K>0$이면 $\iint K\,dA$ = 단위구 위 상의 넓이(띠: 높이차×각).`,
+      R`**회전면**: $K\,dA$가 완전미분 → 끝점의 $r'$만.`,
+      R`**가우스–보네**: $\iint K+\int\kappa_g+\sum\theta=2\pi\chi$; 자오선·$r'=0$ 위선은 측지선, 매끄러운 점은 외각 0.`,
+      R`**관**: $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$, $\oint\kappa\,ds=2\pi$.`
+    ]
+  },
   rev:{
     when:R`회전면(현수면 포함)의 주곡률·$K$·$H$·법곡률`,
     steps:[
