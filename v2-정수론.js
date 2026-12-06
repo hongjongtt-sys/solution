@@ -46,7 +46,11 @@ const C = {
   quadcong:{name:'이차합동식: 완전제곱 → 각 법에서 제곱근 존재',
     easy:R`$x^2+bx+c\equiv0$은 법이 홀수면 4를 곱해 $(2x+b)^2\equiv b^2-4c$로 바꿔요. 그다음 법을 소수 거듭제곱으로 나눠 각각 "제곱수인가"를 판정해요. 법 $p^2$에서 $p$의 배수는 $p^2$의 배수여야 제곱수예요.`,
     formal:R`$\gcd(2,n)=1$ ⇒ $x^2+bx+c\equiv0\ (n)\Leftrightarrow y^2\equiv b^2-4c\ (n)$, $y=2x+b$. $p\nmid a$: $y^2\equiv a\ (p^k)$ 해 존재 ⇔ $\left(\frac ap\right)=1$ (헨젤).`,
-    ex:R`$(2x+23)^2\equiv529+4k\pmod{75}$.`}
+    ex:R`$(2x+23)^2\equiv529+4k\pmod{75}$.`},
+  qrecip:{name:'이차 상호법칙',
+    easy:R`홀수 소수 $p,q$에 대해 $\left(\frac pq\right)$와 $\left(\frac qp\right)$는 둘 중 하나라도 $4k+1$ 꼴이면 같고, 둘 다 $4k+3$ 꼴이면 부호가 반대예요. 그래서 "$a$가 법 $p$의 잉여인가"를 "$p$가 법 $a$의 잉여인가"로 뒤집어 판정할 수 있어요.`,
+    formal:R`$\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$. 보조: $\left(\frac{-1}p\right)=(-1)^{\frac{p-1}2}$, $\left(\frac2p\right)=(-1)^{\frac{p^2-1}8}$.`,
+    ex:R`$\left(\frac5p\right)=\left(\frac p5\right)$ ($5\equiv1\bmod4$).`}
 };
 
 window.V2['정수론'] = {
@@ -489,6 +493,124 @@ $$\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$$
   answer:R`$-4$`,
   half:[R`**윌슨으로 $a_k\equiv(-1)^kk$, $(-1/p)=1$ → $(k/p)$**.`, R`**전체합 0 − 양끝 4개(모두 1) = $-4$**.`],
   traps:[R`$\left(\frac2{2017}\right)$은 $2017\bmod8=1$로 판정 ($\pm1\bmod8$이면 1).`, R`합의 범위가 3부터 2014까지라 4개를 빼요.`]
+},
+// ═══════════════════════════════════════
+// 2012·2013 (1차 객관식)
+// ═══════════════════════════════════════
+'2012a16': {
+  isNew:true, year:2012, type:'1차', cat:'primroot', pts:2, kind:'객관식',
+  title:R`[1차 16번] $x_n\equiv16x_{n-1}\ (27)$, $x_n\equiv x_0$이 되는 최소 $n$`,
+  problem:R`(2012학년도 1차 16번) 정수 $x_0$과 27은 서로소이고, 모든 자연수 $n$에 대하여
+$$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$
+이 성립할 때, $x_n\equiv x_0\pmod{27}$이 되는 최소의 자연수 $n$의 값은? (단, 2는 법 27에 관한 원시근(primitive root)이다.)
+① 4　② 9　③ 13　④ 18　⑤ 26`,
+  idea: R`$x_n\equiv16^nx_0$ → $16^n\equiv1$ → $n=\mathrm{ord}_{27}(16)$. $16=2^4$, $\mathrm{ord}(2)=\varphi(27)=18$ → $\mathrm{ord}(2^4)=\frac{18}{\gcd(4,18)}=9$. ②`,
+  flow:[
+    {k:'calc', t:'xₙ ≡ 16ⁿx₀, x₀ 가역 → 16ⁿ ≡ 1', d:''},
+    {k:'calc', t:'16 = 2⁴, ord(2) = φ(27) = 18', d:''},
+    {k:'thm',  t:'ord(aᵏ) = ord(a)/gcd(k, ord(a))', d:''},
+    {k:'goal', t:'18/gcd(4, 18) = 9 → ②', d:''}
+  ],
+  concepts:[C.order, C.primroot],
+  methods:[
+    {name:'위수 공식', steps:[
+      {t:'풀이', b:R`$x_n\equiv16^nx_0$, $\gcd(x_0,27)=1$ → $16^n\equiv1$. $16=2^4$, 2의 위수 18 → $16$의 위수 $\frac{18}{\gcd(4,18)}=9$. ②`,
+       why:R`원시근의 거듭제곱은 위수가 $\frac{p-1}{\gcd(k,p-1)}$로 바로 나와요. 법이 27처럼 소수 거듭제곱이어도 원시근이 있으면 같은 공식이에요.`}
+    ]}
+  ],
+  answer:R`② $9$`,
+  check:[R`$16^3=4096=151\cdot27+19$, $16^9\equiv19^3=6859=254\cdot27+1$ ✓`, R`$\varphi(27)=18$.`],
+  traps:[R`$\varphi(27)=26$으로 착각하면 ⑤. 27은 소수가 아니에요.`]
+},
+
+// ═══════════════════════════════════════
+'2012a17': {
+  isNew:true, year:2012, type:'1차', cat:'legendre', pts:2, kind:'객관식',
+  title:R`[1차 17번] 연립합동식 해 존재 / $x^4\equiv-1$이면 $p\equiv1\ (8)$ / $x^2+2x+5-65y^2=2011$`,
+  problem:R`(2012학년도 1차 17번) 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. 연립합동식 $x\equiv4\pmod{28}$, $x\equiv6\pmod{36}$의 정수해가 존재한다.
+ㄴ. 홀수인 소수 $p$에 대하여 합동식 $x^4\equiv-1\pmod p$의 정수해가 존재하면 $p\equiv1\pmod8$이다.
+ㄷ. 부정방정식 $x^2+2x+5-65y^2=2011$의 정수해가 존재한다.
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄷ　⑤ ㄴ, ㄷ`,
+  idea: R`ㄱ $\gcd(28,36)=4\nmid6-4$ ✗. ㄴ $x^8\equiv1$, $x^4\ne1$ → 위수 8 → $8\mid p-1$ ✓. ㄷ $(x+1)^2=2007+65y^2\equiv2\pmod5$, 제곱은 $0,1,4$ ✗. ②`,
+  flow:[
+    {k:'thm',  t:'ㄱ: 해 존재 ⇔ gcd(28, 36) | 6 − 4 → 4 ∤ 2 ✗', d:''},
+    {k:'calc', t:'ㄴ: x⁸ ≡ 1, x⁴ ≡ −1 ≠ 1 → ord(x) = 8 | p − 1 ✓', d:''},
+    {k:'calc', t:'ㄷ: (x+1)² = 2007 + 65y² ≡ 2 (mod 5) ✗', d:''},
+    {k:'goal', t:'② ㄴ', d:''}
+  ],
+  concepts:[C.crt, C.order, C.legendre],
+  methods:[
+    {name:'하나씩', steps:[
+      {t:'ㄱ', b:R`$x\equiv4\ (28)$ → $x\equiv0\ (4)$, $x\equiv6\ (36)$ → $x\equiv2\ (4)$. 모순 → 해 없음 ✗.`,
+       why:R`법이 서로소가 아니면 공통 약수(여기선 4)에서의 나머지가 일치해야 해요. CRT를 쓰기 전 이 확인이 먼저예요.`},
+      {t:'ㄴ', b:R`$x^4\equiv-1$이면 $x^8\equiv1$, $x^4\not\equiv1$ ($p$ 홀수) → $x$의 위수는 8의 약수 중 4의 약수가 아닌 것 = 8. 위수 $\mid p-1$ → $p\equiv1\ (8)$ ✓.`},
+      {t:'ㄷ', b:R`$(x+1)^2+4-65y^2=2011$ → $(x+1)^2=2007+65y^2\equiv2\pmod5$. 법 5의 제곱수는 $0,1,4$ → 해 없음 ✗. 답 ②`}
+    ]}
+  ],
+  answer:R`② ㄴ`,
+  check:[R`ㄷ은 법 5 (65의 인수)에서 보면 $y$가 사라져 판정이 쉬워요.`, R`ㄴ은 역도 성립하지만 보기는 한 방향만 물어요.`],
+  traps:[R`ㄱ에서 $\gcd=4$를 확인하지 않고 CRT로 "항상 존재"라 하면 ⑤.`]
+},
+
+// ═══════════════════════════════════════
+'2013a15': {
+  isNew:true, year:2013, type:'1차', cat:'primroot', pts:2, kind:'객관식',
+  title:R`[1차 15번] 3이 법 50의 원시근, $x^{12}\equiv-9\ (50)$의 $1\le x\le25$ 해의 합`,
+  problem:R`(2013학년도 1차 15번) 정수 3은 법 50에 대한 원시근(primitive root)이다. 1보다 크거나 같고 25보다 작거나 같은 정수 중 합동식
+$$x^{12}\equiv-9\pmod{50}$$
+의 해를 모두 더한 값은?
+① 22　② 24　③ 26　④ 28　⑤ 30`,
+  idea: R`$\varphi(50)=20$, $-1=3^{10}$ → $-9=3^{12}$. $x=3^k$: $12k\equiv12\ (20)$ → $k\equiv1\ (5)$ → $3,3^6,3^{11},3^{16}\equiv3,29,47,21$. 25 이하: $3+21=24$. ②`,
+  flow:[
+    {k:'calc', t:'φ(50) = 20, −1 ≡ 3^10 → −9 ≡ 3^12', d:''},
+    {k:'calc', t:'x = 3ᵏ: 12k ≡ 12 (mod 20) ⇔ k ≡ 1 (mod 5)', d:''},
+    {k:'calc', t:'k = 1, 6, 11, 16 → 3, 29, 47, 21', d:'3⁶ = 729 ≡ 29'},
+    {k:'goal', t:'1~25: 3 + 21 = 24 → ②', d:''}
+  ],
+  concepts:[C.primroot, C.linear],
+  methods:[
+    {name:'이산로그', steps:[
+      {t:'지수화', b:R`원시근 3의 위수 20 → $3^{10}\equiv-1$ (위수 2인 원소는 $-1$뿐). $-9=-1\cdot3^2=3^{12}$. 해는 50과 서로소이므로 $x=3^k$.`},
+      {t:'선형합동', b:R`$3^{12k}\equiv3^{12}$ ⇔ $12k\equiv12\pmod{20}$ ⇔ $3k\equiv3\pmod5$ ⇔ $k\equiv1\pmod5$ → 법 50에서 해 4개.`,
+       why:R`$\gcd(12,20)=4$라 해가 4개예요. 지수 방정식이 선형 합동식으로 바뀌면 해의 개수까지 한 번에 보여요.`},
+      {t:'값', b:R`$3^1=3$, $3^6=729\equiv29$, $3^{11}=3^{10}\cdot3\equiv-3\equiv47$, $3^{16}=3^{10}\cdot3^6\equiv-29\equiv21$. 1~25: $3,21$ → 24. ②`}
+    ]}
+  ],
+  answer:R`② $24$`,
+  check:[R`$3^{12}\cdot21^{-12}$ 대신 $21\equiv3^{16}$으로 확인: $21^{12}\equiv3^{192}=3^{20\cdot9+12}\equiv3^{12}\equiv-9$ ✓`, R`해는 $x$와 $50-x$ 쌍이 아님(짝수 지수라 $\pm x$ 모두 해: $3,47$ / $21,29$ ✓).`],
+  traps:[R`$\varphi(50)=20$ (25·2 → $20\cdot1$). 49로 착각하지 않기.`]
+},
+
+// ═══════════════════════════════════════
+'2013a16': {
+  isNew:true, year:2013, type:'1차', cat:'legendre', pts:2, kind:'객관식',
+  title:R`[1차 16번] $-2p$가 법 $935$의 이차잉여일 때 $p$의 이차잉여 고르기 ($-11, 5, 17$)`,
+  problem:R`(2013학년도 1차 16번) 소수 $p$ $(p>2)$에 대하여 $-2p$가 $935(=5\times11\times17)$의 이차잉여(quadratic residue)일 때, $p$의 이차잉여만을 <보기>에서 있는 대로 고른 것은?
+<보기>
+ㄱ. $-11$　ㄴ. $5$　ㄷ. $17$
+① ㄱ　② ㄴ　③ ㄷ　④ ㄱ, ㄴ　⑤ ㄱ, ㄷ`,
+  idea: R`$\left(\frac{-2}5\right)=-1$ → $\left(\frac p5\right)=-1$; $\left(\frac{-2}{11}\right)=1$ → $\left(\frac p{11}\right)=1$; $\left(\frac{-2}{17}\right)=1$ → $\left(\frac p{17}\right)=1$. 상호법칙: $\left(\frac{-11}p\right)=\left(\frac p{11}\right)=1$ ✓, $\left(\frac5p\right)=\left(\frac p5\right)=-1$ ✗, $\left(\frac{17}p\right)=\left(\frac p{17}\right)=1$ ✓. ⑤`,
+  flow:[
+    {k:'calc', t:'(−2/5) = −1, (−2/11) = 1, (−2/17) = 1', d:''},
+    {k:'calc', t:'→ (p/5) = −1, (p/11) = 1, (p/17) = 1', d:'곱셈성'},
+    {k:'thm',  t:'이차 상호법칙', d:''},
+    {k:'calc', t:'(−11/p) = (p/11) = 1, (5/p) = (p/5) = −1, (17/p) = (p/17) = 1', d:''},
+    {k:'goal', t:'⑤ ㄱ, ㄷ', d:''}
+  ],
+  concepts:[C.qrecip, C.legendre, C.crt],
+  methods:[
+    {name:'상호법칙', steps:[
+      {t:'조건', b:R`법 935의 이차잉여 ⇔ 법 5, 11, 17 각각에서 이차잉여. $\left(\frac{-2}5\right)=\left(\frac35\right)=-1$, $\left(\frac{-2}{11}\right)=\left(\frac{-1}{11}\right)\left(\frac2{11}\right)=(-1)(-1)=1$, $\left(\frac{-2}{17}\right)=1\cdot1=1$. 따라서 $\left(\frac p5\right)=-1$, $\left(\frac p{11}\right)=\left(\frac p{17}\right)=1$.`},
+      {t:'ㄱ', b:R`$\left(\frac{-11}p\right)=\left(\frac{-1}p\right)\left(\frac{11}p\right)$, 상호법칙 $\left(\frac{11}p\right)=(-1)^{\frac{p-1}2}\left(\frac p{11}\right)=\left(\frac{-1}p\right)$ → $\left(\frac{-11}p\right)=\left(\frac{-1}p\right)^2=1$ ✓.`,
+       why:R`$11\equiv3\pmod4$이라 부호가 $p$에 따라 바뀌는데, 마침 $-1$이 붙어 있어서 그 부호가 정확히 상쇄돼요. $-11\equiv1\pmod4$인 수는 상호법칙이 깔끔해요.`},
+      {t:'ㄴ, ㄷ', b:R`$5,17\equiv1\pmod4$ → $\left(\frac5p\right)=\left(\frac p5\right)=-1$ ✗, $\left(\frac{17}p\right)=\left(\frac p{17}\right)=1$ ✓. ⑤`}
+    ]}
+  ],
+  answer:R`⑤ ㄱ, ㄷ`,
+  check:[R`$(2/11)$: $11\equiv3\pmod8$ → $-1$. $(2/17)$: $17\equiv1\pmod8$ → $1$.`, R`예: $p=47$이 조건을 만족, $-11\equiv36=6^2\pmod{47}$ ✓.`],
+  traps:[R`ㄱ을 $\left(\frac{11}p\right)$만 보고 판단하면 부호를 놓쳐요.`]
 }
 
 };
