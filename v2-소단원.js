@@ -633,6 +633,15 @@ window.V2ALGO['이산수학'] = {
   }
 };
 window.V2ALGO['미분기하학'] = {
+  rev:{
+    when:R`회전면(현수면 포함)의 주곡률·$K$·$H$·법곡률`,
+    steps:[
+      R`**회전면 매개화** $(h(r),r\cos\theta,r\sin\theta)$ 등 → $F=f=0$.`,
+      R`**주곡률** $=e/E$, $g/G$ (자오선·위선 방향).`,
+      R`**법곡률**: $\frac{\mathrm{II}(\mathbf w)}{\mathrm I(\mathbf w)}$ 또는 주방향과의 각으로 오일러 공식.`,
+      R`**검산**: 현수면은 $H=0$.`
+    ]
+  },
   fform:{
     when:R`매개곡면·그래프 곡면의 접평면, $K$, $H$, 주곡률`,
     steps:[

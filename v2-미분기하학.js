@@ -38,7 +38,15 @@ const C = {
   eulerf:{name:'오일러 공식 (법곡률과 주곡률)',
     easy:R`주방향에서 $\theta$만큼 돈 방향의 법곡률은 $\kappa_n=k_1\cos^2\theta+k_2\sin^2\theta$. 그래서 법곡률의 평균은 평균곡률 $H$, 최대·최소는 두 주곡률이에요.`,
     formal:R`$\kappa_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta$, $\frac1\pi\int_0^\pi\kappa_n\,d\theta=\frac{k_1+k_2}2=H$. $k_1,k_2$는 $x^2-2Hx+K=0$의 두 근.`,
-    ex:R`$k_1+k_2=\frac{11}4$, $k_1k_2=\frac32$ → $2,\frac34$.`}
+    ex:R`$k_1+k_2=\frac{11}4$, $k_1k_2=\frac32$ → $2,\frac34$.`},
+  revsurf:{name:'회전면: 자오선·위선 방향이 주방향',
+    easy:R`회전면에서는 자오선(단면 곡선) 방향과 위선(회전 원) 방향이 바로 주방향이에요($F=f=0$). 자오선 방향 주곡률은 단면 곡선의 곡률, 위선 방향은 "법선이 회전축에 닿기까지 거리"의 역수예요.`,
+    formal:R`축 둘레로 $r\mapsto h(r)$을 돌린 곡면: $k_{\text{자오}}=\dfrac{h''}{(1+h'^2)^{3/2}}$, $k_{\text{위선}}=\dfrac{h'}{r\sqrt{1+h'^2}}$ (법선 방향에 따라 부호). $K=k_{\text{자오}}k_{\text{위선}}$.`,
+    ex:R`$x=\frac{r^4}4$: $k_{\text{자오}}=\frac{3r^2}{(1+r^6)^{3/2}}$, $k_{\text{위선}}=\frac{r^2}{\sqrt{1+r^6}}$.`},
+  minimal:{name:'현수면과 극소곡면 ($H=0$)',
+    easy:R`현수선 $y=c\cosh\frac xc$를 돌린 현수면은 어디서나 평균곡률 $H=0$인 극소곡면이에요. 그래서 두 주곡률이 $\pm k$로 부호만 반대이고 $K=-k^2<0$.`,
+    formal:R`$X=(cu,\ c\cosh u\cos v,\ c\cosh u\sin v)$: $K=-\dfrac1{c^2\cosh^4u}$, $H=0$.`,
+    ex:R`$c=2$, $u=0$: $K=-\frac14$.`}
 };
 
 window.V2['미분기하학'] = {
@@ -529,6 +537,100 @@ $$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
   answer:R`$d=\dfrac32$, $K=1$`,
   half:[R`**법선 평행 → $p=(1,1,\frac12)$, $d=\frac32$**.`, R`**그래프 공식 $K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}=1$**.`],
   traps:[R`분모 지수는 2 (평균곡률은 $\frac32$). 헷갈리면 $K$는 "길이²"의 역수 단위라 2제곱이라고 기억해요.`]
+},
+// ═══════════════════════════════════════
+// 회전면의 주곡률·법곡률
+// ═══════════════════════════════════════
+'2025a9': {
+  kind:'서술형',
+  title:R`현수면 $X=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$, $(0,\frac\pi4)$의 접평면·$K$·$H$`,
+  problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면
+$$X(u,v)=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$$
+위의 $u=0$, $v=\frac\pi4$인 점 P에서 접평면(tangent plane)의 방정식을 풀이 과정과 함께 쓰시오. 또한 점 P에서 곡면 $X$의 가우스곡률(Gaussian curvature) $K$와 평균곡률(mean curvature) $H$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`P$=(1,\sqrt2,\sqrt2)$, $X_u=(2,0,0)$, $X_v=(0,-\sqrt2,\sqrt2)$ → 법선 $\parallel(0,1,1)$ → $y+z=2\sqrt2$. $E=G=4$, $F=0$; $e=-2$, $f=0$, $g=2$ → $K=\frac{-4}{16}=-\frac14$, $H=\frac{-8+8}{32}=0$.`,
+  flow:[
+    {k:'calc', t:'P = (1, √2, √2), X_u = (2, 0, 0), X_v = (0, −√2, √2)', d:''},
+    {k:'calc', t:'X_u × X_v ∥ (0, 1, 1) → y + z = 2√2', d:''},
+    {k:'calc', t:'E = 4, F = 0, G = 4', d:''},
+    {k:'calc', t:'n = −(0,1,1)/√2: e = −2, f = 0, g = 2', d:'X_uu = (0, √2, √2), X_vv = (0, −√2, −√2)'},
+    {k:'goal', t:'K = (eg − f²)/(EG − F²) = −1/4, H = 0', d:'현수면 = 극소곡면'}
+  ],
+  concepts:[C.fundform, C.minimal],
+  methods:[
+    {name:'기본형식', steps:[
+      {t:'접평면', b:R`$X_u=(2,2\sinh u\cos v,2\sinh u\sin v)\to(2,0,0)$, $X_v=(0,-2\cosh u\sin v,2\cosh u\cos v)\to(0,-\sqrt2,\sqrt2)$. 외적 $(0,-2\sqrt2,-2\sqrt2)\parallel(0,1,1)$. 접평면 $(y-\sqrt2)+(z-\sqrt2)=0$ → $y+z=2\sqrt2$.`},
+      {t:'계수', b:R`$E=4$, $F=0$, $G=4$. $\mathbf n=-\frac1{\sqrt2}(0,1,1)$. $X_{uu}=(0,2\cosh u\cos v,2\cosh u\sin v)\to(0,\sqrt2,\sqrt2)$ → $e=-2$. $X_{uv}\to(0,0,0)$ ($\sinh0=0$) → $f=0$. $X_{vv}=-(0,\sqrt2,\sqrt2)$ → $g=2$.`},
+      {t:R`$K$, $H$`, b:R`$K=\frac{-4-0}{16}=-\frac14$, $H=\frac{eG+gE}{2EG}=\frac{-8+8}{32}=0$.`,
+       why:R`$x=1+2u$, $\sqrt{y^2+z^2}=2\cosh u$ → 반지름 $=2\cosh\frac{x-1}2$인 현수선을 $x$축으로 돌린 현수면이에요. 현수면은 극소곡면이라 $H=0$이 당연한 결과예요.`}
+    ]},
+    {name:'회전면 공식 (검산)', steps:[
+      {t:'주곡률', b:R`단면 $r=2\cosh\frac{x-1}2$: 자오선 곡률 $\frac{r''}{(1+r'^2)^{3/2}}=\frac{\frac12\cosh}{\cosh^3}\to\frac12$, 위선 곡률 크기 $\frac1{r\sqrt{1+r'^2}}=\frac12$, 부호 반대 → $K=-\frac14$, $H=0$ ✓`}
+    ]}
+  ],
+  answer:R`접평면 $y+z=2\sqrt2$, $K=-\dfrac14$, $H=0$`,
+  half:[R`**$X_u\times X_v\parallel(0,1,1)$ → $y+z=2\sqrt2$**.`, R`**$E=G=4$, $e=-g$ → $K=-\frac14$, $H=0$**.`],
+  traps:[R`법선 방향을 반대로 잡으면 $e,g$ 부호가 바뀌지만 $K$, $H=0$은 그대로예요.`]
+},
+
+// ═══════════════════════════════════════
+'2018b5': {
+  kind:'서술형',
+  title:R`$X=(u\cos v,\ u\sin v,\ \frac1u)$의 $(1,0,1)$에서 주곡률과 $\mathbf w$ 방향 법곡률`,
+  problem:R`곡면
+$$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
+위의 점 $p=(1,0,1)$에서 주곡률(principal curvature) $k_1$, $k_2$ $(k_1>k_2)$의 값을 풀이 과정과 함께 쓰시오. 또한 점 $p$에서 단위접벡터(unit tangent vector) $\mathbf w=\frac1{\sqrt3}(1,1,-1)$ 방향으로의 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
+  idea: R`$p$: $u=1,v=0$. $X_u=(1,0,-1)$, $X_v=(0,1,0)$, $E=2,F=0,G=1$; $\mathbf n=\frac1{\sqrt2}(1,0,1)$, $e=\sqrt2$, $f=0$, $g=-\frac{\sqrt2}2$. 주곡률 $\frac{\sqrt2}2,-\frac{\sqrt2}2$. $\mathbf w=\frac1{\sqrt3}(X_u+X_v)$ → $\kappa_n=\frac{e+g}{E+G}=\frac{\sqrt2/2}{3}=\frac{\sqrt2}6$.`,
+  flow:[
+    {k:'calc', t:'X_u = (1, 0, −1), X_v = (0, 1, 0), E = 2, F = 0, G = 1', d:'u = 1, v = 0'},
+    {k:'calc', t:'n = (1, 0, 1)/√2, e = √2, f = 0, g = −√2/2', d:'X_uu = (0,0,2), X_vv = (−1,0,0)'},
+    {k:'thm',  t:'F = f = 0 → 주곡률 = e/E, g/G', d:'회전면'},
+    {k:'calc', t:'k₁ = √2/2, k₂ = −√2/2', d:''},
+    {k:'calc', t:'w = (X_u + X_v)/√3 → (a, b) = (1/√3, 1/√3)', d:''},
+    {k:'goal', t:'κ_n = (ea² + gb²)/(Ea² + Gb²) = √2/6', d:''}
+  ],
+  concepts:[C.revsurf, C.fundform, C.eulerf],
+  methods:[
+    {name:'제2기본형식 / 제1기본형식', steps:[
+      {t:'계수', b:R`$X_u=(\cos v,\sin v,-\frac1{u^2})\to(1,0,-1)$, $X_v=(0,1,0)$. $X_u\times X_v=(1,0,1)$ → $\mathbf n=\frac1{\sqrt2}(1,0,1)$. $X_{uu}=(0,0,\frac2{u^3})\to(0,0,2)$: $e=\sqrt2$. $X_{uv}=(0,1,0)\cdot\mathbf n=0$. $X_{vv}=(-1,0,0)$: $g=-\frac1{\sqrt2}$.`},
+      {t:'주곡률', b:R`$F=f=0$ → 좌표방향이 주방향: $\frac eE=\frac{\sqrt2}2$, $\frac gG=-\frac{\sqrt2}2$. $k_1=\frac{\sqrt2}2$, $k_2=-\frac{\sqrt2}2$.`,
+       why:R`회전면은 $F=f=0$이라 행렬을 대각화할 필요 없이 $e/E$, $g/G$가 바로 주곡률이에요.`},
+      {t:'법곡률', b:R`$\mathbf w=aX_u+bX_v$: $(a,b,-a)=\frac1{\sqrt3}(1,1,-1)$ → $a=b=\frac1{\sqrt3}$. $\kappa_n=\frac{\mathrm{II}(\mathbf w)}{\mathrm I(\mathbf w)}=\frac{\sqrt2\cdot\frac13-\frac{\sqrt2}2\cdot\frac13}{2\cdot\frac13+\frac13}=\frac{\sqrt2}6$.`}
+    ]},
+    {name:'오일러 공식으로', steps:[
+      {t:'각도', b:R`단위 주방향 $\mathbf e_1=\frac{X_u}{\sqrt2}$: $\cos\theta=\mathbf w\cdot\mathbf e_1=\frac{2}{\sqrt6}$, $\cos^2\theta=\frac23$. $\kappa_n=\frac{\sqrt2}2\cdot\frac23-\frac{\sqrt2}2\cdot\frac13=\frac{\sqrt2}6$ ✓`}
+    ]}
+  ],
+  answer:R`$k_1=\dfrac{\sqrt2}2$, $k_2=-\dfrac{\sqrt2}2$, 법곡률 $\dfrac{\sqrt2}6$`,
+  half:[R`**$E,F,G=2,0,1$, $e,f,g=\sqrt2,0,-\frac{\sqrt2}2$ → $\pm\frac{\sqrt2}2$**.`, R`**$\mathbf w=\frac1{\sqrt3}(X_u+X_v)$ → $\frac{\mathrm{II}}{\mathrm I}=\frac{\sqrt2}6$**.`],
+  traps:[R`$\mathbf w$의 좌표 $(a,b)$를 구할 때 $X_u$가 단위벡터가 아님에 주의($|X_u|=\sqrt2$).`]
+},
+
+// ═══════════════════════════════════════
+'2015b3': {
+  kind:'서술형',
+  title:R`[서술형 3번] $4x=(y^2+z^2)^2$ 위 점의 $K(u)$, $\mathbf w$ 방향 법곡률 $=ak_1+bk_2$의 $ab$`,
+  problem:R`(2015학년도 전공B 서술형 3번) 곡면 $M=\{(x,y,z)\in\mathbb R^3\mid4x=(y^2+z^2)^2\}$ 위의 점 $p=\left(\frac14u^4,\ u,\ 0\right)$ $(u>0)$에서의 접평면(tangent plane)을 $T_p(M)=\{\mathbf v_p\in\mathbb R^3\mid\mathbf v_p$는 $p$에서의 곡면 $M$의 접벡터$\}$라 하고 이 점에서의 주곡률(principal curvature)을 각각 $k_1(u)$, $k_2(u)$라 하자. 또, $T_p(M)$에 속하는 두 개의 단위접벡터(unit tangent vector) $\mathbf w_p$와 $(0,0,1)_p$가 이루는 각이 $\frac\pi6$이라고 하자. 점 $p$에서 곡면 $M$의 가우스 곡률 $K(u)$를 풀이 과정과 함께 쓰고, $\mathbf w_p$ 방향으로의 법곡률(normal curvature) $k(\mathbf w_p)$를 $ak_1(u)+bk_2(u)$ ($a,b$는 상수)로 나타낼 때 $ab$의 값을 풀이 과정과 함께 쓰시오. [5점]`,
+  idea: R`$x=\frac{r^4}4$를 $x$축으로 돌린 회전면. 자오선 곡률 $\frac{3r^2}{(1+r^6)^{3/2}}$, 위선 곡률 $\frac{r^2}{(1+r^6)^{1/2}}$ → $K=\frac{3u^4}{(1+u^6)^2}$. $(0,0,1)_p$는 위선(주)방향 → 오일러: $\kappa=\cos^2\frac\pi6k_{\text{위}}+\sin^2\frac\pi6k_{\text{자}}$ → $ab=\frac34\cdot\frac14=\frac3{16}$.`,
+  flow:[
+    {k:'calc', t:'M: x = r⁴/4, r = √(y² + z²) → x축 회전면', d:''},
+    {k:'calc', t:'X(r, θ) = (r⁴/4, r cos θ, r sin θ), p: r = u, θ = 0', d:''},
+    {k:'calc', t:'k_자 = 3r²/(1 + r⁶)^(3/2), k_위 = r²/(1 + r⁶)^(1/2)', d:''},
+    {k:'calc', t:'K = 3u⁴/(1 + u⁶)²', d:''},
+    {k:'thm',  t:'(0,0,1)_p = 위선 방향 = 주방향 → 오일러 공식', d:''},
+    {k:'goal', t:'κ = (3/4)k_위 + (1/4)k_자 → ab = 3/16', d:''}
+  ],
+  concepts:[C.revsurf, C.eulerf],
+  methods:[
+    {name:'회전면 매개화', steps:[
+      {t:'기본형식', b:R`$X(r,\theta)=\left(\frac{r^4}4,r\cos\theta,r\sin\theta\right)$. $X_r=(r^3,\cos\theta,\sin\theta)$, $X_\theta=(0,-r\sin\theta,r\cos\theta)$: $E=1+r^6$, $F=0$, $G=r^2$. $\mathbf n=\frac{(1,-r^3\cos\theta,-r^3\sin\theta)}{\sqrt{1+r^6}}$. $e=X_{rr}\cdot\mathbf n=\frac{3r^2}{\sqrt{1+r^6}}$, $f=0$, $g=X_{\theta\theta}\cdot\mathbf n=\frac{r^4}{\sqrt{1+r^6}}$.`},
+      {t:R`$K$`, b:R`$K=\frac{eg}{EG}=\frac{3r^6/(1+r^6)}{(1+r^6)r^2}=\frac{3r^4}{(1+r^6)^2}$, $r=u$: $K(u)=\frac{3u^4}{(1+u^6)^2}$.`},
+      {t:R`$ab$`, b:R`$p$($\theta=0$)에서 $X_\theta\parallel(0,0,1)$ → $(0,0,1)_p$는 주방향(위선). 오일러 공식: $k(\mathbf w_p)=k_{\text{위}}\cos^2\frac\pi6+k_{\text{자}}\sin^2\frac\pi6=\frac34k_{\text{위}}+\frac14k_{\text{자}}$. 어느 쪽을 $k_1$이라 불러도 $\{a,b\}=\{\frac34,\frac14\}$ → $ab=\frac3{16}$.`,
+       why:R`$\mathbf w$의 구체적 성분을 몰라도 "주방향과 이루는 각"만 알면 오일러 공식으로 법곡률이 정해져요. 그래서 $(0,0,1)$이 주방향이라는 걸 보이는 게 핵심이에요.`}
+    ]}
+  ],
+  answer:R`$K(u)=\dfrac{3u^4}{(1+u^6)^2}$, $ab=\dfrac3{16}$`,
+  half:[R`**회전면 매개화 → $E,G,e,g$ → $K=\frac{3u^4}{(1+u^6)^2}$**.`, R`**$(0,0,1)$이 주방향 → 오일러 공식 → $ab=\frac3{16}$**.`],
+  traps:[R`$\mathbf w$와 $(0,0,1)$의 각이 $\frac\pi6$이니 $\cos^2$은 위선 쪽 곡률에 붙어요. 반대로 붙여도 곱은 같지만 서술 과정은 정확히.`]
 }
 
 };
