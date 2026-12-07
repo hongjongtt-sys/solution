@@ -53,7 +53,7 @@ window.theoryBook = function(subj) {
   order.forEach(s => bySub[s] = {cards:[], see:(seeAlso[s]||[])});
   Object.keys(home).forEach(k => { const s = home[k]; if (bySub[s]) bySub[s].cards.push(k); });
   // 정렬: 기출에 많이 쓰인 카드 먼저, 미출제는 뒤
-  order.forEach(s => bySub[s].cards.sort((a,b) => (!!cards[a].card.nk - !!cards[b].card.nk) || cards[b].uses.size - cards[a].uses.size));
+  order.forEach(s => bySub[s].cards.sort((a,b) => (!!cards[b].card.pin - !!cards[a].card.pin) || (!!cards[a].card.nk - !!cards[b].card.nk) || cards[b].uses.size - cards[a].uses.size));
   return CACHE[subj] = {cards, home, bySub, order, subName: s => { const [cat,sid] = s.split('/'); const r = (SUBS[cat]||[]).find(x=>x[0]===sid); return r ? r[1] : sid; }};
 };
 

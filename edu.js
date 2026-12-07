@@ -65,6 +65,7 @@ function partHtml(p, pt, k, opt) {
     ${!review && pt.cue && pt.cue.length ? `<div class="edu-cue"><div class="edu-lbl">📍 지문 단서</div>${pt.cue.map(c=>`<div class="edu-quote">${fmt(c)}</div>`).join('')}</div>` : ''}
     <div class="edu-ans"><div class="edu-lbl">✍ 답안 문장</div>${(pt.ans||[]).map(x=>`<p>${fmt(x)}</p>`).join('')}
       ${pt.link?`<p class="edu-link">🔗 ${fmt(pt.link)}</p>`:''}</div>
+    ${pt.alts && pt.alts.length ? `<div class="list-box lb-alt"><details class="fold"><summary><span class="v2-lbl" style="display:inline">✅ 이렇게 써도 정답</span><span class="fold-hint">${pt.alts.length}개</span></summary><div class="fold-body">${pt.alts.map(x=>`<div class="alt-i"><b>${fmt(x.n)}</b><div>${fmt(x.a)}</div>${x.w?`<div class="alt-w">💡 ${fmt(x.w)}</div>`:''}</div>`).join('')}</div></details></div>` : ''}
     ${!review && pt.why ? `<details class="why"><summary>왜 이 답이지?</summary><div class="why-b">${fmt(pt.why)}</div></details>` : ''}
     ${!review && pt.traps && pt.traps.length ? `<div class="list-box lb-trap"><details class="fold"><summary><span class="v2-lbl" style="display:inline">⚠ 함정</span><span class="fold-hint">${pt.traps.length}개</span></summary><div class="fold-body"><ul>${pt.traps.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></div></details></div>` : ''}
     ${!review && pt.concepts && pt.concepts.length ? `<div class="edu-cc">${pt.concepts.map(c=>`<details class="cc"><summary>${fmt(c.name)}</summary><div class="cc-body">
@@ -140,6 +141,7 @@ function partPrint(pt, k) {
     <div class="pp-b"><b>요구</b> ${fmt(pt.q)}</div>
     ${(pt.cue||[]).length?`<div class="pp-why"><b>지문 단서</b> ${pt.cue.map(fmt).join(' / ')}</div>`:''}
     <div class="pp-b">${(pt.ans||[]).map(x=>`<div>${fmt(x)}</div>`).join('')}${pt.link?`<div><b>🔗</b> ${fmt(pt.link)}</div>`:''}</div>
+    ${(pt.alts||[]).length?`<div class="pp-why"><b>✅ 이렇게 써도 정답</b>${pt.alts.map(x=>`<div>• <b>${fmt(x.n)}</b> ${fmt(x.a)}${x.w?` <i>(${fmt(x.w)})</i>`:''}</div>`).join('')}</div>`:''}
     ${pt.why?`<div class="pp-why"><b>왜?</b> ${fmt(pt.why)}</div>`:''}
     ${(pt.traps||[]).length?`<div class="pp-why"><b>⚠ 함정</b> ${pt.traps.map(fmt).join(' / ')}</div>`:''}</div>`;
 }
