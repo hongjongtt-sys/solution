@@ -24,11 +24,12 @@ window.theoryBook = function(subj) {
   const subOf = {}, order = [];
   Object.keys(SUBS).forEach(cat => SUBS[cat].forEach(([sid,name,ids]) => { order.push(cat+'/'+sid); ids.forEach(id => subOf[id] = cat+'/'+sid); }));
   // 먼저 C에 없는 문항 고유 카드를 이름으로 등록(합치기 대상이 될 수 있으므로)
-  (S.problems||[]).forEach(p => (p.concepts||[]).forEach(c => {
+  const U = theoryUnits(subj);
+  U.forEach(p => (p.concepts||[]).forEach(c => {
     if (Object.keys(C).some(k => C[k] === c) || byName[norm(c.name)]) return;
     const k = 'n:' + norm(c.name); if (!cards[k]) cards[k] = {key:k, card:c, uses:new Set()};
   }));
-  (S.problems||[]).forEach(p => (p.concepts||[]).forEach(c => cards[resolve(c)].uses.add(p.id)));
+  U.forEach(p => (p.concepts||[]).forEach(c => cards[resolve(c)].uses.add(p.id)));
   // 대표 소단원 = 가장 많이 쓰인 소단원 (같으면 앞 소단원), th 파일에서 지정 가능
   const home = {}, seeAlso = {};
   Object.values(cards).forEach(o => {
@@ -56,10 +57,22 @@ window.theoryBook = function(subj) {
   return CACHE[subj] = {cards, home, bySub, order, subName: s => { const [cat,sid] = s.split('/'); const r = (SUBS[cat]||[]).find(x=>x[0]===sid); return r ? r[1] : sid; }};
 };
 
-function probLabel(p) { return `${p.year} ${/^전공/.test(p.type)?p.type.slice(2):p.type+' '}${p.id.replace(/^\d{4}[ab]/,'')}번`; }
+// 이론서가 보는 "문항 단위": 보통은 문항, 교육학은 하위 질문(본론)
+function theoryUnits(subj) {
+  const S = window.SUBJECTS[subj] || {};
+  if (subj === '교육학' && window.eduUnits) {
+    const VS = ((window.V2SUBS||{})[subj]) || {};
+    return eduUnits().map(u => { let sub = null, subName = ''; Object.keys(VS).forEach(cat => VS[cat].forEach(([sid,name,ids]) => { if (ids.includes(u.id)) { sub = sid; subName = name; } }));
+      const a = (window.EDU_AREAS||[]).find(x=>x.id===u.part.area) || {name:''};
+      return {id:u.id, pid:u.pid, year:u.p.year, type:'교육학', concepts:u.part.concepts||[], cat:u.part.area, sub, subName, label:`${u.p.year} 본론${u.k+1} ${a.name}`}; });
+  }
+  return (S.problems||[]).map(p => ({id:p.id, pid:p.id, year:p.year, type:p.type, concepts:p.concepts||[], cat:p.cat, sub:p.sub, subName:p.subName}));
+}
+window.theoryUnits = theoryUnits;
+function probLabel(p) { return p.label || `${p.year} ${/^전공/.test(p.type)?p.type.slice(2):p.type+' '}${p.id.replace(/^\d{4}[ab]/,'')}번`; }
 function sortedUses(subj, o) {
-  const S = window.SUBJECTS[subj];
-  return [...o.uses].map(id => (S.problems||[]).find(p=>p.id===id)).filter(Boolean).sort(newestFirst);
+  const U = theoryUnits(subj);
+  return [...o.uses].map(id => U.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>b.year-a.year || String(a.id).localeCompare(String(b.id)));
 }
 function waysHtml(c) {
   if (!c.ways || !c.ways.length) return '';
@@ -113,13 +126,13 @@ window.thContent = function() {
     const algo = ((window.V2ALGO||{})[subj]||{})[sid];
     const sec = B.bySub[s] || {cards:[], see:[]};
     const S = window.SUBJECTS[subj], SUBS = window.V2SUBS[subj][cat].find(x=>x[0]===sid);
-    const nprob = (SUBS[2]||[]).filter(id=>(S.problems||[]).some(p=>p.id===id)).length;
+    const nprob = subj==='교육학' ? (SUBS[2]||[]).length : (SUBS[2]||[]).filter(id=>(S.problems||[]).some(p=>p.id===id)).length;
     const cardsHtml = sec.cards.map(k => {
       const o = B.cards[k], c = o.card, us = sortedUses(subj, o);
       const elsewhere = [...new Set(us.map(p=>p.sub && (p.cat+'/'+p.sub)).filter(x=>x && x!==s))];
       return `<details class="cc th-card" id="th-${cssId(k)}"><summary>${c.nk?'<span class="th-nk">미출제</span>':''}${fmt(c.name)}${us.length?`<span class="th-n">기출 ${us.length}</span>`:''}</summary><div class="cc-body">
         ${cardBody(c)}
-        ${us.length?`<div class="th-links"><span class="th-lk">📝 이 개념이 쓰인 기출</span><div class="rel">${us.map(p=>`<button onclick="jumpTo('${p.id}')">${probLabel(p)}${p.sub&&(p.cat+'/'+p.sub)!==s?` · ${esc(p.subName||'')}`:''}</button>`).join('')}</div></div>`:''}
+        ${us.length?`<div class="th-links"><span class="th-lk">📝 이 개념이 쓰인 기출</span><div class="rel">${us.map(p=>`<button onclick="jumpTo('${p.pid}')">${probLabel(p)}${p.sub&&(p.cat+'/'+p.sub)!==s?` · ${esc(p.subName||'')}`:''}</button>`).join('')}</div></div>`:''}
         ${elsewhere.length?`<div class="th-also">다른 소단원에서도 쓰여요: ${elsewhere.map(x=>`<button class="th-sub-btn" onclick="thSel('${x.split('/')[0]}','${x.split('/')[1]}')">${esc(B.subName(x))}</button>`).join(' ')}</div>`:''}
       </div></details>`;
     }).join('');

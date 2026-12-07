@@ -59,6 +59,7 @@ window.algoHtml = function(a) {
   return `<div class="algo">${a.when?`<div class="algo-when"><b>언제?</b> ${fmt(a.when)}</div>`:''}<ol>${(a.steps||[]).map(s=>`<li>${fmt(s)}</li>`).join('')}</ol>${a.tip?`<div class="algo-tip"><b>팁</b> ${fmt(a.tip)}</div>`:''}</div>`;
 };
 window.printSheet = function(mode) {
+  if (CUR_SUBJ==='교육학' && window.eduPrint) return eduPrint(mode);
   const ps = visibleProblems();
   if (!ps.length) { alert('인쇄할 문제가 없어요. 과목과 범위를 먼저 골라 주세요.'); return; }
   if (ps.length > 40 && !confirm(`${ps.length}문항이에요. 범위를 좁히면(소단원·연도) 더 빨라요. 계속할까요?`)) return;
