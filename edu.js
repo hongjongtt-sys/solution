@@ -60,7 +60,7 @@ function partHtml(p, pt, k, opt) {
   const a = areaInfo(pt.area), sn = subName(pt.area, pt.sub);
   const review = opt && opt.review;
   return `<div class="edu-part" style="border-left-color:${a.color}">
-    <div class="edu-ph"><span class="edu-no" style="background:${a.light};color:${a.color}">본론 ${k+1}</span><span class="tag" style="background:${a.light};color:${a.color}">${esc(a.name)}${sn?' › '+esc(sn):''}</span><span class="edu-pts">${pt.pts}점</span></div>
+    <div class="edu-ph"><span class="edu-no" style="background:${a.light};color:${a.color}">${opt&&opt.yq?'예상 하위질문':'본론 '+(k+1)}</span><span class="tag" style="background:${a.light};color:${a.color}">${esc(a.name)}${sn?' › '+esc(sn):''}</span><span class="edu-pts">${pt.pts}점</span></div>
     <div class="edu-q"><b>요구</b> ${fmt(pt.q)}</div>
     ${!review && pt.cue && pt.cue.length ? `<div class="edu-cue"><div class="edu-lbl">📍 지문 단서</div>${pt.cue.map(c=>`<div class="edu-quote">${fmt(c)}</div>`).join('')}</div>` : ''}
     <div class="edu-ans"><div class="edu-lbl">✍ 답안 문장</div>${(pt.ans||[]).map(x=>`<p>${fmt(x)}</p>`).join('')}
@@ -76,6 +76,8 @@ function partHtml(p, pt, k, opt) {
   </div>`;
 }
 window.eduBody = function(p) {
+  if (p.yq) return `<div class="v2-sec"><div class="v2-lbl">💡 연계할 논술 주제(가정)</div><div class="idea">‘${fmt(p.theme||'')}’ — 답안 문장 뒤의 🔗 연계 문장이 이 주제로 이어 주는 한 줄이에요.</div></div>
+    <div class="sol">${(p.parts||[]).map((pt,k)=>partHtml(p,pt,k,{review:REVIEW, yq:true})).join('')}</div>`;
   const skel = `<div class="edu-skel"><span>서론</span>${(p.parts||[]).map((pt,k)=>`<span style="background:${areaInfo(pt.area).light};color:${areaInfo(pt.area).color}">본론${k+1} ${esc(areaInfo(pt.area).name)}</span>`).join('')}<span>결론</span></div>`;
   return `<div class="v2-sec">
       ${p.rubric?`<details class="fold"><summary><span class="fold-h">📋 배점</span><span class="fold-hint">채점 요소 ${p.rubric.length}줄</span></summary><div class="fold-body edu-rubric">${p.rubric.map(r=>`<div>${fmt(r)}</div>`).join('')}</div></details>`:''}
@@ -150,7 +152,16 @@ window.eduPrint = function(mode) {
   let root = document.getElementById('print-root');
   if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
   let html = '', title = '';
-  if (CUR_VIEW === 'year') {
+  if (CUR_VIEW === 'yq') {
+    const ps = (window.yqList ? yqList(SUBJ) : []).filter(p => (!CUR_FCAT || p.cat===CUR_FCAT) && (!CUR_SUB || p.sub===CUR_SUB));
+    if (!ps.length) { alert('인쇄할 문항이 없어요.'); return; }
+    title = `교육학 예상문항 ${mode==='q'?'문제지':'답안지'} (${ps.length}문항)`;
+    html = ps.map(p => { const pt = p.parts[0], a = areaInfo(pt.area), sn = subName(pt.area, pt.sub);
+      return `<section class="pp-page"><div class="pp-head"><b>${esc(yqLabel(p))}</b><span>${esc(a.name)}${sn?' › '+esc(sn):''} · ${esc(p.kind)}</span><span>${pt.pts}점</span></div>
+      <div class="pp-prob">${esc(p.problem)}</div>
+      <div class="pp-b"><b>요구</b> ${fmt(pt.q)} <span style="color:#777">(연계 주제: ${esc(p.theme||'')})</span></div>
+      ${mode==='q' ? '<div class="pp-space">답안</div>' : partPrint(pt, 0)}</section>`; }).join('');
+  } else if (CUR_VIEW === 'year') {
     const ids = [...document.querySelectorAll('#content-area .card')].map(c=>c.id.replace(/^c-/,''));
     const ps = ids.map(id=>(S.problems||[]).find(p=>p.id===id)).filter(Boolean);
     if (!ps.length) { alert('인쇄할 문항이 없어요.'); return; }
