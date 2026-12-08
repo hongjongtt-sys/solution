@@ -3,13 +3,15 @@
 function visibleProblems() {
   const S = window.SUBJECTS[CUR_SUBJ]; if (!S) return [];
   const ids = [...document.querySelectorAll('#content-area .card')].map(c=>c.id.replace(/^c-/,''));
-  return ids.map(id=>(S.problems||[]).find(p=>p.id===id)).filter(Boolean);
+  const Y = window.yqList ? yqList(CUR_SUBJ) : [];
+  return ids.map(id=>(S.problems||[]).find(p=>p.id===id) || Y.find(p=>p.id===id)).filter(Boolean);
 }
 function head(p) {
-  return `<div class="pp-head"><b>${p.year} ${esc(p.type)} ${esc(p.id.replace(/^\d{4}[ab]/,''))}번</b>
+  return `<div class="pp-head"><b>${plab(p)}</b>
     <span>${esc(CUR_SUBJ)} › ${esc(catName(p.cat))}${p.subName?' › '+esc(p.subName):''}</span>
     <span>${p.pts}점 · ${kindOf(p)}</span></div>`;
 }
+function plab(p) { return p.yq ? esc(yqLabel(p)) : `${p.year} ${esc(p.type)} ${esc(p.id.replace(/^\d{4}[ab]/,''))}번`; }
 function stepsHtml(p) {
   if (p.methods) return p.methods.map((m,i)=>`<div class="pp-mt">${p.methods.length>1?`풀이 ${i+1} · `:''}${esc(m.name)}</div>`+
     (m.steps||[]).map((st,j)=>`<div class="pp-step"><div class="pp-st"><b>STEP ${j+1}</b> ${fmt(st.t)}</div><div class="pp-b">${fmt(st.b)}</div>${st.why?`<div class="pp-why"><b>왜?</b> ${fmt(st.why)}</div>`:''}</div>`).join('')).join('');
@@ -25,7 +27,7 @@ function problemSheet(ps) {
     ${p.probFig?`<div class="pp-dia">${p.probFig}</div>`:''}
     <div class="pp-space">풀이</div></section>`).join('');
   const key = `<section class="pp-page"><h2 class="pp-h2">정답표</h2><table class="pp-key"><tr><th>#</th><th>문항</th><th>정답</th></tr>
-    ${ps.map((p,i)=>`<tr><td>${i+1}</td><td>${p.year} ${esc(p.type)} ${esc(p.id.replace(/^\d{4}[ab]/,''))}번</td><td>${fmt(p.answer)}</td></tr>`).join('')}</table></section>`;
+    ${ps.map((p,i)=>`<tr><td>${i+1}</td><td>${plab(p)}</td><td>${fmt(p.answer)}</td></tr>`).join('')}</table></section>`;
   return pages + key;
 }
 function solutionSheet(ps) {
@@ -38,7 +40,7 @@ function solutionSheet(ps) {
     g.ps.forEach(p=>(p.concepts||[]).forEach(c=>{ const k=key(c.name); if(!seen.has(k)){ seen.add(k); cs.push(c); } }));
     const algo = ((window.V2ALGO||{})[CUR_SUBJ]||{})[g.sub];
     const intro = `<section class="pp-page pp-intro"><h2 class="pp-h2">${esc(catName(g.cat))}${g.subName?' › '+esc(g.subName):''}</h2>
-      <div class="pp-meta">문항 ${g.ps.length}개: ${g.ps.map(p=>`${p.year} ${esc(p.type.slice(2))}${esc(p.id.replace(/^\d{4}[ab]/,''))}`).join(', ')}</div>
+      <div class="pp-meta">문항 ${g.ps.length}개: ${g.ps.map(p=>p.yq?esc(yqLabel(p)):`${p.year} ${esc(p.type.slice(2))}${esc(p.id.replace(/^\d{4}[ab]/,''))}`).join(', ')}</div>
       ${cs.length?`<h3 class="pp-h3">📘 이 소단원에 쓰이는 개념</h3>${cs.map(c=>`<div class="pp-cc"><div class="pp-ccn">${fmt(c.name)}</div>
         ${c.easy?`<div><b>쉽게</b> ${fmt(c.easy)}</div>`:''}${c.formal?`<div><b>정확히</b> ${fmt(c.formal)}</div>`:''}${c.ex?`<div><b>예시</b> ${fmt(c.ex)}</div>`:''}</div>`).join('')}`:''}
       ${algo?`<h3 class="pp-h3">🧭 유형별 알고리즘</h3>${algoHtml(algo)}`:''}
@@ -65,7 +67,7 @@ window.printSheet = function(mode) {
   if (ps.length > 40 && !confirm(`${ps.length}문항이에요. 범위를 좁히면(소단원·연도) 더 빨라요. 계속할까요?`)) return;
   let root = document.getElementById('print-root');
   if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
-  const title = `${CUR_SUBJ} ${mode==='q'?'문제지':'해설지'} (${ps.length}문항)`;
+  const title = `${CUR_SUBJ} ${CUR_VIEW==='yq'?'예상문항 ':''}${mode==='q'?'문제지':'해설지'} (${ps.length}문항)`;
   root.innerHTML = `<div class="pp-cover">${esc(title)}</div>` + (mode==='q' ? problemSheet(ps) : solutionSheet(ps));
   renderMath(root); fitPrint(root);
   document.body.classList.add('printing');

@@ -199,7 +199,7 @@ details.fold>.fold-body{padding:2px 12px 12px}
 
 .t-kind-g{background:#e8eefc;color:#1a4a9f}
 .t-kind-s{background:#fbeee0;color:#9a4a0c}
-.t-new{background:#1a6b40;color:#fff}
+.t-new{background:#1a6b40;color:#fff}.t-yq{background:#b3541e;color:#fff}
 .t-old{background:#eceae4;color:#6b6457;border:1px dashed #b8b0a0}
 .v2-sec{padding:13px 14px;border-bottom:1px solid var(--b1)}
 .v2-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--t3);margin-bottom:8px}
@@ -303,9 +303,10 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
   </div>
   <div class="subj-bar"><div class="subj-inner" id="subj-tabs"></div></div>
   <div class="view-bar">
-    <button class="view-btn on" onclick="switchView('year',this)">📅 연도순</button>
-    <button class="view-btn"   onclick="switchView('freq',this)">⭐ 빈도순</button>
-    <button class="view-btn"   onclick="switchView('theory',this)">📚 이론서</button>
+    <button class="view-btn on" data-v="year" onclick="switchView('year',this)">📅 연도순</button>
+    <button class="view-btn"   data-v="freq" onclick="switchView('freq',this)">⭐ 빈도순</button>
+    <button class="view-btn"   data-v="yq" onclick="switchView('yq',this)">🎯 예상</button>
+    <button class="view-btn"   data-v="theory" onclick="switchView('theory',this)">📚 이론서</button>
   </div>
 </div>
 
@@ -355,6 +356,9 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
 <script src="th-위상수학.js"></script>
 <script src="th-교육학.js"></script>
 <script src="theory.js"></script>
+<script src="yq.js"></script>
+<script src="yq-현대대수학.js"></script>
+<script src="yq-확률과통계.js"></script>
 <script>
 // ── state ──
 let V2_ONLY = false;
@@ -494,6 +498,7 @@ function renderNav() {
   const s = window.SUBJECTS[CUR_SUBJ];
   const cats = s.categories || [];
   if (CUR_VIEW === 'theory') { el.innerHTML = thNav(); return; }
+  if (CUR_VIEW === 'yq') { el.innerHTML = window.yqNav ? yqNav() : ''; return; }
 
   const v2t = `<div class="print-btns"><button onclick="printSheet('q')">🖨 문제지</button><button onclick="printSheet('s')">🖨 해설지</button></div><label class="v2-only"><input type="checkbox" ${V2_ONLY?'checked':''} onchange="V2_ONLY=this.checked;renderContent();setTimeout(()=>renderMath(),80)"> 새 해설만 보기</label>`;
   if (CUR_VIEW === 'year') {
@@ -571,7 +576,7 @@ function renderContent() {
   const el = document.getElementById('content-area');
   if (!CUR_SUBJ) { el.innerHTML=''; return; }
   const s = window.SUBJECTS[CUR_SUBJ];
-  el.innerHTML = CUR_VIEW==='theory' ? thContent() : CUR_VIEW==='year' ? buildYear(s) : buildFreq(s);
+  el.innerHTML = CUR_VIEW==='theory' ? thContent() : CUR_VIEW==='yq' ? (window.yqContent ? yqContent() : '') : CUR_VIEW==='year' ? buildYear(s) : buildFreq(s);
 }
 
 function buildYear(s) {
@@ -624,12 +629,12 @@ function cardHtml(p) {
   <div class="card-head" onclick="toggleCard('${p.id}')">
     <div class="card-meta">
       <div class="tags">
-        <span class="tag t-yr">${p.year}</span>
-        <span class="tag ${p.type==='전공A'?'t-a':'t-b'}">${p.type}</span>
+        ${p.yq ? `<span class="tag t-yq">🎯 예상 ${p.no}</span>` : `<span class="tag t-yr">${p.year}</span>
+        <span class="tag ${p.type==='전공A'?'t-a':'t-b'}">${p.type}</span>`}
         <span class="tag" style="background:${catLight};color:${catColor}">${esc(catName(p.cat))}${p.subName?' › '+esc(p.subName):''}</span>
         <span class="tag t-pts">${p.pts}점</span>
         <span class="tag ${kindOf(p)==='서술형'?'t-kind-s':'t-kind-g'}">${kindOf(p)}</span>
-        ${p.v2?'<span class="tag t-new">새 해설</span>':''}
+        ${p.v2&&!p.yq?'<span class="tag t-new">새 해설</span>':''}
         ${p.old?'<span class="tag t-old" title="2013학년도 이전 2차 시험(긴 증명형). 지금 서술형과 형식은 다르지만 근거로 쓰는 개념은 같아요">구형</span>':''}
       </div>
       <div class="card-title">${esc(p.title)}</div>

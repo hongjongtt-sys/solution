@@ -133,6 +133,7 @@ window.thContent = function() {
       return `<details class="cc th-card" id="th-${cssId(k)}"><summary>${c.nk?'<span class="th-nk">미출제</span>':''}${fmt(c.name)}${us.length?`<span class="th-n">기출 ${us.length}</span>`:''}</summary><div class="cc-body">
         ${cardBody(c)}
         ${us.length?`<div class="th-links"><span class="th-lk">📝 이 개념이 쓰인 기출</span><div class="rel">${us.map(p=>`<button onclick="jumpTo('${p.pid}')">${probLabel(p)}${p.sub&&(p.cat+'/'+p.sub)!==s?` · ${esc(p.subName||'')}`:''}</button>`).join('')}</div></div>`:''}
+        ${(()=>{ const ys = window.yqFor ? yqFor(subj, k) : []; return ys.length?`<div class="th-links"><span class="th-lk">🎯 이 개념의 예상문항</span><div class="rel">${ys.map(q=>`<button onclick="jumpYQ('${q.id}')">${esc(yqLabel(q))} · ${esc(q.kind)}</button>`).join('')}</div></div>`:''; })()}
         ${elsewhere.length?`<div class="th-also">다른 소단원에서도 쓰여요: ${elsewhere.map(x=>`<button class="th-sub-btn" onclick="thSel('${x.split('/')[0]}','${x.split('/')[1]}')">${esc(B.subName(x))}</button>`).join(' ')}</div>`:''}
       </div></details>`;
     }).join('');
