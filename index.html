@@ -343,6 +343,7 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
 <script src="edu.js"></script>
 <script src="edu-text.js"></script>
 <script src="v2-교육학.js"></script>
+<script src="v2-수학교육론.js"></script>
 <script src="edu-alts.js"></script>
 <script src="th-현대대수학.js"></script>
 <script src="th-확률과통계.js"></script>
@@ -706,6 +707,7 @@ function v2Body(p, cc, cl) {
       ${lst(p.half,'lb-half','✅ 절반 확보 포인트',true)}
       ${lst(p.check,'lb-check','✔ 기입형 실수 방지 체크',true)}
       ${lst(p.traps,'lb-trap','⚠ 함정',false)}
+      ${lst(p.alts,'lb-alt','✅ 이렇게 써도 정답',false)}
     </div>`;
   return `
     ${p.idea?`<div class="v2-sec"><div class="v2-lbl">💡 한눈에 보는 전략</div><div class="idea">${fmt(p.idea)}</div></div>`:''}
@@ -717,6 +719,7 @@ function v2Body(p, cc, cl) {
       ${lst(p.half,'lb-half','✅ 절반 확보 포인트 (서술형 채점 핵심)',REVIEW)}
       ${lst(p.check,'lb-check','✔ 기입형 실수 방지 체크',REVIEW)}
       ${lst(p.traps,'lb-trap','⚠ 함정',false)}
+      ${lst(p.alts,'lb-alt','✅ 이렇게 써도 정답',false)}
       ${rel.length?`<div class="list-box" style="padding:10px 0 0"><div class="v2-lbl">🔗 같은 유형 기출</div><div class="rel">${rel.map(q=>`<button onclick="jumpTo('${q.id}')">${q.year} ${/^전공/.test(q.type)?q.type.slice(2):q.type+' '}${q.id.replace(/^\d{4}[ab]/,'')}번${q.v2?' ✨':''}</button>`).join('')}</div></div>`:''}
     </div>`;
 }
