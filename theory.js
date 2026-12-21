@@ -88,7 +88,8 @@ function cardBody(c) {
     ${c.formal?`<div class="cc-row"><span class="cc-k f">정확히</span>${fmt(c.formal)}</div>`:''}
     ${c.ex?`<div class="cc-row"><span class="cc-k x">예시</span>${fmt(c.ex)}</div>`:''}
     ${waysHtml(c)}
-    ${c.tip?`<div class="cc-row"><span class="cc-k t">출제 포인트</span>${fmt(c.tip)}</div>`:''}`;
+    ${c.tip?`<div class="cc-row"><span class="cc-k t">출제 포인트</span>${fmt(c.tip)}</div>`:''}
+    ${c.ref?`<div class="cc-row"><span class="cc-k r">📚 근거</span>${fmt(c.ref)}</div>`:''}`;
 }
 
 // ── 화면 ──
@@ -170,7 +171,7 @@ window.printTheory = function() {
         return `<div class="pp-cc"><div class="pp-ccn">${c.nk?'[미출제] ':''}${fmt(c.name)}</div>
           ${c.easy?`<div><b>쉽게</b> ${fmt(c.easy)}</div>`:''}${c.formal?`<div><b>정확히</b> ${fmt(c.formal)}</div>`:''}${c.ex?`<div><b>예시</b> ${fmt(c.ex)}</div>`:''}
           ${c.ways&&c.ways.length?`<div class="pp-ways">${c.ways.map(w=>`<div><b>• ${fmt(w.n)}</b> ${fmt(w.f)}${w.w?` <i>— ${fmt(w.w)}</i>`:''}</div>`).join('')}</div>`:''}
-          ${c.tip?`<div><b>출제 포인트</b> ${fmt(c.tip)}</div>`:''}
+          ${c.tip?`<div><b>출제 포인트</b> ${fmt(c.tip)}</div>`:''}${c.ref?`<div><b>📚 근거</b> ${fmt(c.ref)}</div>`:''}
           ${us.length?`<div class="pp-meta">기출: ${us.map(probLabel).join(', ')}</div>`:''}</div>`; }).join('')}
       ${sec.see.length?`<div class="pp-meta">이 소단원에도 쓰이는 개념: ${sec.see.map(k=>`${fmt(B.cards[k].card.name)} (→ ${esc(B.subName(B.home[k]))})`).join(', ')}</div>`:''}
     </section>`;
