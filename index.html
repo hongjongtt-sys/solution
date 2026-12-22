@@ -262,6 +262,7 @@ details.cc[open]>summary::before{content:'－'}
 .cc-k.f{background:#e9e9f5;color:#3d3d7a}
 .cc-k.x{background:#e4f3ea;color:#1a6b40}
 .cc-k.r{background:#e6eef8;color:#2a4f80}
+.cc-parts{margin-top:6px;border:1px solid #e3d9c4;background:#fbf8f1;border-radius:8px;padding:6px 9px}.cc-parts-h{font-size:11.5px;font-weight:700;color:#7a5a1e;margin-bottom:3px}.cc-part{font-size:12.5px;line-height:1.65;padding:2px 0;border-top:1px dashed #eadfca}.cc-part:first-of-type{border-top:0}.cc-part b.pn{color:#5a3e10}
 .ref-line{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f1f5fb;border:1px solid #dbe5f2;font-size:12px;line-height:1.7;color:#2a4f80;word-break:keep-all}
 .mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .mtab{padding:6px 12px;border-radius:18px;border:1px solid var(--b2);background:none;font-family:inherit;font-size:12px;color:var(--t2);cursor:pointer}
@@ -359,6 +360,7 @@ details.why .why-b{padding:0 12px 9px;font-size:12.5px;line-height:1.85;white-sp
 <script src="th-위상수학.js"></script>
 <script src="th-교육학.js"></script>
 <script src="th-수학교육론.js"></script>
+<script src="parts.js"></script>
 <script src="theory.js"></script>
 <script src="yq.js"></script>
 <script src="yq-현대대수학.js"></script>
@@ -684,6 +686,7 @@ function cardHtml(p) {
 
 // ── 새 해설(v2) 렌더링 ──
 function kindOf(p){ return p.kind || (p.pts<=2 ? '기입형' : '서술형'); }
+function partsHtml(c){ if(!c||!c.parts||!c.parts.length) return ''; return `<div class="cc-parts"><div class="cc-parts-h">🔍 하나씩 뜻 풀기</div>${c.parts.map(x=>`<div class="cc-part"><b class="pn">${fmt(x.n)}</b> — ${fmt(x.d)}</div>`).join('')}</div>`; }
 function fmt(str){ return esc(str).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'); }
 function v2Body(p, cc, cl) {
   const flow = (p.flow||[]).map((n,i)=>`${i?'<div class="farrow">▼</div>':''}<div class="fnode ${n.k||''}"><div class="ft"><span class="fk">${n.k==='thm'?'이론':n.k==='calc'?'계산':n.k==='goal'?'결론':''}</span>${fmt(n.t)}</div>${n.d?`<div class="fd">${fmt(n.d)}</div>`:''}</div>`).join('');
@@ -691,6 +694,7 @@ function v2Body(p, cc, cl) {
       ${c.easy?`<div class="cc-row"><span class="cc-k e">쉽게</span>${fmt(c.easy)}</div>`:''}
       ${c.formal?`<div class="cc-row"><span class="cc-k f">정확히</span>${fmt(c.formal)}</div>`:''}
       ${c.ex?`<div class="cc-row"><span class="cc-k x">예시</span>${fmt(c.ex)}</div>`:''}
+      ${partsHtml(c)}
       ${c.ref?`<div class="cc-row"><span class="cc-k r">📚 근거</span>${fmt(c.ref)}</div>`:''}
     </div></details>`).join('');
   const refs = [...new Set([...(p.refs||[]), ...(p.concepts||[]).flatMap(c=>c.ref?c.ref.split(/\s*·\s*/):[])])];
