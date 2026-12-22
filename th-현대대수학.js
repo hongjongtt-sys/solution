@@ -62,6 +62,11 @@ more:{
 },
 add:{
 'galois/ext':[
+  {k:'kronecker', nk:true, name:'크로네커 정리 (근을 갖는 확대체의 존재)',
+   easy:R`체 위의 어떤 다항식이든, 그 근을 하나 품은 더 큰 체를 항상 만들 수 있어요. 기약다항식 $p(x)$로 나눈 잉여환 $F[x]/\langle p\rangle$이 바로 그 체예요.`,
+   formal:R`체 $F$와 상수가 아닌 $f(x)\in F[x]$에 대해, $f(\alpha)=0$인 $\alpha$를 포함하는 $F$의 확대체 $E$가 존재한다. 증명: $f$의 기약인수 $p(x)$를 잡으면 $\langle p\rangle$는 극대 아이디얼이므로 $E=F[x]/\langle p\rangle$는 체이고, $\alpha=x+\langle p\rangle$가 $p(\alpha)=0$을 만족한다. 이때 $[E:F]=\deg p$, 기저 $1,\alpha,\dots,\alpha^{\deg p-1}$.`,
+   ex:R`$\mathbb R[x]/\langle x^2+1\rangle\cong\mathbb C$. $\mathbb Z_2[x]/\langle x^2+x+1\rangle$은 원소 4개인 체 $\mathbb F_4$.`,
+   tip:R`반복 적용 → 분해체의 존재. $F(\alpha)\cong F[x]/\langle \mathrm{irr}(\alpha,F)\rangle$ 꼴로 '어떤 체와 동형인 잉여환인가'를 찾는 것이 확대체 문제의 기본 아이디어.`},
   {k:'galtypes', name:'갈루아군 한눈에: 대표 확대 유형',
    easy:R`자주 나오는 확대는 갈루아군이 정해져 있어요. 유형을 알아보면 차수·중간체가 바로 나와요.`,
    ways:[
@@ -130,6 +135,18 @@ add:{
    ex:R`위수 $6$ 군은 $S_6$의 부분군과 동형.`}
 ],
 'group/struct':[
+  {k:'dihedral', nk:true, name:'정이면체군 $D_n$',
+   easy:R`정$n$각형을 제자리에 겹쳐 놓는 모든 움직임(회전 $n$개 + 뒤집기 $n$개)을 모은 군이에요. 위수는 $2n$이고 $n\ge3$이면 비가환이에요.`,
+   formal:R`$D_n=\langle r,s\mid r^n=s^2=e,\ srs^{-1}=r^{-1}\rangle$, $|D_n|=2n$. 원소: 회전 $e,r,\dots,r^{n-1}$, 대칭 $s,sr,\dots,sr^{n-1}$ (모든 대칭은 위수 2). 회전 부분군 $\langle r\rangle\cong\mathbb Z_n$은 지표 2인 **정규부분군**이다.`,
+   ways:[
+    {n:'중심', f:R`$n$ 홀수: $Z(D_n)=\{e\}$ / $n$ 짝수: $Z(D_n)=\{e,r^{n/2}\}$`, w:''},
+    {n:'위수 2 원소 수', f:R`$n$ 홀수: $n$개 / $n$ 짝수: $n+1$개($r^{n/2}$ 포함)`, w:''},
+    {n:'대칭축', f:R`$n$ 홀수: 꼭짓점–대변 중점 / $n$ 짝수: 대각선 $\frac n2$개 + 대변 중점 연결 $\frac n2$개`, w:''},
+    {n:'켤레류', f:R`$r^k\sim r^{-k}$. $n$ 홀수면 대칭 $n$개가 한 켤레류, 짝수면 두 켤레류로 나뉨`, w:''},
+    {n:'부분군', f:R`회전 부분군 $\langle r^d\rangle$ ($d\mid n$)과 $\langle r^d,\,sr^i\rangle$ ($0\le i<d$) 꼴 — 개수 $\tau(n)+\sigma(n)$`, w:''}
+   ],
+   ex:R`$D_3\cong S_3$. $D_4$(위수 8): 중심 $\{e,r^2\}$, $D_4/Z\cong\mathbb Z_2\times\mathbb Z_2$, 부분군 10개.`,
+   tip:R`비가환군의 기본 예 — 위수 $2p$ ($p$ 홀수 소수)인 비가환군은 $D_p$뿐. 치환 표현으로 $D_n\le S_n$.`},
   {k:'classeq', nk:true, name:'류 방정식과 $p$-군의 중심',
    easy:R`군을 켤레류로 쪼개 세는 식. $p$-군에서는 켤레류 크기가 $p$의 배수라 중심이 자명할 수 없어요.`,
    formal:R`$|G|=|Z(G)|+\sum_i[G:C_G(x_i)]$. $|G|=p^n$ ⇒ $Z(G)\ne\{e\}$. $|G|=p^2$ ⇒ 아벨군 ($\mathbb Z_{p^2}$ 또는 $\mathbb Z_p\times\mathbb Z_p$).`,
