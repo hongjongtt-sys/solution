@@ -401,7 +401,9 @@ function renderMath(el) {
   if (typeof window.renderMathInElement !== 'function') return;
   window.renderMathInElement(el || document.getElementById('content-area'), {
     delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
-    throwOnError:false, strict:false
+    throwOnError:false, strict:false,
+    // 문장 속 수식에서도 Σ·Π·lim·⋃ 등의 첨자를 위아래로(교과서 표기). 적분은 그대로.
+    preProcess: m => m.replace(/\\(sum|prod|coprod|bigcup|bigcap|bigoplus|lim|limsup|liminf|max|min|sup|inf)(?![a-zA-Z])(?!\s*\\(?:no)?limits)(?=\s*[_^])/g, '\\$1\\limits')
   });
   requestAnimationFrame(()=>fitMath(el || document.getElementById('content-area')));
 }
