@@ -44,6 +44,7 @@ function build(no) {
   return BUILT[no] = {no, title:raw.title || `실전 ${no}회`, E:[edu], A:(raw.A||[]).map((p,i)=>mk('A',p,i)), B:(raw.B||[]).map((p,i)=>mk('B',p,i))};
 }
 function list() { return window.SETS.map(s => s.no).sort((a,b)=>a-b); }
+window.setsBuild = build; window.setsList = list;
 
 // ── 타이머 ──
 const T = {};   // key → {left(초), run, t0}
@@ -122,7 +123,7 @@ function cardSet(p) {
     <span class="tag ${p.sec==='B'?'t-b':'t-a'}">${p.essay ? '교육학' : secName.replace(' ','') + ' ' + p.no + '번'}</span>
     <span class="tag t-pts">${p.pts}점</span>
     <span class="tag ${p.kind==='기입형'?'t-kind-g':'t-kind-s'}">${p.kind}</span>
-  </div></div></div>
+  </div>${window.gradeBar ? gradeBar('실전|'+p.id) : ''}</div></div>
   <div class="card-body">
     <div class="prob-box"><div class="box-lbl">문제</div><div class="prob-text">${esc(p.problem)}</div></div>
     ${p.essay && p.rubric ? `<div class="set-rubric">${p.rubric.map(r=>`<div>${fmt(r)}</div>`).join('')}</div>` : ''}

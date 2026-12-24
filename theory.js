@@ -132,7 +132,7 @@ window.thContent = function() {
     const cardsHtml = sec.cards.map(k => {
       const o = B.cards[k], c = o.card, us = sortedUses(subj, o);
       const elsewhere = [...new Set(us.map(p=>p.sub && (p.cat+'/'+p.sub)).filter(x=>x && x!==s))];
-      return `<details class="cc th-card" id="th-${cssId(k)}"><summary>${c.nk?'<span class="th-nk">미출제</span>':''}${fmt(c.name)}${us.length?`<span class="th-n">기출 ${us.length}</span>`:''}</summary><div class="cc-body">
+      return `<details class="cc th-card" id="th-${cssId(k)}"><summary>${window.cardChk ? cardChk(subj+'|'+k) : ''}${c.nk?'<span class="th-nk">미출제</span>':''}${fmt(c.name)}${us.length?`<span class="th-n">기출 ${us.length}</span>`:''}</summary><div class="cc-body">
         ${cardBody(c)}
         ${us.length?`<div class="th-links"><span class="th-lk">📝 이 개념이 쓰인 기출</span><div class="rel">${us.map(p=>`<button onclick="jumpTo('${p.pid}')">${probLabel(p)}${p.sub&&(p.cat+'/'+p.sub)!==s?` · ${esc(p.subName||'')}`:''}</button>`).join('')}</div></div>`:''}
         ${(()=>{ const ys = window.yqFor ? yqFor(subj, k) : []; return ys.length?`<div class="th-links"><span class="th-lk">🎯 이 개념의 예상문항</span><div class="rel">${ys.map(q=>`<button onclick="jumpYQ('${q.id}')">${esc(yqLabel(q))} · ${esc(q.kind)}</button>`).join('')}</div></div>`:''; })()}
