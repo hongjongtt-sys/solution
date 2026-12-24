@@ -4,16 +4,18 @@ const KEY = '__ivw';
 const KINDS = ['구상1','구상2','구상3','즉답'];
 const KN = {'구상1':'구상형 1','구상2':'구상형 2','구상3':'구상형 3','즉답':'즉답형'};
 const MK = [['ok','적절',2],['weak','근거 부족',1],['miss','누락',0]];
-let VT = 'year', FY = null, FK = null, FT = null, SETSEL = null;
+let VT = 'year', FY = null, FK = null, FT = null, FO = null, SETSEL = null;
+const ORG = {'':'중등 교과', '초등':'초등→고등', '비교과':'비교과→고등', '자체':'자체 출제→고등'};
+const org = q => q.origin || '';
 const L = () => window.IVW || [];
 const byId = id => L().find(q => q.id === id);
-const years = () => [...new Set(L().filter(q => q.year !== '예상').map(q => q.year))].sort((a,b) => b-a);
+const years = (all) => [...new Set(L().filter(q => q.year !== '예상' && (all || !q.origin)).map(q => q.year))].sort((a,b) => b-a);
 const topics = () => [...new Set(L().map(q => q.topic))];
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const store = () => window.planStore || {get:(s,k)=>lsGet('ivw_'+s+'_'+k,null), set:(s,k,v)=>lsSet('ivw_'+s+'_'+k,v)};
 const TM = () => Object.assign({prep:10, ans:10, one_prep:3, one_ans:2.5}, lsGet('ivw_time', {}));
-function label(q) { return q.year === '예상' ? `${q.set} ${KN[q.kind]}` : `${q.year} ${KN[q.kind]}`; }
+function label(q) { return q.year === '예상' ? `${q.set} ${KN[q.kind]}` : `${q.year} ${q.origin ? (q.region||ORG[q.origin])+' ' : ''}${KN[q.kind]}`; }
 
 // ── 요소별 채점 ──
 function marks(id) { const r = store().get('ivw', id); return (r && r.m) || {}; }
@@ -103,7 +105,7 @@ function qCard(q, opt) {
   return `<div class="card iv-card${opt.open?' open':''}" id="c-${q.id}" style="border-left-color:${q.kind==='즉답'?'#6a3d9a':'#1a4a9f'}">
   <div class="card-head" onclick="toggleCard('${q.id}')"><div class="card-meta"><div class="tags">
     <span class="tag ${q.year==='예상'?'t-yq':'t-yr'}">${q.year==='예상'?'🎯 '+esc(q.set):q.year}</span>
-    <span class="tag ${q.kind==='즉답'?'t-b':'t-a'}">${KN[q.kind]}</span><span class="tag">${esc(q.topic)}</span><span class="tag t-pts">요구 ${q.items.length}</span></div>
+    ${q.origin?`<span class="tag t-new">${esc(q.region||ORG[q.origin])}</span>`:''}<span class="tag ${q.kind==='즉답'?'t-b':'t-a'}">${KN[q.kind]}</span><span class="tag">${esc(q.topic)}</span><span class="tag t-pts">요구 ${q.items.length}</span></div>
     <div class="card-title">${esc(q.ask.replace(/^\[즉답형 질문지\]\s*/,''))}</div>${window.gradeBar ? gradeBar('면접|'+q.id) : ''}</div>
     <div class="chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
   <div class="card-body">
@@ -124,11 +126,13 @@ const TABS = [['year','📅 기출'],['set','⏱ 실전 세트'],['frame','🧭 
 function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${label}</button>`; }
 function setList() { return [...years().map(y => ({k:String(y), n:`${y} 평가원 중등`})), ...[...new Set(L().filter(q=>q.set).map(q=>q.set))].map(s => ({k:s, n:s+' (새 출제)'}))]; }
 function setName(k) { const s = setList().find(x => x.k === String(k)); return s ? s.n : k; }
-function setQs(k) { return L().filter(q => String(q.year) === String(k) || q.set === k).sort((a,b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)); }
+function setQs(k) { return L().filter(q => (!q.origin && String(q.year) === String(k)) || q.set === k).sort((a,b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)); }
 function navHtml() {
   let h = `<div class="plan-tabs">${TABS.map(([id,n]) => `<button class="plan-tab${VT===id?' on':''}" onclick="ivwTab('${id}')">${n}</button>`).join('')}</div>`;
   if (VT === 'year') {
-    h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FY===null,'ivwF("y",null)','전체')}${years().map(y=>chip(FY===y,`ivwF("y",${y})`,`'${String(y).slice(2)}`)).join('')}</div></div>
+    const os = ['', ...[...new Set(L().filter(q=>q.origin).map(q=>q.origin))]];
+    h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FO===null,'ivwF("o",null)','전체 출처')}${os.map(o=>chip(FO===o,`ivwF("o","${o}")`,`${ORG[o]} <span style="opacity:.7">${L().filter(q=>q.year!=='예상'&&org(q)===o).length}</span>`)).join('')}</div></div>`;
+    h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FY===null,'ivwF("y",null)','전체')}${years(true).map(y=>chip(FY===y,`ivwF("y",${y})`,`'${String(y).slice(2)}`)).join('')}</div></div>
       <div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FK===null,'ivwF("k",null)','전체 유형')}${KINDS.map(k=>chip(FK===k,`ivwF("k","${k}")`,KN[k])).join('')}</div></div>
       <div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FT===null,'ivwF("t",null)','전체 주제')}${topics().map(t=>chip(FT===t,`ivwF("t","${t}")`,esc(t))).join('')}</div></div>
       <div class="print-btns"><button onclick="ivwPrint('q')">🖨 문제지</button><button onclick="ivwPrint('s')">🖨 문제+답변 뼈대</button></div>`;
@@ -141,8 +145,8 @@ function navHtml() {
 function listHtml(qs) { return qs.length ? qs.map(q => qCard(q)).join('') : '<div class="empty">문항이 없어요</div>'; }
 function contentHtml() {
   if (VT === 'year') {
-    const qs = L().filter(q => q.year !== '예상' && (FY===null||q.year===FY) && (FK===null||q.kind===FK) && (FT===null||q.topic===FT)).sort((a,b)=>(b.year-a.year)||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
-    return `<div class="th-intro">🎤 평가원 출제 지역(대전·충남·세종 포함) <b>중등 교과</b> 기출이에요. 수험생 복원본을 바탕으로 상황·조건·요구 항목을 살려 새로 쓴 문장이라 실제 문항과 표현이 다를 수 있어요. 문항을 펼쳐 <b>⏱ 연습</b> → 말한 뒤 <b>요소별 채점</b> → <b>○△× 기록</b>.</div>` + listHtml(qs);
+    const qs = L().filter(q => q.year !== '예상' && (FO===null||org(q)===FO) && (FY===null||q.year===FY) && (FK===null||q.kind===FK) && (FT===null||q.topic===FT)).sort((a,b)=>(b.year-a.year)||(org(a)>org(b)?1:org(a)<org(b)?-1:0)||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
+    return `<div class="th-intro">🎤 평가원 출제 지역(대전·충남·세종 포함) <b>중등 교과</b> 기출과, 평가원 초등·중등 비교과·자체 출제 지역 기출을 <b>고등학교 교과 교사 상황</b>으로 바꾼 문항이에요. 모두 수험생 복원본을 바탕으로 상황·조건·요구 항목을 살려 새로 쓴 문장이라 실제 문항과 표현이 다를 수 있어요. 문항을 펼쳐 <b>⏱ 연습</b> → 말한 뒤 <b>요소별 채점</b> → <b>○△× 기록</b>.</div>` + listHtml(qs);
   }
   if (VT === 'yq') return `<div class="th-intro">🎯 최근 흐름(에듀테크·AI 평가, 정서 지원, 맞춤 평가, 과정 평가, 동료·보호자 협력)으로 <b>새로 출제</b>한 문항이에요. 기출과 같은 틀이라 실전 세트로도 풀 수 있어요.</div>` + listHtml(L().filter(q => q.year === '예상'));
   if (VT === 'set') {
@@ -166,7 +170,7 @@ function contentHtml() {
         <div class="th-lk" style="margin-top:8px">같은 틀의 기출 ${qs.length}</div>${qs.map(q=>`<div class="iv-row" onclick="ivwGo('${q.id}')"><b>${q.year} ${KN[q.kind]}</b> ${esc(q.ask.replace(/^\[즉답형 질문지\]\s*/,'').slice(0,60))}${q.ask.length>60?'…':''}</div>`).join('')}</div>`;
     });
     h += `<div class="pcard"><div class="pc-h">시간·말하기 요령</div><ul class="iv-ul">${(window.IVW_TIME||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-    const cnt = {}; L().filter(q=>q.year!=='예상').forEach(q => cnt[q.topic] = (cnt[q.topic]||0)+1);
+    const cnt = {}; L().filter(q=>q.year!=='예상'&&!q.origin).forEach(q => cnt[q.topic] = (cnt[q.topic]||0)+1);
     h += `<div class="pcard"><div class="pc-h">주제별 기출 수 (2018~2025 중등 교과)</div>${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="iv-topic"><span>${esc(t)}</span><i style="width:${n*14}px"></i><b>${n}</b></div>`).join('')}</div>`;
     return h;
   }
@@ -180,7 +184,7 @@ function contentHtml() {
   return '';
 }
 window.ivwTab = function(t) { VT = t; ivwRender(); window.scrollTo({top:0}); };
-window.ivwF = function(k, v) { if (k==='y') FY = v; else if (k==='k') FK = v; else FT = v; ivwRender(); };
+window.ivwF = function(k, v) { if (k==='y') FY = v; else if (k==='k') FK = v; else if (k==='o') FO = v; else FT = v; ivwRender(); };
 window.ivwSet = function(k) { SETSEL = k; ivwRender(); };
 window.ivwGo = function(id) {
   const q = byId(id); if (!q) return;
@@ -197,7 +201,7 @@ window.ivwRender = function() {
 
 // ── 인쇄 ──
 window.ivwPrint = function(mode) {
-  const qs = L().filter(q => q.year !== '예상' && (FY===null||q.year===FY) && (FK===null||q.kind===FK) && (FT===null||q.topic===FT)).sort((a,b)=>(b.year-a.year)||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
+  const qs = L().filter(q => q.year !== '예상' && (FO===null||org(q)===FO) && (FY===null||q.year===FY) && (FK===null||q.kind===FK) && (FT===null||q.topic===FT)).sort((a,b)=>(b.year-a.year)||(org(a)>org(b)?1:org(a)<org(b)?-1:0)||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
   let root = document.getElementById('print-root'); if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
   const title = `2차 면접 기출 ${FY||'전체'}${FK?' '+KN[FK]:''}${FT?' '+FT:''} ${mode==='q'?'문제지':'문제+답변 뼈대'}`;
   root.innerHTML = `<div class="pp-cover">${esc(title)}</div>` + qs.map(q => `<section class="pp-page${mode==='q'?' pp-q':''}"><div class="pp-head"><b>${esc(label(q))}</b><span>${esc(q.topic)}</span><span>요구 ${q.items.length}</span></div>
@@ -216,7 +220,7 @@ window.selSubj = function(key, btn) {
   CUR_SUBJ = KEY;
   const vb = document.querySelector('.view-bar'); if (vb) vb.style.display = 'none';
   document.querySelectorAll('.subj-btn').forEach(b=>b.classList.remove('on')); if (btn) btn.classList.add('on');
-  document.getElementById('hdr-cnt').textContent = `2차 면접 · 기출 ${L().filter(q=>q.year!=='예상').length} · 예상 ${L().filter(q=>q.year==='예상').length}`;
+  document.getElementById('hdr-cnt').textContent = `2차 면접 · 기출·변형 ${L().filter(q=>q.year!=='예상').length} · 예상 ${L().filter(q=>q.year==='예상').length}`;
   ivwRender();
 };
 window.render = function() { if (CUR_SUBJ === KEY) return ivwRender(); return _render(); };

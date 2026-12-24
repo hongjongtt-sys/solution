@@ -109,7 +109,7 @@ function universe() {
     const S = setsBuild(no); if (!S) return;
     ['E','A','B'].forEach(sec => (S[sec]||[]).forEach(p => out.push({k:'실전|'+p.id, subj:p.subj, id:p.id, src:'실전', set:no, sec, pts:p.pts||0, kind:p.kind, cat:p.cat, sub:p.sub, subName:p.subName||'', label:`실전 ${no}회 ${sec==='E'?'교육학':(sec==='A'?'A':'B')+p.no+'번'}`, title:''})));
   });
-  (window.IVW || []).forEach(q => out.push({k:'면접|'+q.id, subj:'면접', id:q.id, src:'면접', year:q.year, set:q.set, ivkind:q.kind, pts:0, kind:'면접', cat:q.topic, sub:null, subName:q.topic, label:`${q.year==='예상'?q.set:q.year} ${({'구상1':'구상형 1','구상2':'구상형 2','구상3':'구상형 3','즉답':'즉답형'})[q.kind]}`, title:q.ask}));
+  (window.IVW || []).forEach(q => out.push({k:'면접|'+q.id, subj:'면접', id:q.id, src:'면접', year:q.year, set:q.set, ivkind:q.kind, pts:0, kind:'면접', cat:q.topic, sub:null, subName:q.topic, label:`${q.year==='예상'?q.set:q.year}${q.origin?' '+(q.region||({'초등':'초등→고등','비교과':'비교과→고등','자체':'자체→고등'})[q.origin]):''} ${({'구상1':'구상형 1','구상2':'구상형 2','구상3':'구상형 3','즉답':'즉답형'})[q.kind]}`, title:q.ask}));
   UNI = {list: out, by: Object.fromEntries(out.map(x => [x.k, x]))};
   return UNI;
 }
@@ -372,7 +372,7 @@ function gradeHtml() {
   h += `<div class="cat-bar"><div class="cat-inner">${['기출','예상','실전','면접'].map(s=>chip(GSRC===s, `planG('src','${s}')`, s==='실전'?'실전 세트':s==='면접'?'2차 면접':s)).join('')}</div></div>`;
   let items = [];
   if (GSRC === '면접') {
-    const keys = [...new Set(U.filter(x=>x.src==='면접').map(x=>x.year==='예상'?x.set:String(x.year)))];
+    const keys = [...new Set(U.filter(x=>x.src==='면접').map(x=>x.year==='예상'?x.set:String(x.year)))].sort((a,b)=>(isNaN(a)-isNaN(b))||String(b).localeCompare(String(a)));
     if (!GSET || !keys.includes(String(GSET))) GSET = keys[0];
     h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${keys.map(k=>chip(String(GSET)===k, `planG('set','${k}')`, esc(k))).join('')}</div></div>`;
     items = U.filter(x => x.src==='면접' && (x.year==='예상'?x.set:String(x.year))===String(GSET));
