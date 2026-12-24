@@ -17,7 +17,7 @@ const FBV = '10.12.2';
 const DIFF = {'현대대수학':95,'해석학':85,'복소해석학':82,'위상수학':80,'미분기하학':80,'수학교육론':75,'확률과 통계':72,'정수론':70,'이산수학':70,'교육학':70,'선형대수학':68,'미적분학':65};
 
 // ── 상태 ──
-let ST = {grades:{}, cards:{}, units:{}, settings:{}};
+let ST = {grades:{}, cards:{}, units:{}, ivw:{}, settings:{}};
 try { const c = JSON.parse(localStorage.getItem(LS)||'null'); if (c) ST = Object.assign(ST, c); } catch(e){}
 function cache(){ try { localStorage.setItem(LS, JSON.stringify(ST)); } catch(e){} }
 let PT = 'today';
@@ -70,14 +70,14 @@ function fbInit() {
           FIRST = false;
           // 처음 로그인: 이 기기 기록 중 더 새로운 것을 서버에 올림
           const up = {};
-          ['grades','cards','units'].forEach(sec => {
+          ['grades','cards','units','ivw'].forEach(sec => {
             const m = {}; Object.keys(ST[sec]||{}).forEach(k => { const x = ST[sec][k], y = (R[sec]||{})[k]; if (x && (!y || (x.t||0) > (y.t||0))) m[k] = x; });
             if (Object.keys(m).length) up[sec] = m;
           });
           if (ST.settings && ST.settings.t && (!R.settings || (R.settings.t||0) < ST.settings.t)) up.settings = ST.settings;
           if (Object.keys(up).length) F.setDoc(REF, up, {merge:true}).catch(()=>{});
         }
-        ['grades','cards','units'].forEach(sec => { ST[sec] = mergeSec(ST[sec], R[sec]); });
+        ['grades','cards','units','ivw'].forEach(sec => { ST[sec] = mergeSec(ST[sec], R[sec]); });
         if (R.settings && (!ST.settings || (R.settings.t||0) >= (ST.settings.t||0))) ST.settings = R.settings;
         cache(); setStatus('ok'); rerender();
       }, e => setStatus('err', '불러오기 실패 — '+(e.code||e.message)));
@@ -109,9 +109,11 @@ function universe() {
     const S = setsBuild(no); if (!S) return;
     ['E','A','B'].forEach(sec => (S[sec]||[]).forEach(p => out.push({k:'실전|'+p.id, subj:p.subj, id:p.id, src:'실전', set:no, sec, pts:p.pts||0, kind:p.kind, cat:p.cat, sub:p.sub, subName:p.subName||'', label:`실전 ${no}회 ${sec==='E'?'교육학':(sec==='A'?'A':'B')+p.no+'번'}`, title:''})));
   });
+  (window.IVW || []).forEach(q => out.push({k:'면접|'+q.id, subj:'면접', id:q.id, src:'면접', year:q.year, set:q.set, ivkind:q.kind, pts:0, kind:'면접', cat:q.topic, sub:null, subName:q.topic, label:`${q.year==='예상'?q.set:q.year} ${({'구상1':'구상형 1','구상2':'구상형 2','구상3':'구상형 3','즉답':'즉답형'})[q.kind]}`, title:q.ask}));
   UNI = {list: out, by: Object.fromEntries(out.map(x => [x.k, x]))};
   return UNI;
 }
+window.planStore = {get:(sec,k) => ((ST[sec]||{})[k]) || null, set:(sec,k,v) => save(sec, k, v)};
 function rec(k) { const r = (ST.grades||{})[k]; return r && r.r ? r : null; }
 
 // ── 채점 ──
@@ -169,6 +171,7 @@ function subjBtn(subj) { return [...document.querySelectorAll('.subj-btn')].find
 function viewOn(v) { document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
 window.planGo = function(k) {
   const it = universe().by[k]; if (!it) return;
+  if (it.src === '면접') { if (window.ivwGo) ivwGo(it.id); return; }
   if (it.src === '실전') {
     selSubj('__sets', subjBtn('__sets')); setPick(it.set); setSec(it.sec);
     setTimeout(() => { const el = document.getElementById('c-'+it.id); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 200);
@@ -208,7 +211,7 @@ function unitDue() {
   unitList().forEach(u => IV.forEach((iv, i) => { if (!(u.rv||[])[i]) { const due = addDays(u.date, iv); if (due <= td) out.push({u, i, due, dd: diffDays(td, due)}); } }));
   return out;
 }
-function minOf(it) { return it.kind === '논술형' ? 40 : it.kind === '서술형' ? 15 : 8; }
+function minOf(it) { return it.kind === '면접' ? 6 : it.kind === '논술형' ? 40 : it.kind === '서술형' ? 15 : 8; }
 
 // ── 진도 계산 ──
 function subRows(subj) {
@@ -300,7 +303,7 @@ window.planUnitRv = function(id, i) { const u = Object.assign({}, ST.units[id]);
 // ── 채점 입력 화면 상태 ──
 let GSRC = '기출', GSUBJ = null, GYEAR = null, GSET = null, GSEC = 'A', GCAT = null, GSUB = null;
 window.planG = function(f, v) {
-  if (f==='src') { GSRC = v; } else if (f==='subj') { GSUBJ = v; GYEAR = null; GCAT = null; GSUB = null; } else if (f==='year') GYEAR = v; else if (f==='set') GSET = v; else if (f==='sec') GSEC = v; else if (f==='sub') { const [c,s] = v.split('/'); GCAT = c; GSUB = s; }
+  if (f==='src') { if (GSRC !== v) GSET = null; GSRC = v; } else if (f==='subj') { GSUBJ = v; GYEAR = null; GCAT = null; GSUB = null; } else if (f==='year') GYEAR = v; else if (f==='set') GSET = v; else if (f==='sec') GSEC = v; else if (f==='sub') { const [c,s] = v.split('/'); GCAT = c; GSUB = s; }
   planRender(true);
 };
 window.planTab = function(t) { PT = t; planRender(); window.scrollTo({top:0}); };
@@ -366,9 +369,15 @@ function gradeHtml() {
   const U = universe().list, subjs = Object.keys(window.SUBJECTS||{});
   if (!GSUBJ) GSUBJ = subjs[0];
   let h = `<div class="th-intro">✍ 출력해서 푼 문제를 한꺼번에 채점해요. ○ 맞음 · △ 애매함(절반) · × 틀림. 같은 날 같은 버튼을 다시 누르면 취소돼요.</div>`;
-  h += `<div class="cat-bar"><div class="cat-inner">${['기출','예상','실전'].map(s=>chip(GSRC===s, `planG('src','${s}')`, s==='실전'?'실전 세트':s)).join('')}</div></div>`;
+  h += `<div class="cat-bar"><div class="cat-inner">${['기출','예상','실전','면접'].map(s=>chip(GSRC===s, `planG('src','${s}')`, s==='실전'?'실전 세트':s==='면접'?'2차 면접':s)).join('')}</div></div>`;
   let items = [];
-  if (GSRC === '실전') {
+  if (GSRC === '면접') {
+    const keys = [...new Set(U.filter(x=>x.src==='면접').map(x=>x.year==='예상'?x.set:String(x.year)))];
+    if (!GSET || !keys.includes(String(GSET))) GSET = keys[0];
+    h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${keys.map(k=>chip(String(GSET)===k, `planG('set','${k}')`, esc(k))).join('')}</div></div>`;
+    items = U.filter(x => x.src==='면접' && (x.year==='예상'?x.set:String(x.year))===String(GSET));
+    h += `<div class="pc-note" style="margin:6px 14px">면접은 문항 카드의 <b>요소별 채점</b>으로 하면 항목별 기록까지 남아요. 여기서는 ○△×만 빠르게 넣어요.</div>`;
+  } else if (GSRC === '실전') {
     const L = window.setsList ? setsList() : []; if (GSET === null) GSET = L[0];
     h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${L.map(n=>chip(GSET===n, `planG('set',${n})`, `${n}회`)).join('')}</div></div>`;
     h += `<div class="cat-bar"><div class="cat-inner">${[['E','교육학'],['A','전공 A'],['B','전공 B']].map(([s,n])=>chip(GSEC===s, `planG('sec','${s}')`, n)).join('')}</div></div>`;
@@ -388,6 +397,7 @@ function gradeHtml() {
       items = L.filter(x => x.cat===GCAT && x.sub===GSUB);
     }
   }
+  if (GSRC === '면접') return h + `<div class="pcard"><div class="pc-h">${items.length}문항 · 채점 ${items.filter(x=>rec(x.k)).length}</div>${items.map(it => itemRow(it, '')).join('')}</div>`;
   const tp = items.reduce((a,x)=>a+x.pts,0);
   const sc = items.reduce((a,x)=>{ const r = rec(x.k); return a + (r ? (r.r==='o' ? x.pts : r.r==='t' ? x.pts/2 : 0) : 0); }, 0);
   const gd = items.filter(x=>rec(x.k)).length;
@@ -401,6 +411,13 @@ function progHtml() {
   const L = window.setsList ? setsList() : [];
   if (L.length) {
     h += `<div class="pcard"><div class="pc-h">📝 실전 세트 점수 <span class="pc-n">○ 만점 · △ 절반</span></div><table class="ptab"><tr><th>회</th><th>교육학 /20</th><th>전공 A /40</th><th>전공 B /40</th></tr>${L.map(n => `<tr><td>${n}회</td>${['E','A','B'].map(sec => { const it = U.filter(x=>x.src==='실전'&&x.set===n&&x.sec===sec), g = it.filter(x=>rec(x.k)); if (!g.length) return '<td class="mut">-</td>'; const s = it.reduce((a,x)=>{ const r = rec(x.k); return a + (r ? (r.r==='o'?x.pts:r.r==='t'?x.pts/2:0) : 0); },0); return `<td>${s}${g.length<it.length?` <span class="mut">(${g.length}/${it.length})</span>`:''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  }
+  const IV = U.filter(x=>x.src==='면접');
+  if (IV.length) {
+    const g = IV.filter(x=>rec(x.k)), o = g.filter(x=>rec(x.k).r==='o').length, t = g.filter(x=>rec(x.k).r==='t').length, x = g.length - o - t, a = acc(o,t,x);
+    const byT = {}; IV.forEach(z => { const b = byT[z.subName] = byT[z.subName] || {n:0,o:0,t:0,x:0}; b.n++; const r = rec(z.k); if (r) b[r.r]++; });
+    h += `<details class="pcard pd"><summary><div class="pd-h"><b>🎤 2차 면접</b><span class="ac ${a===null?'':a>=80?'a1':a>=50?'a2':'a3'}">${a===null?'-':a+'%'}</span></div><div class="pbar"><i style="width:${Math.round(g.length/IV.length*100)}%"></i></div><div class="pd-s">연습·채점 ${g.length}/${IV.length}</div></summary>
+      <table class="ptab"><tr><th>주제</th><th>문항</th><th>채점</th><th>정답률</th></tr>${Object.entries(byT).sort((p,q)=>q[1].n-p[1].n).map(([k,b])=>{ const ra = acc(b.o,b.t,b.x); return `<tr style="cursor:default"><td class="tl">${esc(k)}</td><td>${b.n}</td><td>${b.o+b.t+b.x}</td><td><span class="ac ${ra===null?'':ra>=80?'a1':ra>=50?'a2':'a3'}">${ra===null?'-':ra+'%'}</span></td></tr>`; }).join('')}</table></details>`;
   }
   Object.keys(window.SUBJECTS||{}).forEach(subj => {
     const rows = subRows(subj).sort((a,b) => b.freq - a.freq);
