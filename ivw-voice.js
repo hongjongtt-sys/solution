@@ -8,7 +8,7 @@ const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === 
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const getKey = () => { try { return (localStorage.getItem(LS_KEY) || '').trim(); } catch(e){ return ''; } };
 const OPT = () => Object.assign({auto:true, audio:true, model:'gemini-2.5-flash'}, lsGet(LS_OPT, {}));
-const byId = id => (window.IVW || []).find(q => q.id === id);
+const byId = id => (window.IVW || []).find(q => q.id === id) || (window.demoVQ ? window.demoVQ(id) : null);
 const trK = id => 'ivw_tr_' + id, aiK = id => 'ivw_ai_' + id;
 
 let REC = null;          // {id, mr, stream, chunks, sr, final, interim, t0, srOff, note}
@@ -77,7 +77,7 @@ window.ivwRecStop = function() {
 };
 function tick() { if (!REC) return; const el = document.getElementById('ivc-' + REC.id); if (el) { const s = Math.round((Date.now()-REC.t0)/1000); el.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); } setTimeout(tick, 500); }
 window.ivwTrEdit = function(id, v) { saveTr(id, v); if (REC && REC.id === id) REC.final = v; };
-window.ivwTrClear = function(id) { if (!confirm('받아 적은 답변을 지울까요?')) return; saveTr(id, ''); localStorage.removeItem(aiK(id)); if (REC && REC.id === id) REC.final = ''; draw(id); const q = byId(id); const g = document.getElementById('ivg-' + id); if (g && q) window.ivwSetMarks(id, {}); };
+window.ivwTrClear = function(id) { if (!confirm('받아 적은 답변을 지울까요?')) return; saveTr(id, ''); localStorage.removeItem(aiK(id)); if (REC && REC.id === id) REC.final = ''; draw(id); const q = byId(id); if (q && q.demo) { if (window.demoSetMarks) window.demoSetMarks(id, {}); } else { const g = document.getElementById('ivg-' + id); if (g && q) window.ivwSetMarks(id, {}); } };
 // 타이머와 연결: 한 문항 연습에서 답변 시간이 시작되면 자동 녹음, 끝나면 멈춤
 window.ivwVoicePhase = function(mode, ref, phase) {
   if (phase === 'ans' && mode === 'one' && OPT().auto) setTimeout(() => window.ivwRecStart(ref), 150);
@@ -86,6 +86,10 @@ window.ivwVoicePhase = function(mode, ref, phase) {
 
 // ── AI 채점 ──
 function prompt(q, ans) {
+  if (q.demo) {
+    const jd = (lsGet('ivw_jdtxt_'+q.id, '') || '');
+    return `[수업실연 문제 — 자료 요약]\n${q.text}\n[채점할 조건]\n${q.items.map((it,i)=>it.skip?'':`${i+1}. ${it.n}: ${it.ck}`).filter(Boolean).join('\n')}\n${jd?`[수험생이 쓴 지도안]\n${jd}\n`:''}[수험생 실연 — 음성 인식 결과라 띄어쓰기·오탈자가 있을 수 있음. 판서는 들리지 않으므로 말로 드러난 것만 판단]\n${ans}`;
+  }
   const items = q.items.map((it, i) => `${i+1}. ${it.n} — 채점 포인트: ${it.ck} / 참고 예시: ${it.ex}`).join('\n');
   return `[문항 유형] ${q.kind === '즉답' ? '즉답형' : '구상형'}
 [제시문]
@@ -105,15 +109,24 @@ const SYS = `너는 한국 중등교사 임용 2차 교직적성 심층면접의
 원칙: 참고 예시와 표현이 달라도 요구를 충족하면 ok. 말의 양이 많다고 점수를 주지 않는다. 음성 인식 오류로 보이는 단어는 너그럽게 해석한다. 답변에 없는 내용을 지어내지 않는다.
 반드시 아래 JSON만 출력한다(한국어):
 {"items":[{"i":1,"mark":"ok|weak|miss","why":"판정 이유 한 문장(답변 속 표현을 짧게 인용)"}],"good":"잘한 점 한두 문장","fix":"가장 먼저 고칠 점 한두 문장","better":"가장 약한 항목을 고쳐 말하는 예시 문장 1~2개"}`;
+const SYS_DEMO = `너는 한국 중등 수학 임용 2차 수업실연의 채점 보조다. 수험생의 실연(음성 인식 결과)이 각 실연 조건을 충족했는지 판정한다.
+판정 기준:
+- ok(충족): 조건이 요구한 장면(활동·발문·학생 참여·정당화·오류 수정 등)을 실연에서 분명히 보여 주었다.
+- weak(부족): 다루긴 했지만 학생 활동이나 발문, 상호작용, 수학적 근거가 약하거나 교사 혼자 설명하고 끝냈다.
+- miss(누락): 하지 않았거나 조건과 다른 것을 했다.
+원칙: 수학적으로 틀린 설명이 있으면 그 조건은 ok가 될 수 없다. 길게 말했다고 점수를 주지 않는다. 판서는 들리지 않으니 "판서한다"는 말이나 설명으로만 판단하고, 판서 관련 조건은 너그럽게 본다. 음성 인식 오류는 너그럽게 해석한다. 답변에 없는 내용을 지어내지 않는다. 조건 번호는 문제의 번호를 그대로 쓴다.
+반드시 아래 JSON만 출력한다(한국어):
+{"items":[{"i":1,"mark":"ok|weak|miss","why":"판정 이유 한 문장(실연 속 표현을 짧게 인용)"}],"good":"잘한 점 한두 문장","fix":"가장 먼저 고칠 점 한두 문장","better":"가장 약한 조건을 살리는 발문이나 활동 예시 1~2개"}`;
 window.ivwAiGrade = async function(id) {
   const q = byId(id), key = getKey(); if (!q) return;
   if (!key) { alert('⚙ 설정에서 Gemini API 키를 먼저 넣어 주세요'); return; }
   if (REC && REC.id === id) await window.ivwRecStop();
   const ans = (lsGet(trK(id), '') || '').trim();
-  if (ans.length < 15) { alert('답변이 너무 짧아요. 녹음하거나 칸에 직접 적어 주세요.'); return; }
+  if (ans.length < (q.demo ? 60 : 15)) { alert('답변이 너무 짧아요. 녹음하거나 칸에 직접 적어 주세요.'); return; }
   AIBUSY = id; draw(id);
   const o = OPT();
-  const body = { system_instruction:{parts:[{text:SYS}]}, contents:[{role:'user', parts:[{text:prompt(q, ans)}]}],
+  if (q.demo) { const t = q.items.map((it,i) => it.skip ? '' : (lsGet('dm_jd_'+id+'_'+i, '') ? `(조건 ${i+1}) ${lsGet('dm_jd_'+id+'_'+i, '')}` : '')).filter(Boolean).join('\n'); lsSet('ivw_jdtxt_'+id, t); }
+  const body = { system_instruction:{parts:[{text: q.demo ? SYS_DEMO : SYS}]}, contents:[{role:'user', parts:[{text:prompt(q, ans)}]}],
     generationConfig:{ temperature:0.2, maxOutputTokens:2048, responseMimeType:'application/json', thinkingConfig:{thinkingBudget:0} } };
   let res;
   try {
@@ -126,9 +139,9 @@ window.ivwAiGrade = async function(id) {
   } catch(e) { AIBUSY = null; lsSet(aiK(id), {err: String(e.message || e), t: Date.now()}); draw(id); return; }
   AIBUSY = null;
   const m = {};
-  res.items.forEach(x => { const i = (+x.i) - 1; if (i >= 0 && i < q.items.length && ['ok','weak','miss'].includes(x.mark)) m[i] = x.mark; });
+  res.items.forEach(x => { const i = (+x.i) - 1; if (i >= 0 && i < q.items.length && !q.items[i].skip && ['ok','weak','miss'].includes(x.mark)) m[i] = x.mark; });
   lsSet(aiK(id), {items: res.items, good: res.good||'', fix: res.fix||'', better: res.better||'', t: Date.now(), model: o.model});
-  window.ivwSetMarks(id, m);
+  if (q.demo) window.demoSetMarks(id, m); else window.ivwSetMarks(id, m);
   draw(id);
 };
 window.ivwAiWhy = function(id, i) {
@@ -147,7 +160,7 @@ window.ivwVoiceBox = function(q) {
     : '';
   let ai = '';
   if (a && a.err) ai = `<div class="iv-aierr">AI 채점을 못 했어요: ${esc(a.err)}<br>키가 맞는지, 무료 사용량을 넘지 않았는지 확인해 주세요.</div>`;
-  else if (a && a.items) ai = `<div class="iv-ai"><div class="iv-ai-h">🤖 AI 채점 결과 <span>아래 요소별 채점에 반영했어요 · 직접 고칠 수 있어요</span></div>
+  else if (a && a.items) ai = `<div class="iv-ai"><div class="iv-ai-h">🤖 AI 채점 결과 <span>아래 ${byId(id)&&byId(id).demo?'조건별':'요소별'} 채점에 반영했어요 · 직접 고칠 수 있어요</span></div>
     ${a.good?`<div><b>잘한 점</b> ${esc(a.good)}</div>`:''}${a.fix?`<div><b>고칠 점</b> ${esc(a.fix)}</div>`:''}${a.better?`<div class="iv-better"><b>이렇게 말해 보기</b> ${esc(a.better)}</div>`:''}
     <div class="iv-ai-n">AI 판정은 참고용이에요. 음성 인식이 틀린 부분이 있으면 칸을 고친 뒤 다시 채점하세요.</div></div>`;
   return `<div class="ivv" id="ivv-${id}" onclick="event.stopPropagation()">

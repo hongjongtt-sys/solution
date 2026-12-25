@@ -242,6 +242,7 @@ window.ivwRender = function() {
   const y = window.scrollY;
   document.getElementById('nav-area').innerHTML = navHtml();
   document.getElementById('content-area').innerHTML = contentHtml();
+  document.body.classList.toggle('has-tbar', !!TIMER);
   tdraw(); window.scrollTo(0, y);
 };
 
@@ -280,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 const css = document.createElement('style');
 css.textContent = `
-.iv-tbar{position:sticky;top:0;z-index:5;margin:8px 14px 0;padding:9px 12px;border-radius:12px;background:#1f2430;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.iv-tbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;max-width:760px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.28);padding:9px 12px;border-radius:12px;background:#1f2430;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .iv-tbar.ans{background:#1a4a9f}.iv-tbar.end{background:#1a6b40}
 .iv-ph{font-size:11px;opacity:.85}.iv-time{font-family:'DM Mono',monospace;font-size:26px;font-weight:700;letter-spacing:1px}.iv-time.low{color:#ffb4a8}
 .iv-tb{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.iv-tb .pbtn{padding:6px 10px}
