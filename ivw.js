@@ -52,6 +52,7 @@ window.ivwMark = function(id, i, v) {
   store().set('ivw', id, {m, h:hist, t:Date.now()});
   const el = document.getElementById('ivg-'+id); if (el) el.outerHTML = gradeBox(q);
 };
+window.ivwSetMarks = function(id, m) { const q = byId(id), r = store().get('ivw', id) || {}; store().set('ivw', id, {m, h:r.h||[], t:Date.now()}); const sc = scoreOf(q, m); if (sc.done === q.items.length) { const _d = new Date(), td = _d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0'); let hist = (r.h||[]).filter(h => h.d !== td); hist.push({d:td, s:sc.s, max:sc.max}); store().set('ivw', id, {m, h:hist.slice(-10), t:Date.now()}); } const el = document.getElementById('ivg-'+id); if (el) el.outerHTML = gradeBox(q); };
 window.ivwReset = function(id) { const r = store().get('ivw', id) || {}; store().set('ivw', id, {m:{}, h:r.h||[], t:Date.now()}); const q = byId(id), el = document.getElementById('ivg-'+id); if (el) el.outerHTML = gradeBox(q); };
 window.ivwApply = function(id) {
   const q = byId(id), sc = scoreOf(q, marks(id));
@@ -69,7 +70,7 @@ function gradeBox(q) {
     <div class="ivg-h">🎯 요소별 채점</div>
     <div class="ivg-t">${head}</div><div class="ivbar">${bar}</div>
     <div class="ivlg"><span class="ok">적절 ${sc.ok}</span><span class="weak">근거 부족 ${sc.weak}</span><span class="miss">누락 ${sc.miss}</span></div>
-    ${q.items.map((it,i) => `<div class="ivi"><div class="ivi-n"><b>${i+1}</b> ${esc(it.n)}<div class="ivi-c">✔ ${esc(it.ck)}</div></div>
+    ${q.items.map((it,i) => `<div class="ivi"><div class="ivi-n"><b>${i+1}</b> ${esc(it.n)}<div class="ivi-c">✔ ${esc(it.ck)}</div>${window.ivwAiWhy ? ivwAiWhy(q.id,i) : ''}</div>
       <div class="ivi-b">${MK.map(([k,t]) => `<button class="ivm ${k}${m[i]===k?' on':''}" onclick="event.stopPropagation();ivwMark('${q.id}',${i},'${k}')">${t}</button>`).join('')}</div></div>`).join('')}
     <div class="ivg-f"><button class="pbtn sm0" onclick="ivwReset('${q.id}')">↺ 다시 답하고 채점</button><button class="pbtn pri sm0" onclick="ivwApply('${q.id}')">이 결과로 ○△× 기록</button></div>
     ${h.length ? `<div class="ivh">지난 기록: ${h.map(x => `${x.d.slice(5).replace('-','/')} <b>${x.s}/${x.max}</b>`).join(' → ')}</div>` : ''}
@@ -87,7 +88,7 @@ function tdraw() {
   el.textContent = TIMER.phase === 'end' ? '끝' : tfmt(l);
   el.className = 'iv-time' + (l <= 30 && TIMER.phase !== 'end' ? ' low' : '');
   const b = document.getElementById('iv-tbtn'); if (b) b.textContent = TIMER.run ? '일시정지' : '계속';
-  if (TIMER.run && l <= 0) { TIMER.run = false; TIMER.left = 0; if (TIMER.phase === 'prep') { try { navigator.vibrate && navigator.vibrate(300); } catch(e){} ivwNext(); } else { TIMER.phase = 'end'; ivwRender(); } }
+  if (TIMER.run && l <= 0) { TIMER.run = false; TIMER.left = 0; if (TIMER.phase === 'prep') { try { navigator.vibrate && navigator.vibrate(300); } catch(e){} ivwNext(); } else { TIMER.phase = 'end'; if (window.ivwVoicePhase) ivwVoicePhase(TIMER.mode, TIMER.ref, 'end'); ivwRender(); } }
 }
 setInterval(() => { if (TIMER && TIMER.run) tdraw(); }, 500);
 window.ivwStart = function(mode, ref) {
@@ -101,9 +102,10 @@ window.ivwNext = function() {
   if (!TIMER) return; const t = TM();
   if (TIMER.phase === 'prep') { TIMER.phase = 'ans'; TIMER.left = (TIMER.mode==='set' ? t.ans : t.one_ans)*60; TIMER.run = true; TIMER.t0 = Date.now(); }
   else { TIMER.phase = 'end'; TIMER.run = false; TIMER.left = 0; }
+  if (window.ivwVoicePhase) ivwVoicePhase(TIMER.mode, TIMER.ref, TIMER.phase);
   ivwRender(); window.scrollTo({top:0});
 };
-window.ivwStop = function() { TIMER = null; ivwRender(); };
+window.ivwStop = function() { if (window.ivwVoicePhase && TIMER) ivwVoicePhase(TIMER.mode, TIMER.ref, 'end'); TIMER = null; ivwRender(); };
 window.ivwTime = function(k, v) { const t = TM(); t[k] = Math.max(0.5, +v || t[k]); lsSet('ivw_time', t); };
 function timerBar() {
   if (!TIMER) return '';
@@ -138,6 +140,7 @@ function qCard(q, opt) {
       : `<div class="iv-ask"><b>질문</b> ${esc(q.ask)}</div>`}
     ${!inSet ? `<div class="iv-acts"><button class="pbtn pri" onclick="ivwStart('one','${q.id}')">⏱ 이 문항 연습</button></div>` : ''}
     <details class="iv-memo"${lsGet(memoK,'')?' open':''}><summary>📝 구상 메모 (이 기기에만 저장)</summary><textarea class="pin" rows="4" placeholder="키워드로 적어 두세요" oninput="try{localStorage.setItem('${memoK}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet(memoK,''))}</textarea></details>
+    ${!hideSubs && ph !== 'prep' && window.ivwVoiceBox ? ivwVoiceBox(q) : ''}
     ${showGrade && !hideSubs && ph !== 'prep' ? gradeBox(q) : ''}
     ${hideHelp ? `<div class="iv-hide">🧭 답변 틀·예시 답변은 연습이 끝나면 보여요</div>` : !hideSubs ? `<details class="fold iv-fold"><summary><span class="fold-h">🧭 답변 틀 — ${esc(f.name||'')}</span><span class="fold-hint">패턴</span></summary><div class="fold-body"><ol class="iv-flow">${(f.flow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="iv-tip">💬 ${esc(f.tip||'')}</div></div></details>
     <details class="fold iv-fold"><summary><span class="fold-h">💡 예시 답변 뼈대</span><span class="fold-hint">항목별</span></summary><div class="fold-body">${q.items.map((it,i)=>`<div class="iv-ex"><b>${i+1}. ${esc(it.n)}</b> — ${esc(it.ex)}</div>`).join('')}<div class="iv-note">예시일 뿐이에요. 같은 틀 안에서 자기 경험과 교육관으로 바꿔 말하세요.</div></div></details>
@@ -146,7 +149,7 @@ function qCard(q, opt) {
 }
 
 // ── 화면 ──
-const TABS = [['year','📅 기출'],['set','⏱ 실전 세트'],['yq','🎯 예상'],['info','📋 시험 정보'],['frame','🧭 패턴'],['time','⚙ 시간']];
+const TABS = [['year','📅 기출'],['set','⏱ 실전 세트'],['yq','🎯 예상'],['info','📋 시험 정보'],['frame','🧭 패턴'],['time','⚙ 설정']];
 function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${label}</button>`; }
 function setList() { return [...years().map(y => ({k:String(y), n:`${y} 평가원 중등`})), ...[...new Set(L().filter(q=>q.set).map(q=>q.set))].map(s => ({k:s, n:s+' (새 출제)'}))]; }
 function setName(k) { const s = setList().find(x => x.k === String(k)); return s ? s.n : k; }
@@ -211,7 +214,7 @@ function contentHtml() {
     return `<div class="pcard"><div class="pc-h">⏱ 시간 설정</div>
       <div class="sf"><label>실전 세트 구상<input type="number" class="pin" step="0.5" value="${t.prep}" onchange="ivwTime('prep',this.value)"> 분</label><label>답변<input type="number" class="pin" step="0.5" value="${t.ans}" onchange="ivwTime('ans',this.value)"> 분</label></div>
       <div class="sf"><label>한 문항 연습 구상<input type="number" class="pin" step="0.5" value="${t.one_prep}" onchange="ivwTime('one_prep',this.value)"> 분</label><label>답변<input type="number" class="pin" step="0.5" value="${t.one_ans}" onchange="ivwTime('one_ans',this.value)"> 분</label></div>
-      <div class="pc-note">평가원 지역 중등 기준 구상 10분 · 면접 10분이에요. 해마다 응시 지역 공고문에서 꼭 확인하고 바꿔 주세요. 시험이 가까우면 실제보다 1~2분 짧게 연습하는 것도 좋아요.</div></div>`;
+      <div class="pc-note">평가원 지역 중등 기준 구상 10분 · 면접 10분이에요. 해마다 응시 지역 공고문에서 꼭 확인하고 바꿔 주세요. 시험이 가까우면 실제보다 1~2분 짧게 연습하는 것도 좋아요.</div></div>` + (window.ivwVoiceSettings ? ivwVoiceSettings() : '');
   }
   return '';
 }
