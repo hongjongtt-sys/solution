@@ -149,7 +149,7 @@ function qCard(q, open) {
 
 // ── 화면 ──
 const TABS = [['year','📅 기출'],['yq','🎯 예상'],['run','⏱ 실전'],['jd','📝 지도안'],['unit','📚 단원 노트'],['frame','🧭 패턴'],['info','📋 시험 정보'],['opt','⚙ 설정']];
-function chip(on, click, lbl) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${lbl}</button>`; }
+function chip(on, click, lbl) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${String(click).replace(/"/g,'&quot;')}">${lbl}</button>`; }
 const pass = q => (FG===null||q.grade===FG) && (FA===null||areaOf(q)===FA) && (FK===null||q.kind===FK);
 function filters() {
   return `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${chip(FG===null,'demoF("g",null)','전체 학년')}${GRADES.map(g=>chip(FG===g,`demoF("g","${g}")`,g)).join('')}</div></div>

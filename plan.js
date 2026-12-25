@@ -366,7 +366,7 @@ function reviewHtml() {
   if (!due.length && !ud.length) h += `<div class="empty">복습할 문항이 없어요. 문항 카드나 '채점 입력'에서 △·× 를 누르면 여기에 올라와요.</div>`;
   return h;
 }
-function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${label}</button>`; }
+function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${String(click).replace(/"/g,'&quot;')}">${label}</button>`; }
 function gradeHtml() {
   const U = universe().list, subjs = Object.keys(window.SUBJECTS||{});
   if (!GSUBJ) GSUBJ = subjs[0];

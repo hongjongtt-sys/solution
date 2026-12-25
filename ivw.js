@@ -150,7 +150,7 @@ function qCard(q, opt) {
 
 // ── 화면 ──
 const TABS = [['year','📅 기출'],['set','⏱ 실전 세트'],['yq','🎯 예상'],['info','📋 시험 정보'],['frame','🧭 패턴'],['time','⚙ 설정']];
-function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${label}</button>`; }
+function chip(on, click, label) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${String(click).replace(/"/g,'&quot;')}">${label}</button>`; }
 function setList() { return [...years().map(y => ({k:String(y), n:`${y} 평가원 중등`})), ...[...new Set(L().filter(q=>q.set).map(q=>q.set))].map(s => ({k:s, n:s+' (새 출제)'}))]; }
 function setName(k) { const s = setList().find(x => x.k === String(k)); return s ? s.n : k; }
 function setQs(k) { return L().filter(q => (!q.origin && String(q.year) === String(k)) || q.set === k).sort((a,b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)); }
