@@ -134,6 +134,7 @@ function qCard(q, open) {
     <div class="chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
   <div class="card-body">
     ${q.why ? `<div class="iv-basis" style="display:block"><b>📌 출제 이유</b> ${esc(q.why)}</div>` : ''}
+    ${q.gd ? `<details class="dm-gd" onclick="event.stopPropagation()"><summary>📘 지도서 포인트</summary><ul>${q.gd.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
     <div class="prob-box"><div class="box-lbl">[${q.kind==='지도안'?'지도안 조건 및 유의사항':'실연 조건 및 유의사항'}]</div>${condList(q, ph)}</div>
     <div class="prob-box"><div class="box-lbl">[교수·학습 조건]</div>${envTable(q)}</div>
     ${q.mats.map(m => `<div class="prob-box dm-mat"><div class="box-lbl">[${esc(m.h)}]</div><div class="prob-text">${m.html}</div></div>`).join('')}
@@ -147,7 +148,7 @@ function qCard(q, open) {
 }
 
 // ── 화면 ──
-const TABS = [['year','📅 기출'],['yq','🎯 예상'],['run','⏱ 실전'],['jd','📝 지도안'],['frame','🧭 패턴'],['info','📋 시험 정보'],['opt','⚙ 설정']];
+const TABS = [['year','📅 기출'],['yq','🎯 예상'],['run','⏱ 실전'],['jd','📝 지도안'],['unit','📚 단원 노트'],['frame','🧭 패턴'],['info','📋 시험 정보'],['opt','⚙ 설정']];
 function chip(on, click, lbl) { return `<button class="cb" style="${on?'background:var(--t1);color:#fff;border-color:var(--t1);font-weight:700':''}" onclick="${click}">${lbl}</button>`; }
 const pass = q => (FG===null||q.grade===FG) && (FA===null||areaOf(q)===FA) && (FK===null||q.kind===FK);
 function filters() {
@@ -169,6 +170,7 @@ function contentHtml() {
     return `<div class="th-intro">🎯 2022 개정 교육과정에서 새로 들어오거나 옮겨진 단원(행렬, 고1 경우의 수, 중2 피타고라스 등)과 최근 조건 경향(오류 수정, 공학도구, 정당화, 두 풀이)으로 <b>새로 출제</b>한 문제예요. 펼치면 📌 출제 이유가 보여요.</div><div class="iv-cnt">${qs.length}문제</div>` + listHtml(qs); }
   if (VT === 'run') return runHtml();
   if (VT === 'jd') return jdHtml();
+  if (VT === 'unit') return unitHtml();
   if (VT === 'frame') return frameHtml();
   if (VT === 'info') return infoHtml();
   if (VT === 'opt') return optHtml();
@@ -198,6 +200,21 @@ function jdHtml() {
   h += `<div class="pcard"><div class="pc-h">지도안 조건이 섞인 실연 기출 (${wj.length})</div><div class="pc-note">⚙ 설정에서 '지도안 작성 + 수업실연'을 고르면 이 문제들도 지도안 작성 칸과 지도안 단계 타이머가 켜져요.</div>${wj.map(q => `<div class="dm-pick" onclick="demoGo('${q.id}')"><span>${q.year} · ${esc(q.grade)} · ${esc(q.topic)}</span><span class="mut">지도안 조건 ${q.conds.filter(c=>c.t==='지도안').length}</span></div>`).join('')}</div>`;
   return h;
 }
+let UB = 0;
+function unitHtml() {
+  const U = window.DEMO_UNITS || []; if (!U.length) return '<div class="empty">단원 노트가 없어요</div>';
+  const B = U[UB] || U[0];
+  let h = `<div class="th-intro">📚 교과서별 단원마다 <b>지도 포인트·도입 아이디어·흔한 오개념</b>을 정리했어요. 구상할 때 "이 단원에서 꼭 말해야 할 것"을 빠르게 떠올리는 용도예요. 🔗가 있으면 관련 기출·예상 문제로 가요.</div>`;
+  h += `<div class="cat-bar"><div class="cat-inner" style="flex-wrap:wrap">${U.map((b,i) => chip(UB===i, `demoUB(${i})`, esc(b.book))).join('')}</div></div>`;
+  h += `<div class="pc-note" style="margin:4px 16px">${esc(B.src)}</div>`;
+  h += B.units.map(u => `<details class="pcard dm-un"><summary><b>${esc(u.u)}</b>${u.link?` <span class="dm-lk" onclick="event.preventDefault();event.stopPropagation();demoGo('${u.link}')">🔗 ${esc(((byId(u.link)||{}).year==='예상'?'예상':((byId(u.link)||{}).year||'')))} 문제</span>`:''}</summary>
+    <div class="dm-unb"><div><b>지도 포인트</b><ul>${u.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><b>도입 아이디어</b> ${esc(u.intro)}</div>
+    <div class="dm-mis"><b>흔한 오개념</b> ${u.mis.map(x=>esc(x)).join(' / ')}</div></div></details>`).join('');
+  h += `<div class="pc-note" style="margin:8px 16px">${esc(window.DEMO_UNITS_NOTE||'')}</div>`;
+  return h;
+}
+window.demoUB = function(i) { UB = i; demoRender(); };
 function frameHtml() {
   const T = window.DEMO_TREND || [], P = window.DEMO_PATTERNS || [], F = window.DEMO_FRAME || [];
   const cg = {}, ca = {}; T.forEach(r => { cg[r[1]] = (cg[r[1]]||0)+1; ca[r[2]] = (ca[r[2]]||0)+1; });
@@ -304,6 +321,9 @@ css.textContent = `
 .dm-tr td{font-size:12px;vertical-align:top}.dm-pat{padding:7px 0;border-top:1px dashed var(--b1);font-size:12.5px;line-height:1.7}.dm-pat summary{cursor:pointer}
 .dm-fr{padding:6px 0;border-top:1px dashed var(--b1);font-size:12.5px;line-height:1.7}.dm-fr ul{margin:2px 0;padding-left:18px}
 .dm-num{width:56px}
+.dm-gd{margin-top:8px;padding:7px 10px;border-radius:9px;background:#eef5ff;border:1px solid #cfe0f7;font-size:12px;line-height:1.7}.dm-gd summary{cursor:pointer;font-weight:700;color:#1a4a9f}.dm-gd ul{margin:4px 0 0;padding-left:18px}
+.dm-un{margin:8px 14px}.dm-un summary{cursor:pointer;font-size:13.5px}.dm-lk{font-size:11px;color:#1a4a9f;background:#eef3fb;border-radius:6px;padding:1px 6px;margin-left:4px}
+.dm-unb{font-size:12.5px;line-height:1.75;margin-top:6px}.dm-unb ul{margin:2px 0 4px;padding-left:18px}.dm-mis{color:#b3261e;margin-top:2px}
 .dm-pt{text-align:center;font-size:12pt;margin-bottom:4mm;line-height:1.6}.dm-pt b{font-size:15pt}
 .dm-jdt{width:100%;border-collapse:collapse;font-size:10pt}.dm-jdt th,.dm-jdt td{border:1px solid #555;padding:2mm;vertical-align:top}
 `;
