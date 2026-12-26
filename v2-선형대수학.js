@@ -115,18 +115,14 @@ $A=\alpha I+\beta\mathbf u\mathbf u^T$를 만족시키는 두 실수 $\alpha,\be
   concepts:[C.minpoly, C.eig, C.trdet, C.rankone],
   methods:[
     {name:'고윳값 구조 → 대입', steps:[
-      {t:'대각화가능', b:R`$p(x)=(x-1)(x-3)(x-5)$은 $p(A)=O$이고 중근이 없으므로 최소다항식도 중근 없는 일차식의 곱 → $A$는 대각화가능, 고윳값은 $1,3,5$ 중에서만.`},
-      {t:'중복도', b:R`(나) $A-I$가 가역 → 1은 고윳값이 아님.
-(다) $\frac13A-I=\frac13(A-3I)$이므로 영공간이 같음 → 3의 고유공간 $=\langle\mathbf u\rangle$, 1차원.
-대각화가능이라 고유공간 차원의 합이 4 → 5의 고유공간은 3차원.`},
-      {t:'행렬식', b:R`$\det A=3\cdot5\cdot5\cdot5=375$.`},
-      {t:R`$\alpha,\beta$`, b:R`$|\mathbf u|^2=4+4+1+0=9$.
-$A\mathbf u=\alpha\mathbf u+\beta\mathbf u(\mathbf u^T\mathbf u)=(\alpha+9\beta)\mathbf u$, 그리고 $\mathbf w\perp\mathbf u$이면 $A\mathbf w=\alpha\mathbf w$.
-$\mathbf u$는 고윳값 3의 고유벡터 → $\alpha+9\beta=3$. $\mathbf u^\perp$(3차원)는 고윳값 $\alpha$ → $\alpha=5$. 따라서 $\beta=-\frac29$.`,
+      {t:'대각화가능', b:R`$p(x)=(x-1)(x-3)(x-5)$이라 하면 (가)에 의하여 $p(A)=O$이므로 $A$의 최소다항식은 $p(x)$를 나눈다. $p(x)$는 중근이 없는 일차식들의 곱이므로 최소다항식도 그러하고, 따라서 $A$는 대각화가능하며 고윳값은 $1,3,5$ 중에서만 나온다.`},
+      {t:'중복도', b:R`(나)에서 $A-I$가 가역이므로 1은 고윳값이 아니다. (다)에서 $\frac13A-I=\frac13(A-3I)$이므로 두 행렬의 영공간은 같고, 따라서 고윳값 3의 고유공간은 $\langle\mathbf u\rangle$로 1차원이다. $A$는 대각화가능하므로 고유공간의 차원의 합이 4이고, 고윳값 5의 고유공간은 3차원이다.`},
+      {t:'행렬식', b:R`따라서 $\det A=3\cdot5\cdot5\cdot5=375$이다.`},
+      {t:R`$\alpha,\beta$`, b:R`$|\mathbf u|^2=4+4+1+0=9$이다. $A\mathbf u=\alpha\mathbf u+\beta\mathbf u(\mathbf u^T\mathbf u)=(\alpha+9\beta)\mathbf u$이고, $\mathbf w\perp\mathbf u$이면 $A\mathbf w=\alpha\mathbf w$이다. $\mathbf u$는 고윳값 3의 고유벡터이므로 $\alpha+9\beta=3$이고, 3차원 공간 $\mathbf u^\perp$는 고윳값 5의 고유공간이므로 $\alpha=5$이다. 따라서 $\beta=-\frac29$이다.`,
        why:R`$\mathbf u^\perp$에 있는 벡터는 3의 고유벡터일 수 없으니(3의 고유공간은 $\mathbf u$뿐) 그쪽 고윳값 $\alpha$는 5여야 해요.`}
     ]},
     {name:'행렬식 직접 계산 (검산)', steps:[
-      {t:'행렬식 보조정리', b:R`$\det(\alpha I+\beta\mathbf u\mathbf u^T)=\alpha^{3}(\alpha+\beta|\mathbf u|^2)=5^3\cdot3=375$ ✓`}
+      {t:'행렬식 보조정리', b:R`(검산) 행렬식 보조정리에 의하여 $\det(\alpha I+\beta\mathbf u\mathbf u^T)=\alpha^{3}(\alpha+\beta|\mathbf u|^2)=5^3\cdot3=375$이다.`}
     ]}
   ],
   answer:R`$\det A=375$, $\alpha=5$, $\beta=-\frac29$`,
@@ -155,14 +151,13 @@ $\mathbf u$는 고윳값 3의 고유벡터 → $\alpha+9\beta=3$. $\mathbf u^\pe
   concepts:[C.eig, C.realcp, C.polyev, C.minpoly, C.trdet],
   methods:[
     {name:'B의 고윳값 겹치기', steps:[
-      {t:R`$A$의 고윳값`, b:R`(가) $\det(A-3I)=0$ → 3이 고윳값. (나) 실계수라 $\bar\alpha$도 근 → 고윳값 $3,\alpha,\bar\alpha$, 모두 서로 다름 → $A$는 (복소수 위에서) 대각화가능.`},
-      {t:R`$B$의 고윳값`, b:R`$p(x)=x^2-x+5$, $B=p(A)$. $A=PDP^{-1}$이면 $B=Pp(D)P^{-1}$ → $B$도 대각화가능, 고윳값 $p(3)=11,\ p(\alpha),\ p(\bar\alpha)$.`},
-      {t:'(다) 해석', b:R`대각화가능한 $B$의 최소다항식 = $\prod_{\text{서로 다른 }\mu}(x-\mu)$. 차수 < 3 → $B$의 고윳값 중 두 개가 같다.
-• $p(\alpha)=11$: $\alpha^2-\alpha-6=0$ → $\alpha=3,-2$ (실수) → 허근 조건에 모순.
-• $p(\alpha)=p(\bar\alpha)$: $\alpha^2-\bar\alpha^2-(\alpha-\bar\alpha)=(\alpha-\bar\alpha)(\alpha+\bar\alpha-1)=0$, $\alpha\neq\bar\alpha$ → $\alpha+\bar\alpha=1$.`,
+      {t:R`$A$의 고윳값`, b:R`(가)에서 $\det(A-3I)=0$이므로 3은 $A$의 고윳값이다. (나)에서 $A$는 실행렬이므로 허근 $\alpha$의 켤레 $\bar\alpha$도 특성방정식의 근이다. 따라서 $A$의 고윳값은 $3,\alpha,\bar\alpha$이고 모두 서로 다르므로, $A$는 복소수 위에서 대각화가능하다.`},
+      {t:R`$B$의 고윳값`, b:R`$p(x)=x^2-x+5$라 하면 $B=p(A)$이다. $A=PDP^{-1}$이면 $B=Pp(D)P^{-1}$이므로 $B$도 대각화가능하고, 고윳값은 $p(3)=11$, $p(\alpha)$, $p(\bar\alpha)$이다.`},
+      {t:'(다) 해석', b:R`대각화가능한 행렬의 최소다항식은 서로 다른 고윳값 $\mu$에 대한 $\prod(x-\mu)$이다. (다)에서 그 차수가 3보다 작으므로 $B$의 고윳값 중 두 개가 같다. $p(\alpha)=11$이면 $\alpha^2-\alpha-6=0$에서 $\alpha=3$ 또는 $-2$로 실수가 되어 허근이라는 조건에 모순이다. 따라서 $p(\alpha)=p(\bar\alpha)$이고
+$$\alpha^2-\bar\alpha^2-(\alpha-\bar\alpha)=(\alpha-\bar\alpha)(\alpha+\bar\alpha-1)=0$$이다. $\alpha\neq\bar\alpha$이므로 $\alpha+\bar\alpha=1$이다.`,
        why:R`대각화가능한 행렬의 최소다항식은 '서로 다른 고윳값마다 한 번씩' 곱한 것이라, 차수 = 서로 다른 고윳값 개수예요. 차수 < 3이면 고윳값이 겹쳐야 해요.`},
-      {t:'고윳값', b:R`$\mathrm{Re}\,\alpha=\frac12$, $|\alpha|^2=\frac14+(\mathrm{Im}\,\alpha)^2=2$ → $\mathrm{Im}\,\alpha=\pm\frac{\sqrt7}2$. 고윳값: $3,\ \frac12+\frac{\sqrt7}2i,\ \frac12-\frac{\sqrt7}2i$.`},
-      {t:'대각합·행렬식', b:R`$\mathrm{tr}A=3+(\alpha+\bar\alpha)=3+1=4$, $\det A=3\cdot\alpha\bar\alpha=3\cdot2=6$.`}
+      {t:'고윳값', b:R`따라서 $\mathrm{Re}\,\alpha=\frac12$이고, $|\alpha|^2=\frac14+(\mathrm{Im}\,\alpha)^2=2$에서 $\mathrm{Im}\,\alpha=\pm\frac{\sqrt7}2$이다. 그러므로 $A$의 고윳값은 $3,\ \frac12+\frac{\sqrt7}2i,\ \frac12-\frac{\sqrt7}2i$이다.`},
+      {t:'대각합·행렬식', b:R`따라서 $\mathrm{tr}A=3+(\alpha+\bar\alpha)=4$이고 $\det A=3\cdot\alpha\bar\alpha=3\cdot2=6$이다.`}
     ]}
   ],
   answer:R`고윳값 $3,\ \frac12\pm\frac{\sqrt7}2i$, $\mathrm{tr}A=4$, $\det A=6$`,
@@ -175,8 +170,7 @@ $\mathbf u$는 고윳값 3의 고유벡터 → $\alpha+9\beta=3$. $\mathbf u^\pe
   kind:'서술형',
   title:R`$A\mathbf v_i=\lambda_i\mathbf v_i$ 세 개로 고윳값, $a_{11}+a_{12}+a_{13}$`,
   problem:R`3차 정사각행렬 $A=(a_{ij})$가
-$$A\begin{bmatrix}1\\1\\2\end{bmatrix}=\begin{bmatrix}4\\4\\8\end{bmatrix},\quad A\begin{bmatrix}-1\\0\\1\end{bmatrix}=\begin{bmatrix}2\\0\\-2\end{bmatrix},\quad A\begin{bmatrix}1\\1\\0\end{bmatrix}=\begin{bmatrix}-2\\-2\\0\end{bmatrix}$$
-을 만족할 때, $A$의 고윳값(eigenvalue)을 모두 쓰시오. 또한, $a_{11}+a_{12}+a_{13}$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$A\begin{bmatrix}1\\1\\2\end{bmatrix}=\begin{bmatrix}4\\4\\8\end{bmatrix},\quad A\begin{bmatrix}-1\\0\\1\end{bmatrix}=\begin{bmatrix}2\\0\\-2\end{bmatrix},\quad A\begin{bmatrix}1\\1\\0\end{bmatrix}=\begin{bmatrix}-2\\-2\\0\end{bmatrix}$$을 만족할 때, $A$의 고윳값(eigenvalue)을 모두 쓰시오. 또한, $a_{11}+a_{12}+a_{13}$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`우변이 각각 $4\mathbf v_1$, $-2\mathbf v_2$, $-2\mathbf v_3$ → 고윳값 $4,-2,-2$ (세 벡터가 일차독립이라 이게 전부). $a_{11}+a_{12}+a_{13}$은 $A(1,1,1)^T$의 첫 성분 → $(1,1,1)=\frac12\mathbf v_1+\frac12\mathbf v_3$ → $A(1,1,1)^T=(2,2,4)+(-1,-1,0)=(1,1,4)$ → $1$.`,
   flow:[
     {k:'calc', t:'(4,4,8) = 4v₁, (2,0,−2) = −2v₂, (−2,−2,0) = −2v₃', d:''},
@@ -188,14 +182,13 @@ $$A\begin{bmatrix}1\\1\\2\end{bmatrix}=\begin{bmatrix}4\\4\\8\end{bmatrix},\quad
   concepts:[C.eig, C.indepev],
   methods:[
     {name:'고유벡터로 분해', steps:[
-      {t:'고윳값', b:R`$A\mathbf v_1=4\mathbf v_1$, $A\mathbf v_2=-2\mathbf v_2$, $A\mathbf v_3=-2\mathbf v_3$.
-$\det\begin{pmatrix}1&-1&1\\1&0&1\\2&1&0\end{pmatrix}=-2\neq0$ → 고유벡터 세 개가 기저 → 고윳값은 $4,-2,-2$ (중복 포함 전부).`},
-      {t:'분해', b:R`$(1,1,1)=a\mathbf v_1+b\mathbf v_2+c\mathbf v_3$: $a-b+c=1,\ a+c=1,\ 2a+b=1$ → $b=0$, $a=c=\frac12$.`},
-      {t:'답', b:R`$A(1,1,1)^T=\frac12(4,4,8)+\frac12(-2,-2,0)=(1,1,4)$. 첫 성분 $a_{11}+a_{12}+a_{13}=1$.`,
+      {t:'고윳값', b:R`$\mathbf v_1=(1,1,2)$, $\mathbf v_2=(-1,0,1)$, $\mathbf v_3=(1,1,0)$이라 하면 주어진 조건은 $A\mathbf v_1=4\mathbf v_1$, $A\mathbf v_2=-2\mathbf v_2$, $A\mathbf v_3=-2\mathbf v_3$이다. $\det\begin{pmatrix}1&-1&1\\1&0&1\\2&1&0\end{pmatrix}=-2\neq0$이므로 세 고유벡터는 기저를 이루고, 따라서 $A$의 고윳값은 중복을 포함하여 $4,-2,-2$이다.`},
+      {t:'분해', b:R`$(1,1,1)=a\mathbf v_1+b\mathbf v_2+c\mathbf v_3$이라 하면 $a-b+c=1$, $a+c=1$, $2a+b=1$이므로 $b=0$, $a=c=\frac12$이다.`},
+      {t:'답', b:R`따라서 $A(1,1,1)^T=\frac12(4,4,8)+\frac12(-2,-2,0)=(1,1,4)$이다. $A(1,1,1)^T$의 첫째 성분이 $a_{11}+a_{12}+a_{13}$이므로 그 값은 1이다.`,
        why:R`행렬에 $(1,1,1)^T$을 곱하면 각 행의 성분 합이 나와요. 그래서 "1행의 합"은 $A(1,1,1)^T$의 첫 성분.`}
     ]},
     {name:R`$A=PDP^{-1}$로 직접 구하기`, steps:[
-      {t:'계산', b:R`$P=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]$, $D=\mathrm{diag}(4,-2,-2)$로 $A=PDP^{-1}$을 계산하면 1행이 $(1,-3,3)$ → 합 1. (계산량이 많아 시험에서는 분해 방법 추천)`}
+      {t:'계산', b:R`$P=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]$, $D=\mathrm{diag}(4,-2,-2)$라 하면 $A=PDP^{-1}$이고, 이를 계산하면 1행은 $(1,-3,3)$이므로 합은 1이다. (계산량이 많으므로 시험에서는 앞의 분해 방법이 효율적이다.)`}
     ]}
   ],
   answer:R`고윳값 $4,-2,-2$, $a_{11}+a_{12}+a_{13}=1$`,
@@ -208,8 +201,7 @@ $\det\begin{pmatrix}1&-1&1\\1&0&1\\2&1&0\end{pmatrix}=-2\neq0$ → 고유벡터 
   kind:'서술형',
   title:R`$\mathbf v_1+\mathbf v_2,\mathbf v_1+\mathbf v_3,\mathbf v_2+\mathbf v_3$ 일차독립, $(A-kI)$로 $\det A$`,
   problem:R`실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^3$의 기저(basis) $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$에 대하여 세 벡터 $\mathbf v_1+\mathbf v_2,\ \mathbf v_1+\mathbf v_3,\ \mathbf v_2+\mathbf v_3$이 일차독립임을 보이시오. 또 모든 성분이 실수인 $3\times3$ 행렬 $A$가
-$$(A-I)(\mathbf v_1+\mathbf v_2)=\mathbf 0,\quad(A-2I)(\mathbf v_1+\mathbf v_3)=\mathbf 0,\quad(A-3I)(\mathbf v_2+\mathbf v_3)=\mathbf 0$$
-을 만족시킬 때, $A$의 행렬식(determinant) $\det(A)$의 값을 풀이 과정과 함께 쓰시오. (단, $I$는 $3\times3$ 단위행렬이다.) [4점]`,
+$$(A-I)(\mathbf v_1+\mathbf v_2)=\mathbf 0,\quad(A-2I)(\mathbf v_1+\mathbf v_3)=\mathbf 0,\quad(A-3I)(\mathbf v_2+\mathbf v_3)=\mathbf 0$$을 만족시킬 때, $A$의 행렬식(determinant) $\det(A)$의 값을 풀이 과정과 함께 쓰시오. (단, $I$는 $3\times3$ 단위행렬이다.) [4점]`,
   idea: R`일차결합을 0으로 두고 $\mathbf v_i$ 계수끼리 묶으면 연립방정식 → 자명해뿐. 그러면 세 벡터는 고윳값 $1,2,3$의 고유벡터이고 (일차독립이라) 이게 고윳값 전부 → $\det A=6$.`,
   flow:[
     {k:'calc', t:'a(v₁+v₂) + b(v₁+v₃) + c(v₂+v₃) = 0', d:'(a+b)v₁ + (a+c)v₂ + (b+c)v₃ = 0'},
@@ -220,15 +212,13 @@ $$(A-I)(\mathbf v_1+\mathbf v_2)=\mathbf 0,\quad(A-2I)(\mathbf v_1+\mathbf v_3)=
   concepts:[C.eig, C.indepev, C.trdet],
   methods:[
     {name:'계수 비교 + 고윳값', steps:[
-      {t:'일차독립', b:R`$a(\mathbf v_1+\mathbf v_2)+b(\mathbf v_1+\mathbf v_3)+c(\mathbf v_2+\mathbf v_3)=\mathbf 0$ → $(a+b)\mathbf v_1+(a+c)\mathbf v_2+(b+c)\mathbf v_3=\mathbf 0$.
-$\{\mathbf v_i\}$가 기저(일차독립)라 $a+b=a+c=b+c=0$ → 세 식을 더하면 $a+b+c=0$ → $c=-(a+b)=0$, 같은 방법으로 $a=b=0$. ∎`},
-      {t:'고윳값', b:R`$\mathbf w_1=\mathbf v_1+\mathbf v_2$ 등은 $\mathbf 0$이 아니고(일차독립이니까) $A\mathbf w_1=\mathbf w_1$, $A\mathbf w_2=2\mathbf w_2$, $A\mathbf w_3=3\mathbf w_3$ → 고윳값 $1,2,3$.`,
+      {t:'일차독립', b:R`$a(\mathbf v_1+\mathbf v_2)+b(\mathbf v_1+\mathbf v_3)+c(\mathbf v_2+\mathbf v_3)=\mathbf 0$이라 하면 $(a+b)\mathbf v_1+(a+c)\mathbf v_2+(b+c)\mathbf v_3=\mathbf 0$이다. $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$은 기저이므로 일차독립이고, $a+b=a+c=b+c=0$이다. 세 식을 더하면 $a+b+c=0$이므로 $c=-(a+b)=0$이고, 같은 방법으로 $a=b=0$이다. 따라서 세 벡터는 일차독립이다. ∎`},
+      {t:'고윳값', b:R`$\mathbf w_1=\mathbf v_1+\mathbf v_2$, $\mathbf w_2=\mathbf v_1+\mathbf v_3$, $\mathbf w_3=\mathbf v_2+\mathbf v_3$은 일차독립이므로 모두 $\mathbf 0$이 아니고, 주어진 조건에서 $A\mathbf w_1=\mathbf w_1$, $A\mathbf w_2=2\mathbf w_2$, $A\mathbf w_3=3\mathbf w_3$이다. 따라서 $A$의 고윳값은 $1,2,3$이다.`,
        why:R`$(A-kI)\mathbf w=\mathbf 0$은 '$A\mathbf w=k\mathbf w$'와 같은 말이에요. $\mathbf w\neq\mathbf 0$이 보장되어야 고유벡터라서 일차독립을 먼저 보였어요.`},
-      {t:'행렬식', b:R`3차 행렬의 고윳값이 $1,2,3$ 세 개 모두 → $\det A=1\cdot2\cdot3=6$.
-(또는 $P=[\mathbf w_1\ \mathbf w_2\ \mathbf w_3]$ 가역, $AP=P\,\mathrm{diag}(1,2,3)$ → $\det A=6$.)`}
+      {t:'행렬식', b:R`$3\times3$ 행렬 $A$의 고윳값이 $1,2,3$이므로 $\det A=1\cdot2\cdot3=6$이다. (또는 $P=[\mathbf w_1\ \mathbf w_2\ \mathbf w_3]$이 가역이고 $AP=P\,\mathrm{diag}(1,2,3)$이므로 $\det A=6$이다.)`}
     ]},
     {name:'행렬식으로 일차독립', steps:[
-      {t:'계수행렬', b:R`$[\mathbf w_1\ \mathbf w_2\ \mathbf w_3]=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}$, 오른쪽 행렬식 $=-2\neq0$ → 가역 → 일차독립.`}
+      {t:'계수행렬', b:R`$[\mathbf w_1\ \mathbf w_2\ \mathbf w_3]=[\mathbf v_1\ \mathbf v_2\ \mathbf v_3]\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}$이고 오른쪽 행렬의 행렬식은 $-2\neq0$이므로 가역이다. 따라서 $\mathbf w_1,\mathbf w_2,\mathbf w_3$은 일차독립이다.`}
     ]}
   ],
   answer:R`일차독립 (계수 비교), $\det A=6$`,
@@ -250,12 +240,12 @@ $\{\mathbf v_i\}$가 기저(일차독립)라 $a+b=a+c=b+c=0$ → 세 식을 더�
   concepts:[C.rot, C.eig],
   methods:[
     {name:'기하적 고윳값', steps:[
-      {t:'고윳값', b:R`$\mathbf v=(1,2,3)$: 축 위의 점은 움직이지 않음 → $A\mathbf v=\mathbf v$. 축에 수직인 $\mathbf w$: $180^\circ$ 돌면 $-\mathbf w$ → $A\mathbf w=-\mathbf w$, 수직 평면이 2차원이라 $-1$이 2번.`,
+      {t:'고윳값', b:R`$\mathbf v=(1,2,3)$이라 하면 회전축 위의 점은 움직이지 않으므로 $A\mathbf v=\mathbf v$이다. 축에 수직인 벡터 $\mathbf w$는 $180^\circ$ 회전하면 $-\mathbf w$가 되므로 $A\mathbf w=-\mathbf w$이고, 축에 수직인 평면은 2차원이므로 고윳값 $-1$의 중복도는 2이다.`,
        why:R`회전을 행렬로 직접 구하면 계산이 길어요. 고윳값은 '변환 후에도 방향이 그대로인 벡터'라서 그림으로 바로 알 수 있어요: 축은 그대로(1), 수직 방향은 뒤집힘($-1$).`},
-      {t:'특성다항식', b:R`$\det(\lambda I-A)=(\lambda-1)(\lambda+1)^2=\lambda^3+\lambda^2-\lambda-1$.`}
+      {t:'특성다항식', b:R`따라서 특성다항식은 $\det(\lambda I-A)=(\lambda-1)(\lambda+1)^2=\lambda^3+\lambda^2-\lambda-1$이다.`}
     ]},
     {name:'행렬 공식', steps:[
-      {t:R`$A=2\mathbf n\mathbf n^T-I$`, b:R`$\mathbf n=\frac{(1,2,3)}{\sqrt{14}}$. $\mathrm{tr}A=2|\mathbf n|^2-3=-1$, $\det A=1$, 고윳값 합 $-1$, 곱 $1$ → $1,-1,-1$과 일치.`}
+      {t:R`$A=2\mathbf n\mathbf n^T-I$`, b:R`(검산) 단위벡터 $\mathbf n=\frac{(1,2,3)}{\sqrt{14}}$에 대하여 $A=2\mathbf n\mathbf n^T-I$이다. $\mathrm{tr}A=2|\mathbf n|^2-3=-1$, $\det A=1$이므로 고윳값의 합은 $-1$, 곱은 $1$로 $1,-1,-1$과 일치한다.`}
     ]}
   ],
   answer:R`$\lambda^3+\lambda^2-\lambda-1$`,
@@ -268,10 +258,8 @@ $\{\mathbf v_i\}$가 기저(일차독립)라 $a+b=a+c=b+c=0$ → 세 식을 더�
   kind:'서술형',
   title:R`$L(x_1,x_2,x_3)$의 기저 $\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$ 행렬표현과 대각화 판별`,
   problem:R`실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^3$에 대하여 선형변환 $L:\mathbb{R}^3\to\mathbb{R}^3$을
-$$L(x_1,x_2,x_3)=(x_1-2x_2+x_3,\ x_2-x_3,\ -x_2+x_3)$$
-으로 정의하고, $\mathbb{R}^3$의 순서 기저(ordered basis) $\alpha$를
-$$\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$$
-이라 하자. 순서 기저 $\alpha$에 대한 $L$의 행렬 $[L]_\alpha$를 풀이 과정과 함께 쓰시오. 또한 $[L]_\alpha$가 대각화가능인지 판별하고 그 이유를 쓰시오. [4점]`,
+$$L(x_1,x_2,x_3)=(x_1-2x_2+x_3,\ x_2-x_3,\ -x_2+x_3)$$으로 정의하고, $\mathbb{R}^3$의 순서 기저(ordered basis) $\alpha$를
+$$\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$$이라 하자. 순서 기저 $\alpha$에 대한 $L$의 행렬 $[L]_\alpha$를 풀이 과정과 함께 쓰시오. 또한 $[L]_\alpha$가 대각화가능인지 판별하고 그 이유를 쓰시오. [4점]`,
   idea: R`기저 벡터를 넣어 $L(\mathbf v_1)=\mathbf 0$, $L(\mathbf v_2)=(-1,0,0)=-\mathbf v_1+\mathbf v_2$, $L(\mathbf v_3)=(2,-1,1)=-\mathbf v_2+2\mathbf v_3$ → 열로 세우면 상삼각행렬, 대각성분 $0,1,2$가 모두 달라 대각화가능.`,
   flow:[
     {k:'calc', t:'L(v₁) = L(1,1,1) = (0,0,0)', d:'1열 (0,0,0)'},
@@ -283,15 +271,16 @@ $$\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$$
   concepts:[C.matrep, C.diagcrit, C.indepev],
   methods:[
     {name:'기저 벡터 대입', steps:[
-      {t:'1열', b:R`$L(1,1,1)=(1-2+1,\ 1-1,\ -1+1)=(0,0,0)$ → 좌표 $(0,0,0)$.`},
-      {t:'2열', b:R`$L(0,1,1)=(0-2+1,\ 0,\ 0)=(-1,0,0)$. $a(1,1,1)+b(0,1,1)+c(1,0,1)=(-1,0,0)$: $a+c=-1,\ a+b=0,\ a+b+c=0$ → $c=0,\ a=-1,\ b=1$ → 좌표 $(-1,1,0)$.`,
+      {t:'1열', b:R`$[L]_\alpha$의 각 열은 기저 벡터의 상을 $\alpha$에 대한 좌표로 나타낸 것이다. $L(1,1,1)=(1-2+1,\ 1-1,\ -1+1)=(0,0,0)$이므로 1열은 $(0,0,0)$이다.`},
+      {t:'2열', b:R`$L(0,1,1)=(-1,0,0)$이다. $a(1,1,1)+b(0,1,1)+c(1,0,1)=(-1,0,0)$에서 $a+c=-1$, $a+b=0$, $a+b+c=0$이므로 $c=0$, $a=-1$, $b=1$이고, 2열은 $(-1,1,0)$이다.`,
        why:R`행렬표현의 각 열은 '기저 벡터의 상을 같은 기저로 나타낸 좌표'예요. 표준좌표를 그대로 쓰면 다른 기저에 대한 행렬이 되어 버려요.`},
-      {t:'3열', b:R`$L(1,0,1)=(1+1,\ -1,\ 1)=(2,-1,1)$. $a+c=2,\ a+b=-1,\ a+b+c=1$ → $c=2,\ a=0,\ b=-1$ → 좌표 $(0,-1,2)$.`},
-      {t:'행렬', b:R`$$[L]_\alpha=\begin{pmatrix}0&-1&0\\0&1&-1\\0&0&2\end{pmatrix}$$`},
-      {t:'대각화', b:R`상삼각행렬이라 고윳값은 대각성분 $0,1,2$. $3\times3$에서 서로 다른 고윳값 3개 → 고유벡터 3개가 일차독립 → **대각화가능**.`}
+      {t:'3열', b:R`$L(1,0,1)=(2,-1,1)$이다. $a+c=2$, $a+b=-1$, $a+b+c=1$에서 $c=2$, $a=0$, $b=-1$이므로 3열은 $(0,-1,2)$이다.`},
+      {t:'행렬', b:R`따라서
+$$[L]_\alpha=\begin{pmatrix}0&-1&0\\0&1&-1\\0&0&2\end{pmatrix}$$이다.`},
+      {t:'대각화', b:R`$[L]_\alpha$는 상삼각행렬이므로 고윳값은 대각성분 $0,1,2$이다. $3\times3$ 행렬이 서로 다른 고윳값 3개를 가지면 그 고유벡터 3개는 일차독립이므로, $L$은 **대각화가능**하다.`}
     ]},
     {name:R`$P^{-1}AP$로 (검산)`, steps:[
-      {t:'표준행렬', b:R`$A=\begin{pmatrix}1&-2&1\\0&1&-1\\0&-1&1\end{pmatrix}$, $P=\begin{pmatrix}1&0&1\\1&1&0\\1&1&1\end{pmatrix}$ → $P^{-1}AP$가 위와 같음. 또 $A$의 고윳값을 직접 구해도 $0,1,2$ (닮음은 고윳값 보존).`}
+      {t:'표준행렬', b:R`(검산) 표준행렬 $A=\begin{pmatrix}1&-2&1\\0&1&-1\\0&-1&1\end{pmatrix}$와 $P=\begin{pmatrix}1&0&1\\1&1&0\\1&1&1\end{pmatrix}$에 대하여 $P^{-1}AP$를 계산하면 위와 같다. 닮은 행렬은 고윳값이 같으므로 $A$의 고윳값도 $0,1,2$이다.`}
     ]}
   ],
   answer:R`$[L]_\alpha=\begin{pmatrix}0&-1&0\\0&1&-1\\0&0&2\end{pmatrix}$, 서로 다른 고윳값 $0,1,2$ → 대각화가능`,
@@ -315,17 +304,17 @@ $$\alpha=\{(1,1,1),(0,1,1),(1,0,1)\}$$
   concepts:[C.eig, C.diagcrit, C.power],
   methods:[
     {name:'고유벡터 분해', steps:[
-      {t:'고윳값', b:R`1열에 0이 두 개 → $\det(A-\lambda I)=(3-\lambda)\begin{vmatrix}3-\lambda&1\\-2&-\lambda\end{vmatrix}=(3-\lambda)(\lambda^2-3\lambda+2)=(3-\lambda)(\lambda-1)(\lambda-2)$.`},
-      {t:'고유벡터', b:R`$\lambda=1$: $(A-I)\mathbf x=\mathbf 0$ → $2x+2y+2z=0,\ 2y+z=0$ → $(1,1,-2)$.
-$\lambda=2$: $x+2y+2z=0,\ y+z=0$ → $x=0$ → $(0,-1,1)$.
-$\lambda=3$: $2y+2z=0,\ z=0,\ -2y-3z=0$ → $(1,0,0)$.`},
-      {t:R`$P,D$`, b:R`$$D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix},\quad P=\begin{pmatrix}1&0&1\\1&-1&0\\-2&1&0\end{pmatrix}$$ (열의 상수배는 자유)`},
-      {t:R`$(A^n)_{23}$`, b:R`$(A^n)_{23}$은 $A^n\mathbf e_3$의 2번째 성분. $\mathbf e_3=a\mathbf v_1+b\mathbf v_2+c\mathbf v_3$: 2성분 $a-b=0$, 3성분 $-2a+b=1$ → $a=b=-1$, 1성분 $a+c=0$ → $c=1$.
-$A^n\mathbf e_3=-(1^n)\mathbf v_1-(2^n)\mathbf v_2+(3^n)\mathbf v_3$ → 2성분 $=-1\cdot1-2^n\cdot(-1)+3^n\cdot0=2^n-1$.`,
+      {t:'고윳값', b:R`1열을 따라 전개하면
+$$\det(A-\lambda I)=(3-\lambda)\begin{vmatrix}3-\lambda&1\\-2&-\lambda\end{vmatrix}=(3-\lambda)(\lambda^2-3\lambda+2)=(3-\lambda)(\lambda-1)(\lambda-2)$$이므로 고윳값은 $1,2,3$이다.`},
+      {t:'고유벡터', b:R`$\lambda=1$일 때 $(A-I)\mathbf x=\mathbf 0$은 $2x+2y+2z=0$, $2y+z=0$이므로 고유벡터는 $(1,1,-2)$이다. $\lambda=2$일 때 $x+2y+2z=0$, $y+z=0$에서 $x=0$이므로 $(0,-1,1)$이다. $\lambda=3$일 때 $2y+2z=0$, $z=0$이므로 $(1,0,0)$이다.`},
+      {t:R`$P,D$`, b:R`고윳값이 서로 다르므로 고유벡터들은 일차독립이고, 따라서
+$$D=\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix},\quad P=\begin{pmatrix}1&0&1\\1&-1&0\\-2&1&0\end{pmatrix}$$로 놓으면 $A=PDP^{-1}$이다(각 열의 상수배는 자유이다).`},
+      {t:R`$(A^n)_{23}$`, b:R`$(A^n)_{23}$은 $A^n\mathbf e_3$의 둘째 성분이다. $\mathbf e_3=a\mathbf v_1+b\mathbf v_2+c\mathbf v_3$이라 하면 둘째 성분에서 $a-b=0$, 셋째 성분에서 $-2a+b=1$이므로 $a=b=-1$이고, 첫째 성분에서 $a+c=0$이므로 $c=1$이다. 따라서
+$$A^n\mathbf e_3=-1^n\mathbf v_1-2^n\mathbf v_2+3^n\mathbf v_3$$이고, 그 둘째 성분은 $-1-2^n\cdot(-1)+0=2^n-1$이다.`,
        why:R`$A^n$ 전체를 구하려면 $P^{-1}$까지 계산해야 해요. 성분 하나만 필요할 땐 해당 열 $\mathbf e_3$을 분해하는 게 훨씬 빨라요.`}
     ]},
     {name:'귀납 확인', steps:[
-      {t:'n = 1, 2', b:R`$n=1$: $2^1-1=1=a_{23}$ ✓. $A^2$의 $(2,3)$ = $(0,3,1)\cdot(2,1,0)^T=3$, $2^2-1=3$ ✓.`}
+      {t:'n = 1, 2', b:R`(검산) $n=1$이면 $2^1-1=1=a_{23}$이다. $A^2$의 $(2,3)$ 성분은 $(0,3,1)\cdot(2,1,0)=3$이고 $2^2-1=3$이다.`}
     ]}
   ],
   answer:R`$D=\mathrm{diag}(1,2,3)$, $P=\begin{pmatrix}1&0&1\\1&-1&0\\-2&1&0\end{pmatrix}$, $(A^n)_{23}=2^n-1$`,
@@ -349,11 +338,9 @@ $A^n\mathbf e_3=-(1^n)\mathbf v_1-(2^n)\mathbf v_2+(3^n)\mathbf v_3$ → 2성분
   concepts:[C.eig, C.matrep, C.diagcrit],
   methods:[
     {name:'고유벡터 기저', steps:[
-      {t:'고윳값', b:R`$\det(A-\lambda I)=(5-\lambda)(1-\lambda)(-1-\lambda)$ → $5,1,-1$.`},
-      {t:'고유벡터', b:R`$\lambda=5$: $\begin{pmatrix}0&3&-3\\0&-4&-2\\0&0&-6\end{pmatrix}\mathbf x=\mathbf 0$ → $y=z=0$ → $(1,0,0)$.
-$\lambda=1$: $4x+3y-3z=0,\ -2z=0,\ -2z=0$ → $z=0$, $4x=-3y$ → $(-3,4,0)$.
-$\lambda=-1$: $6x+3y-3z=0,\ 2y-2z=0$ → $y=z$, $x=0$ → $(0,1,1)$.`},
-      {t:'기저', b:R`서로 다른 고윳값의 고유벡터라 일차독립 → $B=\{(1,0,0),(-3,4,0),(0,1,1)\}$은 기저이고 $T(\mathbf b_j)=\lambda_j\mathbf b_j$ → $[T]_B=\mathrm{diag}(5,1,-1)$.`,
+      {t:'고윳값', b:R`$A$는 상삼각행렬이므로 $\det(A-\lambda I)=(5-\lambda)(1-\lambda)(-1-\lambda)$이고, 고윳값은 $5,1,-1$이다.`},
+      {t:'고유벡터', b:R`$\lambda=5$일 때 $\begin{pmatrix}0&3&-3\\0&-4&-2\\0&0&-6\end{pmatrix}\mathbf x=\mathbf 0$에서 $y=z=0$이므로 고유벡터는 $(1,0,0)$이다. $\lambda=1$일 때 $4x+3y-3z=0$, $-2z=0$이므로 $z=0$, $4x=-3y$이고 $(-3,4,0)$이다. $\lambda=-1$일 때 $6x+3y-3z=0$, $2y-2z=0$이므로 $y=z$, $x=0$이고 $(0,1,1)$이다.`},
+      {t:'기저', b:R`서로 다른 고윳값에 대한 고유벡터는 일차독립이므로 $B=\{(1,0,0),(-3,4,0),(0,1,1)\}$은 $\mathbb R^3$의 기저이다. 각 기저 벡터에 대하여 $T(\mathbf b_j)=\lambda_j\mathbf b_j$이므로 $[T]_B=\mathrm{diag}(5,1,-1)$로 대각행렬이다.`,
        why:R`$[T]_B$의 $j$열 = $T(\mathbf b_j)$의 $B$-좌표. $\mathbf b_j$가 고유벡터면 좌표가 $(0,..,\lambda_j,..,0)$이라 대각행렬이 돼요.`}
     ]}
   ],
@@ -367,11 +354,9 @@ $\lambda=-1$: $6x+3y-3z=0,\ 2y-2z=0$ → $y=z$, $x=0$ → $(0,1,1)$.`},
   kind:'서술형',
   title:R`$A$의 고윳값(두 고유벡터 + $\det=800$), $AB=2\det(B)I$인 대칭 $B$의 고윳값과 정규직교 고유기저`,
   problem:R`모든 성분이 실수인 $3\times3$ 행렬 $A$가
-$$A\begin{pmatrix}1\\2\\2\end{pmatrix}=\begin{pmatrix}4\\8\\8\end{pmatrix},\quad A\begin{pmatrix}2\\-2\\1\end{pmatrix}=\begin{pmatrix}20\\-20\\10\end{pmatrix},\quad\det(A)=800$$
-을 만족시킬 때, $A$의 모든 고윳값(eigenvalue)을 구하시오.
+$$A\begin{pmatrix}1\\2\\2\end{pmatrix}=\begin{pmatrix}4\\8\\8\end{pmatrix},\quad A\begin{pmatrix}2\\-2\\1\end{pmatrix}=\begin{pmatrix}20\\-20\\10\end{pmatrix},\quad\det(A)=800$$을 만족시킬 때, $A$의 모든 고윳값(eigenvalue)을 구하시오.
 또한 가역 대칭행렬(symmetric matrix) $B$가
-$$AB=2\det(B)I,\qquad\mathrm{tr}(B)<0$$
-을 만족시킬 때, $B$의 모든 고윳값과, $B$의 고유벡터(eigenvector)로 구성된 $\mathbb{R}^3$의 정규 직교 기저(orthonormal basis)를 풀이 과정과 함께 쓰시오. (단, $\det(M)$은 행렬 $M$의 행렬식(determinant), $\mathrm{tr}(M)$은 $M$의 대각합(trace)이고, $I$는 $3\times3$ 단위행렬이다.) [4점]`,
+$$AB=2\det(B)I,\qquad\mathrm{tr}(B)<0$$을 만족시킬 때, $B$의 모든 고윳값과, $B$의 고유벡터(eigenvector)로 구성된 $\mathbb{R}^3$의 정규 직교 기저(orthonormal basis)를 풀이 과정과 함께 쓰시오. (단, $\det(M)$은 행렬 $M$의 행렬식(determinant), $\mathrm{tr}(M)$은 $M$의 대각합(trace)이고, $I$는 $3\times3$ 단위행렬이다.) [4점]`,
   idea: R`$A$: 고윳값 4, 10, 그리고 $\det$로 $\frac{800}{40}=20$. $d=\det B$라 두면 $B=2dA^{-1}$ → $B$의 고윳값 $\frac{2d}4,\frac{2d}{10},\frac{2d}{20}$ = $\frac d2,\frac d5,\frac d{10}$. 곱 $=d$ → $d^2=100$, $\mathrm{tr}<0$ → $d=-10$ → $-5,-2,-1$. $B$ 대칭 → 고유벡터 직교 → 셋째는 외적 $(2,1,-2)$.`,
   flow:[
     {k:'calc', t:'A(1,2,2) = 4(1,2,2), A(2,−2,1) = 10(2,−2,1)', d:'고윳값 4, 10'},
@@ -385,13 +370,11 @@ $$AB=2\det(B)I,\qquad\mathrm{tr}(B)<0$$
   concepts:[C.eig, C.trdet, C.invev, C.spectral, C.cross],
   methods:[
     {name:R`$B=2dA^{-1}$`, steps:[
-      {t:R`$A$의 고윳값`, b:R`$(4,8,8)=4(1,2,2)$, $(20,-20,10)=10(2,-2,1)$ → 고윳값 4, 10. $\det A=4\cdot10\cdot\lambda_3=800$ → $\lambda_3=20$. 고윳값 $4,10,20$.`},
-      {t:R`$B$와 $A$의 관계`, b:R`$d=\det B\neq0$ ($B$ 가역). $AB=2dI$ → $B=2dA^{-1}$. $A\mathbf v=\lambda\mathbf v$이면 $B\mathbf v=\frac{2d}\lambda\mathbf v$ → $B$의 고윳값 $\frac d2,\frac d5,\frac d{10}$ (고유벡터는 $A$와 같음).`},
-      {t:R`$d$ 정하기`, b:R`$\det B=\frac d2\cdot\frac d5\cdot\frac d{10}=\frac{d^3}{100}=d$ → $d^2=100$ → $d=\pm10$.
-$\mathrm{tr}B=\frac d2+\frac d5+\frac d{10}=\frac{4d}5<0$ → $d=-10$. 고윳값 $-5,-2,-1$.`},
-      {t:'정규직교 기저', b:R`$B$는 대칭이고 고윳값이 모두 달라 고유벡터끼리 수직. $(1,2,2)\cdot(2,-2,1)=0$ ✓. 셋째 고유벡터(고윳값 $-1$ ↔ $A$의 20)는 둘 다에 수직:
-$(1,2,2)\times(2,-2,1)=(6,3,-6)\parallel(2,1,-2)$. 길이는 모두 3 →
-$$\left\{\tfrac13(1,2,2),\ \tfrac13(2,-2,1),\ \tfrac13(2,1,-2)\right\}$$`,
+      {t:R`$A$의 고윳값`, b:R`$(4,8,8)=4(1,2,2)$, $(20,-20,10)=10(2,-2,1)$이므로 4와 10은 $A$의 고윳값이다. 나머지 고윳값을 $\lambda_3$이라 하면 $\det A=4\cdot10\cdot\lambda_3=800$이므로 $\lambda_3=20$이다. 따라서 $A$의 고윳값은 $4,10,20$이다.`},
+      {t:R`$B$와 $A$의 관계`, b:R`$d=\det B$라 하면 $B$가 가역이므로 $d\neq0$이고, $AB=2dI$에서 $B=2dA^{-1}$이다. $A\mathbf v=\lambda\mathbf v$이면 $B\mathbf v=\frac{2d}\lambda\mathbf v$이므로 $B$의 고윳값은 $\frac d2,\frac d5,\frac d{10}$이고, 고유벡터는 $A$와 같다.`},
+      {t:R`$d$ 정하기`, b:R`$\det B=\frac d2\cdot\frac d5\cdot\frac d{10}=\frac{d^3}{100}=d$이므로 $d^2=100$, 즉 $d=\pm10$이다. 주어진 조건에서 $\mathrm{tr}B=\frac{4d}5<0$이므로 $d=-10$이고, $B$의 고윳값은 $-5,-2,-1$이다.`},
+      {t:'정규직교 기저', b:R`$B$는 대칭행렬이고 고윳값이 모두 다르므로 고유벡터들은 서로 직교한다. 실제로 $(1,2,2)\cdot(2,-2,1)=0$이다. 셋째 고유벡터(고윳값 $-1$, $A$의 고윳값 20에 대응)는 두 벡터에 모두 수직이므로 $(1,2,2)\times(2,-2,1)=(6,3,-6)\parallel(2,1,-2)$이다. 세 벡터의 길이가 모두 3이므로 정규직교 기저는
+$$\left\{\tfrac13(1,2,2),\ \tfrac13(2,-2,1),\ \tfrac13(2,1,-2)\right\}$$이다.`,
        why:R`$A$가 대칭이라는 조건은 없지만, $B$가 대칭이므로 $B$의 고유벡터(= $A$의 고유벡터)가 서로 수직이에요. 그래서 셋째 방향은 외적 하나로 정해져요.`}
     ]}
   ],
@@ -420,17 +403,15 @@ $$\left\{\tfrac13(1,2,2),\ \tfrac13(2,-2,1),\ \tfrac13(2,1,-2)\right\}$$`,
   concepts:[C.invev, C.spectral, C.gs, C.cross, C.trdet],
   methods:[
     {name:'고유공간 → 정규직교', steps:[
-      {t:'고윳값', b:R`$\mathrm{Null}(A^{-1}-\frac12I)=\mathrm{Null}(A-2I)$ (양변에 $A$를 곱하면 $\frac12(2I-A)$). 두 생성 벡터는 일차독립 → 고윳값 2, 고유공간 2차원.
-$\det A=2\cdot2\cdot\lambda_3=32$ → $\lambda_3=8$. 고윳값 $2,2,8$ → $D=\mathrm{diag}(2,2,8)$.`},
-      {t:'8의 고유벡터', b:R`대칭이라 8의 고유벡터는 2의 고유공간에 수직: $(1,-2,1)\times(1,2,-3)=(4,4,4)$ → $\frac1{\sqrt3}(1,1,1)$.`},
-      {t:'2의 고유공간 정규직교화', b:R`$\mathbf v_1=(1,-2,1)$, $\mathbf v_2=(1,2,-3)$, $\mathbf v_2\cdot\mathbf v_1=-6$, $|\mathbf v_1|^2=6$.
-$\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0,-1)$. 그리고 $\frac1{\sqrt6}(1,-2,1)$.`,
+      {t:'고윳값', b:R`$A^{-1}-\frac12I$의 양변에 $A$를 곱하면 $\frac12(2I-A)$이므로 $\mathrm{Null}(A^{-1}-\frac12I)=\mathrm{Null}(A-2I)$이다. 두 생성 벡터는 일차독립이므로 2는 고윳값이고 그 고유공간은 2차원이다. $\det A=2\cdot2\cdot\lambda_3=32$이므로 나머지 고윳값은 $\lambda_3=8$이다. 따라서 $D=\mathrm{diag}(2,2,8)$이다.`},
+      {t:'8의 고유벡터', b:R`$A$는 대칭행렬이므로 고윳값 8의 고유벡터는 고윳값 2의 고유공간에 수직이다. $(1,-2,1)\times(1,2,-3)=(4,4,4)$이므로 단위 고유벡터는 $\frac1{\sqrt3}(1,1,1)$이다.`},
+      {t:'2의 고유공간 정규직교화', b:R`고윳값 2의 고유공간을 그람–슈미트 과정으로 정규직교화한다. $\mathbf v_1=(1,-2,1)$, $\mathbf v_2=(1,2,-3)$이라 하면 $\mathbf v_2\cdot\mathbf v_1=-6$, $|\mathbf v_1|^2=6$이므로 $\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$이다. 따라서 정규직교 기저는 $\frac1{\sqrt6}(1,-2,1)$, $\frac1{\sqrt2}(1,0,-1)$이다.`,
        why:R`직교행렬 $P$의 열은 서로 수직이고 길이가 1이어야 해요. 같은 고유공간 안의 두 벡터는 자동으로 수직이 아니라서 그람–슈미트로 수직으로 만들어요.`},
-      {t:R`$P$`, b:R`$$P=\begin{pmatrix}\frac1{\sqrt6}&\frac1{\sqrt2}&\frac1{\sqrt3}\\-\frac2{\sqrt6}&0&\frac1{\sqrt3}\\\frac1{\sqrt6}&-\frac1{\sqrt2}&\frac1{\sqrt3}\end{pmatrix}$$
-(앞 두 열은 2의 고유공간의 어떤 정규직교 기저여도 정답, 각 열 부호도 자유)`}
+      {t:R`$P$`, b:R`따라서
+$$P=\begin{pmatrix}\frac1{\sqrt6}&\frac1{\sqrt2}&\frac1{\sqrt3}\\-\frac2{\sqrt6}&0&\frac1{\sqrt3}\\\frac1{\sqrt6}&-\frac1{\sqrt2}&\frac1{\sqrt3}\end{pmatrix}$$이다. (앞의 두 열은 고윳값 2의 고유공간의 어떤 정규직교 기저여도 되고, 각 열의 부호도 자유이다.)`}
     ]},
     {name:'검산', steps:[
-      {t:R`$A$ 복원`, b:R`$PDP^T=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}$: 대칭, $\det=32$, $A(1,1,1)^T=8(1,1,1)^T$ ✓`}
+      {t:R`$A$ 복원`, b:R`(검산) $PDP^T=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}$는 대칭이고 $\det=32$이며 $A(1,1,1)^T=8(1,1,1)^T$이다.`}
     ]}
   ],
   answer:R`$D=\mathrm{diag}(2,2,8)$, $P=\left[\frac1{\sqrt6}(1,-2,1)^T\ \ \frac1{\sqrt2}(1,0,-1)^T\ \ \frac1{\sqrt3}(1,1,1)^T\right]$`,
@@ -443,8 +424,7 @@ $\mathbf w_2=\mathbf v_2-\frac{-6}6\mathbf v_1=(2,0,-2)$ → $\frac1{\sqrt2}(1,0
   kind:'서술형',
   title:R`$T_k=\mathrm{proj}_{W_{12}}+\mathrm{proj}_{W_{13}}+kI$: 비가역인 $k$, 랭크 2인 $k$`,
   problem:R`3차원 유클리드 내적 공간 $\mathbb{R}^3$의 세 벡터 $\mathbf v_1=(1,0,0)$, $\mathbf v_2=(1,1,1)$, $\mathbf v_3=(0,-1,1)$에 대하여, 두 벡터 $\mathbf v_1,\mathbf v_2$로 생성된 부분공간을 $W_{12}$라 하고 두 벡터 $\mathbf v_1,\mathbf v_3$으로 생성된 부분공간을 $W_{13}$이라 하자. $\mathbb{R}^3$의 벡터 $\mathbf u$에 대하여 부분공간 $W$ 위로의 $\mathbf u$의 정사영(orthogonal projection)을 $\mathrm{proj}_W\mathbf u$라 하고, 실수 $k$에 대하여 선형변환 $T_k:\mathbb{R}^3\to\mathbb{R}^3$을
-$$T_k(\mathbf u)=\mathrm{proj}_{W_{12}}\mathbf u+\mathrm{proj}_{W_{13}}\mathbf u+k\mathbf u$$
-로 정의하자. $T_k$의 역변환(inverse transformation)이 존재하지 않도록 하는 모든 $k$의 값을 풀이 과정과 함께 쓰시오. 또한 $T_k$의 랭크(계수, 계급수, 유효차수, rank)가 2인 $k$의 값을 구하시오. (단, 두 벡터 $\mathbf u_1=(a_1,a_2,a_3)$, $\mathbf u_2=(b_1,b_2,b_3)$의 유클리드 내적은 $\mathbf u_1\cdot\mathbf u_2=\sum a_ib_i$이다.) [4점]`,
+$$T_k(\mathbf u)=\mathrm{proj}_{W_{12}}\mathbf u+\mathrm{proj}_{W_{13}}\mathbf u+k\mathbf u$$로 정의하자. $T_k$의 역변환(inverse transformation)이 존재하지 않도록 하는 모든 $k$의 값을 풀이 과정과 함께 쓰시오. 또한 $T_k$의 랭크(계수, 계급수, 유효차수, rank)가 2인 $k$의 값을 구하시오. (단, 두 벡터 $\mathbf u_1=(a_1,a_2,a_3)$, $\mathbf u_2=(b_1,b_2,b_3)$의 유클리드 내적은 $\mathbf u_1\cdot\mathbf u_2=\sum a_ib_i$이다.) [4점]`,
   idea: R`$\mathbf v_2$에서 $\mathbf v_1$ 성분을 빼면 $(0,1,1)$ → $W_{12}=\langle\mathbf e_1,(0,1,1)\rangle$ (직교기저). $W_{13}=\langle\mathbf e_1,(0,-1,1)\rangle$ (이미 직교). $(0,1,1)\perp(0,-1,1)$이라 두 정사영의 합 $=2P_{\mathbf e_1}+P_{yz\text{평면}}=\mathrm{diag}(2,1,1)$. $T_k=\mathrm{diag}(2+k,1+k,1+k)$ → 비가역 $k=-2,-1$, 랭크 2는 $k=-2$.`,
   flow:[
     {k:'calc', t:'W₁₂ = ⟨e₁, (0,1,1)⟩, W₁₃ = ⟨e₁, (0,−1,1)⟩', d:'직교기저로 바꾸기'},
@@ -456,16 +436,13 @@ $$T_k(\mathbf u)=\mathrm{proj}_{W_{12}}\mathbf u+\mathrm{proj}_{W_{13}}\mathbf u
   concepts:[C.proj, C.gs, C.rank],
   methods:[
     {name:'직교기저로 정사영 분해', steps:[
-      {t:'직교기저', b:R`$\mathbf v_2-(\mathbf v_2\cdot\mathbf e_1)\mathbf e_1=(0,1,1)$ → $W_{12}=\langle\mathbf e_1,\mathbf a\rangle$, $\mathbf a=(0,1,1)$. $\mathbf v_1\cdot\mathbf v_3=0$ → $W_{13}=\langle\mathbf e_1,\mathbf b\rangle$, $\mathbf b=(0,-1,1)$.`},
-      {t:'정사영 합', b:R`$\mathrm{proj}_{W_{12}}+\mathrm{proj}_{W_{13}}=2P_{\mathbf e_1}+P_{\mathbf a}+P_{\mathbf b}$. $\mathbf a\perp\mathbf b$이고 둘이 $yz$평면을 생성 → $P_{\mathbf a}+P_{\mathbf b}=P_{yz}$.
-표준행렬: $2\,\mathrm{diag}(1,0,0)+\mathrm{diag}(0,1,1)=\mathrm{diag}(2,1,1)$.`},
-      {t:R`$T_k$`, b:R`$[T_k]=\mathrm{diag}(2+k,\ 1+k,\ 1+k)$, $\det=(k+2)(k+1)^2$.
-역변환 없음 ⟺ $\det=0$ ⟺ $k=-2$ 또는 $k=-1$.
-$k=-2$: $\mathrm{diag}(0,-1,-1)$ → 랭크 2. $k=-1$: $\mathrm{diag}(1,0,0)$ → 랭크 1. 따라서 랭크 2인 $k=-2$.`,
+      {t:'직교기저', b:R`$\mathbf e_1=\mathbf v_1$이고 $\mathbf v_2-(\mathbf v_2\cdot\mathbf e_1)\mathbf e_1=(0,1,1)$이므로 $W_{12}$는 직교기저 $\{\mathbf e_1,\mathbf a\}$, $\mathbf a=(0,1,1)$을 가진다. 또 $\mathbf v_1\cdot\mathbf v_3=0$이므로 $W_{13}$은 직교기저 $\{\mathbf e_1,\mathbf b\}$, $\mathbf b=(0,-1,1)$을 가진다.`},
+      {t:'정사영 합', b:R`직교기저를 이용하면 $\mathrm{proj}_{W_{12}}+\mathrm{proj}_{W_{13}}=2P_{\mathbf e_1}+P_{\mathbf a}+P_{\mathbf b}$이다. $\mathbf a\perp\mathbf b$이고 두 벡터가 $yz$평면을 생성하므로 $P_{\mathbf a}+P_{\mathbf b}=P_{yz}$이다. 따라서 표준행렬은 $2\,\mathrm{diag}(1,0,0)+\mathrm{diag}(0,1,1)=\mathrm{diag}(2,1,1)$이다.`},
+      {t:R`$T_k$`, b:R`따라서 $[T_k]=\mathrm{diag}(2+k,\ 1+k,\ 1+k)$이고 $\det=(k+2)(k+1)^2$이다. 역변환이 없는 것은 $\det=0$, 즉 $k=-2$ 또는 $k=-1$인 경우이다. $k=-2$이면 $\mathrm{diag}(0,-1,-1)$로 랭크가 2이고, $k=-1$이면 $\mathrm{diag}(1,0,0)$으로 랭크가 1이다. 따라서 구하는 값은 $k=-2$이다.`,
        why:R`정사영 공식 $\frac{\mathbf u\cdot\mathbf w}{\mathbf w\cdot\mathbf w}\mathbf w$의 합은 **직교기저**에서만 성립해요. $\mathbf v_1,\mathbf v_2$는 수직이 아니라서 그대로 쓰면 틀려요.`}
     ]},
     {name:'고윳값으로', steps:[
-      {t:'고유벡터', b:R`$\mathbf e_1\in W_{12}\cap W_{13}$ → 두 정사영 모두 $\mathbf e_1$ 그대로 → 고윳값 2. $\mathbf a$: $W_{12}$에선 그대로, $W_{13}$에선 0 → 고윳값 1. $\mathbf b$도 1. $T_k$의 고윳값 $2+k,1+k,1+k$.`}
+      {t:'고유벡터', b:R`$\mathbf e_1\in W_{12}\cap W_{13}$이므로 두 정사영 모두 $\mathbf e_1$을 그대로 두고, 고윳값은 2이다. $\mathbf a$는 $W_{12}$로의 정사영에서 그대로이고 $W_{13}$으로의 정사영에서 0이므로 고윳값은 1이며, $\mathbf b$도 마찬가지이다. 따라서 $T_k$의 고윳값은 $2+k,1+k,1+k$이다.`}
     ]}
   ],
   answer:R`역변환이 없는 $k=-2,\ -1$; 랭크 2인 $k=-2$`,
@@ -478,8 +455,7 @@ $k=-2$: $\mathrm{diag}(0,-1,-1)$ → 랭크 2. $k=-1$: $\mathrm{diag}(1,0,0)$ �
   kind:'서술형',
   title:R`반사변환 $T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$: 길이 보존, 기저 $\{(1,0),(1,1)\}$에 대한 $[T]_B$`,
   problem:R`2차원 유클리드 공간 $\mathbb{R}^2$의 단위벡터(unit vector) $\mathbf u$에 대하여 선형사상 $T:\mathbb{R}^2\to\mathbb{R}^2$을
-$$T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$$
-로 정의하자. 모든 벡터 $\mathbf x$에 대하여 $\|T(\mathbf x)\|=\|\mathbf x\|$임을 보이시오. 또한 $\mathbf u=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$일 때, $\mathbb{R}^2$의 기저(basis) $B=\{(1,0),(1,1)\}$에 대한 $T$의 행렬 $[T]_B$를 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf x,\mathbf y$에 대하여 $\mathbf x\cdot\mathbf y$는 $\mathbf x$와 $\mathbf y$의 점곱(유클리드 내적, dot product, Euclidean inner product)이고, $\|\mathbf x\|$은 $\mathbf x$의 유클리드 노름(Euclidean norm)이다.) [4점]`,
+$$T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$$로 정의하자. 모든 벡터 $\mathbf x$에 대하여 $\|T(\mathbf x)\|=\|\mathbf x\|$임을 보이시오. 또한 $\mathbf u=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)$일 때, $\mathbb{R}^2$의 기저(basis) $B=\{(1,0),(1,1)\}$에 대한 $T$의 행렬 $[T]_B$를 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf x,\mathbf y$에 대하여 $\mathbf x\cdot\mathbf y$는 $\mathbf x$와 $\mathbf y$의 점곱(유클리드 내적, dot product, Euclidean inner product)이고, $\|\mathbf x\|$은 $\mathbf x$의 유클리드 노름(Euclidean norm)이다.) [4점]`,
   idea: R`$\|T\mathbf x\|^2=\|\mathbf x\|^2-4(\mathbf x\cdot\mathbf u)^2+4(\mathbf x\cdot\mathbf u)^2\|\mathbf u\|^2=\|\mathbf x\|^2$. $T(1,0)=(0,-1)=1\cdot(1,0)-1\cdot(1,1)$, $T(1,1)=(-1,-1)=-(1,1)$ → $[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$.`,
   flow:[
     {k:'calc', t:'‖Tx‖² = (x − 2tu)·(x − 2tu), t = x·u', d:''},
@@ -491,16 +467,16 @@ $$T(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf u)\mathbf u$$
   concepts:[C.reflect, C.matrep],
   methods:[
     {name:'내적 전개 + 기저 대입', steps:[
-      {t:'길이 보존', b:R`$t=\mathbf x\cdot\mathbf u$라 두면
-$$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf x\|^2-4t(\mathbf x\cdot\mathbf u)+4t^2\|\mathbf u\|^2$$ $$=\|\mathbf x\|^2-4t^2+4t^2=\|\mathbf x\|^2$$
-노름은 음이 아니므로 $\|T\mathbf x\|=\|\mathbf x\|$. ∎`,
+      {t:'길이 보존', b:R`$t=\mathbf x\cdot\mathbf u$라 하면 $\|\mathbf u\|=1$이므로
+$$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf x\|^2-4t(\mathbf x\cdot\mathbf u)+4t^2\|\mathbf u\|^2=\|\mathbf x\|^2-4t^2+4t^2=\|\mathbf x\|^2$$이다. 노름은 음이 아니므로 $\|T\mathbf x\|=\|\mathbf x\|$이다. ∎`,
        why:R`길이를 비교할 때는 제곱한 $\|T\mathbf x\|^2=T\mathbf x\cdot T\mathbf x$를 전개하는 게 편해요. $\|\mathbf u\|=1$ 조건이 정확히 여기서 쓰여요.`},
-      {t:'1열', b:R`$(1,0)\cdot\mathbf u=\frac1{\sqrt2}$ → $T(1,0)=(1,0)-2\cdot\frac1{\sqrt2}\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(0,-1)$. $a(1,0)+b(1,1)=(0,-1)$ → $b=-1$, $a=1$ → $(1,-1)$.`},
-      {t:'2열', b:R`$(1,1)\cdot\mathbf u=\sqrt2$ → $T(1,1)=(1,1)-2\sqrt2\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(-1,-1)=0\cdot(1,0)-1\cdot(1,1)$ → $(0,-1)$.`},
-      {t:'행렬', b:R`$$[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$$`}
+      {t:'1열', b:R`$(1,0)\cdot\mathbf u=\frac1{\sqrt2}$이므로 $T(1,0)=(1,0)-2\cdot\frac1{\sqrt2}\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(0,-1)$이다. $a(1,0)+b(1,1)=(0,-1)$에서 $b=-1$, $a=1$이므로 1열은 $(1,-1)$이다.`},
+      {t:'2열', b:R`$(1,1)\cdot\mathbf u=\sqrt2$이므로 $T(1,1)=(1,1)-2\sqrt2\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=(-1,-1)=0\cdot(1,0)-1\cdot(1,1)$이고, 2열은 $(0,-1)$이다.`},
+      {t:'행렬', b:R`따라서
+$$[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$$이다.`}
     ]},
     {name:'검산: 표준행렬로', steps:[
-      {t:R`$P^{-1}AP$`, b:R`$A=I-2\mathbf u\mathbf u^T=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$, $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ → $P^{-1}AP=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$ ✓. 대각합 0, 행렬식 $-1$ (반사의 특징).`}
+      {t:R`$P^{-1}AP$`, b:R`(검산) 표준행렬은 $A=I-2\mathbf u\mathbf u^T=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$이고 $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$에 대하여 $P^{-1}AP=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$이다. 대각합 0, 행렬식 $-1$로 반사의 특징과 일치한다.`}
     ]}
   ],
   answer:R`$\|T\mathbf x\|^2=\|\mathbf x\|^2$ (전개); $[T]_B=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}$`,
@@ -513,8 +489,7 @@ $$\|T\mathbf x\|^2=(\mathbf x-2t\mathbf u)\cdot(\mathbf x-2t\mathbf u)=\|\mathbf
   kind:'서술형',
   title:R`$V=\langle(1,2,2),(1,-1,2)\rangle$의 임의의 정규직교기저 좌표: $|a_{11}a_{22}-a_{12}a_{21}|$`,
   problem:R`3차원 유클리드 내적 공간 $\mathbb{R}^3$에서 두 벡터 $\mathbf v_1=(1,2,2)$, $\mathbf v_2=(1,-1,2)$로 생성된 부분공간을 $V$라 하자. $V$의 임의의 정규직교기저(orthonormal basis) $B=\{\mathbf u_1,\mathbf u_2\}$에 대하여 $B$에 의해 결정되는 네 실수 $a_{11},a_{12},a_{21},a_{22}$가 존재하여
-$$\mathbf v_1=a_{11}\mathbf u_1+a_{12}\mathbf u_2,\qquad\mathbf v_2=a_{21}\mathbf u_1+a_{22}\mathbf u_2$$
-일 때, $|a_{11}a_{22}-a_{12}a_{21}|$의 값을 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf u=(x_1,y_1,z_1)$, $\mathbf v=(x_2,y_2,z_2)$의 유클리드 내적은 $\mathbf u\cdot\mathbf v=x_1x_2+y_1y_2+z_1z_2$이다.) [4점]`,
+$$\mathbf v_1=a_{11}\mathbf u_1+a_{12}\mathbf u_2,\qquad\mathbf v_2=a_{21}\mathbf u_1+a_{22}\mathbf u_2$$일 때, $|a_{11}a_{22}-a_{12}a_{21}|$의 값을 풀이 과정과 함께 쓰시오. (단, 두 벡터 $\mathbf u=(x_1,y_1,z_1)$, $\mathbf v=(x_2,y_2,z_2)$의 유클리드 내적은 $\mathbf u\cdot\mathbf v=x_1x_2+y_1y_2+z_1z_2$이다.) [4점]`,
   idea: R`정규직교기저라 내적 = 좌표의 내적. $M=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}$이면 $MM^T=\begin{pmatrix}\mathbf v_1\cdot\mathbf v_1&\mathbf v_1\cdot\mathbf v_2\\\mathbf v_2\cdot\mathbf v_1&\mathbf v_2\cdot\mathbf v_2\end{pmatrix}=\begin{pmatrix}9&3\\3&6\end{pmatrix}$ → $(\det M)^2=45$ → $3\sqrt5$. (= $\|\mathbf v_1\times\mathbf v_2\|$, 평행사변형 넓이)`,
   flow:[
     {k:'thm',  t:'정규직교 좌표: vᵢ·vₖ = (좌표)·(좌표)', d:'G = MMᵀ'},
@@ -525,17 +500,16 @@ $$\mathbf v_1=a_{11}\mathbf u_1+a_{12}\mathbf u_2,\qquad\mathbf v_2=a_{21}\mathb
   concepts:[C.gram, C.cross],
   methods:[
     {name:'그람 행렬', steps:[
-      {t:'좌표와 내적', b:R`$\mathbf u_1,\mathbf u_2$가 정규직교 → $\mathbf v_i\cdot\mathbf v_k=a_{i1}a_{k1}+a_{i2}a_{k2}$. 행렬로 $MM^T=G$.`},
-      {t:'계산', b:R`$\mathbf v_1\cdot\mathbf v_1=1+4+4=9$, $\mathbf v_1\cdot\mathbf v_2=1-2+4=3$, $\mathbf v_2\cdot\mathbf v_2=1+1+4=6$.
-$\det G=9\cdot6-3^2=45$.`},
-      {t:'답', b:R`$(\det M)^2=\det(MM^T)=45$ → $|a_{11}a_{22}-a_{12}a_{21}|=\sqrt{45}=3\sqrt5$.`,
+      {t:'좌표와 내적', b:R`$\mathbf u_1,\mathbf u_2$는 정규직교이므로 $\mathbf v_i\cdot\mathbf v_k=a_{i1}a_{k1}+a_{i2}a_{k2}$이다. $M=(a_{ij})$, $G=(\mathbf v_i\cdot\mathbf v_k)$라 하면 이는 $MM^T=G$와 같다.`},
+      {t:'계산', b:R`$\mathbf v_1\cdot\mathbf v_1=1+4+4=9$, $\mathbf v_1\cdot\mathbf v_2=1-2+4=3$, $\mathbf v_2\cdot\mathbf v_2=1+1+4=6$이므로 $\det G=9\cdot6-3^2=45$이다.`},
+      {t:'답', b:R`$(\det M)^2=\det(MM^T)=\det G=45$이므로 $|a_{11}a_{22}-a_{12}a_{21}|=\sqrt{45}=3\sqrt5$이다. 이 값은 정규직교기저 $B$의 선택에 무관하다.`,
        why:R`"임의의 정규직교기저"인데 값이 하나로 정해진다는 건, 기저에 따라 변하지 않는 양(넓이)이라는 신호예요.`}
     ]},
     {name:'넓이(외적)', steps:[
-      {t:'기하적 의미', b:R`$|\det M|$은 $V$ 안에서 $\mathbf v_1,\mathbf v_2$가 만드는 평행사변형 넓이. $\mathbf v_1\times\mathbf v_2=(2\cdot2-2\cdot(-1),\ 2\cdot1-1\cdot2,\ 1\cdot(-1)-2\cdot1)=(6,0,-3)$, 크기 $\sqrt{45}=3\sqrt5$.`}
+      {t:'기하적 의미', b:R`(해석) $|\det M|$은 $V$ 안에서 $\mathbf v_1,\mathbf v_2$가 만드는 평행사변형의 넓이이다. $\mathbf v_1\times\mathbf v_2=(6,0,-3)$의 크기는 $\sqrt{45}=3\sqrt5$이다.`}
     ]},
     {name:'구체적 기저로', steps:[
-      {t:'그람–슈미트', b:R`$\mathbf u_1=\frac13(1,2,2)$, $\mathbf v_2-\frac{3}{9}\mathbf v_1=\frac13(2,-5,4)$, 길이 $\sqrt5$ → $\mathbf u_2=\frac1{3\sqrt5}(2,-5,4)$. $a_{11}=3$, $a_{12}=0$, $a_{21}=1$, $a_{22}=\sqrt5$ → $|3\sqrt5-0|=3\sqrt5$ ✓`}
+      {t:'그람–슈미트', b:R`(검산) 그람–슈미트 과정으로 $\mathbf u_1=\frac13(1,2,2)$이고, $\mathbf v_2-\frac{3}{9}\mathbf v_1=\frac13(2,-5,4)$의 길이가 $\sqrt5$이므로 $\mathbf u_2=\frac1{3\sqrt5}(2,-5,4)$이다. 이때 $a_{11}=3$, $a_{12}=0$, $a_{21}=1$, $a_{22}=\sqrt5$이므로 $|3\sqrt5-0|=3\sqrt5$이다.`}
     ]}
   ],
   answer:R`$3\sqrt5$`,
@@ -548,8 +522,7 @@ $\det G=9\cdot6-3^2=45$.`},
   kind:'기입형',
   title:R`[기입형 13번] $14ax^2+2a^2xy+14ay^2+x+y-1=0$을 45° 회전 → 초점이 $x$축인 쌍곡선이 되는 최소 자연수 $a$`,
   problem:R`(2014학년도 전공A 기입형 13번) 좌표평면 $\mathbb{R}^2$ 위에 곡선
-$$C=\{(x,y)\in\mathbb{R}^2\mid$$ $$14ax^2+2a^2xy+14ay^2+x+y-1=0\}$$
-이 주어져 있다. 곡선 $C$를 원점을 중심으로 시계방향으로 $45^\circ$만큼 회전이동 했을 때, 초점이 $x$축에 있는 쌍곡선이 되는 자연수 $a$ 중에서 가장 작은 수를 구하시오. [2점]`,
+$$C=\{(x,y)\in\mathbb{R}^2\mid$$ $$14ax^2+2a^2xy+14ay^2+x+y-1=0\}$$이 주어져 있다. 곡선 $C$를 원점을 중심으로 시계방향으로 $45^\circ$만큼 회전이동 했을 때, 초점이 $x$축에 있는 쌍곡선이 되는 자연수 $a$ 중에서 가장 작은 수를 구하시오. [2점]`,
   idea: R`행렬 $\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$의 고윳값 $14a+a^2$ (방향 $(1,1)$), $14a-a^2$ (방향 $(1,-1)$). 시계방향 45° 회전이면 $(1,1)$ 방향이 $x$축. 새 식 $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$. 쌍곡선 ⟺ $14a-a^2<0$ ⟺ $a>14$, 그리고 $X^2$ 계수가 양수라 주축이 $x$축. 최소 $a=15$.`,
   flow:[
     {k:'calc', t:'고윳값 14a ± a², 고유벡터 (1,1), (1,−1)', d:''},
@@ -561,10 +534,10 @@ $$C=\{(x,y)\in\mathbb{R}^2\mid$$ $$14ax^2+2a^2xy+14ay^2+x+y-1=0\}$$
   concepts:[C.conic, C.eig],
   methods:[
     {name:'주축 변환', steps:[
-      {t:'고윳값', b:R`$A=\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$: $A(1,1)^T=(14a+a^2)(1,1)^T$, $A(1,-1)^T=(14a-a^2)(1,-1)^T$.`},
-      {t:'회전', b:R`시계방향 45° 회전하면 $\frac1{\sqrt2}(1,1)$이 $(1,0)$으로 → 새 좌표 $X=\frac{x+y}{\sqrt2}$, $Y=\frac{-x+y}{\sqrt2}$. 
-$(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
-      {t:'판정', b:R`$14a+a^2>0$. 쌍곡선이려면 $14a-a^2=a(14-a)<0$ → $a>14$. 이때 $X$에 대해 완전제곱하면 우변이 양수 → $(X+c)^2$ 항이 양 → 주축(초점)이 $x$축 위. 최소 자연수 $a=15$.`,
+      {t:'고윳값', b:R`이차형식의 행렬은 $A=\begin{pmatrix}14a&a^2\\a^2&14a\end{pmatrix}$이고 $A(1,1)^T=(14a+a^2)(1,1)^T$, $A(1,-1)^T=(14a-a^2)(1,-1)^T$이다. 따라서 고윳값은 $14a\pm a^2$이다.`},
+      {t:'회전', b:R`시계방향으로 $45^\circ$ 회전하면 $\frac1{\sqrt2}(1,1)$ 방향이 $(1,0)$으로 가므로 새 좌표는 $X=\frac{x+y}{\sqrt2}$, $Y=\frac{-x+y}{\sqrt2}$이고, 곡선은
+$$(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$$이 된다.`},
+      {t:'판정', b:R`$14a+a^2>0$이므로 쌍곡선이 되려면 $14a-a^2=a(14-a)<0$, 즉 $a>14$이어야 한다. 이때 $X$에 대하여 완전제곱식으로 정리하면 우변이 양수이고 $(X+c)^2$항의 계수가 양수이므로 초점이 $x$축 위에 있다. 따라서 가장 작은 자연수는 $a=15$이다.`,
        why:R`$a=14$이면 $Y^2$ 항이 사라져 포물선(퇴화)이라 제외.`}
     ]}
   ],
@@ -593,10 +566,10 @@ $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
   concepts:[C.dimthm],
   methods:[
     {name:'보기 하나씩', steps:[
-      {t:'ㄱ', b:R`$a(v_1+v_2+v_3)+b(v_2+v_3)+cv_3=av_1+(a+b)v_2+(a+b+c)v_3=0$ → 독립이라 $a=0$, $a+b=0$, $a+b+c=0$ → $a=b=c=0$. **참**.`,
+      {t:'ㄱ', b:R`ㄱ: $a(v_1+v_2+v_3)+b(v_2+v_3)+cv_3=av_1+(a+b)v_2+(a+b+c)v_3=0$이면 $v_1,v_2,v_3$이 일차독립이므로 $a=0$, $a+b=0$, $a+b+c=0$이고 $a=b=c=0$이다. 따라서 ㄱ은 **참**이다.`,
        why:R`새 벡터들을 원래 벡터로 풀어 쓰면 계수끼리의 연립방정식이 돼요. 원래 벡터가 일차독립이니 계수가 모두 0이어야 한다는 점을 이용해요.`},
-      {t:'ㄴ', b:R`두 일차결합의 합·스칼라배도 일차결합, $0$도 포함 → 부분공간. **참**.`},
-      {t:'ㄷ', b:R`$Ax_1=v_1$, $Ax_2=v_2$이면 $A(2x_1+x_2)=2v_1+v_2$. **참**.`}
+      {t:'ㄴ', b:R`ㄴ: 두 일차결합의 합과 스칼라배는 다시 일차결합이고 $0$도 포함되므로 부분공간이다. 따라서 ㄴ은 **참**이다.`},
+      {t:'ㄷ', b:R`ㄷ: $Ax_1=v_1$, $Ax_2=v_2$이면 $A(2x_1+x_2)=2v_1+v_2$이므로 해가 존재한다. 따라서 ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'⑤ ㄱ, ㄴ, ㄷ',
@@ -608,8 +581,7 @@ $(14a+a^2)X^2+(14a-a^2)Y^2+\sqrt2X-1=0$.`},
   isNew:true, year:2013, type:'1차', cat:'space', pts:2.5, kind:'객관식',
   title:R`[1차 14번] $T(x,y,z)=(x+y-2z,y,x-2z)$: $\dim\mathrm{im}$, $\ker$ 위로의 정사영, 정사영 행렬 고윳값의 합`,
   problem:R`(2013학년도 1차 14번) 실수체 $\mathbb{R}$ 위의 벡터공간 $\mathbb{R}^3$에 대하여 선형사상 $T:\mathbb{R}^3\to\mathbb{R}^3$을
-$$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
-로 정의하자. $T$의 상(image) $\mathrm{im}(T)$와 $T$의 핵(kernel) $\ker(T)$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]
+$$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$로 정의하자. $T$의 상(image) $\mathrm{im}(T)$와 $T$의 핵(kernel) $\ker(T)$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은? [2.5점]
 <보기>
 ㄱ. $\mathrm{im}(T)$의 차원은 1이다.
 ㄴ. 벡터 $(1,0,0)$의 $\ker(T)$ 위로의 직교정사영(orthogonal projection)은 $\frac25(2,0,1)$이다.
@@ -626,11 +598,11 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   concepts:[C.dimthm, C.proj, C.trdet],
   methods:[
     {name:'랭크 → 핵 → 정사영', steps:[
-      {t:'ㄱ', b:R`표준행렬 $\begin{pmatrix}1&1&-2\\0&1&0\\1&0&-2\end{pmatrix}$, 3행 = 1행 − 2행 → 랭크 2 → $\dim\mathrm{im}T=2$. **거짓**.`,
+      {t:'ㄱ', b:R`ㄱ: 표준행렬은 $\begin{pmatrix}1&1&-2\\0&1&0\\1&0&-2\end{pmatrix}$이고 3행 $=$ 1행 $-$ 2행이므로 랭크는 2이다. 따라서 $\dim\mathrm{im}T=2$이고 ㄱ은 **거짓**이다.`,
        why:R`랭크는 '독립인 행(열)의 개수'예요. 3행이 1행 − 2행이라 새로운 정보를 주지 않으므로 랭크가 2로 줄어요.`},
-      {t:'핵', b:R`$y=0$, $x-2z=0$ → $\ker T=\langle(2,0,1)\rangle$ (차원 정리: $3-2=1$ ✓).`},
-      {t:'ㄴ', b:R`$\frac{(1,0,0)\cdot(2,0,1)}{(2,0,1)\cdot(2,0,1)}(2,0,1)=\frac25(2,0,1)$. **참**.`},
-      {t:'ㄷ', b:R`$A=\frac15\mathbf w\mathbf w^T$ ($\mathbf w=(2,0,1)$): 핵 방향 고윳값 1, 수직 평면 0, 0 → 합 1 (= $\mathrm{tr}A=\frac{4+0+1}5$). **참**.`}
+      {t:'핵', b:R`$T(x,y,z)=0$이면 $y=0$, $x-2z=0$이므로 $\ker T=\langle(2,0,1)\rangle$이다(차원정리 $3-2=1$과 일치한다).`},
+      {t:'ㄴ', b:R`ㄴ: $(1,0,0)$의 $\ker T$ 위로의 정사영은 $\frac{(1,0,0)\cdot(2,0,1)}{(2,0,1)\cdot(2,0,1)}(2,0,1)=\frac25(2,0,1)$이므로 ㄴ은 **참**이다.`},
+      {t:'ㄷ', b:R`ㄷ: $\mathbf w=(2,0,1)$이라 하면 정사영의 행렬은 $A=\frac15\mathbf w\mathbf w^T$이고, 고윳값은 핵 방향 1과 수직 평면의 0, 0이다. 따라서 고윳값의 합은 1($=\mathrm{tr}A=\frac{4+0+1}5$)이고 ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'④ ㄴ, ㄷ',
@@ -657,10 +629,10 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   concepts:[C.dimthm],
   methods:[
     {name:'보기 하나씩', steps:[
-      {t:'ㄱ', b:R`$V\subseteq\mathbb{R}^4$이라 $\dim V=n\le4$. 서로 다른 5개 중 0이 아닌 벡터가 있으니 $n\ge1$. 기저를 표준기저로 보내는 사상으로 $V\cong\mathbb{R}^n$. **참**.`},
-      {t:'ㄴ', b:R`$\dim V\le4$인데 기저 원소가 5개일 수 없음. **거짓**.`,
+      {t:'ㄱ', b:R`ㄱ: $V\subseteq\mathbb{R}^4$이므로 $\dim V=n\le4$이고, 서로 다른 5개의 벡터 중에는 0이 아닌 벡터가 있으므로 $n\ge1$이다. $V$의 기저를 표준기저로 보내는 선형사상은 동형사상이므로 $V\cong\mathbb{R}^n$이다. 따라서 ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`ㄴ: $\dim V\le4$이므로 원소가 5개인 기저를 가질 수 없다. 따라서 ㄴ은 **거짓**이다.`,
        why:R`$\mathbb{R}^4$에서는 일차독립인 벡터가 많아야 4개예요. 5개는 반드시 하나가 나머지로 표현돼서 기저가 될 수 없어요.`},
-      {t:'ㄷ', b:R`예: $e_1,e_2,e_1+e_2,2e_1,2e_2$ → $V=\langle e_1,e_2\rangle$, 차원 2. **참**.`}
+      {t:'ㄷ', b:R`ㄷ: 예를 들어 $e_1,e_2,e_1+e_2,2e_1,2e_2$이면 $V=\langle e_1,e_2\rangle$이고 차원은 2이다. 따라서 ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'③ ㄱ, ㄷ',
@@ -683,13 +655,12 @@ $$T(x,y,z)=(x+y-2z,\ y,\ x-2z)$$
   concepts:[C.dimthm],
   methods:[
     {name:'핵부터', steps:[
-      {t:'교환 조건', b:R`$B=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $AB=\begin{pmatrix}a+2c&b+2d\\3c&3d\end{pmatrix}$, $BA=\begin{pmatrix}a&2a+3b\\c&2c+3d\end{pmatrix}$.
-같으려면 $2c=0$, $b+2d=2a+3b$, $3c=c$, $3d=2c+3d$ → $c=0$, $b=d-a$. 자유변수 $a,d$ → 핵 2차원.`,
+      {t:'교환 조건', b:R`먼저 $\ker L$을 구한다. $B=\begin{pmatrix}a&b\\c&d\end{pmatrix}$라 하면 $AB=\begin{pmatrix}a+2c&b+2d\\3c&3d\end{pmatrix}$, $BA=\begin{pmatrix}a&2a+3b\\c&2c+3d\end{pmatrix}$이다. 두 행렬이 같으려면 $2c=0$, $b+2d=2a+3b$, $3c=c$, $3d=2c+3d$이어야 하므로 $c=0$, $b=d-a$이다. 자유변수가 $a,d$의 두 개이므로 $\dim\ker L=2$이다.`,
        why:R`상의 차원을 직접 구하기보다, 차원 정리(상 + 핵 = 4)로 핵의 차원을 구하는 게 쉬워요. 핵은 '$A$와 교환되는 행렬'이라 식이 간단해요.`},
-      {t:'상', b:R`$\dim\mathrm{im}L=4-2=2$.`}
+      {t:'상', b:R`차원정리에 의하여 $\dim\mathrm{im}L=4-2=2$이다. 따라서 답은 ③이다.`}
     ]},
     {name:'직접 상 계산', steps:[
-      {t:'기저 대입', b:R`$L(E_{11})=L(E_{12})=\begin{pmatrix}0&-2\\0&0\end{pmatrix}$, $L(E_{21})=\begin{pmatrix}2&0\\2&-2\end{pmatrix}$, $L(E_{22})=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ → 서로 독립인 것은 2개 → 상 2차원.`}
+      {t:'기저 대입', b:R`표준기저를 대입하면 $L(E_{11})=L(E_{12})=\begin{pmatrix}0&-2\\0&0\end{pmatrix}$, $L(E_{21})=\begin{pmatrix}2&0\\2&-2\end{pmatrix}$, $L(E_{22})=\begin{pmatrix}0&2\\0&0\end{pmatrix}$이다. 이 중 일차독립인 것은 $L(E_{11})$과 $L(E_{21})$의 2개이므로 상은 2차원이다.`}
     ]}
   ],
   answer:'③ 2',
