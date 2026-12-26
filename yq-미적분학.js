@@ -14,8 +14,8 @@ window.YQ['미적분학'] = [
  concepts:[C.fubini],
  methods:[
   {name:'순서 바꾸기', steps:[
-   {t:'영역', b:R`$0\le x\le1$, $x\le y\le1$ ⟺ $0\le y\le1$, $0\le x\le y$.`, why:R`안쪽 적분이 초등함수로 안 될 때가 순서를 바꾸라는 신호예요.`},
-   {t:'계산', b:R`$\int_0^1ye^{y^2}dy=\left[\tfrac12e^{y^2}\right]_0^1=\frac{e-1}2$.`}
+   {t:'영역', b:R`$e^{y^2}$은 초등함수로 부정적분할 수 없으므로 적분 순서를 바꾼다. 영역 $0\le x\le1$, $x\le y\le1$은 $0\le y\le1$, $0\le x\le y$와 같다.`, why:R`안쪽 적분이 초등함수로 안 될 때가 순서를 바꾸라는 신호예요.`},
+   {t:'계산', b:R`따라서 적분은 $\int_0^1ye^{y^2}dy=\left[\tfrac12e^{y^2}\right]_0^1=\frac{e-1}2$이다.`}
   ]}
  ],
  answer:R`$\dfrac{e-1}{2}$`,
@@ -33,9 +33,9 @@ window.YQ['미적분학'] = [
  concepts:[C.fubini, C.regionmerge],
  methods:[
   {name:'영역 다시 읽기', steps:[
-   {t:'(1)', b:R`$0\le y\le1$, $\sqrt y\le x\le1$ ⟺ $0\le x\le1$, $0\le y\le x^2$. $\int_0^1x^2\sqrt{1+x^3}\,dx$, $w=1+x^3$: $\frac13\int_1^2\sqrt w\,dw=\frac29(2\sqrt2-1)$.`},
-   {t:'(2) 영역', b:R`첫째 영역 $0\le y\le x\le1$, 둘째 $1\le x\le2$, $0\le y\le2-x$ → 합치면 꼭짓점 $(0,0),(2,0),(1,1)$인 삼각형 = $\{0\le y\le1,\ y\le x\le2-y\}$.`, why:R`두 적분이 '위쪽 경계가 다른 두 조각'이면 반대 순서로 보면 하나의 영역이 돼요.`},
-   {t:'(2) 값', b:R`$\int_0^1\int_y^{2-y}y\,dx\,dy=\int_0^1y(2-2y)dy=1-\frac23=\frac13$.`}
+   {t:'(1)', b:R`(1) 영역 $0\le y\le1$, $\sqrt y\le x\le1$은 $0\le x\le1$, $0\le y\le x^2$과 같으므로 적분은 $\int_0^1x^2\sqrt{1+x^3}\,dx$이다. $w=1+x^3$으로 치환하면 $\frac13\int_1^2\sqrt w\,dw=\frac29(2\sqrt2-1)$이다.`},
+   {t:'(2) 영역', b:R`(2) 첫째 영역은 $0\le y\le x\le1$이고 둘째 영역은 $1\le x\le2$, $0\le y\le2-x$이다. 두 영역을 합치면 꼭짓점이 $(0,0),(2,0),(1,1)$인 삼각형이고, 이는 $\{0\le y\le1,\ y\le x\le2-y\}$로 쓸 수 있다.`, why:R`두 적분이 '위쪽 경계가 다른 두 조각'이면 반대 순서로 보면 하나의 영역이 돼요.`},
+   {t:'(2) 값', b:R`따라서 하나의 반복적분은 $\int_0^1\int_y^{2-y}y\,dx\,dy$이고, 그 값은 $\int_0^1y(2-2y)dy=1-\frac23=\frac13$이다.`}
   ]}
  ],
  answer:R`(1) $\dfrac{2}{9}(2\sqrt2-1)$ (2) $\displaystyle\int_0^1\int_y^{2-y}y\,dx\,dy=\frac13$`,
@@ -51,7 +51,7 @@ window.YQ['미적분학'] = [
  concepts:[C.polar],
  methods:[
   {name:'극좌표', steps:[
-   {t:'계산', b:R`$\int_0^{2\pi}\int_0^2e^{-r^2}r\,dr\,d\theta=2\pi\cdot\frac12(1-e^{-4})=\pi(1-e^{-4})$.`}
+   {t:'계산', b:R`극좌표로 바꾸면 $\int_0^{2\pi}\int_0^2e^{-r^2}r\,dr\,d\theta=2\pi\cdot\frac12(1-e^{-4})=\pi(1-e^{-4})$이다.`}
   ]}
  ],
  answer:R`$\pi(1-e^{-4})$`,
@@ -69,12 +69,12 @@ window.YQ['미적분학'] = [
  concepts:[C.jacobian],
  methods:[
   {name:'역야코비안', steps:[
-   {t:'(1)', b:R`$\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}y&x\\-y/x^2&1/x\end{vmatrix}=\frac yx+\frac yx=\frac{2y}{x}=2v$ → $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|=\dfrac1{2v}$.`, why:R`$x,y$를 $u,v$로 푸는 것보다 반대 방향 야코비안을 구해 역수를 취하는 게 빨라요.`},
-   {t:'(2) 넓이', b:R`$\int_1^3\int_1^4\frac{1}{2v}dv\,du=2\cdot\frac{\ln4}{2}=\ln4$.`},
-   {t:'(2) 적분', b:R`$\int_1^3\int_1^4\frac{u}{2v}dv\,du=\frac{\ln4}{2}\cdot\frac{9-1}{2}=2\ln4=4\ln2$.`}
+   {t:'(1)', b:R`(1) $\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}y&x\\-y/x^2&1/x\end{vmatrix}=\frac yx+\frac yx=\frac{2y}{x}=2v$이다. 역함수의 야코비안은 원래 야코비안의 역수이므로 $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|=\dfrac1{2v}$이다.`, why:R`$x,y$를 $u,v$로 푸는 것보다 반대 방향 야코비안을 구해 역수를 취하는 게 빨라요.`},
+   {t:'(2) 넓이', b:R`(2) 새 영역은 $1\le u\le3$, $1\le v\le4$인 직사각형이므로 넓이는 $\int_1^3\int_1^4\frac{1}{2v}dv\,du=2\cdot\frac{\ln4}{2}=\ln4$이다.`},
+   {t:'(2) 적분', b:R`같은 방법으로 $\iint_Dxy\,dA=\int_1^3\int_1^4\frac{u}{2v}dv\,du=\frac{\ln4}{2}\cdot\frac{9-1}{2}=2\ln4=4\ln2$이다.`}
   ]},
   {name:'직접 풀기 (확인)', steps:[
-   {t:'역변환', b:R`$x=\sqrt{u/v}$, $y=\sqrt{uv}$ → 야코비안 $\frac{1}{2v}$ ✓`}
+   {t:'역변환', b:R`(확인) 역변환은 $x=\sqrt{u/v}$, $y=\sqrt{uv}$이고, 이로부터 직접 야코비안을 계산해도 $\frac{1}{2v}$이다.`}
   ]}
  ],
  answer:R`(1) $\dfrac1{2v}$ (2) 넓이 $\ln4$, $\iint xy\,dA=4\ln2$`,
@@ -90,10 +90,10 @@ window.YQ['미적분학'] = [
  concepts:[],
  methods:[
   {name:'감마함수', steps:[
-   {t:'치환', b:R`$x=\sqrt t$, $dx=\frac{dt}{2\sqrt t}$ → $\frac12\int_0^\infty t^{3/2}e^{-t}dt=\frac12\Gamma(\tfrac52)=\frac{3\sqrt\pi}8$.`}
+   {t:'치환', b:R`$x=\sqrt t$로 치환하면 $dx=\frac{dt}{2\sqrt t}$이므로 $\int_0^\infty x^4e^{-x^2}dx=\frac12\int_0^\infty t^{3/2}e^{-t}dt=\frac12\Gamma(\tfrac52)$이다. $\Gamma(\tfrac52)=\frac32\cdot\frac12\sqrt\pi$이므로 값은 $\frac{3\sqrt\pi}8$이다.`}
   ]},
   {name:'부분적분 두 번', steps:[
-   {t:'점화', b:R`$I_n=\int_0^\infty x^ne^{-x^2}dx$, $I_n=\frac{n-1}2I_{n-2}$ → $I_4=\frac32\cdot\frac12\cdot\frac{\sqrt\pi}2$ ✓`}
+   {t:'점화', b:R`$I_n=\int_0^\infty x^ne^{-x^2}dx$라 하면 부분적분에 의하여 $I_n=\frac{n-1}2I_{n-2}$이다. 따라서 $I_4=\frac32\cdot\frac12\cdot\frac{\sqrt\pi}2=\frac{3\sqrt\pi}8$이다.`}
   ]}
  ],
  answer:R`$\dfrac{3\sqrt\pi}{8}$`,
@@ -111,11 +111,11 @@ window.YQ['미적분학'] = [
  concepts:[],
  methods:[
   {name:'라이프니츠 법칙', steps:[
-   {t:'(1)', b:R`$\frac{\partial}{\partial a}x^a=x^a\ln x$ → $\frac{\partial}{\partial a}\frac{x^a-1}{\ln x}=x^a$ → $I'(a)=\int_0^1x^ada=\frac{1}{a+1}$.`, why:R`분모의 $\ln x$가 미분으로 나오는 $\ln x$와 약분돼요. 이 '약분'을 노리고 매개변수 $a$를 넣는 게 요령이에요.`},
-   {t:'(2)', b:R`$I(0)=\int_0^10\,dx=0$ → $I(a)=\ln(a+1)$. $a=2$: $\ln3$.`}
+   {t:'(1)', b:R`(1) $\frac{\partial}{\partial a}x^a=x^a\ln x$이므로 $\frac{\partial}{\partial a}\frac{x^a-1}{\ln x}=x^a$이다. 적분 기호 아래에서 미분하면(라이프니츠 법칙) $I'(a)=\int_0^1x^adx=\frac{1}{a+1}$이다.`, why:R`분모의 $\ln x$가 미분으로 나오는 $\ln x$와 약분돼요. 이 '약분'을 노리고 매개변수 $a$를 넣는 게 요령이에요.`},
+   {t:'(2)', b:R`(2) $I(0)=\int_0^10\,dx=0$이므로 $I'(a)=\frac1{a+1}$을 적분하면 $I(a)=\ln(a+1)$이다. 따라서 $a=2$일 때 $\int_0^1\frac{x^2-1}{\ln x}dx=\ln3$이다.`}
   ]},
   {name:'이중적분 (확인)', steps:[
-   {t:'표현', b:R`$\frac{x^a-1}{\ln x}=\int_0^ax^t\,dt$ → $I(a)=\int_0^a\int_0^1x^tdx\,dt=\int_0^a\frac{dt}{t+1}=\ln(a+1)$ ✓`}
+   {t:'표현', b:R`(확인) $\frac{x^a-1}{\ln x}=\int_0^ax^t\,dt$이므로 푸비니 정리에 의하여 $I(a)=\int_0^a\int_0^1x^tdx\,dt=\int_0^a\frac{dt}{t+1}=\ln(a+1)$이다.`}
   ]}
  ],
  answer:R`(1) $\dfrac1{a+1}$ (2) $I(a)=\ln(a+1)$, $\ln3$`,
@@ -131,7 +131,7 @@ window.YQ['미적분학'] = [
  concepts:[C.green, C.polar],
  methods:[
   {name:'그린 정리', steps:[
-   {t:'계산', b:R`$Q_x-P_y=3x^2+3y^2$ → $\int_0^{2\pi}\int_0^13r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac34=\frac{3\pi}2$.`}
+   {t:'계산', b:R`$P=-y^3$, $Q=x^3$이라 하면 $Q_x-P_y=3x^2+3y^2$이다. 그린 정리와 극좌표에 의하여 선적분은 $\int_0^{2\pi}\int_0^13r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac34=\frac{3\pi}2$이다.`}
   ]}
  ],
  answer:R`$\dfrac{3\pi}{2}$`,
@@ -149,11 +149,11 @@ window.YQ['미적분학'] = [
  concepts:[C.greenarea, C.green],
  methods:[
   {name:'그린·발산 정리', steps:[
-   {t:'(1)', b:R`$P=-\frac y2$, $Q=\frac x2$이면 $Q_x-P_y=1$ → 넓이 $=\frac12\oint(x\,dy-y\,dx)$. $x\,dy-y\,dx=(2\cos t\cdot3\cos t+3\sin t\cdot2\sin t)dt=6\,dt$ → $\frac12\cdot12\pi=6\pi$.`, why:R`타원 넓이 공식 $\pi ab=6\pi$와 일치해요.`},
-   {t:'(2)', b:R`$\mathrm{div}\mathbf F=1+1+1=3$ → $\iiint_B3\,dV=3\cdot\frac43\pi=4\pi$.`}
+   {t:'(1)', b:R`(1) $P=-\frac y2$, $Q=\frac x2$이면 $Q_x-P_y=1$이므로 그린 정리에 의하여 넓이는 $\frac12\oint(x\,dy-y\,dx)$이다. $x\,dy-y\,dx=(2\cos t\cdot3\cos t+3\sin t\cdot2\sin t)dt=6\,dt$이므로 넓이는 $\frac12\cdot12\pi=6\pi$이다.`, why:R`타원 넓이 공식 $\pi ab=6\pi$와 일치해요.`},
+   {t:'(2)', b:R`(2) $\mathrm{div}\mathbf F=1+1+1=3$이므로 발산 정리에 의하여 유량은 $\iiint_B3\,dV=3\cdot\frac43\pi=4\pi$이다.`}
   ]},
   {name:'직접 계산 (2)', steps:[
-   {t:'면적분', b:R`단위구면에서 $\mathbf n=(x,y,z)$, $\mathbf F\cdot\mathbf n=1$ → 넓이 $4\pi$ ✓`}
+   {t:'면적분', b:R`(직접 계산) 단위구면에서 바깥 법선은 $\mathbf n=(x,y,z)$이므로 $\mathbf F\cdot\mathbf n=x^2+y^2+z^2=1$이고, 유량은 구면의 넓이 $4\pi$와 같다.`}
   ]}
  ],
  answer:R`(1) $6\pi$ (2) $4\pi$`,
@@ -169,8 +169,8 @@ window.YQ['미적분학'] = [
  concepts:[C.consv],
  methods:[
   {name:'퍼텐셜', steps:[
-   {t:'찾기', b:R`$f_x=2xy+z$ → $f=x^2y+xz+g(y,z)$; $f_y=x^2$ → $g_y=0$; $f_z=x$ → $g_z=0$ → $f=x^2y+xz$.`},
-   {t:'값', b:R`$f(1,2,3)=2+3=5$.`}
+   {t:'찾기', b:R`퍼텐셜 함수 $f$를 구한다. $f_x=2xy+z$에서 $f=x^2y+xz+g(y,z)$이고, $f_y=x^2$에서 $g_y=0$, $f_z=x$에서 $g_z=0$이다. 따라서 $f=x^2y+xz$이고 $\mathbf F=\nabla f$이다.`},
+   {t:'값', b:R`선적분의 기본정리에 의하여 선적분은 경로에 무관하고 $f(1,2,3)-f(0,0,0)=2+3=5$이다.`}
   ]}
  ],
  answer:R`$5$`,
@@ -188,9 +188,9 @@ window.YQ['미적분학'] = [
  concepts:[C.consv, C.green],
  methods:[
   {name:'닫힌곡선 판정 + 단순연결', steps:[
-   {t:'(1) 편미분', b:R`$Q_x=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$, $P_y=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$ → 같음.`},
-   {t:'(1) 선적분', b:R`$x=\cos t$, $y=\sin t$: $\int_0^{2\pi}(\sin^2t+\cos^2t)dt=2\pi$.`},
-   {t:'(2)', b:R`보존장이면 닫힌곡선 선적분이 0이어야 하는데 $2\pi$ → 보존장 아님. $Q_x=P_y$가 보존장을 보장하려면 영역이 단순연결이어야 하는데 원점이 빠진 평면은 단순연결이 아님. $x>0$은 단순연결이고 $f=\arctan\frac yx$ ($=\theta$)가 $\nabla f=\mathbf F$ → 보존장.`, why:R`$\mathbf F=\nabla\theta$인데 편각 $\theta$는 원점을 한 바퀴 돌면 $2\pi$ 늘어나 한 값으로 정할 수 없어요.`}
+   {t:'(1) 편미분', b:R`(1) $Q_x=\frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$이고 $P_y=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\frac{y^2-x^2}{(x^2+y^2)^2}$이므로 두 값은 같다.`},
+   {t:'(1) 선적분', b:R`단위원을 $x=\cos t$, $y=\sin t$로 매개화하면 $\oint_C\mathbf F\cdot d\mathbf r=\int_0^{2\pi}(\sin^2t+\cos^2t)dt=2\pi$이다.`},
+   {t:'(2)', b:R`(2) 보존장이면 닫힌곡선 위의 선적분이 0이어야 하는데 (1)에서 $2\pi$이므로 $\mathbf F$는 보존장이 아니다. $Q_x=P_y$가 보존장임을 보장하려면 영역이 단순연결이어야 하는데, 원점을 뺀 평면은 단순연결이 아니다. 반면 $x>0$인 영역은 단순연결이고 $f=\arctan\frac yx$ ($=\theta$)에 대하여 $\nabla f=\mathbf F$이므로 보존장이다.`, why:R`$\mathbf F=\nabla\theta$인데 편각 $\theta$는 원점을 한 바퀴 돌면 $2\pi$ 늘어나 한 값으로 정할 수 없어요.`}
   ]}
  ],
  answer:R`(1) $Q_x=P_y$, $2\pi$ (2) 닫힌곡선 적분이 0이 아님(단순연결 아님); $x>0$에서 $f=\arctan\frac yx$`,
@@ -206,7 +206,7 @@ window.YQ['미적분학'] = [
  concepts:[],
  methods:[
   {name:'기울기 내적', steps:[
-   {t:'계산', b:R`$f_x=2xy+ye^{xy}=0$, $f_y=x^2+xe^{xy}=1+1=2$ → $D_{\mathbf u}f=(0,2)\cdot(\frac35,\frac45)=\frac85$.`}
+   {t:'계산', b:R`$f_x=2xy+ye^{xy}$, $f_y=x^2+xe^{xy}$이므로 $(1,0)$에서 $\nabla f=(0,2)$이다. $(3,4)$ 방향의 단위벡터는 $\mathbf u=(\frac35,\frac45)$이고 $f$는 미분가능하므로 $D_{\mathbf u}f=\nabla f\cdot\mathbf u=\frac85$이다.`}
   ]}
  ],
  answer:R`$\dfrac85$`,
@@ -224,9 +224,9 @@ window.YQ['미적분학'] = [
  concepts:[C.pathlim],
  methods:[
   {name:'정의로 판정', steps:[
-   {t:'(1) 편미분', b:R`$f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-0}{h}=0$, 같은 방법으로 $f_y(0,0)=0$.`},
-   {t:'(1) 미분불가능', b:R`$y=x$를 따라 $f(x,x)=\frac12\to\frac12\ne f(0,0)$ → 원점에서 불연속. 미분가능하면 연속이므로 미분가능하지 않음.`, why:R`이변수에서는 '편미분 존재'가 '미분가능'이나 '연속'을 보장하지 않아요.`},
-   {t:'(2)', b:R`$g_x(0,0)=g_y(0,0)=0$. $r=\sqrt{x^2+y^2}$, $x^2y^2\le\frac{(x^2+y^2)^2}4$ → $\frac{|g(x,y)-0-0\cdot x-0\cdot y|}{r}\le\frac{r^4/4}{r^3}=\frac r4\to0$ → 미분가능 (선형근사 $L=0$).`}
+   {t:'(1) 편미분', b:R`(1) 편미분의 정의에 의하여 $f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-0}{h}=0$이고, 같은 방법으로 $f_y(0,0)=0$이다.`},
+   {t:'(1) 미분불가능', b:R`직선 $y=x$를 따라가면 $f(x,x)=\frac12\to\frac12\ne f(0,0)$이므로 $f$는 원점에서 연속이 아니다. 미분가능한 함수는 연속이므로 $f$는 원점에서 미분가능하지 않다.`, why:R`이변수에서는 '편미분 존재'가 '미분가능'이나 '연속'을 보장하지 않아요.`},
+   {t:'(2)', b:R`(2) $g_x(0,0)=g_y(0,0)=0$이다. $r=\sqrt{x^2+y^2}$이라 하면 $x^2y^2\le\frac{(x^2+y^2)^2}4$이므로 $\frac{|g(x,y)-0-0\cdot x-0\cdot y|}{r}\le\frac{r^4/4}{r^3}=\frac r4\to0$이다. 따라서 미분가능성의 정의에 의하여 $g$는 원점에서 미분가능하다(선형근사 $L=0$).`}
   ]}
  ],
  answer:R`(1) 편미분 $0$, $y=x$에서 극한 $\frac12$ → 불연속 → 미분불가능 (2) 오차/$r\le\frac r4\to0$`,
@@ -242,7 +242,7 @@ window.YQ['미적분학'] = [
  concepts:[],
  methods:[
   {name:'헤시안 판정', steps:[
-   {t:'계산', b:R`$(1,0)$: $D=12>0$, $f_{xx}=6>0$ → 극소 $1-3=-2$. $(-1,0)$: $D=-12<0$ → 안장점.`}
+   {t:'계산', b:R`$f_x=3x^2-3$, $f_y=2y$이므로 임계점은 $(\pm1,0)$이고, $f_{xx}=6x$, $f_{yy}=2$, $f_{xy}=0$이다. $(1,0)$에서 $D=12>0$이고 $f_{xx}=6>0$이므로 극소이며 극솟값은 $1-3=-2$이다. $(-1,0)$에서는 $D=-12<0$이므로 안장점이다.`}
   ]}
  ],
  answer:R`$-2$`,
@@ -260,11 +260,11 @@ window.YQ['미적분학'] = [
  concepts:[C.extbd],
  methods:[
   {name:'라그랑주 승수법', steps:[
-   {t:'(1)', b:R`$(1,2,2)=\lambda(2x,2y,2z)$ → $(x,y,z)=t(1,2,2)$, $9t^2=9$ → $t=\pm1$ → $f=\pm9$. 구면은 콤팩트라 최대·최소가 존재 → 최댓값 $9$, 최솟값 $-9$.`},
-   {t:'(2)', b:R`$2x=\lambda y$, $2y=\lambda x$ → $4xy=\lambda^2xy$, $xy=4\ne0$ → $\lambda=\pm2$ → $x=\pm y$, $xy=4$이므로 $x=y=\pm2$ → $g=8$.`, why:R`(2)의 제약곡선은 콤팩트가 아니라 최대는 없지만, $g\ge2|xy|=8$ (산술–기하)로 최솟값임이 확인돼요.`}
+   {t:'(1)', b:R`(1) 라그랑주 승수법에 의하여 $(1,2,2)=\lambda(2x,2y,2z)$이므로 $(x,y,z)=t(1,2,2)$이고, 제약조건에서 $9t^2=9$, $t=\pm1$이다. 이때 $f=\pm9$이다. 구면은 콤팩트이므로 최대·최소가 존재하고, 최댓값은 $9$, 최솟값은 $-9$이다.`},
+   {t:'(2)', b:R`(2) $2x=\lambda y$, $2y=\lambda x$에서 $4xy=\lambda^2xy$이고 $xy=4\ne0$이므로 $\lambda=\pm2$, 즉 $x=\pm y$이다. $xy=4$이므로 $x=y=\pm2$이고, 최솟값은 $g=8$이다.`, why:R`(2)의 제약곡선은 콤팩트가 아니라 최대는 없지만, $g\ge2|xy|=8$ (산술–기하)로 최솟값임이 확인돼요.`}
   ]},
   {name:'코시–슈바르츠 (1)', steps:[
-   {t:'부등식', b:R`$|x+2y+2z|\le\sqrt{1+4+4}\sqrt{x^2+y^2+z^2}=9$ ✓`}
+   {t:'부등식', b:R`코시–슈바르츠 부등식에 의하여 $|x+2y+2z|\le\sqrt{1+4+4}\sqrt{x^2+y^2+z^2}=9$이고, 등호는 $(x,y,z)\parallel(1,2,2)$일 때 성립한다.`}
   ]}
  ],
  answer:R`(1) 최댓값 $9$, 최솟값 $-9$ (2) $8$`,

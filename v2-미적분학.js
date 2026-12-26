@@ -84,12 +84,12 @@ $$B=\int_0^\infty\!\!\int_{-\infty}^\infty ye^{-x^2-y^2}dx\,dy$$`,
   concepts:[C.polar],
   methods:[
     {name:'극좌표 / 변수 분리', steps:[
-      {t:R`$A$`, b:R`$x=r\cos\theta$, $y=r\sin\theta$, $0\le\theta\le\frac\pi2$: $A=\int_0^{\pi/2}\int_0^\infty\frac{r}{(1+r^2)^2}dr\,d\theta=\frac\pi2\left[-\frac1{2(1+r^2)}\right]_0^\infty=\frac\pi4$.`,
+      {t:R`$A$`, b:R`극좌표 $x=r\cos\theta$, $y=r\sin\theta$로 바꾸면 제1사분면은 $0\le\theta\le\frac\pi2$이고 $dx\,dy=r\,dr\,d\theta$이다. 따라서 $A=\int_0^{\pi/2}\int_0^\infty\frac{r}{(1+r^2)^2}dr\,d\theta=\frac\pi2\left[-\frac1{2(1+r^2)}\right]_0^\infty=\frac\pi4$이다.`,
        why:R`피적분함수가 $x^2+y^2$에만 의존하고 영역이 1사분면 전체라 극좌표가 정확히 맞아요. $r$이 붙어서 $u=1+r^2$ 치환이 바로 돼요.`},
-      {t:R`$B$`, b:R`$e^{-x^2-y^2}=e^{-x^2}e^{-y^2}$ → $B=\left(\int_{-\infty}^\infty e^{-x^2}dx\right)\left(\int_0^\infty ye^{-y^2}dy\right)=\sqrt\pi\cdot\frac12$.`}
+      {t:R`$B$`, b:R`$e^{-x^2-y^2}=e^{-x^2}e^{-y^2}$이므로 피적분함수가 변수분리되고, 푸비니 정리에 의하여 $B=\left(\int_{-\infty}^\infty e^{-x^2}dx\right)\left(\int_0^\infty ye^{-y^2}dy\right)=\sqrt\pi\cdot\frac12$이다.`}
     ]},
     {name:R`$B$도 극좌표로 (검산)`, steps:[
-      {t:'상반평면', b:R`$y\ge0$ 상반평면: $\int_0^\pi\int_0^\infty r\sin\theta\,e^{-r^2}r\,dr\,d\theta=2\cdot\frac{\sqrt\pi}4=\frac{\sqrt\pi}2$ ✓ ($\int_0^\infty r^2e^{-r^2}dr=\frac{\sqrt\pi}4$)`}
+      {t:'상반평면', b:R`(검산) $y\ge0$인 상반평면에서 극좌표로 계산하면 $\int_0^\pi\int_0^\infty r\sin\theta\,e^{-r^2}r\,dr\,d\theta=2\cdot\frac{\sqrt\pi}4=\frac{\sqrt\pi}2$이다. 여기서 $\int_0^\infty r^2e^{-r^2}dr=\frac{\sqrt\pi}4$이다.`}
     ]}
   ],
   answer:R`$A=\dfrac\pi4$, $B=\dfrac{\sqrt\pi}2$`,
@@ -102,8 +102,7 @@ $$B=\int_0^\infty\!\!\int_{-\infty}^\infty ye^{-x^2-y^2}dx\,dy$$`,
   kind:'서술형',
   title:R`$D(t)$: 사분원 $\cap\{x+y\ge t\}$, $f=\sqrt{|8x^2+8y^2-1|}$, $g(0)$과 $g'(\frac12)$`,
   problem:R`좌표평면의 영역
-$$D(t)=\{(x,y)\mid x\ge0,\ y\ge0,$$ $$x^2+y^2\le1,\ x+y\ge t\}\quad(0\le t\le1)$$
-과 함수 $f(x,y)=\sqrt{|8x^2+8y^2-1|}$에 대하여 $g(t)=\displaystyle\iint_{D(t)}f(x,y)\,dx\,dy$라 하자. $g(0)$과 $g'\!\left(\frac12\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$D(t)=\{(x,y)\mid x\ge0,\ y\ge0,$$ $$x^2+y^2\le1,\ x+y\ge t\}\quad(0\le t\le1)$$과 함수 $f(x,y)=\sqrt{|8x^2+8y^2-1|}$에 대하여 $g(t)=\displaystyle\iint_{D(t)}f(x,y)\,dx\,dy$라 하자. $g(0)$과 $g'\!\left(\frac12\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$g(0)$: 사분원 극좌표 $\frac\pi2\int_0^1\sqrt{|8r^2-1|}\,r\,dr=\frac\pi{32}\int_{-1}^7\sqrt{|u|}du=\frac{\pi(1+7\sqrt7)}{48}$. $g'(t)=-\int_0^tf(x,t-x)\,dx$; $t=\frac12$에서 $8(x^2+y^2)-1=(4x-1)^2$ → $f=|4x-1|$ → $\int_0^{1/2}|4x-1|=\frac14$ → $g'(\frac12)=-\frac14$.`,
   flow:[
     {k:'calc', t:'g(0) = (π/2)∫₀¹ √|8r² − 1| r dr', d:'극좌표'},
@@ -116,10 +115,11 @@ $$D(t)=\{(x,y)\mid x\ge0,\ y\ge0,$$ $$x^2+y^2\le1,\ x+y\ge t\}\quad(0\le t\le1)$
   concepts:[C.polar, C.movingdom],
   methods:[
     {name:'극좌표 + 움직이는 경계', steps:[
-      {t:R`$g(0)$`, b:R`$D(0)$은 사분원: $g(0)=\int_0^{\pi/2}\int_0^1\sqrt{|8r^2-1|}\,r\,dr\,d\theta$. $u=8r^2-1$, $r\,dr=\frac{du}{16}$: $\frac\pi2\cdot\frac1{16}\left(\int_{-1}^0\sqrt{-u}\,du+\int_0^7\sqrt u\,du\right)=\frac\pi{32}\cdot\frac23(1+7\sqrt7)=\frac{\pi(1+7\sqrt7)}{48}$.`},
-      {t:R`$g(t)$ 표현`, b:R`$0\le t\le1$이면 선분 $x+y=\tau$ ($0\le x\le\tau\le t$)는 사분원 안에 있어요. $\tau=x+y$, $x$로 변수변환(야코비안 1)하면 잘려 나간 삼각형 부분은 $\int_0^t\left(\int_0^\tau f(x,\tau-x)\,dx\right)d\tau$. 따라서 $g(t)=g(0)-\int_0^t\left(\int_0^\tau f(x,\tau-x)\,dx\right)d\tau$, 미적분 기본정리로 $g'(t)=-\int_0^tf(x,t-x)\,dx$.`,
+      {t:R`$g(0)$`, b:R`$D(0)$은 사분원이므로 극좌표로 $g(0)=\int_0^{\pi/2}\int_0^1\sqrt{|8r^2-1|}\,r\,dr\,d\theta$이다. $u=8r^2-1$로 치환하면 $r\,dr=\frac{du}{16}$이므로
+$$g(0)=\frac\pi2\cdot\frac1{16}\left(\int_{-1}^0\sqrt{-u}\,du+\int_0^7\sqrt u\,du\right)=\frac\pi{32}\cdot\frac23(1+7\sqrt7)=\frac{\pi(1+7\sqrt7)}{48}$$이다.`},
+      {t:R`$g(t)$ 표현`, b:R`$0\le t\le1$이면 선분 $x+y=\tau$ ($0\le x\le\tau\le t$)는 사분원 안에 있다. $\tau=x+y$와 $x$로 변수변환하면 야코비안이 1이므로, 잘려 나간 삼각형 부분의 적분은 $\int_0^t\left(\int_0^\tau f(x,\tau-x)\,dx\right)d\tau$이다. 따라서 $g(t)=g(0)-\int_0^t\left(\int_0^\tau f(x,\tau-x)\,dx\right)d\tau$이고, 미적분학의 기본정리에 의하여 $g'(t)=-\int_0^tf(x,t-x)\,dx$이다.`,
        why:R`$g(t)$ 전체를 구하려 하면 복잡해요. 묻는 건 $g'$이니 "얼마나 빨리 잘려 나가는가"만 보면 돼요. $\tau=x+y$, $x$로 바꾸면 야코비안이 1이라 깔끔해요.`},
-      {t:R`$g'(\frac12)$`, b:R`$y=\frac12-x$: $8\left(x^2+\left(\frac12-x\right)^2\right)-1=16x^2-8x+1=(4x-1)^2$ → $f=|4x-1|$. $\int_0^{1/2}|4x-1|dx=\frac18+\frac18=\frac14$ → $g'\left(\frac12\right)=-\frac14$.`}
+      {t:R`$g'(\frac12)$`, b:R`$y=\frac12-x$를 대입하면 $8\left(x^2+\left(\frac12-x\right)^2\right)-1=16x^2-8x+1=(4x-1)^2$이므로 $f=|4x-1|$이다. $\int_0^{1/2}|4x-1|dx=\frac18+\frac18=\frac14$이므로 $g'\left(\frac12\right)=-\frac14$이다.`}
     ]}
   ],
   answer:R`$g(0)=\dfrac{\pi(1+7\sqrt7)}{48}$, $g'\!\left(\dfrac12\right)=-\dfrac14$`,
@@ -132,8 +132,7 @@ $$D(t)=\{(x,y)\mid x\ge0,\ y\ge0,$$ $$x^2+y^2\le1,\ x+y\ge t\}\quad(0\le t\le1)$
   kind:'기입형',
   title:R`$g(t)=\frac1\pi\iint_D(x^2+y^2+1)^tdA$, $g(-2)$와 $\lim_{t\to0}g(t)^{1/t}$`,
   problem:R`실수 $t$에 대하여
-$$g(t)=\frac1\pi\iint_D(x^2+y^2+1)^t\,dx\,dy$$
-라 할 때, $g(-2)$와 $\displaystyle\lim_{t\to0}g(t)^{\frac1t}$의 값을 순서대로 쓰시오. (단, $D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}$이다.) [2점]`,
+$$g(t)=\frac1\pi\iint_D(x^2+y^2+1)^t\,dx\,dy$$라 할 때, $g(-2)$와 $\displaystyle\lim_{t\to0}g(t)^{\frac1t}$의 값을 순서대로 쓰시오. (단, $D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}$이다.) [2점]`,
   idea: R`극좌표 $u=r^2+1$: $g(t)=\int_1^2u^tdu$. $g(-2)=\left[-\frac1u\right]_1^2=\frac12$. $g(0)=1$, $g'(0)=\int_1^2\ln u\,du=2\ln2-1$ → $e^{2\ln2-1}=\frac4e$.`,
   flow:[
     {k:'calc', t:'g(t) = (1/π)·2π∫₀¹(r² + 1)^t r dr = ∫₁² u^t du', d:'u = r² + 1'},
@@ -145,13 +144,13 @@ $$g(t)=\frac1\pi\iint_D(x^2+y^2+1)^t\,dx\,dy$$
   concepts:[C.polar, C.limexp],
   methods:[
     {name:'극좌표 + 로그', steps:[
-      {t:R`$g$`, b:R`$g(t)=\frac1\pi\int_0^{2\pi}\int_0^1(r^2+1)^tr\,dr\,d\theta=\int_0^1(r^2+1)^t2r\,dr=\int_1^2u^tdu$.`},
-      {t:R`$g(-2)$`, b:R`$\int_1^2u^{-2}du=1-\frac12=\frac12$.`},
-      {t:'극한', b:R`$g(0)=1$ → $\ln g(t)^{1/t}=\frac{\ln g(t)-\ln g(0)}{t}\to\frac{g'(0)}{g(0)}=\int_1^2\ln u\,du=[u\ln u-u]_1^2=2\ln2-1$. 극한 $e^{2\ln2-1}=\frac4e$.`,
+      {t:R`$g$`, b:R`극좌표로 바꾸면 $g(t)=\frac1\pi\int_0^{2\pi}\int_0^1(r^2+1)^tr\,dr\,d\theta=\int_0^1(r^2+1)^t2r\,dr$이고, $u=r^2+1$로 치환하면 $g(t)=\int_1^2u^tdu$이다.`},
+      {t:R`$g(-2)$`, b:R`따라서 $g(-2)=\int_1^2u^{-2}du=1-\frac12=\frac12$이다.`},
+      {t:'극한', b:R`$g(0)=1$이므로 $\ln g(t)^{1/t}=\frac{\ln g(t)-\ln g(0)}{t}$이고, 미분계수의 정의에 의하여 이는 $t\to0$일 때 $\frac{g'(0)}{g(0)}=\int_1^2\ln u\,du=[u\ln u-u]_1^2=2\ln2-1$로 수렴한다. 지수함수의 연속성에 의하여 구하는 극한은 $e^{2\ln2-1}=\frac4e$이다.`,
        why:R`$g(t)^{1/t}$은 $1^\infty$ 꼴이라 로그를 취하면 미분계수의 정의가 나와요. 적분 안에서 $t$로 미분하면 $u^t\ln u\to\ln u$.`}
     ]},
     {name:'닫힌 꼴로 (검산)', steps:[
-      {t:'식', b:R`$g(t)=\frac{2^{t+1}-1}{t+1}$. $\ln g\approx t(2\ln2-1)$ (테일러) → $\frac4e$ ✓`}
+      {t:'식', b:R`(검산) $g(t)=\frac{2^{t+1}-1}{t+1}$이고, 테일러 전개에 의하여 $\ln g(t)\approx t(2\ln2-1)$이므로 극한은 $\frac4e$이다.`}
     ]}
   ],
   answer:R`$g(-2)=\dfrac12$, $\displaystyle\lim_{t\to0}g(t)^{1/t}=\dfrac4e$`,
@@ -164,8 +163,7 @@ $$g(t)=\frac1\pi\iint_D(x^2+y^2+1)^t\,dx\,dy$$
   kind:'기입형',
   title:R`$\lim_{n\to\infty}\iint_{(x-y)^2+x^2\le n}e^{-\lfloor(x-y)^2+x^2\rfloor}dA$`,
   problem:R`좌표평면에서 자연수 $n$에 대하여 영역 $D_n$이
-$$D_n=\{(x,y)\in\mathbb R^2\mid(x-y)^2+x^2\le n\}$$
-일 때, 다음 극한값을 구하시오.
+$$D_n=\{(x,y)\in\mathbb R^2\mid(x-y)^2+x^2\le n\}$$일 때, 다음 극한값을 구하시오.
 $$\lim_{n\to\infty}\iint_{D_n}e^{-\lfloor(x-y)^2+x^2\rfloor}dx\,dy$$
 (단, $\lfloor x\rfloor$는 $x$보다 크지 않은 최대 정수이다.) [2점]`,
   idea: R`$u=x-y$, $v=x$ (야코비안 1) → 원판 $u^2+v^2\le n$. 고리 $k\le u^2+v^2<k+1$의 넓이 $\pi$, 값 $e^{-k}$ → $\pi\sum_{k=0}^{n-1}e^{-k}\to\frac{\pi}{1-e^{-1}}=\frac{\pi e}{e-1}$.`,
@@ -179,10 +177,10 @@ $$\lim_{n\to\infty}\iint_{D_n}e^{-\lfloor(x-y)^2+x^2\rfloor}dx\,dy$$
   concepts:[C.jacobian, C.polar],
   methods:[
     {name:'변수변환 + 고리 분할', steps:[
-      {t:'변환', b:R`$u=x-y$, $v=x$ → $\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}1&-1\\1&0\end{vmatrix}=1$ → $dx\,dy=du\,dv$. 영역·피적분함수 모두 $u^2+v^2$로.`,
+      {t:'변환', b:R`$u=x-y$, $v=x$로 변수변환하면 $\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}1&-1\\1&0\end{vmatrix}=1$이므로 $dx\,dy=du\,dv$이다. 이때 영역과 피적분함수가 모두 $u^2+v^2$로 표현된다.`,
        why:R`영역과 피적분함수가 같은 식 $(x-y)^2+x^2$를 쓰고 있어요. 그 덩어리를 $u^2+v^2$로 만들면 둘 다 원 대칭이 돼요.`},
-      {t:'고리', b:R`$\lfloor u^2+v^2\rfloor=k$인 고리 $\{k\le r^2<k+1\}$의 넓이 $=\pi(k+1)-\pi k=\pi$. 적분 $=\sum_{k=0}^{n-1}\pi e^{-k}$.`},
-      {t:'극한', b:R`$\pi\cdot\frac{1}{1-e^{-1}}=\frac{\pi e}{e-1}$.`}
+      {t:'고리', b:R`$\lfloor u^2+v^2\rfloor=k$인 부분은 고리 $\{k\le r^2<k+1\}$이고 그 넓이는 $\pi(k+1)-\pi k=\pi$이다. 따라서 적분값은 $\sum_{k=0}^{n-1}\pi e^{-k}$이다.`},
+      {t:'극한', b:R`$n\to\infty$이면 등비급수의 합에 의하여 극한은 $\pi\cdot\frac{1}{1-e^{-1}}=\frac{\pi e}{e-1}$이다.`}
     ]}
   ],
   answer:R`$\dfrac{\pi e}{e-1}$`,
@@ -211,11 +209,11 @@ $$+\int_1^{\sqrt2}\!\int_0^yf(x,y)\,dx\,dy+\int_{\sqrt2}^2\!\int_0^{\sqrt{4-y^2}
   concepts:[C.regionmerge, C.polar],
   methods:[
     {name:'영역 복원 + 극좌표', steps:[
-      {t:'영역', b:R`첫째: $\frac1{\sqrt2}\le y\le1$, 단위원 바깥 $\sim$ 직선 $x=y$. 둘째: $1\le y\le\sqrt2$, $0\le x\le y$. 셋째: $\sqrt2\le y\le2$, $0\le x\le\sqrt{4-y^2}$. 합치면 $x\ge0$, $x\le y$, $1\le x^2+y^2\le4$ → 극좌표 $1\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$.`,
+      {t:'영역', b:R`세 적분의 영역을 그려 보면, 첫째는 $\frac1{\sqrt2}\le y\le1$에서 단위원 바깥부터 직선 $x=y$까지, 둘째는 $1\le y\le\sqrt2$에서 $0\le x\le y$, 셋째는 $\sqrt2\le y\le2$에서 $0\le x\le\sqrt{4-y^2}$이다. 이를 합치면 $x\ge0$, $x\le y$, $1\le x^2+y^2\le4$인 영역이고, 극좌표로는 $1\le r\le2$, $\frac\pi4\le\theta\le\frac\pi2$이다.`,
        why:R`세 적분이 나란히 주어지면 "한 영역을 쪼갠 것"이라는 신호예요. $f$가 $\frac{x^2}{r^3}$로 극좌표에 딱 맞으니 영역도 극좌표로 복원하면 한 번에 계산돼요.`},
-      {t:R`$f$ 부분`, b:R`$f\,dA=\frac{r^2\cos^2\theta}{r^3}r\,dr\,d\theta=\cos^2\theta\,dr\,d\theta$ → $\int_{\pi/4}^{\pi/2}\cos^2\theta\,d\theta\cdot1=\left[\frac\theta2+\frac{\sin2\theta}4\right]_{\pi/4}^{\pi/2}=\frac\pi8-\frac14$.`},
-      {t:'바닥함수 부분', b:R`첫 조각에서 $x\ge\sqrt{1-y^2}$ → $x+y\ge\sqrt{1-y^2}+y\ge1$, $x+y\le2y\le2$ (등호는 한 점) → $\lfloor x+y\rfloor=1$. 넓이 $=\int_{1/\sqrt2}^1(y-\sqrt{1-y^2})dy=\frac14-\left(\frac\pi8-\frac14\right)=\frac12-\frac\pi8$.`},
-      {t:'답', b:R`$\left(\frac\pi8-\frac14\right)-\left(\frac12-\frac\pi8\right)=\frac\pi4-\frac34=\frac{\pi-3}4$.`}
+      {t:R`$f$ 부분`, b:R`극좌표에서 $f\,dA=\frac{r^2\cos^2\theta}{r^3}r\,dr\,d\theta=\cos^2\theta\,dr\,d\theta$이므로 $f$ 부분의 적분은 $\int_{\pi/4}^{\pi/2}\cos^2\theta\,d\theta\cdot1=\left[\frac\theta2+\frac{\sin2\theta}4\right]_{\pi/4}^{\pi/2}=\frac\pi8-\frac14$이다.`},
+      {t:'바닥함수 부분', b:R`첫째 조각에서는 $x\ge\sqrt{1-y^2}$이므로 $x+y\ge\sqrt{1-y^2}+y\ge1$이고, $x+y\le2y\le2$이다(등호는 한 점에서만 성립한다). 따라서 $\lfloor x+y\rfloor=1$이고, 이 부분의 적분은 첫째 조각의 넓이 $\int_{1/\sqrt2}^1(y-\sqrt{1-y^2})dy=\frac14-\left(\frac\pi8-\frac14\right)=\frac12-\frac\pi8$이다.`},
+      {t:'답', b:R`따라서 구하는 값은 $\left(\frac\pi8-\frac14\right)-\left(\frac12-\frac\pi8\right)=\frac\pi4-\frac34=\frac{\pi-3}4$이다.`}
     ]}
   ],
   answer:R`$\dfrac{\pi-3}{4}$`,
@@ -228,8 +226,7 @@ $$+\int_1^{\sqrt2}\!\int_0^yf(x,y)\,dx\,dy+\int_{\sqrt2}^2\!\int_0^{\sqrt{4-y^2}
   kind:'기입형',
   title:R`$\iint_D3\cos(x^3)\,dA$, $D:0\le x\le1,\ 0\le y\le x^2$`,
   problem:R`좌표평면에서 영역 $D$가
-$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le1,\ 0\le y\le x^2\}$$
-일 때, 중적분 $\displaystyle\iint_D3\cos(x^3)\,dA$의 값을 구하시오. [2점]`,
+$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le1,\ 0\le y\le x^2\}$$일 때, 중적분 $\displaystyle\iint_D3\cos(x^3)\,dA$의 값을 구하시오. [2점]`,
   idea: R`$y$ 먼저: $\int_0^{x^2}dy=x^2$ → $\int_0^13x^2\cos(x^3)dx=[\sin x^3]_0^1=\sin1$.`,
   flow:[
     {k:'calc', t:'∫₀^(x²) 3cos(x³) dy = 3x² cos(x³)', d:'y와 무관'},
@@ -239,7 +236,7 @@ $$D=\{(x,y)\in\mathbb R^2\mid0\le x\le1,\ 0\le y\le x^2\}$$
   concepts:[C.fubini],
   methods:[
     {name:R`$y$ 먼저 적분`, steps:[
-      {t:'계산', b:R`$\int_0^1\int_0^{x^2}3\cos(x^3)\,dy\,dx=\int_0^13x^2\cos(x^3)\,dx=[\sin(x^3)]_0^1=\sin1$.`,
+      {t:'계산', b:R`$y$에 대하여 먼저 적분하면 $\int_0^1\int_0^{x^2}3\cos(x^3)\,dy\,dx=\int_0^13x^2\cos(x^3)\,dx$이고, $u=x^3$으로 치환하면 $[\sin(x^3)]_0^1=\sin1$이다.`,
        why:R`피적분함수가 $y$와 무관하니 $y$ 적분은 길이 $x^2$을 곱하는 일이에요. 그 $x^2$이 $\cos(x^3)$의 치환에 필요한 인수와 정확히 맞아요.`}
     ]}
   ],
@@ -253,12 +250,9 @@ $$D=\{(x,y)\in\mathbb R^2\mid0\le x\le1,\ 0\le y\le x^2\}$$
   kind:'기입형',
   title:R`$f=\max(y,\sin\sqrt x)$ 적분 + 보정 반복적분의 합`,
   problem:R`좌표평면에서 영역 $D$가
-$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le2,\ 0\le y\le9\}$$
-일 때, 함수 $f:D\to\mathbb R$를 다음과 같이 정의하자.
-$$f(x,y)=\begin{cases}y, & y\ge\sin\sqrt x\\\sin\sqrt x, & y<\sin\sqrt x\end{cases}$$
-두 반복적분의 합
-$$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqrt x\big)dy\,dx$$
-의 값을 구하시오. [2점]`,
+$$D=\{(x,y)\in\mathbb R^2\mid0\le x\le2,\ 0\le y\le9\}$$일 때, 함수 $f:D\to\mathbb R$를 다음과 같이 정의하자.
+$$f(x,y)=\begin{cases}y, & y\ge\sin\sqrt x\\\sin\sqrt x, & y<\sin\sqrt x\end{cases}$$두 반복적분의 합
+$$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqrt x\big)dy\,dx$$의 값을 구하시오. [2점]`,
   idea: R`$y<\sin\sqrt x$ 부분에서 $f+(y-\sin\sqrt x)=y$, 나머지에서 $f=y$ → 합 $=\iint_Dy\,dA=2\cdot\frac{81}2=81$.`,
   flow:[
     {k:'calc', t:'sin √x ≥ 0 (0 ≤ x ≤ 2, √2 < π)', d:'둘째 적분 영역 ⊂ D'},
@@ -269,7 +263,7 @@ $$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqr
   concepts:[C.maxsplit],
   methods:[
     {name:'점별 합치기', steps:[
-      {t:'정리', b:R`둘째 적분 영역 $\{0\le y<\sin\sqrt x\}$는 $D$ 안 ($0\le\sin\sqrt x\le1<9$). 그 영역에서 $f+(y-\sin\sqrt x)=\sin\sqrt x+y-\sin\sqrt x=y$, 나머지에서 $f=y$. 따라서 합 $=\int_0^2\int_0^9y\,dy\,dx=2\cdot\frac{81}2=81$.`,
+      {t:'정리', b:R`둘째 적분의 영역 $\{0\le y<\sin\sqrt x\}$는 $0\le\sin\sqrt x\le1<9$이므로 $D$ 안에 있다. 그 영역에서는 $f+(y-\sin\sqrt x)=\sin\sqrt x+y-\sin\sqrt x=y$이고, 나머지 영역에서는 $f=y$이다. 따라서 두 적분의 합은 $\int_0^2\int_0^9y\,dy\,dx=2\cdot\frac{81}2=81$이다.`,
        why:R`$\sin\sqrt x$의 적분은 계산할 필요가 없어요. 보정 항이 정확히 "$f$가 $y$와 달라지는 부분"을 지우도록 설계돼 있어요.`}
     ]}
   ],
@@ -293,8 +287,8 @@ $$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqr
   concepts:[C.fubini],
   methods:[
     {name:'순서 바꾸기', steps:[
-      {t:'영역', b:R`$0\le y\le1$, $\sqrt y\le x\le1$ ⇔ $0\le x\le1$, $0\le y\le x^2$.`},
-      {t:'계산', b:R`$\int_0^1\sin(x^7)\left(\int_0^{x^2}7y^2dy\right)dx=\int_0^1\frac73x^6\sin(x^7)dx=\frac13[-\cos u]_0^1=\frac{1-\cos1}3$.`,
+      {t:'영역', b:R`적분 영역 $0\le y\le1$, $\sqrt y\le x\le1$은 $0\le x\le1$, $0\le y\le x^2$과 같으므로 적분 순서를 바꿀 수 있다.`},
+      {t:'계산', b:R`푸비니 정리에 의하여 적분은 $\int_0^1\sin(x^7)\left(\int_0^{x^2}7y^2dy\right)dx=\int_0^1\frac73x^6\sin(x^7)dx$이다. $u=x^7$로 치환하면 $\frac13[-\cos u]_0^1=\frac{1-\cos1}3$이다.`,
        why:R`$\sin(x^7)$은 부정적분이 없으니 순서를 바꾸라는 신호예요. 바꾸면 $y$ 적분에서 $x^6$이 나와 $u=x^7$ 치환이 딱 맞아요.`}
     ]}
   ],
@@ -322,10 +316,10 @@ $$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqr
   concepts:[C.greenarea],
   methods:[
     {name:R`$y=tx$ 매개화 + 넓이 공식`, steps:[
-      {t:'교점', b:R`$x^4+t^4x^4-t^2x^3=x^3\left((1+t^4)x-t^2\right)=0$, $x\ne0$ → $x=\frac{t^2}{1+t^4}$, $y=\frac{t^3}{1+t^4}$.`,
+      {t:'교점', b:R`$y=tx$를 대입하면 $x^4+t^4x^4-t^2x^3=x^3\left((1+t^4)x-t^2\right)=0$이다. $x\ne0$이므로 $x=\frac{t^2}{1+t^4}$, $y=\frac{t^3}{1+t^4}$이다.`,
        why:R`$f$의 항 차수가 $4,4,3$으로 섞여 있어, 원점을 지나는 직선으로 자르면 $x^3$으로 묶이고 한 점만 남아요. 그래서 $t$ 하나로 곡선 전체를 매개화할 수 있어요.`},
-      {t:'영역', b:R`$f\le0$ ⇒ $xy^2\ge x^4+y^4\ge0$ ⇒ $x\ge0$. $y\ge0$ ⇒ $t\ge0$. $t:0\to\infty$이면 곡선이 원점에서 출발해 원점으로 돌아오며 영역을 반시계로 감쌈.`},
-      {t:'넓이', b:R`$\frac12\int_0^\infty x^2dt=\frac12\int_0^\infty\frac{t^4}{(1+t^4)^2}dt$. 부분적분: $\frac{t^4}{(1+t^4)^2}=t\cdot\frac{t^3}{(1+t^4)^2}$, $\int\frac{t^3}{(1+t^4)^2}=-\frac1{4(1+t^4)}$ → $\left[-\frac{t}{4(1+t^4)}\right]_0^\infty+\frac14\int_0^\infty\frac{dt}{1+t^4}=\frac{\sqrt2\pi}{16}$. 넓이 $\frac{\sqrt2\pi}{32}$.`}
+      {t:'영역', b:R`$f\le0$이면 $xy^2\ge x^4+y^4\ge0$이므로 $x\ge0$이고, $y\ge0$이므로 $t\ge0$이다. $t$가 $0$에서 $\infty$로 변하면 곡선은 원점에서 출발하여 원점으로 돌아오며 영역을 반시계 방향으로 감싼다.`},
+      {t:'넓이', b:R`그린 정리에서 얻는 넓이 공식 $\frac12\oint(x\,dy-y\,dx)$를 극좌표 매개 $y=tx$에 적용하면 $x\,dy-y\,dx=x^2dt$이므로 넓이는 $\frac12\int_0^\infty x^2dt=\frac12\int_0^\infty\frac{t^4}{(1+t^4)^2}dt$이다. $\frac{t^4}{(1+t^4)^2}=t\cdot\frac{t^3}{(1+t^4)^2}$이고 $\int\frac{t^3}{(1+t^4)^2}dt=-\frac1{4(1+t^4)}$이므로 부분적분하면 $\left[-\frac{t}{4(1+t^4)}\right]_0^\infty+\frac14\int_0^\infty\frac{dt}{1+t^4}=\frac{\sqrt2\pi}{16}$이다. 따라서 넓이는 $\frac{\sqrt2\pi}{32}$이다.`}
     ]}
   ],
   answer:R`교점 $\left(\dfrac{t^2}{1+t^4},\ \dfrac{t^3}{1+t^4}\right)$, 넓이 $\dfrac{\sqrt2\pi}{32}$`,
@@ -338,10 +332,8 @@ $$\int_0^2\!\int_0^9f(x,y)\,dy\,dx+\int_0^2\!\int_0^{\sin\sqrt x}\big(y-\sin\sqr
   kind:'기입형',
   title:R`$\iint_{r\le|1+a|}(x^2+y^2)dA$와 원뿔대 $\Omega$의 $\iiint z(x^2+y^2)dV$`,
   problem:R`실수 $a$에 대하여 좌표평면의 영역 $D(a)$를
-$$D(a)=\{(x,y)\mid x^2+y^2\le(1+a)^2\}$$
-이라 할 때, 중적분 $\displaystyle\iint_{D(a)}(x^2+y^2)\,dA$를 구하시오. 또한 좌표공간의 영역 $\Omega$를
-$$\Omega=\{(x,y,z)\mid x^2+y^2\le(1+z)^2,\ 0\le z\le1\}$$
-이라 할 때, 삼중적분 $\displaystyle\iiint_\Omega z(x^2+y^2)\,dV$의 값을 구하시오. [2점]`,
+$$D(a)=\{(x,y)\mid x^2+y^2\le(1+a)^2\}$$이라 할 때, 중적분 $\displaystyle\iint_{D(a)}(x^2+y^2)\,dA$를 구하시오. 또한 좌표공간의 영역 $\Omega$를
+$$\Omega=\{(x,y,z)\mid x^2+y^2\le(1+z)^2,\ 0\le z\le1\}$$이라 할 때, 삼중적분 $\displaystyle\iiint_\Omega z(x^2+y^2)\,dV$의 값을 구하시오. [2점]`,
   idea: R`극좌표 $2\pi\int_0^{|1+a|}r^3dr=\frac\pi2(1+a)^4$. $\Omega$의 $z$ 단면은 $D(z)$ → $\int_0^1z\cdot\frac\pi2(1+z)^4dz=\frac\pi2\cdot\frac{43}{10}=\frac{43\pi}{20}$.`,
   flow:[
     {k:'calc', t:'∬ r²·r dr dθ = 2π·|1+a|⁴/4 = (π/2)(1+a)⁴', d:''},
@@ -353,8 +345,8 @@ $$\Omega=\{(x,y,z)\mid x^2+y^2\le(1+z)^2,\ 0\le z\le1\}$$
   concepts:[C.polar, C.slicing],
   methods:[
     {name:'극좌표 → 단면', steps:[
-      {t:'이중적분', b:R`$\int_0^{2\pi}\int_0^{|1+a|}r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac{(1+a)^4}4=\frac\pi2(1+a)^4$.`},
-      {t:'삼중적분', b:R`$z$ 고정 단면 $=D(z)$ → $\iiint=\int_0^1z\cdot\frac\pi2(1+z)^4dz$. $w=1+z$: $\int_1^2(w^5-w^4)dw=\left[\frac{w^6}6-\frac{w^5}5\right]_1^2=\frac{63}6-\frac{31}5=\frac{43}{10}$ → $\frac{43\pi}{20}$.`,
+      {t:'이중적분', b:R`극좌표로 바꾸면 $\int_0^{2\pi}\int_0^{|1+a|}r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac{(1+a)^4}4=\frac\pi2(1+a)^4$이다.`},
+      {t:'삼중적분', b:R`$z$를 고정한 단면은 $D(z)$이므로 앞의 결과에 의하여 $\iiint_\Omega=\int_0^1z\cdot\frac\pi2(1+z)^4dz$이다. $w=1+z$로 치환하면 $\int_1^2(w^5-w^4)dw=\left[\frac{w^6}6-\frac{w^5}5\right]_1^2=\frac{63}6-\frac{31}5=\frac{43}{10}$이므로 값은 $\frac{43\pi}{20}$이다.`,
        why:R`첫 질문의 답이 $a$에 대한 식으로 주어진 이유예요. $a$ 자리에 $z$를 넣으면 바로 단면 적분이 돼요.`}
     ]}
   ],
@@ -368,10 +360,8 @@ $$\Omega=\{(x,y,z)\mid x^2+y^2\le(1+z)^2,\ 0\le z\le1\}$$
   kind:'기입형',
   title:R`$2x=u+v$, $2y=u-v$로 $\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}dA$ ($1\le x+y\le3$, 1사분면)`,
   problem:R`좌표평면에서 영역 $A$가
-$$A=\{(x,y)\in\mathbb R^2\mid x\ge0,\ y\ge0,\ 1\le x+y\le3\}$$
-일 때, 변수변환 $2x=u+v$, $2y=u-v$를 사용하여 중적분
-$$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
-의 값을 구하시오. [2점]`,
+$$A=\{(x,y)\in\mathbb R^2\mid x\ge0,\ y\ge0,\ 1\le x+y\le3\}$$일 때, 변수변환 $2x=u+v$, $2y=u-v$를 사용하여 중적분
+$$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$의 값을 구하시오. [2점]`,
   idea: R`$u=x+y$, $v=x-y$, $dx\,dy=\frac12du\,dv$. 영역 $1\le u\le3$, $|v|\le u$. $\frac12\int_1^3\frac1u\int_{-u}^ue^{v/u}dv\,du=\frac12\int_1^3(e-e^{-1})du=e-\frac1e$.`,
   flow:[
     {k:'calc', t:'u = x + y, v = x − y', d:''},
@@ -383,10 +373,10 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.jacobian],
   methods:[
     {name:'주어진 변수변환', steps:[
-      {t:'야코비안', b:R`$x=\frac{u+v}2$, $y=\frac{u-v}2$: $\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac12&\frac12\\\frac12&-\frac12\end{vmatrix}=-\frac12$ → $dx\,dy=\frac12du\,dv$.`},
-      {t:'영역', b:R`$x\ge0$ ⇔ $v\ge-u$, $y\ge0$ ⇔ $v\le u$, $1\le u\le3$.`,
+      {t:'야코비안', b:R`$x=\frac{u+v}2$, $y=\frac{u-v}2$이므로 $\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac12&\frac12\\\frac12&-\frac12\end{vmatrix}=-\frac12$이고, 변수변환 공식에 의하여 $dx\,dy=\frac12du\,dv$이다.`},
+      {t:'영역', b:R`$x\ge0$은 $v\ge-u$와, $y\ge0$은 $v\le u$와 동치이고, $1\le x+y\le3$은 $1\le u\le3$이다.`,
        why:R`지수의 $\frac{x-y}{x+y}=\frac vu$가 $u$를 고정하면 $v$의 일차식이라 안쪽 적분이 바로 돼요. 그리고 $\frac1u$와 $dv$ 길이가 상쇄되도록 설계돼 있어요.`},
-      {t:'계산', b:R`$\frac12\int_1^3\frac1u\left[ue^{v/u}\right]_{-u}^{u}du=\frac12\int_1^3(e-e^{-1})du=e-\frac1e$.`}
+      {t:'계산', b:R`$x+y=u$, $\frac{x-y}{x+y}=\frac vu$이므로 적분은 $\frac12\int_1^3\frac1u\left[ue^{v/u}\right]_{-u}^{u}du=\frac12\int_1^3(e-e^{-1})du=e-\frac1e$이다.`}
     ]}
   ],
   answer:R`$e-\dfrac1e$`,
@@ -409,8 +399,8 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.green],
   methods:[
     {name:'넓이 → 그린', steps:[
-      {t:'넓이', b:R`$a>0$이므로 $x>0$, $-1\le xy\le1$ ⇔ $|y|\le\frac1x$. 넓이 $=\int_a^{a+1}\frac2x\,dx=2\ln\frac{a+1}a=2\ln2$ → $a=1$.`},
-      {t:'선적분', b:R`$P=Q=2x-y$: $Q_x-P_y=2-(-1)=3$. $\oint_C=\iint_D3\,dA=6\ln2$.`,
+      {t:'넓이', b:R`$a>0$이므로 $x>0$이고, $-1\le xy\le1$은 $|y|\le\frac1x$와 동치이다. 따라서 넓이는 $\int_a^{a+1}\frac2x\,dx=2\ln\frac{a+1}a$이고, 이것이 $2\ln2$이므로 $a=1$이다.`},
+      {t:'선적분', b:R`$P=Q=2x-y$라 하면 $Q_x-P_y=2-(-1)=3$이다. $C$는 $D$의 경계를 시계반대방향으로 도는 곡선이므로 그린 정리에 의하여 $\oint_C=\iint_D3\,dA=3\cdot2\ln2=6\ln2$이다.`,
        why:R`경계가 쌍곡선 2개 + 수직선 2개라 직접 선적분하면 네 조각을 따로 해야 해요. $Q_x-P_y$가 상수라서 **넓이를 먼저 물은 것**이 바로 이 계산을 위한 준비예요.`}
     ]}
   ],
@@ -433,9 +423,9 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.green],
   methods:[
     {name:'가로로 자르기 + 그린', steps:[
-      {t:'넓이', b:R`$y$ 고정 시 $-y^{3/2}\le x\le y^{3/2}$ → $\int_0^12y^{3/2}dy=2\cdot\frac25=\frac45$.`,
+      {t:'넓이', b:R`$y$를 고정하면 영역은 $-y^{3/2}\le x\le y^{3/2}$이므로 넓이는 $\int_0^12y^{3/2}dy=2\cdot\frac25=\frac45$이다.`,
        why:R`$y=x^{2/3}$로 세로로 자르면 $\int_{-1}^1(1-|x|^{2/3})dx$로도 되지만, $y$로 자르면 절댓값 없이 한 번에 끝나요.`},
-      {t:'선적분', b:R`$P=-y$, $Q=x$: $Q_x-P_y=2$ → $2\cdot\frac45=\frac85$.`,
+      {t:'선적분', b:R`$P=-y$, $Q=x$라 하면 $Q_x-P_y=2$이므로 그린 정리에 의하여 선적분의 값은 $2\cdot\frac45=\frac85$이다.`,
        why:R`$-y\,dx+x\,dy$는 "넓이의 2배" 공식 그 자체예요. 그래서 두 질문이 한 세트로 나온 거예요.`}
     ]}
   ],
@@ -458,9 +448,9 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.green, C.polar],
   methods:[
     {name:'그린 + 극좌표', steps:[
-      {t:'회전량', b:R`$Q_x=\frac{\partial}{\partial x}(e^{\cos y}+4xy^2)=4y^2$, $P_y=\frac\partial{\partial y}(e^{\sin x}-4x^2y)=-4x^2$ → $4(x^2+y^2)$.`,
+      {t:'회전량', b:R`$P=e^{\sin x}-4x^2y$, $Q=e^{\cos y}+4xy^2$이라 하면 $Q_x=4y^2$, $P_y=-4x^2$이므로 $Q_x-P_y=4(x^2+y^2)$이다.`,
        why:R`$e^{\sin x}$는 $x$만, $e^{\cos y}$는 $y$만의 함수라 교차 미분에서 사라져요. 적분 불가능해 보이는 항은 "그린 정리를 쓰라"는 신호예요.`},
-      {t:'적분', b:R`$\int_0^{2\pi}\int_0^24r^3\,dr\,d\theta=2\pi\cdot[r^4]_0^2=32\pi$.`}
+      {t:'적분', b:R`그린 정리에 의하여 선적분은 원판 위의 이중적분과 같고, 극좌표로 계산하면 $\int_0^{2\pi}\int_0^24r^2\cdot r\,dr\,d\theta=2\pi\cdot[r^4]_0^2=32\pi$이다.`}
     ]}
   ],
   answer:R`$32\pi$`,
@@ -484,9 +474,9 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.pathlim],
   methods:[
     {name:'경로로 거르고, 부등식으로 확정', steps:[
-      {t:'필요조건', b:R`$f(x,x)=\frac{x^{2n}}{2x^{30}}=\frac{x^{2n-30}}2$. $x\to0$에서 $0$이려면 $2n>30$, $n\ge16$.`,
+      {t:'필요조건', b:R`직선 $y=x$를 따라가면 $f(x,x)=\frac{x^{2n}}{2x^{30}}=\frac{x^{2n-30}}2$이다. $x\to0$일 때 이것이 $0$으로 수렴하려면 $2n>30$, 즉 $n\ge16$이어야 한다.`,
        why:R`분자·분모가 모두 동차식이라 $y=x$에서 가장 크게 나와요. 차수 비교(분자 $2n$ vs 분모 $30$)가 핵심이에요.`},
-      {t:'충분조건', b:R`$x^{30}+y^{30}\ge2|x|^{15}|y|^{15}$ → $|f|\le\frac{|x|^{16}|y|^{16}}{2|x|^{15}|y|^{15}}=\frac{|xy|}2\to0=f(0,0)$.`}
+      {t:'충분조건', b:R`역으로 $n=16$이면 산술·기하평균 부등식에 의하여 $x^{30}+y^{30}\ge2|x|^{15}|y|^{15}$이므로 $|f|\le\frac{|x|^{16}|y|^{16}}{2|x|^{15}|y|^{15}}=\frac{|xy|}2\to0=f(0,0)$이다. 따라서 $f$는 원점에서 연속이고, 최솟값은 $n=16$이다.`}
     ]}
   ],
   answer:R`$16$`,
@@ -508,9 +498,9 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.scalesub],
   methods:[
     {name:'치환으로 n 분리', steps:[
-      {t:'치환', b:R`$t=2nx$: $n^2\int_0^{2n}\frac t{2n}e^{-t}\frac{dt}{2n}=\frac14\int_0^{2n}te^{-t}dt$.`,
+      {t:'치환', b:R`$t=2nx$로 치환하면 $dx=\frac{dt}{2n}$이므로 $n^2\int_0^{2n}\frac t{2n}e^{-t}\frac{dt}{2n}=\frac14\int_0^{2n}te^{-t}dt$이다.`,
        why:R`피적분함수가 $x=\frac1{2n}$ 근처에 점점 뾰족하게 몰리는 모양이라, 그 폭 $\frac1n$으로 잡아당기면 $n$이 모두 사라지고 고정된 적분 $\int_0^\infty te^{-t}dt=1$이 남아요.`},
-      {t:'극한', b:R`$\frac14\left(1-(2n+1)e^{-2n}\right)\to\frac14$.`}
+      {t:'극한', b:R`부분적분하면 이 값은 $\frac14\left(1-(2n+1)e^{-2n}\right)$이고, $n\to\infty$이면 $(2n+1)e^{-2n}\to0$이므로 극한은 $\frac14$이다.`}
     ]}
   ],
   answer:R`$\dfrac14$`,
@@ -534,13 +524,13 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.consv],
   methods:[
     {name:'퍼텐셜', steps:[
-      {t:'판정', b:R`$P=3+ye^x$, $Q=e^x$: $P_y=e^x=Q_x$, $\mathbb R^2$ 단순연결 → 보존장.`,
+      {t:'판정', b:R`$P=3+ye^x$, $Q=e^x$라 하면 $P_y=e^x=Q_x$이고 $\mathbb R^2$는 단순연결이므로 $(P,Q)$는 보존장이다.`,
        why:R`경로가 선분 세 개라 직접 하면 세 번 계산해야 해요. 이렇게 꺾인 경로를 주는 건 "경로는 중요하지 않다"는 출제 신호예요.`},
-      {t:'퍼텐셜', b:R`$f=\int P\,dx=3x+ye^x+g(y)$, $f_y=e^x+g'=e^x$ → $f=3x+ye^x$.`},
-      {t:'계산', b:R`$f(0,2)-f(-2,0)=2-(-6)=8$.`}
+      {t:'퍼텐셜', b:R`퍼텐셜 함수를 구하면 $f=\int P\,dx=3x+ye^x+g(y)$이고, $f_y=e^x+g'(y)=e^x$에서 $g$는 상수이므로 $f=3x+ye^x$이다.`},
+      {t:'계산', b:R`선적분의 기본정리에 의하여 선적분의 값은 끝점에서의 퍼텐셜 차이이므로 $f(0,2)-f(-2,0)=2-(-6)=8$이다.`}
     ]},
     {name:'그린 정리로 닫기', steps:[
-      {t:'선분으로 닫기', b:R`$(0,2)\to(-2,0)$ 선분을 더하면 닫힌 경로, $Q_x-P_y=0$이라 전체 $0$. 따라서 $\int_C=\int_{(-2,0)\to(0,2)\text{ 직선}}$, 이것도 $f$ 차이 $8$.`}
+      {t:'선분으로 닫기', b:R`$(0,2)$에서 $(-2,0)$으로 가는 선분을 더하면 닫힌 경로가 되고, $Q_x-P_y=0$이므로 그린 정리에 의하여 전체 선적분은 $0$이다. 따라서 $\int_C$는 $(-2,0)$에서 $(0,2)$로 가는 선분 위의 선적분과 같고, 그 값도 $f$의 차이인 $8$이다.`}
     ]}
   ],
   answer:R`$8$`,
@@ -563,14 +553,14 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   concepts:[C.extbd],
   methods:[
     {name:'임계점 + 경계 세 변', steps:[
-      {t:'임계점', b:R`$f_x=4-2y$, $f_y=2y-2x$ → $(2,2)$, $2+2=4$이라 경계 위 → 내부엔 없음.`},
-      {t:'경계', b:R`$y=0$: $f=4x\in[0,16]$. $x=0$: $f=y^2\in[0,16]$. $x+y=4$: $f=3x^2-12x+16=3(x-2)^2+4\in[4,16]$.`},
-      {t:'결론', b:R`최대 $16$ ($(4,0)$, $(0,4)$), 최소 $0$ ($(0,0)$). 합 $16$.`}
+      {t:'임계점', b:R`$f_x=4-2y$, $f_y=2y-2x$이므로 임계점은 $(2,2)$이다. 그런데 $2+2=4$이므로 이 점은 경계 위에 있고, 내부에는 임계점이 없다. $D$는 콤팩트이므로 최대·최소는 경계에서 나타난다.`},
+      {t:'경계', b:R`경계의 세 변을 조사한다. $y=0$이면 $f=4x\in[0,16]$이고, $x=0$이면 $f=y^2\in[0,16]$이며, $x+y=4$이면 $f=3x^2-12x+16=3(x-2)^2+4\in[4,16]$이다.`},
+      {t:'결론', b:R`따라서 최댓값은 $16$ ($(4,0)$, $(0,4)$에서), 최솟값은 $0$ ($(0,0)$에서)이고, 합은 $16$이다.`}
     ]},
     {name:'완전제곱으로 바로', steps:[
-      {t:'변형', b:R`$f=(y-x)^2+x(4-x)$. $D$에서 $0\le x\le4$이므로 $f\ge0$, $(0,0)$에서 $0$ → 최소 $0$.`,
+      {t:'변형', b:R`$f=(y-x)^2+x(4-x)$로 변형하면 $D$에서 $0\le x\le4$이므로 $f\ge0$이고, $(0,0)$에서 $f=0$이다. 따라서 최솟값은 $0$이다.`,
        why:R`$-2xy+y^2$를 보면 $(y-x)^2$을 만들고 싶어지죠. 남는 $4x-x^2=x(4-x)$는 $D$에서 항상 $0$ 이상이라 최솟값이 한눈에 보여요.`},
-      {t:'최대', b:R`최댓값은 경계 비교로 $16$ (꼭짓점 $(4,0)$, $(0,4)$).`}
+      {t:'최대', b:R`최댓값은 경계에서의 값을 비교하여 꼭짓점 $(4,0)$, $(0,4)$에서 $16$이다.`}
     ]}
   ],
   answer:R`$16$ (최댓값 $16$, 최솟값 $0$)`,
@@ -585,8 +575,7 @@ $$\iint_A\frac1{x+y}e^{\frac{x-y}{x+y}}\,dx\,dy$$
   isNew:true, year:2012, type:'1차', cat:'mint', pts:2, kind:'객관식',
   title:R`[1차 23번] $f(t)=\int_0^{\sqrt t}\int_y^{\sqrt t}\frac{dx\,dy}{2+\sin(x^2)}$일 때 $f'\left(\frac\pi2\right)$`,
   problem:R`(2012학년도 1차 23번) 양의 실수 $t$에 대하여 함수 $f$를
-$$f(t)=\int_0^{\sqrt t}\int_y^{\sqrt t}\frac1{2+\sin(x^2)}\,dx\,dy$$
-로 정의할 때, $f'\left(\dfrac\pi2\right)$의 값은?
+$$f(t)=\int_0^{\sqrt t}\int_y^{\sqrt t}\frac1{2+\sin(x^2)}\,dx\,dy$$로 정의할 때, $f'\left(\dfrac\pi2\right)$의 값은?
 ① $\frac16$　② $\frac15$　③ $\frac14$　④ $\frac13$　⑤ $\frac12$`,
   idea: R`순서 바꾸기: $0\le y\le x\le\sqrt t$ → $f(t)=\int_0^{\sqrt t}\frac{x}{2+\sin x^2}dx$. $f'(t)=\frac{\sqrt t}{2+\sin t}\cdot\frac1{2\sqrt t}=\frac1{2(2+\sin t)}$ → $\frac16$. 답 ①.`,
   flow:[
@@ -598,9 +587,9 @@ $$f(t)=\int_0^{\sqrt t}\int_y^{\sqrt t}\frac1{2+\sin(x^2)}\,dx\,dy$$
   concepts:[C.fubini],
   methods:[
     {name:'순서 바꾸기 + 미적분 기본정리', steps:[
-      {t:'순서 변경', b:R`$\int_0^{\sqrt t}\int_0^x\frac{dy\,dx}{2+\sin x^2}=\int_0^{\sqrt t}\frac{x}{2+\sin x^2}dx$.`,
+      {t:'순서 변경', b:R`적분 영역 $0\le y\le x\le\sqrt t$에서 적분 순서를 바꾸면 $f(t)=\int_0^{\sqrt t}\int_0^x\frac{dy\,dx}{2+\sin x^2}=\int_0^{\sqrt t}\frac{x}{2+\sin x^2}dx$이다.`,
        why:R`$\frac1{2+\sin x^2}$는 $x$로 적분할 수 없어요. 순서를 바꾸면 $y$ 적분이 $x$를 곱해 주고, 바깥 적분은 미분만 하면 되니 계산할 필요가 없어져요.`},
-      {t:'미분', b:R`$f'(t)=\frac{\sqrt t}{2+\sin t}\cdot\frac1{2\sqrt t}=\frac1{2(2+\sin t)}$, $f'(\frac\pi2)=\frac1{2\cdot3}=\frac16$.`}
+      {t:'미분', b:R`미적분학의 기본정리와 연쇄법칙에 의하여 $f'(t)=\frac{\sqrt t}{2+\sin t}\cdot\frac1{2\sqrt t}=\frac1{2(2+\sin t)}$이다. 따라서 $f'(\frac\pi2)=\frac1{2\cdot3}=\frac16$이고, 답은 ①이다.`}
     ]}
   ],
   answer:R`① $\dfrac16$`,
