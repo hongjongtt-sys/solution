@@ -14,9 +14,9 @@ window.YQ['미분기하학'] = [
  concepts:[C.kformula],
  methods:[
   {name:'일반 매개변수 공식', steps:[
-   {t:'미분', b:R`$\alpha'=(-3\sin t,3\cos t,4)$, $|\alpha'|=5$, $\alpha''=(-3\cos t,-3\sin t,0)$, $\alpha'''=(3\sin t,-3\cos t,0)$.`},
-   {t:'외적', b:R`$\alpha'\times\alpha''=(12\sin t,-12\cos t,9)$, 크기 $15$ → $\kappa=\frac{15}{125}=\frac3{25}$.`},
-   {t:'비틀림률', b:R`$(\alpha'\times\alpha'')\cdot\alpha'''=36$ → $\tau=\frac{36}{225}=\frac4{25}$ → 합 $\frac7{25}$.`}
+   {t:'미분', b:R`$\alpha'=(-3\sin t,3\cos t,4)$이므로 $|\alpha'|=5$이고, $\alpha''=(-3\cos t,-3\sin t,0)$, $\alpha'''=(3\sin t,-3\cos t,0)$이다.`},
+   {t:'외적', b:R`$\alpha'\times\alpha''=(12\sin t,-12\cos t,9)$의 크기는 $15$이므로 $\kappa=\frac{|\alpha'\times\alpha''|}{|\alpha'|^3}=\frac{15}{125}=\frac3{25}$이다.`},
+   {t:'비틀림률', b:R`$(\alpha'\times\alpha'')\cdot\alpha'''=36\sin^2t+36\cos^2t=36$이므로 $\tau=\frac{36}{15^2}=\frac{36}{225}=\frac4{25}$이다. 따라서 $\kappa+\tau=\frac7{25}$이다.`}
   ]}
  ],
  answer:R`$\dfrac{7}{25}$`,
@@ -34,8 +34,9 @@ window.YQ['미분기하학'] = [
  concepts:[C.kformula, C.frenet],
  methods:[
   {name:'공식 + 랑크레 정리', steps:[
-   {t:'(1)', b:R`$\alpha'=(1,2t,2t^2)$, $|\alpha'|=\sqrt{1+4t^2+4t^4}=1+2t^2$. $\alpha''=(0,2,4t)$, $\alpha'''=(0,0,4)$. $\alpha'\times\alpha''=(4t^2,-4t,2)$, $|\cdot|=2(1+2t^2)$. $\kappa=\frac{2(1+2t^2)}{(1+2t^2)^3}=\frac{2}{(1+2t^2)^2}$, $\tau=\frac{8}{4(1+2t^2)^2}=\frac{2}{(1+2t^2)^2}$.`},
-   {t:'(2)', b:R`$\frac\tau\kappa=1$ (상수). 랑크레 정리: 곡률이 0이 아닌 곡선이 일반나선 ⟺ $\tau/\kappa$가 상수 → 일반나선.`, why:R`일반나선은 접선이 한 고정 방향과 일정한 각을 이루는 곡선이에요. 여기선 $\mathbf u=\frac1{\sqrt2}(1,0,1)$과 $\mathbf T\cdot\mathbf u=\frac{1+2t^2}{\sqrt2(1+2t^2)}=\frac1{\sqrt2}$로 직접 확인돼요.`}
+   {t:'(1)', b:R`(1) $\alpha'=(1,2t,2t^2)$이므로 $|\alpha'|=\sqrt{1+4t^2+4t^4}=1+2t^2$이고, $\alpha''=(0,2,4t)$, $\alpha'''=(0,0,4)$이다. $\alpha'\times\alpha''=(4t^2,-4t,2)$의 크기는 $2(1+2t^2)$이므로
+$$\kappa=\frac{2(1+2t^2)}{(1+2t^2)^3}=\frac{2}{(1+2t^2)^2},\qquad\tau=\frac{(\alpha'\times\alpha'')\cdot\alpha'''}{|\alpha'\times\alpha''|^2}=\frac{8}{4(1+2t^2)^2}=\frac{2}{(1+2t^2)^2}$$이다.`},
+   {t:'(2)', b:R`(2) $\frac\tau\kappa=1$로 상수이다. 랑크레 정리에 의하면 곡률이 0이 아닌 곡선이 일반나선인 것은 $\frac\tau\kappa$가 상수인 것과 동치이므로, $\alpha$는 일반나선이다.`, why:R`일반나선은 접선이 한 고정 방향과 일정한 각을 이루는 곡선이에요. 여기선 $\mathbf u=\frac1{\sqrt2}(1,0,1)$과 $\mathbf T\cdot\mathbf u=\frac{1+2t^2}{\sqrt2(1+2t^2)}=\frac1{\sqrt2}$로 직접 확인돼요.`}
   ]}
  ],
  answer:R`(1) $\kappa=\tau=\dfrac{2}{(1+2t^2)^2}$ (2) $\tau/\kappa=1$ 상수이므로 일반나선`,
@@ -51,7 +52,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.planek],
  methods:[
   {name:'그래프 곡률 공식', steps:[
-   {t:'계산', b:R`$\kappa=\frac{6}{(1+9)^{3/2}}=\frac{6}{10\sqrt{10}}$ → $\rho=\frac{10\sqrt{10}}{6}=\frac{5\sqrt{10}}3$.`}
+   {t:'계산', b:R`그래프 $y=f(x)$의 곡률은 $\kappa=\frac{|f''|}{(1+f'^2)^{3/2}}$이고, $x=1$에서 $f'=3$, $f''=6$이므로 $\kappa=\frac{6}{10\sqrt{10}}$이다. 따라서 접촉원의 반지름은 $\rho=\frac1\kappa=\frac{10\sqrt{10}}{6}=\frac{5\sqrt{10}}3$이다.`}
   ]}
  ],
  answer:R`$\dfrac{5\sqrt{10}}{3}$`,
@@ -69,9 +70,9 @@ window.YQ['미분기하학'] = [
  concepts:[C.polark],
  methods:[
   {name:'회전수 정리 + 등주부등식', steps:[
-   {t:'(1)', b:R`$\kappa=\frac{d\theta}{ds}$ ($\theta$: 접선의 각) → $\oint\kappa\,ds$는 접선이 한 바퀴 동안 회전한 총각. 호프의 회전수 정리로 단순닫힌곡선은 회전수 $\pm1$, 양의 방향이면 $2\pi$.`},
-   {t:'(1) 확인', b:R`$\alpha=(2\cos t,\sin t)$: $\kappa\,ds=\frac{2}{4\sin^2t+\cos^2t}dt$, $\int_0^{2\pi}\frac{2\,dt}{4\sin^2t+\cos^2t}=2\pi$ ✓`, why:R`$\int_0^{2\pi}\frac{dt}{a^2\sin^2t+b^2\cos^2t}=\frac{2\pi}{ab}$를 쓰면 $2\cdot\frac{2\pi}{2}=2\pi$.`},
-   {t:'(2)', b:R`넓이 $A=\pi ab=2\pi$. 등주부등식 $L^2\ge4\pi A=8\pi^2$ → $L\ge2\sqrt2\pi$ (등호는 원일 때만이므로 사실 $L>2\sqrt2\pi$).`}
+   {t:'(1)', b:R`(1) 접선이 이루는 각을 $\theta$라 하면 $\kappa=\frac{d\theta}{ds}$이므로 $\oint\kappa\,ds$는 접선이 한 바퀴 동안 회전한 총각이다. 호프의 회전수 정리에 의하여 단순닫힌곡선의 회전수는 $\pm1$이고, 양의 방향이면 $\oint_C\kappa\,ds=2\pi$이다.`},
+   {t:'(1) 확인', b:R`(확인) $\alpha=(2\cos t,\sin t)$로 매개화하면 $\kappa\,ds=\frac{2}{4\sin^2t+\cos^2t}dt$이고 $\int_0^{2\pi}\frac{2\,dt}{4\sin^2t+\cos^2t}=2\pi$이다.`, why:R`$\int_0^{2\pi}\frac{dt}{a^2\sin^2t+b^2\cos^2t}=\frac{2\pi}{ab}$를 쓰면 $2\cdot\frac{2\pi}{2}=2\pi$.`},
+   {t:'(2)', b:R`(2) 타원의 넓이는 $A=\pi ab=2\pi$이다. 등주부등식 $L^2\ge4\pi A=8\pi^2$에 의하여 $L\ge2\sqrt2\pi$이다(등호는 원일 때만 성립하므로 실제로는 $L>2\sqrt2\pi$이다).`}
   ]}
  ],
  answer:R`(1) $2\pi$ (회전수 정리) (2) $L^2\ge4\pi\cdot2\pi$ → $L\ge2\sqrt2\pi$`,
@@ -87,7 +88,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.congr],
  methods:[
   {name:'기본정리', steps:[
-   {t:'식별', b:R`반지름 $\frac12$인 원은 $\kappa=2$, $\tau=0$ → 기본정리로 $\beta$는 이 원과 합동 → 길이 $2\pi\cdot\frac12=\pi$.`}
+   {t:'식별', b:R`반지름이 $\frac12$인 원은 $\kappa=2$, $\tau=0$이다. 곡선론의 기본정리에 의하여 곡률과 비틀림률이 같은 단위속력곡선은 강체운동으로 겹쳐지므로 $\beta$는 이 원과 합동이다. 따라서 한 바퀴의 길이는 $2\pi\cdot\frac12=\pi$이다.`}
   ]}
  ],
  answer:R`$\pi$`,
@@ -105,9 +106,9 @@ window.YQ['미분기하학'] = [
  concepts:[C.congr, C.kformula],
  methods:[
   {name:'불변량 비교', steps:[
-   {t:'(1) α', b:R`$\alpha'=(-\sin t,\cos t,1)$, $|\alpha'|=\sqrt2$, $\alpha'\times\alpha''=(\sin t,-\cos t,1)$, 크기 $\sqrt2$ → $\kappa=\frac{\sqrt2}{2\sqrt2}=\frac12$, $\tau=\frac{1}{2}$.`},
-   {t:'(1) β', b:R`$\beta'=(1,-\sin t,\cos t)$, $\beta''=(0,-\cos t,-\sin t)$, $\beta'''=(0,\sin t,-\cos t)$. $\beta'\times\beta''=(1,\sin t,-\cos t)$, 크기 $\sqrt2$ → $\kappa=\frac12$, $(\beta'\times\beta'')\cdot\beta'''=1$ → $\tau=\frac12$.`},
-   {t:'(2)', b:R`같은 매개변수(속력 $\sqrt2$로 같음)에서 $\kappa,\tau$가 같으므로 기본정리에 의해 강체운동으로 겹쳐짐. $M=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$이면 $M\alpha=(t,\cos t,\sin t)=\beta$, $M^TM=I$, $\det M=1$ → 회전.`, why:R`비틀림률의 부호까지 같아야 회전으로 겹쳐요. 반사($\det=-1$)이면 $\tau$의 부호가 바뀌어요.`}
+   {t:'(1) α', b:R`(1) $\alpha'=(-\sin t,\cos t,1)$이므로 $|\alpha'|=\sqrt2$이고, $\alpha'\times\alpha''=(\sin t,-\cos t,1)$의 크기는 $\sqrt2$이다. 따라서 $\kappa=\frac{\sqrt2}{2\sqrt2}=\frac12$이고, $(\alpha'\times\alpha'')\cdot\alpha'''=1$이므로 $\tau=\frac12$이다.`},
+   {t:'(1) β', b:R`$\beta'=(1,-\sin t,\cos t)$, $\beta''=(0,-\cos t,-\sin t)$, $\beta'''=(0,\sin t,-\cos t)$이다. $\beta'\times\beta''=(1,\sin t,-\cos t)$의 크기는 $\sqrt2$이므로 $\kappa=\frac12$이고, $(\beta'\times\beta'')\cdot\beta'''=1$이므로 $\tau=\frac12$이다.`},
+   {t:'(2)', b:R`(2) 두 곡선은 속력이 $\sqrt2$로 같고 대응하는 점에서 $\kappa$, $\tau$가 같으므로, 곡선론의 기본정리에 의하여 강체운동으로 겹쳐진다. $M=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$이라 하면 $M\alpha=(t,\cos t,\sin t)=\beta$이고 $M^TM=I$, $\det M=1$이므로 $M$은 회전행렬이다.`, why:R`비틀림률의 부호까지 같아야 회전으로 겹쳐요. 반사($\det=-1$)이면 $\tau$의 부호가 바뀌어요.`}
   ]}
  ],
  answer:R`(1) 둘 다 $\kappa=\tau=\frac12$ (2) $M=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$`,
@@ -123,7 +124,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.revsurf, C.tube],
  methods:[
   {name:'주곡률의 곱', steps:[
-   {t:'주곡률', b:R`자오선(관 단면) 방향 곡률 $\frac1r=1$, 위선 방향 법곡률 $\frac{\cos u}{R+r\cos u}=\frac14$ → $K=\frac14$.`, why:R`바깥쪽 점은 두 방향 모두 같은 쪽으로 휘어 타원점($K>0$), 안쪽 점은 안장 모양($K<0$)이에요.`}
+   {t:'주곡률', b:R`원환면에서 자오선(관의 단면) 방향의 주곡률은 $\frac1r=1$이고, 위선 방향의 주곡률은 $\frac{\cos u}{R+r\cos u}$로 $u=0$에서 $\frac14$이다. 따라서 $K=1\cdot\frac14=\frac14$이다.`, why:R`바깥쪽 점은 두 방향 모두 같은 쪽으로 휘어 타원점($K>0$), 안쪽 점은 안장 모양($K<0$)이에요.`}
   ]}
  ],
  answer:R`$\dfrac14$`,
@@ -141,13 +142,15 @@ window.YQ['미분기하학'] = [
  concepts:[C.minimal, C.fundform, C.revK],
  methods:[
   {name:'기본형식', steps:[
-   {t:'제1기본형식', b:R`$X_u=(-\cosh v\sin u,\cosh v\cos u,0)$, $X_v=(\sinh v\cos u,\sinh v\sin u,1)$ → $E=\cosh^2v$, $F=0$, $G=\sinh^2v+1=\cosh^2v$.`},
-   {t:'제2기본형식', b:R`$\mathbf n=\frac{X_u\times X_v}{|\cdot|}=\frac{(\cos u,\sin u,-\sinh v)}{\cosh v}$. $X_{uu}=(-\cosh v\cos u,-\cosh v\sin u,0)$ → $L=-1$, $X_{uv}\cdot\mathbf n=0$, $X_{vv}=(\cosh v\cos u,\cosh v\sin u,0)$ → $N=1$.`},
-   {t:'(1)', b:R`$K=\frac{LN-M^2}{EG-F^2}=-\frac{1}{\cosh^4v}$, $H=\frac{EN-2FM+GL}{2(EG-F^2)}=\frac{\cosh^2v-\cosh^2v}{2\cosh^4v}=0$.`, why:R`$H=0$인 곡면이 극소곡면이에요. 현수면은 비누막처럼 넓이가 극소인 곡면이에요.`},
-   {t:'(2)', b:R`$dA=\sqrt{EG-F^2}\,du\,dv=\cosh^2v\,du\,dv$ → $\iint K\,dA=\int_0^{2\pi}\int_{-\infty}^{\infty}-\mathrm{sech}^2v\,dv\,du=2\pi\cdot(-2)=-4\pi$.`}
+   {t:'제1기본형식', b:R`$X_u=(-\cosh v\sin u,\cosh v\cos u,0)$, $X_v=(\sinh v\cos u,\sinh v\sin u,1)$이므로 $E=\cosh^2v$, $F=0$, $G=\sinh^2v+1=\cosh^2v$이다.`},
+   {t:'제2기본형식', b:R`단위법선은 $\mathbf n=\frac{X_u\times X_v}{|X_u\times X_v|}=\frac{(\cos u,\sin u,-\sinh v)}{\cosh v}$이다. $X_{uu}=(-\cosh v\cos u,-\cosh v\sin u,0)$이므로 $L=-1$, $X_{uv}\cdot\mathbf n=0$이므로 $M=0$, $X_{vv}=(\cosh v\cos u,\cosh v\sin u,0)$이므로 $N=1$이다.`},
+   {t:'(1)', b:R`(1) 따라서
+$$K=\frac{LN-M^2}{EG-F^2}=-\frac{1}{\cosh^4v},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}=\frac{\cosh^2v-\cosh^2v}{2\cosh^4v}=0$$이다.`, why:R`$H=0$인 곡면이 극소곡면이에요. 현수면은 비누막처럼 넓이가 극소인 곡면이에요.`},
+   {t:'(2)', b:R`(2) $dA=\sqrt{EG-F^2}\,du\,dv=\cosh^2v\,du\,dv$이므로
+$$\iint K\,dA=\int_0^{2\pi}\int_{-\infty}^{\infty}-\mathrm{sech}^2v\,dv\,du=2\pi\cdot(-2)=-4\pi$$이다.`}
   ]},
   {name:'가우스 사상 (2)', steps:[
-   {t:'넓이', b:R`가우스 사상이 현수면을 구면에서 두 극점을 뺀 부분으로 일대일 대응, $K<0$ → $\iint K\,dA=-4\pi$ ✓`}
+   {t:'넓이', b:R`(검산) 가우스 사상은 현수면을 단위구면에서 두 극점을 뺀 부분 위로 일대일 대응시키고 $K<0$이므로, $\iint K\,dA=-4\pi$이다.`}
   ]}
  ],
  answer:R`(1) $K=-\dfrac1{\cosh^4v}$, $H=0$ (2) $-4\pi$`,
@@ -163,7 +166,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.monge],
  methods:[
   {name:'몽주 공식', steps:[
-   {t:'계산', b:R`원점에서 기울기 0 → 분모 1 → $K=2\cdot(-6)=-12$. $K<0$이므로 쌍곡점(안장점).`}
+   {t:'계산', b:R`$z=f(x,y)$의 가우스곡률은 $K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}$이다. 원점에서 $f_x=f_y=0$이므로 분모는 1이고, $f_{xx}=2$, $f_{yy}=-6$, $f_{xy}=0$이므로 $K=-12$이다. $K<0$이므로 원점은 쌍곡점(안장점)이다.`}
   ]}
  ],
  answer:R`$-12$`,
@@ -181,9 +184,9 @@ window.YQ['미분기하학'] = [
  concepts:[C.fundform, C.eulerf],
  methods:[
   {name:'기본형식', steps:[
-   {t:'(1) 제1', b:R`$X_u=(1,0,v)$, $X_v=(0,1,u)$ → 원점에서 $E=1$, $F=0$, $G=1$.`},
-   {t:'(1) 제2', b:R`원점 법벡터 $(0,0,1)$. $X_{uu}=0$, $X_{uv}=(0,0,1)$, $X_{vv}=0$ → $L=0$, $M=1$, $N=0$. $K=\frac{0-1}{1}=-1$, $H=\frac{0-0+0}{2}=0$.`},
-   {t:'(2)', b:R`법곡률 $\kappa_n=\frac{II}{I}=\frac{2\,du\,dv}{du^2+dv^2}=0$ ⟺ $du=0$ 또는 $dv=0$ → $X_u=(1,0,0)$, $X_v=(0,1,0)$ 방향(두 좌표축).`, why:R`곡면이 두 축을 실제로 포함해요($z=xy$에서 $x=0$이나 $y=0$이면 $z=0$). 곡면 위 직선은 점근곡선이에요.`}
+   {t:'(1) 제1', b:R`(1) $X_u=(1,0,v)$, $X_v=(0,1,u)$이므로 원점에서 $E=1$, $F=0$, $G=1$이다.`},
+   {t:'(1) 제2', b:R`원점에서 단위법선은 $(0,0,1)$이고 $X_{uu}=0$, $X_{uv}=(0,0,1)$, $X_{vv}=0$이므로 $L=0$, $M=1$, $N=0$이다. 따라서 $K=\frac{0-1}{1}=-1$, $H=\frac{0-0+0}{2}=0$이다.`},
+   {t:'(2)', b:R`(2) 방향 $(du,dv)$의 법곡률은 $\kappa_n=\frac{\mathrm{II}}{\mathrm I}=\frac{2\,du\,dv}{du^2+dv^2}$이고, 이것이 0인 것은 $du=0$ 또는 $dv=0$인 것과 동치이다. 따라서 점근방향은 $X_u=(1,0,0)$, $X_v=(0,1,0)$ 방향(두 좌표축 방향)이다.`, why:R`곡면이 두 축을 실제로 포함해요($z=xy$에서 $x=0$이나 $y=0$이면 $z=0$). 곡면 위 직선은 점근곡선이에요.`}
   ]}
  ],
  answer:R`(1) $E=G=1, F=0, L=N=0, M=1$; $K=-1$, $H=0$ (2) $(1,0,0)$, $(0,1,0)$ 방향`,
@@ -199,7 +202,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.gaussbonnet],
  methods:[
   {name:'가우스–보네', steps:[
-   {t:'계산', b:R`$2\pi(2-2\cdot2)=-4\pi$.`, why:R`곡면을 어떻게 구부려도 전곡률은 위상(구멍 수)에만 의존해요.`}
+   {t:'계산', b:R`가우스–보네 정리에 의하여 $\iint_SK\,dA=2\pi\chi(S)=2\pi(2-2g)=2\pi(2-2\cdot2)=-4\pi$이다.`, why:R`곡면을 어떻게 구부려도 전곡률은 위상(구멍 수)에만 의존해요.`}
   ]}
  ],
  answer:R`$-4\pi$`,
@@ -217,9 +220,10 @@ window.YQ['미분기하학'] = [
  concepts:[C.gaussbonnet, C.geodesic],
  methods:[
   {name:'국소 가우스–보네', steps:[
-   {t:'식', b:R`단순연결 영역 $T$: $\iint_TK\,dA+\int_{\partial T}\kappa_g\,ds+\sum(\pi-\theta_i)=2\pi$. 변이 측지선이면 $\kappa_g=0$ → $\iint_TK\,dA=\sum\theta_i-\pi$.`},
-   {t:'(1)', b:R`$K=1$ → 넓이 $=\frac\pi2+\frac\pi2+\frac\pi3-\pi=\frac\pi3$.`, why:R`구면에서는 내각 합이 $\pi$를 넘는 만큼(구면 초과)이 넓이예요.`},
-   {t:'(2)', b:R`$K<0$ → $\iint_TK\,dA<0$ → $\sum\theta_i<\pi$.`}
+   {t:'식', b:R`단순연결 영역 $T$에 대한 가우스–보네 정리는
+$$\iint_TK\,dA+\int_{\partial T}\kappa_g\,ds+\sum(\pi-\theta_i)=2\pi$$이다. 변이 측지선이면 $\kappa_g=0$이므로 $\iint_TK\,dA=\sum\theta_i-\pi$이다.`},
+   {t:'(1)', b:R`(1) 단위구면에서 $K=1$이므로 넓이는 $\frac\pi2+\frac\pi2+\frac\pi3-\pi=\frac\pi3$이다.`, why:R`구면에서는 내각 합이 $\pi$를 넘는 만큼(구면 초과)이 넓이예요.`},
+   {t:'(2)', b:R`(2) $K<0$이면 $\iint_TK\,dA<0$이므로 $\sum\theta_i-\pi<0$, 즉 $\sum\theta_i<\pi$이다.`}
   ]}
  ],
  answer:R`(1) $\dfrac\pi3$ (2) $\sum\theta_i-\pi=\iint K\,dA<0$`,
@@ -235,7 +239,7 @@ window.YQ['미분기하학'] = [
  concepts:[C.meusnier, C.parallelkg],
  methods:[
   {name:'곡률 분해', steps:[
-   {t:'계산', b:R`원의 곡률 $\kappa=1$. 구면은 모든 방향 법곡률 $\frac1R=\frac12$ → $|\kappa_g|=\sqrt{1-\frac14}=\frac{\sqrt3}2$.`, why:R`대원(반지름 2)이면 $\kappa=\frac12=\kappa_n$이라 $\kappa_g=0$, 곧 측지선이에요.`}
+   {t:'계산', b:R`반지름 1인 원의 곡률은 $\kappa=1$이다. 반지름 2인 구면은 모든 방향의 법곡률이 $\frac1R=\frac12$이고 $\kappa^2=\kappa_n^2+\kappa_g^2$이므로 $|\kappa_g|=\sqrt{1-\frac14}=\frac{\sqrt3}2$이다.`, why:R`대원(반지름 2)이면 $\kappa=\frac12=\kappa_n$이라 $\kappa_g=0$, 곧 측지선이에요.`}
   ]}
  ],
  answer:R`$\dfrac{\sqrt3}{2}$`,
@@ -253,8 +257,8 @@ window.YQ['미분기하학'] = [
  concepts:[C.geodesic, C.egregium],
  methods:[
   {name:'전개 + 클레로', steps:[
-   {t:'(1)', b:R`$(\cos\theta,\sin\theta,z)\mapsto(\theta,z)$는 국소 등장사상. 두 점은 $(0,0)$, $(\pi,\pi)$(또는 $(-\pi,\pi)$)로 가고 평면 최단거리는 직선 → $\sqrt{\pi^2+\pi^2}=\pi\sqrt2$. 원기둥 위에서는 나선의 일부.`, why:R`등장사상은 곡선의 길이를 보존하므로 평면의 최단 직선이 원기둥의 최단 경로가 돼요. 반대 방향으로 감아도 길이가 같아 최단 경로가 두 개예요.`},
-   {t:'(2)', b:R`회전면에서 측지선은 $r\sin\psi=c$ ($r$: 회전축까지 거리, $\psi$: 자오선과의 각). 원기둥은 $r=1$ → $\sin\psi$ 일정 → 모선과 일정한 각. $\psi=0$ 모선(직선), $\psi=\frac\pi2$ 위선(원), 그 사이는 나선.`}
+   {t:'(1)', b:R`(1) $(\cos\theta,\sin\theta,z)\mapsto(\theta,z)$는 원기둥에서 평면으로의 국소 등장사상이다. 두 점은 $(0,0)$과 $(\pi,\pi)$ (또는 $(-\pi,\pi)$)로 대응하고, 평면에서의 최단 경로는 선분이므로 그 길이는 $\sqrt{\pi^2+\pi^2}=\pi\sqrt2$이다. 이 경로는 원기둥 위에서 나선의 일부이다.`, why:R`등장사상은 곡선의 길이를 보존하므로 평면의 최단 직선이 원기둥의 최단 경로가 돼요. 반대 방향으로 감아도 길이가 같아 최단 경로가 두 개예요.`},
+   {t:'(2)', b:R`(2) 클레로 정리에 의하여 회전면의 측지선은 $r\sin\psi=c$ ($r$: 회전축까지의 거리, $\psi$: 자오선과의 각)를 만족한다. 원기둥은 $r=1$이므로 $\sin\psi$가 일정하고, 측지선은 모선과 일정한 각을 이룬다. $\psi=0$이면 모선(직선), $\psi=\frac\pi2$이면 위선(원)이고, 그 사이는 나선이다.`}
   ]}
  ],
  answer:R`(1) $\pi\sqrt2$ (2) $r=1$이라 $\sin\psi$가 일정`,

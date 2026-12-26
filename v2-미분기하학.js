@@ -91,8 +91,7 @@ window.V2['미분기하학'] = {
   kind:'기입형',
   title:R`$\alpha\cdot\alpha'=0$, $\alpha\cdot N=-2s^2$, $\alpha(1)\cdot B(1)=12$ → $\kappa(1)$, $|\tau(1)|$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 단위속력곡선(unit speed curve) $\alpha:(0,2)\to\mathbb R^3$이 모든 $s\in(0,2)$에 대하여
-$$\alpha(s)\cdot\alpha'(s)=0,\qquad\alpha(s)\cdot N(s)=-2s^2$$
-을 만족시킨다. $\alpha(1)\cdot B(1)=12$일 때, 곡선 $\alpha(s)$의 $s=1$에서의 곡률(curvature) $\kappa(1)$과 비틀림률(열률, 꼬임률, torsion)의 절댓값 $|\tau(1)|$을 순서대로 구하시오. (단, $N(s)$는 점 $\alpha(s)$에서의 법선벡터(normal vector)이고, $B(s)$는 점 $\alpha(s)$에서의 종법선벡터(binormal vector)이다.) [2점]`,
+$$\alpha(s)\cdot\alpha'(s)=0,\qquad\alpha(s)\cdot N(s)=-2s^2$$을 만족시킨다. $\alpha(1)\cdot B(1)=12$일 때, 곡선 $\alpha(s)$의 $s=1$에서의 곡률(curvature) $\kappa(1)$과 비틀림률(열률, 꼬임률, torsion)의 절댓값 $|\tau(1)|$을 순서대로 구하시오. (단, $N(s)$는 점 $\alpha(s)$에서의 법선벡터(normal vector)이고, $B(s)$는 점 $\alpha(s)$에서의 종법선벡터(binormal vector)이다.) [2점]`,
   idea: R`$\alpha\cdot T=0$ 미분 → $1+\kappa(\alpha\cdot N)=0$ → $\kappa=\frac1{2s^2}$, $\kappa(1)=\frac12$. $\alpha\cdot N=-2s^2$ 미분 → $\tau(\alpha\cdot B)=-4s$ → $12\tau(1)=-4$ → $|\tau(1)|=\frac13$.`,
   flow:[
     {k:'calc', t:'(α·T)′ = 1 + κ(α·N) = 0', d:'T′ = κN'},
@@ -104,9 +103,11 @@ $$\alpha(s)\cdot\alpha'(s)=0,\qquad\alpha(s)\cdot N(s)=-2s^2$$
   concepts:[C.frenet, C.sphcurve],
   methods:[
     {name:'조건식 미분 + 프레네', steps:[
-      {t:R`$\kappa$`, b:R`$\alpha\cdot T=0$을 미분: $T\cdot T+\alpha\cdot\kappa N=1+\kappa(\alpha\cdot N)=0$ → $\alpha\cdot N=-\frac1\kappa$. 조건과 비교 $\kappa=\frac1{2s^2}$, $\kappa(1)=\frac12$.`,
+      {t:R`$\kappa$`, b:R`$\alpha\cdot T=0$의 양변을 $s$에 대하여 미분하면, 프레네 공식 $T'=\kappa N$에 의하여
+$$T\cdot T+\alpha\cdot\kappa N=1+\kappa(\alpha\cdot N)=0$$이므로 $\alpha\cdot N=-\frac1\kappa$이다. 이를 조건 $\alpha\cdot N=-2s^2$과 비교하면 $\kappa=\frac1{2s^2}$이고, $\kappa(1)=\frac12$이다.`,
        why:R`$\alpha\cdot\alpha'=0$은 $|\alpha|$가 일정(구면 위 곡선)이라는 뜻이에요. 구면 곡선의 표준 관계 $\alpha\cdot N=-\frac1\kappa$를 끌어내려면 한 번 더 미분하면 돼요.`},
-      {t:R`$\tau$`, b:R`$\alpha\cdot N=-2s^2$ 미분: $T\cdot N+\alpha\cdot(-\kappa T+\tau B)=\tau(\alpha\cdot B)=-4s$. $s=1$: $12\tau(1)=-4$ → $\tau(1)=-\frac13$, $|\tau(1)|=\frac13$.`,
+      {t:R`$\tau$`, b:R`$\alpha\cdot N=-2s^2$의 양변을 미분하면 $N'=-\kappa T+\tau B$이므로
+$$T\cdot N+\alpha\cdot(-\kappa T+\tau B)=\tau(\alpha\cdot B)=-4s$$이다($T\cdot N=0$, $\alpha\cdot T=0$). $s=1$을 대입하면 $12\tau(1)=-4$이므로 $\tau(1)=-\frac13$이고 $|\tau(1)|=\frac13$이다.`,
        why:R`$B$와의 내적값이 주어졌다는 건 $\tau$가 $B$ 성분에서 나온다는 신호예요. $N'$에만 $\tau B$가 있으니 $\alpha\cdot N$을 미분해야 해요.`}
     ]}
   ],
@@ -120,8 +121,7 @@ $$\alpha(s)\cdot\alpha'(s)=0,\qquad\alpha(s)\cdot N(s)=-2s^2$$
   kind:'기입형',
   title:R`$C:y=e^{ax}, yz=b$와 $yz$평면 교점의 접선이 $(2\sqrt2,3,-1)$을 지날 때 $a^2+b^2$, 곡률`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $C$를
-$$C=\{(x,y,z)\in\mathbb R^3\mid y=e^{ax},\ yz=b\}\ (\text{단, }a,b\text{는 상수})$$
-라 하자. 곡선 $C$와 $yz$-평면의 교점 P에서 곡선 $C$의 접선(tangent line)이 점 $(2\sqrt2,3,-1)$을 지날 때, $a^2+b^2$의 값과 점 P에서의 곡률(curvature)을 순서대로 구하시오. [2점]`,
+$$C=\{(x,y,z)\in\mathbb R^3\mid y=e^{ax},\ yz=b\}\ (\text{단, }a,b\text{는 상수})$$라 하자. 곡선 $C$와 $yz$-평면의 교점 P에서 곡선 $C$의 접선(tangent line)이 점 $(2\sqrt2,3,-1)$을 지날 때, $a^2+b^2$의 값과 점 P에서의 곡률(curvature)을 순서대로 구하시오. [2점]`,
   idea: R`$r(x)=(x,e^{ax},be^{-ax})$, $P=r(0)=(0,1,b)$, $r'(0)=(1,a,-ab)$. $(2\sqrt2,2,-1-b)\parallel r'(0)$ → $a=\frac{1}{\sqrt2}$, $b=1$ → $a^2+b^2=\frac32$. $\kappa=\frac{|r'\times r''|}{|r'|^3}=\frac1{2\sqrt2}=\frac{\sqrt2}4$.`,
   flow:[
     {k:'calc', t:'r(x) = (x, e^(ax), b e^(−ax)), P = (0, 1, b)', d:''},
@@ -133,9 +133,10 @@ $$C=\{(x,y,z)\in\mathbb R^3\mid y=e^{ax},\ yz=b\}\ (\text{단, }a,b\text{는 상
   concepts:[C.kformula],
   methods:[
     {name:R`$x$로 매개화`, steps:[
-      {t:'접선 조건', b:R`$Q-P=(2\sqrt2,2,-1-b)=\lambda(1,a,-ab)$ → $\lambda=2\sqrt2$, $a=\frac1{\sqrt2}$, $-1-b=-2\sqrt2ab=-2b$ → $b=1$. $a^2+b^2=\frac32$.`,
+      {t:'접선 조건', b:R`곡선을 $r(x)=(x,e^{ax},be^{-ax})$로 매개화하면 $yz$-평면과의 교점은 $P=r(0)=(0,1,b)$이고 $r'(0)=(1,a,-ab)$이다. 접선이 점 $Q=(2\sqrt2,3,-1)$을 지나므로 $Q-P=(2\sqrt2,2,-1-b)=\lambda(1,a,-ab)$이다. 따라서 $\lambda=2\sqrt2$, $a=\frac1{\sqrt2}$이고, $-1-b=-2\sqrt2ab=-2b$에서 $b=1$이다. 그러므로 $a^2+b^2=\frac32$이다.`,
        why:R`"접선이 점을 지난다" = "그 점 − 접점"이 접벡터와 평행. 성분 비로 미지수를 하나씩 풀어요.`},
-      {t:'곡률', b:R`$r'(0)=\left(1,\frac{\sqrt2}2,-\frac{\sqrt2}2\right)$, $r''(0)=(0,a^2,a^2b)=\left(0,\frac12,\frac12\right)$. $r'\times r''=\left(\frac{\sqrt2}2,-\frac12,\frac12\right)$, 크기 1. $|r'|=\sqrt2$ → $\kappa=\frac1{2\sqrt2}=\frac{\sqrt2}4$.`}
+      {t:'곡률', b:R`$r'(0)=\left(1,\frac{\sqrt2}2,-\frac{\sqrt2}2\right)$, $r''(0)=(0,a^2,a^2b)=\left(0,\frac12,\frac12\right)$이므로 $r'\times r''=\left(\frac{\sqrt2}2,-\frac12,\frac12\right)$이고 그 크기는 1이다. $|r'(0)|=\sqrt2$이므로
+$$\kappa=\frac{|r'\times r''|}{|r'|^3}=\frac1{2\sqrt2}=\frac{\sqrt2}4$$이다.`}
     ]}
   ],
   answer:R`$a^2+b^2=\dfrac32$, 곡률 $\dfrac{\sqrt2}4$`,
@@ -148,10 +149,8 @@ $$C=\{(x,y,z)\in\mathbb R^3\mid y=e^{ax},\ yz=b\}\ (\text{단, }a,b\text{는 상
   kind:'서술형',
   title:R`$\beta=\int(\tau_\alpha T+\kappa_\alpha B)$가 정칙곡선임을 보이고 $\tau_\alpha(1)\kappa_\beta(1)$`,
   problem:R`단위속력곡선(unit speed curve) $\alpha:\mathbb R\to\mathbb R^3$에 대하여 점 $\alpha(t)$에서의 곡률(curvature)과 비틀림률(열률, 꼬임률, torsion)을 각각 $\kappa_\alpha(t)$, $\tau_\alpha(t)$라 할 때, $\kappa_\alpha(t)\ne0$ $(t\in\mathbb R)$이고 함수 $f:\mathbb R\to\mathbb R$는
-$$\tau_\alpha(t)=f(t)\kappa_\alpha(t),\quad f(1)=\sqrt3,\quad f'(1)=-2$$
-를 만족시킨다. 점 $\alpha(t)$에서 곡선 $\alpha$의 단위접벡터장(unit tangent vector field) $T(t)$와 단위종법벡터장(unit binormal vector field) $B(t)$에 대하여 곡선 $\beta:\mathbb R\to\mathbb R^3$을
-$$\beta(t)=\int_0^t\{\tau_\alpha(s)T(s)+\kappa_\alpha(s)B(s)\}ds$$
-로 정의하고, 이 곡선 위의 점 $\beta(t)$에서의 곡률을 $\kappa_\beta(t)$라 하자. 이때, 곡선 $\beta$가 정칙곡선(정규곡선, regular curve)임을 보이고, $\tau_\alpha(1)\kappa_\beta(1)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$\tau_\alpha(t)=f(t)\kappa_\alpha(t),\quad f(1)=\sqrt3,\quad f'(1)=-2$$를 만족시킨다. 점 $\alpha(t)$에서 곡선 $\alpha$의 단위접벡터장(unit tangent vector field) $T(t)$와 단위종법벡터장(unit binormal vector field) $B(t)$에 대하여 곡선 $\beta:\mathbb R\to\mathbb R^3$을
+$$\beta(t)=\int_0^t\{\tau_\alpha(s)T(s)+\kappa_\alpha(s)B(s)\}ds$$로 정의하고, 이 곡선 위의 점 $\beta(t)$에서의 곡률을 $\kappa_\beta(t)$라 하자. 이때, 곡선 $\beta$가 정칙곡선(정규곡선, regular curve)임을 보이고, $\tau_\alpha(1)\kappa_\beta(1)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$|\beta'|=\sqrt{\tau^2+\kappa^2}\ge|\kappa|>0$ → 정칙. $\beta''=\tau'T+\kappa'B$ ($N$항 상쇄), $|\beta'\times\beta''|=|\kappa\tau'-\tau\kappa'|=\kappa^2|f'|$. $\kappa_\beta=\frac{|f'|}{\kappa(1+f^2)^{3/2}}$ → $\tau(1)\kappa_\beta(1)=\frac{f|f'|}{(1+f^2)^{3/2}}=\frac{2\sqrt3}{8}=\frac{\sqrt3}4$.`,
   flow:[
     {k:'calc', t:'β′ = τT + κB, |β′| = √(τ² + κ²) > 0', d:'정칙'},
@@ -163,11 +162,14 @@ $$\beta(t)=\int_0^t\{\tau_\alpha(s)T(s)+\kappa_\alpha(s)B(s)\}ds$$
   concepts:[C.frenet, C.kformula],
   methods:[
     {name:'일반 곡률 공식', steps:[
-      {t:'정칙성', b:R`미적분 기본정리로 $\beta'=\tau_\alpha T+\kappa_\alpha B$. $T\perp B$ → $|\beta'|^2=\tau_\alpha^2+\kappa_\alpha^2\ge\kappa_\alpha^2>0$. 따라서 $\beta'\ne0$, 정칙곡선. $\blacksquare$`},
-      {t:R`$\beta''$`, b:R`$\beta''=\tau'T+\tau\kappa N+\kappa'B+\kappa(-\tau N)=\tau'T+\kappa'B$.`,
+      {t:'정칙성', b:R`미적분학의 기본정리에 의하여 $\beta'=\tau_\alpha T+\kappa_\alpha B$이다. $T\perp B$이므로 $|\beta'|^2=\tau_\alpha^2+\kappa_\alpha^2\ge\kappa_\alpha^2>0$이고, 따라서 $\beta'\ne0$이다. 그러므로 $\beta$는 정칙곡선이다. $\blacksquare$`},
+      {t:R`$\beta''$`, b:R`프레네 공식 $T'=\kappa N$, $B'=-\tau N$을 이용하여 다시 미분하면
+$$\beta''=\tau'T+\tau\kappa N+\kappa'B+\kappa(-\tau N)=\tau'T+\kappa'B$$이다.`,
        why:R`$T'$과 $B'$이 모두 $N$ 방향이라 계수가 정확히 상쇄돼요. 이 상쇄 덕분에 $\beta''$이 $T,B$ 평면에 머물러 외적이 간단해져요.`},
-      {t:R`$\kappa_\beta$`, b:R`$\beta'\times\beta''=(\tau T+\kappa B)\times(\tau'T+\kappa'B)=(\tau\kappa'-\kappa\tau')(T\times B)$, $T\times B=-N$. $\tau=f\kappa$ → $\kappa\tau'-\tau\kappa'=\kappa(f'\kappa+f\kappa')-f\kappa\kappa'=f'\kappa^2$. $\kappa_\beta=\frac{|f'|\kappa^2}{\kappa^3(1+f^2)^{3/2}}=\frac{|f'|}{\kappa(1+f^2)^{3/2}}$.`},
-      {t:'값', b:R`$\tau_\alpha(1)\kappa_\beta(1)=f(1)\kappa\cdot\frac{|f'(1)|}{\kappa(1+f(1)^2)^{3/2}}=\frac{\sqrt3\cdot2}{4^{3/2}}=\frac{2\sqrt3}8=\frac{\sqrt3}4$.`,
+      {t:R`$\kappa_\beta$`, b:R`$T\times B=-N$이므로 $\beta'\times\beta''=(\tau T+\kappa B)\times(\tau'T+\kappa'B)=(\tau\kappa'-\kappa\tau')(T\times B)$이다. $\tau=f\kappa$이면 $\kappa\tau'-\tau\kappa'=\kappa(f'\kappa+f\kappa')-f\kappa\kappa'=f'\kappa^2$이고 $|\beta'|=\kappa\sqrt{1+f^2}$이므로
+$$\kappa_\beta=\frac{|\beta'\times\beta''|}{|\beta'|^3}=\frac{|f'|\kappa^2}{\kappa^3(1+f^2)^{3/2}}=\frac{|f'|}{\kappa(1+f^2)^{3/2}}$$이다.`},
+      {t:'값', b:R`따라서
+$$\tau_\alpha(1)\kappa_\beta(1)=f(1)\kappa\cdot\frac{|f'(1)|}{\kappa(1+f(1)^2)^{3/2}}=\frac{\sqrt3\cdot2}{4^{3/2}}=\frac{\sqrt3}4$$이다.`,
        why:R`$\kappa_\alpha(1)$의 값은 주어지지 않았어요. 곱 $\tau_\alpha\kappa_\beta$를 물은 이유가 $\kappa_\alpha$가 약분되게 하려는 것이에요.`}
     ]}
   ],
@@ -181,8 +183,7 @@ $$\beta(t)=\int_0^t\{\tau_\alpha(s)T(s)+\kappa_\alpha(s)B(s)\}ds$$
   kind:'기입형',
   title:R`단위구 위 단위속력곡선, $B\cdot n=\frac12$ → 비틀림률 $a(s)$, 곡률 $b(s)$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 구
-$$M=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$$
-위에 단위속력곡선(arc-length parametrized curve) $\gamma:[0,1]\to M$이 있다. 각 $s\in[0,1]$에 대하여 점 $\gamma(s)$에서의 $\gamma$의 종법선벡터(binormal vector)를 $B(s)$, 점 $\gamma(s)$에서의 $M$의 법선벡터(normal vector)를 $n(s)$라 하자. 모든 $s\in[0,1]$에 대하여 $B(s)\cdot n(s)=\frac12$을 만족할 때, $\gamma(s)$의 비틀림률(열률, 꼬임률, torsion) $a(s)$와 곡률(curvature) $b(s)$를 구하시오. [2점]`,
+$$M=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$$위에 단위속력곡선(arc-length parametrized curve) $\gamma:[0,1]\to M$이 있다. 각 $s\in[0,1]$에 대하여 점 $\gamma(s)$에서의 $\gamma$의 종법선벡터(binormal vector)를 $B(s)$, 점 $\gamma(s)$에서의 $M$의 법선벡터(normal vector)를 $n(s)$라 하자. 모든 $s\in[0,1]$에 대하여 $B(s)\cdot n(s)=\frac12$을 만족할 때, $\gamma(s)$의 비틀림률(열률, 꼬임률, torsion) $a(s)$와 곡률(curvature) $b(s)$를 구하시오. [2점]`,
   idea: R`$n=\pm\gamma$. $(B\cdot\gamma)'=-\tau(N\cdot\gamma)=\frac\tau\kappa=0$ → $\tau=0$. 평면곡선 + 구면 → 원; 평면 $B\cdot x=\pm\frac12$ (원점 거리 $\frac12$) → 반지름 $\frac{\sqrt3}2$ → $\kappa=\frac2{\sqrt3}$.`,
   flow:[
     {k:'calc', t:'단위구: n = ±γ, γ·N = −1/κ', d:''},
@@ -194,12 +195,13 @@ $$M=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$$
   concepts:[C.sphcurve, C.frenet],
   methods:[
     {name:'미분 → 평면 원', steps:[
-      {t:R`$\tau=0$`, b:R`$n=\gamma$ (부호는 결과에 무관). $B\cdot\gamma=\frac12$ 미분: $-\tau N\cdot\gamma+B\cdot T=-\tau\left(-\frac1\kappa\right)=\frac\tau\kappa=0$ → $\tau=0$.`,
+      {t:R`$\tau=0$`, b:R`단위구의 법선은 $n=\gamma$이다(부호는 결과에 영향을 주지 않는다). $\gamma\cdot\gamma=1$을 두 번 미분하면 $\gamma\cdot N=-\frac1\kappa$이다. $B\cdot\gamma=\frac12$를 미분하면 $B'=-\tau N$이므로
+$$-\tau N\cdot\gamma+B\cdot T=-\tau\left(-\frac1\kappa\right)=\frac\tau\kappa=0$$이고, 따라서 $\tau=0$이다.`,
        why:R`구면의 법선은 위치벡터 자체예요. 그래서 "$B\cdot n$ 일정"은 "$B\cdot\gamma$ 일정"이고, 미분하면 $\tau$만 남아요.`},
-      {t:'곡률', b:R`$\tau=0$ → $B$ 상수, $B\cdot\gamma=\frac12$ → $\gamma$는 원점에서 거리 $\frac12$인 평면 위. 단위구와의 교선은 반지름 $\sqrt{1-\frac14}=\frac{\sqrt3}2$인 원 → $\kappa=\frac2{\sqrt3}=\frac{2\sqrt3}3$.`}
+      {t:'곡률', b:R`$\tau=0$이므로 $B$는 상수벡터이고, $B\cdot\gamma=\frac12$에서 $\gamma$는 원점으로부터 거리가 $\frac12$인 평면 위에 있다. 이 평면과 단위구의 교선은 반지름이 $\sqrt{1-\frac14}=\frac{\sqrt3}2$인 원이므로 $\kappa=\frac2{\sqrt3}=\frac{2\sqrt3}3$이다.`}
     ]},
     {name:'공식 검산', steps:[
-      {t:R`$\gamma\cdot N$`, b:R`원의 $N$은 원의 중심 $\frac12B$를 향함: $\gamma\cdot N=-\frac{\sqrt3}2$ → $\kappa=\frac{2}{\sqrt3}$ ✓`}
+      {t:R`$\gamma\cdot N$`, b:R`(검산) 원의 주법선 $N$은 원의 중심 $\frac12B$를 향하므로 $\gamma\cdot N=-\frac{\sqrt3}2$이고, $\gamma\cdot N=-\frac1\kappa$에서 $\kappa=\frac{2}{\sqrt3}$이다.`}
     ]}
   ],
   answer:R`$a(s)=0$, $b(s)=\dfrac{2\sqrt3}{3}$`,
@@ -211,8 +213,7 @@ $$M=\{(x,y,z)\in\mathbb R^3\mid x^2+y^2+z^2=1\}$$
   kind:'기입형',
   title:R`$\gamma=(2t-\cos t,\ t+\sin t,\ 2t+1)$, 접벡터 $\parallel(6,2,4)$인 $t_0$와 비틀림률`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선
-$$\gamma(t)=(2t-\cos t,\ t+\sin t,\ 2t+1)\quad(0<t<2\pi)$$
-위의 점 $\gamma(t_0)$에서의 접벡터(tangent vector)가 벡터 $(6,2,4)$와 평행하다. $t_0$의 값과 $t=t_0$일 때 곡선 $\gamma$의 비틀림률(열률, 꼬임률, torsion)을 각각 구하시오. [2점]`,
+$$\gamma(t)=(2t-\cos t,\ t+\sin t,\ 2t+1)\quad(0<t<2\pi)$$위의 점 $\gamma(t_0)$에서의 접벡터(tangent vector)가 벡터 $(6,2,4)$와 평행하다. $t_0$의 값과 $t=t_0$일 때 곡선 $\gamma$의 비틀림률(열률, 꼬임률, torsion)을 각각 구하시오. [2점]`,
   idea: R`$\gamma'=(2+\sin t,1+\cos t,2)=k(3,1,2)$ → $k=1$, $\sin t=1$, $\cos t=0$ → $t_0=\frac\pi2$. $\gamma'=(3,1,2)$, $\gamma''=(0,-1,0)$, $\gamma'''=(-1,0,0)$. $\gamma'\times\gamma''=(2,0,-3)$ → $\tau=\frac{-2}{13}$.`,
   flow:[
     {k:'calc', t:'γ′ = (2 + sin t, 1 + cos t, 2) = k(3, 1, 2)', d:'z성분 → k = 1'},
@@ -224,9 +225,10 @@ $$\gamma(t)=(2t-\cos t,\ t+\sin t,\ 2t+1)\quad(0<t<2\pi)$$
   concepts:[C.kformula],
   methods:[
     {name:'일반 공식', steps:[
-      {t:R`$t_0$`, b:R`$(6,2,4)=2(3,1,2)$. $z$성분이 2로 고정 → $\gamma'=(3,1,2)$ → $\sin t=1$, $\cos t=0$ → $t_0=\frac\pi2$.`,
+      {t:R`$t_0$`, b:R`$\gamma'(t)=(2+\sin t,\ 1+\cos t,\ 2)$이고 $(6,2,4)=2(3,1,2)$이다. $z$성분이 2로 일정하므로 평행 조건은 $\gamma'(t_0)=(3,1,2)$, 즉 $\sin t_0=1$, $\cos t_0=0$이다. 따라서 $t_0=\frac\pi2$이다.`,
        why:R`$z$성분이 상수(2)라서 비례상수가 바로 정해져요. 평행 조건은 가장 단순한 성분부터 비교하세요.`},
-      {t:R`$\tau$`, b:R`$\gamma''=(\cos t,-\sin t,0)\to(0,-1,0)$, $\gamma'''=(-\sin t,-\cos t,0)\to(-1,0,0)$. $\gamma'\times\gamma''=(1\cdot0-2\cdot(-1),\ 2\cdot0-3\cdot0,\ 3\cdot(-1)-0)=(2,0,-3)$. $\tau=\frac{-2}{4+9}=-\frac2{13}$.`}
+      {t:R`$\tau$`, b:R`$t=\frac\pi2$에서 $\gamma''=(\cos t,-\sin t,0)=(0,-1,0)$, $\gamma'''=(-\sin t,-\cos t,0)=(-1,0,0)$이고 $\gamma'\times\gamma''=(2,0,-3)$이다. 따라서
+$$\tau=\frac{(\gamma'\times\gamma'')\cdot\gamma'''}{|\gamma'\times\gamma''|^2}=\frac{-2}{4+9}=-\frac2{13}$$이다.`}
     ]}
   ],
   answer:R`$t_0=\dfrac\pi2$, $\tau=-\dfrac2{13}$`,
@@ -239,8 +241,7 @@ $$\gamma(t)=(2t-\cos t,\ t+\sin t,\ 2t+1)\quad(0<t<2\pi)$$
   kind:'기입형',
   title:R`$C:y=x^3-ax+a,\ z=x-1$의 비틀림률과 $(1,1,0)$에서 곡률 3이 되는 $a$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $C$가
-$$C=\{(x,y,z)\in\mathbb R^3\mid y=x^3-ax+a,\ z=x-1\}$$
-일 때, 이 곡선의 비틀림률(열률, 꼬임률, torsion) $\tau$를 구하시오. 또한 점 $(1,1,0)$에서 곡선 $C$의 곡률(curvature)이 3이 되도록 하는 $a$의 값을 구하시오. (단, $a$는 상수이다.) [2점]`,
+$$C=\{(x,y,z)\in\mathbb R^3\mid y=x^3-ax+a,\ z=x-1\}$$일 때, 이 곡선의 비틀림률(열률, 꼬임률, torsion) $\tau$를 구하시오. 또한 점 $(1,1,0)$에서 곡선 $C$의 곡률(curvature)이 3이 되도록 하는 $a$의 값을 구하시오. (단, $a$는 상수이다.) [2점]`,
   idea: R`$C$는 평면 $z=x-1$ 위 → $\tau=0$. $r=(t,t^3-at+a,t-1)$, $t=1$: $r'=(1,3-a,1)$, $r''=(0,6,0)$, $|r'\times r''|=6\sqrt2$. $\kappa=\frac{6\sqrt2}{(2+(3-a)^2)^{3/2}}=3$ → $a=3$.`,
   flow:[
     {k:'thm',  t:'평면 z − x = −1 위의 곡선 → τ = 0', d:''},
@@ -252,9 +253,10 @@ $$C=\{(x,y,z)\in\mathbb R^3\mid y=x^3-ax+a,\ z=x-1\}$$
   concepts:[C.kformula],
   methods:[
     {name:'평면곡선 + 곡률 공식', steps:[
-      {t:R`$\tau$`, b:R`$z=x-1$은 평면이고 $C$가 그 위에 있음 → 평면곡선 → $\tau=0$.`,
+      {t:R`$\tau$`, b:R`곡선 $C$는 평면 $z=x-1$ 위에 있으므로 평면곡선이고, 따라서 $\tau=0$이다.`,
        why:R`비틀림률은 "평면에서 벗어나는 정도"예요. 곡선이 평면 안에 있으면 계산 없이 0이에요. (확인: $r'''=(0,6,0)\perp r'\times r''$.)`},
-      {t:'곡률', b:R`$r'(1)=(1,3-a,1)$, $r''(1)=(0,6,0)$, $r'\times r''=(-6,0,6)$. $\kappa=\frac{6\sqrt2}{(2+(3-a)^2)^{3/2}}=3$ → $(2+(3-a)^2)^{3/2}=2\sqrt2=2^{3/2}$ → $(3-a)^2=0$ → $a=3$.`}
+      {t:'곡률', b:R`$r(x)=(x,\ x^3-ax+a,\ x-1)$로 매개화하면 점 $(1,1,0)$은 $x=1$에 대응하고, $r'(1)=(1,3-a,1)$, $r''(1)=(0,6,0)$, $r'\times r''=(-6,0,6)$이다. 따라서
+$$\kappa=\frac{6\sqrt2}{(2+(3-a)^2)^{3/2}}=3$$에서 $(2+(3-a)^2)^{3/2}=2^{3/2}$이므로 $(3-a)^2=0$이고 $a=3$이다.`}
     ]}
   ],
   answer:R`$\tau=0$, $a=3$`,
@@ -267,8 +269,7 @@ $$C=\{(x,y,z)\in\mathbb R^3\mid y=x^3-ax+a,\ z=x-1\}$$
   kind:'기입형',
   title:R`$\beta=\int_2^t(\alpha+s^2N)ds$, $\alpha'(2)\perp\beta''(2)$일 때 $\kappa(2)$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 $\alpha(2)=(0,0,0)$인 단위속력곡선(unit speed curve) $\alpha:\mathbb R\to\mathbb R^3$에 대하여 곡선 $\beta:\mathbb R\to\mathbb R^3$을
-$$\beta(t)=\int_2^t\left(\alpha(s)+s^2\boldsymbol N(s)\right)ds$$
-라 하자. 두 벡터 $\alpha'(2)$, $\beta''(2)$가 서로 수직일 때, $t=2$에서 $\alpha$의 곡률(curvature) $\kappa$의 값을 구하시오. (단, $\boldsymbol N(s)$는 곡선 $\alpha$의 주법벡터장(principal normal vector field)이다.) [2점]`,
+$$\beta(t)=\int_2^t\left(\alpha(s)+s^2\boldsymbol N(s)\right)ds$$라 하자. 두 벡터 $\alpha'(2)$, $\beta''(2)$가 서로 수직일 때, $t=2$에서 $\alpha$의 곡률(curvature) $\kappa$의 값을 구하시오. (단, $\boldsymbol N(s)$는 곡선 $\alpha$의 주법벡터장(principal normal vector field)이다.) [2점]`,
   idea: R`$\beta'=\alpha+t^2N$, $\beta''=T+2tN+t^2(-\kappa T+\tau B)$. $T\cdot\beta''(2)=1-4\kappa(2)=0$ → $\kappa=\frac14$.`,
   flow:[
     {k:'calc', t:'β′ = α + t²N', d:'미적분 기본정리'},
@@ -279,8 +280,9 @@ $$\beta(t)=\int_2^t\left(\alpha(s)+s^2\boldsymbol N(s)\right)ds$$
   concepts:[C.frenet],
   methods:[
     {name:R`$T$ 성분만 보기`, steps:[
-      {t:R`$\beta''$`, b:R`$\beta''=\alpha'+2tN+t^2N'=(1-t^2\kappa)T+2tN+t^2\tau B$.`},
-      {t:'수직', b:R`$\alpha'(2)=T(2)$와 내적하면 $T$ 성분만 남음: $1-4\kappa(2)=0$ → $\kappa=\frac14$.`,
+      {t:R`$\beta''$`, b:R`미적분학의 기본정리에 의하여 $\beta'(t)=\alpha(t)+t^2N(t)$이고, 프레네 공식 $N'=-\kappa T+\tau B$를 이용하면
+$$\beta''=\alpha'+2tN+t^2N'=(1-t^2\kappa)T+2tN+t^2\tau B$$이다.`},
+      {t:'수직', b:R`$\alpha'(2)=T(2)$와 $\beta''(2)$를 내적하면 $T$ 성분만 남으므로 $1-4\kappa(2)=0$이다. 따라서 $\kappa(2)=\frac14$이다.`,
        why:R`$T$와 수직이라는 조건은 "$T$ 성분이 0"과 같은 말이에요. 프레네 틀은 정규직교라 다른 성분은 볼 필요가 없어요.`}
     ]}
   ],
@@ -294,8 +296,7 @@ $$\beta(t)=\int_2^t\left(\alpha(s)+s^2\boldsymbol N(s)\right)ds$$
   kind:'기입형',
   title:R`$\kappa=\sqrt{s^4+4s^2+3}$, $\alpha=\gamma+\gamma'$의 $0\le t\le1$ 길이`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 단위속력곡선(unit speed curve) $\gamma:\mathbb R\to\mathbb R^3$의 점 $\gamma(s)$에서의 곡률(curvature) $\kappa(s)$는 $\kappa(s)=\sqrt{s^4+4s^2+3}$이다. 곡선 $\alpha:\mathbb R\to\mathbb R^3$을
-$$\alpha(t)=\gamma(t)+\gamma'(t)$$
-로 정의할 때, $t=0$에서 $t=1$까지 곡선 $\alpha$의 길이를 구하시오. [2점]`,
+$$\alpha(t)=\gamma(t)+\gamma'(t)$$로 정의할 때, $t=0$에서 $t=1$까지 곡선 $\alpha$의 길이를 구하시오. [2점]`,
   idea: R`$\alpha'=T+\kappa N$, $|\alpha'|=\sqrt{1+\kappa^2}=t^2+2$. 길이 $\int_0^1(t^2+2)dt=\frac73$.`,
   flow:[
     {k:'calc', t:'α′ = T + κN', d:'γ″ = κN'},
@@ -305,9 +306,9 @@ $$\alpha(t)=\gamma(t)+\gamma'(t)$$
   concepts:[C.frenet],
   methods:[
     {name:'속력 → 길이', steps:[
-      {t:'속력', b:R`$\alpha'=\gamma'+\gamma''=T+\kappa N$, $|\alpha'|^2=1+\kappa^2=t^4+4t^2+4=(t^2+2)^2$.`,
+      {t:'속력', b:R`$\gamma$는 단위속력곡선이므로 $\alpha'=\gamma'+\gamma''=T+\kappa N$이고 $|\alpha'|^2=1+\kappa^2=t^4+4t^2+4=(t^2+2)^2$이다.`,
        why:R`$\kappa$가 근호 안 4차식으로 주어진 이유예요. $1+\kappa^2$가 완전제곱이 되도록 설계돼 있어요.`},
-      {t:'길이', b:R`$\int_0^1(t^2+2)dt=\frac13+2=\frac73$.`}
+      {t:'길이', b:R`따라서 구하는 길이는 $\int_0^1|\alpha'(t)|dt=\int_0^1(t^2+2)dt=\frac13+2=\frac73$이다.`}
     ]}
   ],
   answer:R`$\dfrac73$`,
@@ -320,8 +321,7 @@ $$\alpha(t)=\gamma(t)+\gamma'(t)$$
   kind:'기입형',
   title:R`[기입형 11번] $\kappa=1$, $\tau$ 상수, $\beta=\int_0^sN$의 $\kappa_\beta+\tau_\beta$`,
   problem:R`(2014학년도 전공A 기입형 11번) 3차원 유클리드 공간 $\mathbb R^3$에서 비틀림률(열률, 꼬임률, torsion)과 곡률(curvature)이 각각 상수 $\tau$, 1인 단위속력 곡선 $\alpha$에 대하여, 곡선 $\beta$를 다음과 같이 정의하자.
-$$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
-여기서 $\boldsymbol N(t)$는 곡선 $\alpha$의 주법벡터장(단위주법벡터장, principal normal vector field, unit principal normal vector field)이다. 곡선 $\beta$의 곡률과 비틀림률을 각각 $\kappa_\beta(>0)$, $\tau_\beta$라 할 때, $\kappa_\beta+\tau_\beta$의 값을 구하시오. [2점]`,
+$$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$여기서 $\boldsymbol N(t)$는 곡선 $\alpha$의 주법벡터장(단위주법벡터장, principal normal vector field, unit principal normal vector field)이다. 곡선 $\beta$의 곡률과 비틀림률을 각각 $\kappa_\beta(>0)$, $\tau_\beta$라 할 때, $\kappa_\beta+\tau_\beta$의 값을 구하시오. [2점]`,
   idea: R`$\beta'=N$ (단위속력), $\beta''=-T+\tau B$ → $\kappa_\beta=\sqrt{1+\tau^2}$. $\beta'''=-(1+\tau^2)N\parallel\beta'$ → $\det(\beta',\beta'',\beta''')=0$ → $\tau_\beta=0$. 합 $\sqrt{1+\tau^2}$.`,
   flow:[
     {k:'calc', t:'β′ = N (|β′| = 1)', d:''},
@@ -333,10 +333,10 @@ $$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
   concepts:[C.frenet, C.kformula],
   methods:[
     {name:'단위속력 곡선 β', steps:[
-      {t:R`$\kappa_\beta$`, b:R`$\beta'=N$이므로 단위속력. $\beta''=N'=-T+\tau B$, $\kappa_\beta=|\beta''|=\sqrt{1+\tau^2}$.`},
-      {t:R`$\tau_\beta$`, b:R`$\beta'''=-T'+\tau B'=-N-\tau^2N=-(1+\tau^2)N$. $\beta'$과 평행 → $(\beta'\times\beta'')\cdot\beta'''=0$ → $\tau_\beta=0$.`,
+      {t:R`$\kappa_\beta$`, b:R`$\beta'=N$이므로 $\beta$는 단위속력곡선이다. 프레네 공식과 $\kappa=1$에 의하여 $\beta''=N'=-T+\tau B$이므로 $\kappa_\beta=|\beta''|=\sqrt{1+\tau^2}$이다.`},
+      {t:R`$\tau_\beta$`, b:R`$\tau$가 상수이므로 $\beta'''=-T'+\tau B'=-N-\tau^2N=-(1+\tau^2)N$이다. 이는 $\beta'=N$과 평행하므로 $(\beta'\times\beta'')\cdot\beta'''=0$이고, 따라서 $\tau_\beta=0$이다.`,
        why:R`$\beta'''$이 $\beta'$ 방향이면 세 벡터가 한 평면에 있어 행렬식이 0이에요. 기하적으로 $N(s)$가 고정된 평면 안에서 일정 속도로 도는 원이라 $\beta$도 평면 원이에요.`},
-      {t:'답', b:R`$\kappa_\beta+\tau_\beta=\sqrt{1+\tau^2}$.`}
+      {t:'답', b:R`따라서 $\kappa_\beta+\tau_\beta=\sqrt{1+\tau^2}$이다.`}
     ]}
   ],
   answer:R`$\sqrt{1+\tau^2}$`,
@@ -361,12 +361,14 @@ $$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
   concepts:[C.polark],
   methods:[
     {name:'극좌표 공식', steps:[
-      {t:'길이', b:R`$r'=\sin\varphi$. $r^2+r'^2=1-2\cos\varphi+1=4\sin^2\frac\varphi2$. $\sin\frac\varphi2\ge0$ → $L=\int_0^{2\pi}2\sin\frac\varphi2\,d\varphi=\left[-4\cos\frac\varphi2\right]_0^{2\pi}=8$.`},
-      {t:'전곡률', b:R`$r''=\cos\varphi$. 분자 $(1-\cos\varphi)^2+2\sin^2\varphi-(1-\cos\varphi)\cos\varphi=1-2\cos\varphi+\cos^2\varphi+2-2\cos^2\varphi-\cos\varphi+\cos^2\varphi=3-3\cos\varphi$. $\kappa\,ds=\frac{3(1-\cos\varphi)}{2(1-\cos\varphi)}d\varphi=\frac32d\varphi$ → $3\pi$.`,
+      {t:'길이', b:R`$\varphi=\theta-\frac\pi3$이라 하면 $r=1-\cos\varphi$, $r'=\sin\varphi$이고 $r^2+r'^2=2-2\cos\varphi=4\sin^2\frac\varphi2$이다. $0\le\varphi\le2\pi$에서 $\sin\frac\varphi2\ge0$이므로
+$$L=\int_0^{2\pi}\sqrt{r^2+r'^2}\,d\varphi=\int_0^{2\pi}2\sin\frac\varphi2\,d\varphi=\left[-4\cos\frac\varphi2\right]_0^{2\pi}=8$$이다.`},
+      {t:'전곡률', b:R`$r''=\cos\varphi$이므로 극좌표 곡률 공식의 분자는
+$$r^2+2r'^2-rr''=(1-\cos\varphi)^2+2\sin^2\varphi-(1-\cos\varphi)\cos\varphi=3-3\cos\varphi$$이다. 따라서 $\kappa\,ds=\frac{r^2+2r'^2-rr''}{r^2+r'^2}d\varphi=\frac{3(1-\cos\varphi)}{2(1-\cos\varphi)}d\varphi=\frac32d\varphi$이고, 전곡률은 $\int_0^{2\pi}\frac32d\varphi=3\pi$이다.`,
        why:R`$\kappa$와 $ds$를 따로 구하면 첨점($r=0$)에서 분모가 0이 돼요. 곱 $\kappa\,ds$로 묶으면 $(1-\cos\varphi)$가 약분되어 깔끔해져요.`}
     ]},
     {name:'접선 회전각으로 해석', steps:[
-      {t:'의미', b:R`전곡률 = 접선의 총 회전각. 카디오이드는 첨점에서 접선이 반대로 꺾이므로 매끄러운 닫힌곡선의 $2\pi$보다 $\pi$ 큰 $3\pi$ ✓`}
+      {t:'의미', b:R`(해석) 전곡률은 접선의 총 회전각이다. 카디오이드는 첨점에서 접선의 방향이 반대로 꺾이므로, 매끄러운 단순닫힌곡선의 $2\pi$보다 $\pi$만큼 큰 $3\pi$가 된다.`}
     ]}
   ],
   answer:R`길이 $8$, 전곡률 $3\pi$`,
@@ -379,8 +381,7 @@ $$\beta(s)=\int_0^s\boldsymbol N(t)\,dt$$
   kind:'기입형',
   title:R`$\alpha=(2\sin t-\sin2t,\ 2\cos t-\cos2t)$의 $t=\frac\pi2$ 접촉원 중심·반지름`,
   problem:R`2차원 유클리드 평면에 곡선
-$$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
-가 있다. 곡선 $\alpha$의 $t=\frac\pi2$에서의 접촉원(osculating circle)의 중심(곡률중심, center of curvature)과 반지름(곡률반경, radius of curvature)을 구하시오. [2점]`,
+$$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$가 있다. 곡선 $\alpha$의 $t=\frac\pi2$에서의 접촉원(osculating circle)의 중심(곡률중심, center of curvature)과 반지름(곡률반경, radius of curvature)을 구하시오. [2점]`,
   idea: R`$t=\frac\pi2$: $\alpha=(2,1)$, $\alpha'=(2,-2)$, $\alpha''=(-2,-4)$. $x'y''-y'x''=-12$, $|\alpha'|^2=8$. 반지름 $\frac{8^{3/2}}{12}=\frac{4\sqrt2}3$. 중심 $(2,1)+\frac8{-12}(2,2)=\left(\frac23,-\frac13\right)$.`,
   flow:[
     {k:'calc', t:'α = (2, 1), α′ = (2, −2), α″ = (−2, −4)', d:''},
@@ -392,13 +393,15 @@ $$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
   concepts:[C.planek],
   methods:[
     {name:'곡률중심 공식', steps:[
-      {t:'값', b:R`$\alpha'=(2\cos t-2\cos2t,\ -2\sin t+2\sin2t)\to(2,-2)$, $\alpha''=(-2\sin t+4\sin2t,\ -2\cos t+4\cos2t)\to(-2,-4)$.`},
-      {t:'반지름', b:R`$x'y''-y'x''=2(-4)-(-2)(-2)=-12$. $\rho=\frac{(x'^2+y'^2)^{3/2}}{|x'y''-y'x''|}=\frac{16\sqrt2}{12}=\frac{4\sqrt2}3$.`},
-      {t:'중심', b:R`$C=(2,1)+\frac8{-12}(2,2)=\left(\frac23,-\frac13\right)$. 검산 $|C-\alpha|=\frac43\sqrt2$ ✓`,
+      {t:'값', b:R`$t=\frac\pi2$에서 $\alpha=(2,1)$이고 $\alpha'=(2\cos t-2\cos2t,\ -2\sin t+2\sin2t)=(2,-2)$, $\alpha''=(-2\sin t+4\sin2t,\ -2\cos t+4\cos2t)=(-2,-4)$이다.`},
+      {t:'반지름', b:R`$x'y''-y'x''=2(-4)-(-2)(-2)=-12$이므로 곡률반경은
+$$\rho=\frac{(x'^2+y'^2)^{3/2}}{|x'y''-y'x''|}=\frac{16\sqrt2}{12}=\frac{4\sqrt2}3$$이다.`},
+      {t:'중심', b:R`곡률중심은 $C=\alpha+\frac{x'^2+y'^2}{x'y''-y'x''}(-y',x')$이므로
+$$C=(2,1)+\frac8{-12}(2,2)=\left(\frac23,-\frac13\right)$$이다. (검산: $|C-\alpha|=\frac43\sqrt2=\rho$이다.)`,
        why:R`$(-y',x')$는 접선을 반시계 90° 돌린 법선이에요. 부호 있는 곡률이 음수면 곡선이 시계방향으로 휘니, 공식이 자동으로 반대쪽(곡선이 휘는 쪽)으로 보내줘요.`}
     ]},
     {name:'단위법선으로', steps:[
-      {t:R`$N$`, b:R`$T=\frac1{\sqrt2}(1,-1)$, $\alpha''$의 $T$에 수직인 성분 $(-2,-4)-\frac{(-2,-4)\cdot(2,-2)}{8}(2,-2)=(-2,-4)-\frac48(2,-2)=(-3,-3)$ → $N=-\frac1{\sqrt2}(1,1)$. $C=\alpha+\rho N=(2,1)-\frac43(1,1)$ ✓`}
+      {t:R`$N$`, b:R`$T=\frac1{\sqrt2}(1,-1)$이고, $\alpha''$에서 $T$ 방향 성분을 빼면 $(-2,-4)-\frac{(-2,-4)\cdot(2,-2)}{8}(2,-2)=(-3,-3)$이므로 $N=-\frac1{\sqrt2}(1,1)$이다. 따라서 $C=\alpha+\rho N=(2,1)-\frac43(1,1)=\left(\frac23,-\frac13\right)$이다.`}
     ]}
   ],
   answer:R`중심 $\left(\dfrac23,-\dfrac13\right)$, 반지름 $\dfrac{4\sqrt2}3$`,
@@ -422,8 +425,8 @@ $$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
   concepts:[C.frenet],
   methods:[
     {name:'속력 일정', steps:[
-      {t:R`$\beta'$`, b:R`$\tau=0$ → $T'=\kappa N$, $N'=-\kappa T$. $\beta'=\frac\kappa2N-\kappa T$, $|\beta'|^2=\kappa^2+\frac{\kappa^2}4=\frac54\kappa^2$.`},
-      {t:'조건', b:R`$\int_0^t|\beta'(s)|ds=3t$를 $t$로 미분 → $|\beta'(t)|=3$ → $\frac{\sqrt5}2\kappa=3$ → $\kappa=\frac6{\sqrt5}=\frac{6\sqrt5}5$ (모든 $s$에서 상수).`,
+      {t:R`$\beta'$`, b:R`$\gamma$는 평면곡선이므로 $\tau=0$이고 프레네 공식은 $T'=\kappa N$, $N'=-\kappa T$이다. 따라서 $\beta'=\frac\kappa2N-\kappa T$이고 $|\beta'|^2=\kappa^2+\frac{\kappa^2}4=\frac54\kappa^2$이다.`},
+      {t:'조건', b:R`$\int_0^t|\beta'(s)|ds=3t$의 양변을 $t$에 대하여 미분하면 $|\beta'(t)|=3$이므로 $\frac{\sqrt5}2\kappa=3$이다. 따라서 모든 $s$에서 $\kappa=\frac6{\sqrt5}=\frac{6\sqrt5}5$이다.`,
        why:R`"모든 $t$에 대해 길이가 $3t$"는 속력이 항상 3이라는 뜻이에요. 미적분 기본정리로 적분 조건을 점별 조건으로 바꿔요.`}
     ]}
   ],
@@ -448,9 +451,9 @@ $$\alpha(t)=(2\sin t-\sin2t,\ 2\cos t-\cos2t)\quad(0<t<\pi)$$
   concepts:[C.congr, C.kformula],
   methods:[
     {name:'불변량 비교', steps:[
-      {t:'속력', b:R`$\alpha'=(2,2t,3at^2)$, $\beta'=(1,b,2t)$. 항등 비교: $9a^2=0$, $4=1+b^2$ → $a=0$, $b^2=3$.`,
+      {t:'속력', b:R`합동인 두 곡선은 대응하는 점에서 속력이 같다. $\alpha'=(2,2t,3at^2)$, $\beta'=(1,b,2t)$이므로 $|\alpha'|^2=4+4t^2+9a^2t^4$, $|\beta'|^2=1+b^2+4t^2$이고, 이것이 항등적으로 같으려면 $9a^2=0$, $4=1+b^2$이다. 따라서 $a=0$, $b^2=3$이고 $a^2+b^2=3$이다.`,
        why:R`강체운동은 거리를 보존하니 속력이 같아야 해요. 다항식 항등이라 계수 비교로 바로 결정돼요.`},
-      {t:'검산', b:R`$a=0$: $\alpha=(2t,t^2,0)$, $\kappa_\alpha=\frac{|(2,2t,0)\times(0,2,0)|}{(4+4t^2)^{3/2}}=\frac4{8(1+t^2)^{3/2}}$. $\beta$: $|\beta'\times\beta''|=|(1,b,2t)\times(0,0,2)|=2\sqrt{1+b^2}=4$ → 같은 값. 둘 다 평면곡선 $\tau=0$ ✓`}
+      {t:'검산', b:R`(검산) $a=0$이면 $\alpha=(2t,t^2,0)$이고 $\kappa_\alpha=\frac{|(2,2t,0)\times(0,2,0)|}{(4+4t^2)^{3/2}}=\frac4{8(1+t^2)^{3/2}}$이다. $\beta$는 $|\beta'\times\beta''|=|(1,b,2t)\times(0,0,2)|=2\sqrt{1+b^2}=4$이므로 같은 곡률을 가진다. 두 곡선 모두 평면곡선이므로 $\tau=0$이고, 곡선론의 기본정리에 의하여 합동이다.`}
     ]}
   ],
   answer:R`$3$`,
@@ -478,10 +481,10 @@ $$x^2+y^2+z^2-2xy-2yz-2zx=0$$
   concepts:[C.sphcurve, C.planek],
   methods:[
     {name:'구와 평면의 교선으로 바꾸기', steps:[
-      {t:'변형', b:R`평면 위에서 $(x+y+z)^2=9$ → $x^2+y^2+z^2=9-2S$. 곡면식 $=x^2+y^2+z^2-2S=9-4S=0$ → $S=\frac94$, $x^2+y^2+z^2=\frac92$.`,
+      {t:'변형', b:R`$S=xy+yz+zx$라 하자. 평면 $x+y+z=3$ 위에서 $(x+y+z)^2=9$이므로 $x^2+y^2+z^2=9-2S$이다. 곡면의 식은 $x^2+y^2+z^2-2S=9-4S=0$이 되므로 $S=\frac94$이고 $x^2+y^2+z^2=\frac92$이다. 따라서 $C$는 구 $x^2+y^2+z^2=\frac92$와 평면 $x+y+z=3$의 교선이다.`,
        why:R`곡면 자체는 원뿔이라 다루기 어렵지만, 평면과 함께 쓰면 "$x+y+z$"와 "$x^2+y^2+z^2$"의 관계로 구면 방정식이 돼요. 교선이 원이라는 게 바로 보여요.`},
-      {t:'원', b:R`원점에서 평면 $x+y+z=3$까지 거리 $\frac3{\sqrt3}=\sqrt3$. 원의 반지름 $\rho=\sqrt{\frac92-3}=\sqrt{\frac32}$. (점 $\left(\frac32,\frac32,0\right)$: $\frac94+\frac94=\frac92$ ✓)`},
-      {t:'답', b:R`원 → $\kappa=\frac1\rho=\sqrt{\frac23}=\frac{\sqrt6}3$, 평면곡선 → $\tau=0$.`}
+      {t:'원', b:R`원점에서 평면 $x+y+z=3$까지의 거리는 $\frac3{\sqrt3}=\sqrt3$이므로 교선은 반지름이 $\rho=\sqrt{\frac92-3}=\sqrt{\frac32}$인 원이다. (점 $\left(\frac32,\frac32,0\right)$은 $\frac94+\frac94=\frac92$를 만족한다.)`},
+      {t:'답', b:R`원의 곡률은 반지름의 역수이므로 $\kappa=\frac1\rho=\sqrt{\frac23}=\frac{\sqrt6}3$이고, 평면곡선이므로 $\tau=0$이다.`}
     ]}
   ],
   answer:R`곡률 $\dfrac{\sqrt6}3$, 비틀림률 $0$`,
@@ -494,8 +497,7 @@ $$x^2+y^2+z^2-2xy-2yz-2zx=0$$
   kind:'기입형',
   title:R`$\int_0^\pi\kappa_n(\theta)d\theta=\frac{11\pi}8$, $K=\frac32$일 때 주곡률`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에 놓인 곡면 $M$ 위의 점 $\mathbf p$에서 모든 접벡터(tangent vector)의 집합을 $T_{\mathbf p}(M)$, $\mathbf p$에서의 주벡터(principal vector) 중 하나를 $\mathbf e$라 하자. $T_{\mathbf p}(M)$에 속하는 단위접벡터(unit tangent vector) $\mathbf v$와 $\mathbf e$의 사잇각을 $\theta$라 할 때, $\mathbf p$에서 $\mathbf v$ 방향으로의 법곡률(normal curvature) $\kappa_n(\theta)$가
-$$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
-를 만족한다고 하자. 점 $\mathbf p$에서 곡면 $M$의 가우스곡률(Gaussian curvature)이 $\frac32$일 때, $\mathbf p$에서 $M$의 주곡률(principal curvature)의 값을 모두 쓰시오. (단, 주벡터는 주곡률방향(주방향, principal direction)의 단위접벡터이다.) [2점]`,
+$$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$를 만족한다고 하자. 점 $\mathbf p$에서 곡면 $M$의 가우스곡률(Gaussian curvature)이 $\frac32$일 때, $\mathbf p$에서 $M$의 주곡률(principal curvature)의 값을 모두 쓰시오. (단, 주벡터는 주곡률방향(주방향, principal direction)의 단위접벡터이다.) [2점]`,
   idea: R`오일러 공식 적분 → $\frac\pi2(k_1+k_2)=\frac{11\pi}8$ → $k_1+k_2=\frac{11}4$. $k_1k_2=\frac32$ → $4x^2-11x+6=0$ → $2,\frac34$.`,
   flow:[
     {k:'thm',  t:'κ_n(θ) = k₁cos²θ + k₂sin²θ', d:'오일러 공식'},
@@ -506,9 +508,9 @@ $$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
   concepts:[C.eulerf],
   methods:[
     {name:'오일러 공식 + 근과 계수', steps:[
-      {t:'적분', b:R`$\int_0^\pi\cos^2\theta=\int_0^\pi\sin^2\theta=\frac\pi2$ → $\frac\pi2(k_1+k_2)=\frac{11\pi}8$ → $k_1+k_2=\frac{11}4$.`,
+      {t:'적분', b:R`오일러 공식에 의하여 $\kappa_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta$이다. $\int_0^\pi\cos^2\theta\,d\theta=\int_0^\pi\sin^2\theta\,d\theta=\frac\pi2$이므로 $\frac\pi2(k_1+k_2)=\frac{11\pi}8$이고, $k_1+k_2=\frac{11}4$이다.`,
        why:R`법곡률을 한 바퀴(반 바퀴) 평균내면 평균곡률 $H$가 나와요. 적분 조건은 "$H$를 알려준다"는 뜻이에요.`},
-      {t:'주곡률', b:R`$x^2-\frac{11}4x+\frac32=0$ → $4x^2-11x+6=(x-2)(4x-3)=0$ → $2$, $\frac34$.`}
+      {t:'주곡률', b:R`$k_1k_2=K=\frac32$이므로 $k_1,k_2$는 $x^2-\frac{11}4x+\frac32=0$, 즉 $4x^2-11x+6=(x-2)(4x-3)=0$의 두 근이다. 따라서 주곡률은 $2$와 $\frac34$이다.`}
     ]}
   ],
   answer:R`$2$, $\dfrac34$`,
@@ -532,13 +534,14 @@ $$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
   concepts:[C.fundform],
   methods:[
     {name:'기본형식 공식', steps:[
-      {t:'접평면', b:R`$\mathbf x_u=(2u,1,v)\to(2,1,2)$, $\mathbf x_v=(1,-2v,u)\to(1,-4,1)$. $\mathbf x_u\times\mathbf x_v=(1\cdot1-2\cdot(-4),\ 2\cdot1-2\cdot1,\ 2\cdot(-4)-1\cdot1)=(9,0,-9)$. 접평면: $(x-3)-(z-2)=0$ → $x-z=1$.`},
-      {t:'계수', b:R`$E=9$, $F=2-4+2=0$, $G=18$. $\mathbf n=\frac1{\sqrt2}(1,0,-1)$. $e=(2,0,0)\cdot\mathbf n=\sqrt2$, $f=(0,0,1)\cdot\mathbf n=-\frac1{\sqrt2}$, $g=(0,-2,0)\cdot\mathbf n=0$.`,
+      {t:'접평면', b:R`$\mathbf x_u=(2u,1,v)$, $\mathbf x_v=(1,-2v,u)$이므로 $P=\mathbf x(1,2)=(3,-3,2)$에서 $\mathbf x_u=(2,1,2)$, $\mathbf x_v=(1,-4,1)$이고 $\mathbf x_u\times\mathbf x_v=(9,0,-9)$이다. 따라서 접평면은 $9(x-3)-9(z-2)=0$, 즉 $x-z=1$이다.`},
+      {t:'계수', b:R`제1기본형식의 계수는 $E=9$, $F=2-4+2=0$, $G=18$이다. 단위법선은 $\mathbf n=\frac1{\sqrt2}(1,0,-1)$이고 $\mathbf x_{uu}=(2,0,0)$, $\mathbf x_{uv}=(0,0,1)$, $\mathbf x_{vv}=(0,-2,0)$이므로 제2기본형식의 계수는 $e=\sqrt2$, $f=-\frac1{\sqrt2}$, $g=0$이다.`,
        why:R`$F=0$이라 $f$는 $H$에 영향을 주지 않아요(공식의 $-2fF$ 항). 계산 전에 $F=0$을 먼저 확인하면 실수를 줄일 수 있어요.`},
-      {t:R`$H$`, b:R`$H=\frac{eG-2fF+gE}{2(EG-F^2)}=\frac{18\sqrt2}{2\cdot162}=\frac{\sqrt2}{18}$.`}
+      {t:R`$H$`, b:R`따라서
+$$H=\frac{eG-2fF+gE}{2(EG-F^2)}=\frac{18\sqrt2}{2\cdot162}=\frac{\sqrt2}{18}$$이다.`}
     ]},
     {name:'모양 연산자 행렬로 (검산)', steps:[
-      {t:'행렬', b:R`$F=0$이라 $S=\begin{pmatrix}e/E&f/E\\f/G&g/G\end{pmatrix}$의 대각합 $\frac{e}{E}+\frac gG=\frac{\sqrt2}9$ → $H=\frac12\cdot\frac{\sqrt2}9=\frac{\sqrt2}{18}$ ✓`}
+      {t:'행렬', b:R`(검산) $F=0$이므로 형태작용소의 대각합은 $\frac{e}{E}+\frac gG=\frac{\sqrt2}9$이고, $H=\frac12\cdot\frac{\sqrt2}9=\frac{\sqrt2}{18}$이다.`}
     ]}
   ],
   answer:R`접평면 $x-z=1$, $H=\dfrac{\sqrt2}{18}$`,
@@ -562,9 +565,10 @@ $$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
   concepts:[C.monge],
   methods:[
     {name:'그래프 곡면 공식', steps:[
-      {t:'접점', b:R`$f=\frac14(x^4+y^4)$: 법선 $(x^3,y^3,-1)$. 평면 법선 $(1,1,-1)$과 평행 → ($z$성분이 같으니 비례상수 1) $x^3=y^3=1$ → $x=y=1$. $p=\left(1,1,\frac12\right)$, $d=1+1-\frac12=\frac32$.`,
+      {t:'접점', b:R`$f=\frac14(x^4+y^4)$이라 하면 곡면 $M$의 법선은 $(x^3,y^3,-1)$에 평행하고 평면 $H$의 법선은 $(1,1,-1)$이다. 두 곡면이 접하므로 두 법선이 평행하고, $z$성분이 같으므로 $x^3=y^3=1$, 즉 $x=y=1$이다. 따라서 $p=\left(1,1,\frac12\right)$이고 $d=1+1-\frac12=\frac32$이다.`,
        why:R`"접한다" = 점을 공유 + 법선이 평행. 실수 범위에서 $x^3=1$의 해는 1뿐이라 접점이 유일해요.`},
-      {t:R`$K$`, b:R`$f_{xx}=3x^2=3$, $f_{yy}=3$, $f_{xy}=0$, $f_x=f_y=1$. $K=\frac{9}{(1+1+1)^2}=1$.`}
+      {t:R`$K$`, b:R`$p$에서 $f_x=f_y=1$, $f_{xx}=3x^2=3$, $f_{yy}=3$, $f_{xy}=0$이므로 그래프 곡면의 가우스곡률 공식에 의하여
+$$K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}=\frac{9}{9}=1$$이다.`}
     ]}
   ],
   answer:R`$d=\dfrac32$, $K=1$`,
@@ -578,8 +582,7 @@ $$\int_0^\pi\kappa_n(\theta)\,d\theta=\frac{11\pi}8$$
   kind:'서술형',
   title:R`현수면 $X=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$, $(0,\frac\pi4)$의 접평면·$K$·$H$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면
-$$X(u,v)=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$$
-위의 $u=0$, $v=\frac\pi4$인 점 P에서 접평면(tangent plane)의 방정식을 풀이 과정과 함께 쓰시오. 또한 점 P에서 곡면 $X$의 가우스곡률(Gaussian curvature) $K$와 평균곡률(mean curvature) $H$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
+$$X(u,v)=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$$위의 $u=0$, $v=\frac\pi4$인 점 P에서 접평면(tangent plane)의 방정식을 풀이 과정과 함께 쓰시오. 또한 점 P에서 곡면 $X$의 가우스곡률(Gaussian curvature) $K$와 평균곡률(mean curvature) $H$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`P$=(1,\sqrt2,\sqrt2)$, $X_u=(2,0,0)$, $X_v=(0,-\sqrt2,\sqrt2)$ → 법선 $\parallel(0,1,1)$ → $y+z=2\sqrt2$. $E=G=4$, $F=0$; $e=-2$, $f=0$, $g=2$ → $K=\frac{-4}{16}=-\frac14$, $H=\frac{-8+8}{32}=0$.`,
   flow:[
     {k:'calc', t:'P = (1, √2, √2), X_u = (2, 0, 0), X_v = (0, −√2, √2)', d:''},
@@ -591,13 +594,14 @@ $$X(u,v)=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$$
   concepts:[C.fundform, C.minimal],
   methods:[
     {name:'기본형식', steps:[
-      {t:'접평면', b:R`$X_u=(2,2\sinh u\cos v,2\sinh u\sin v)\to(2,0,0)$, $X_v=(0,-2\cosh u\sin v,2\cosh u\cos v)\to(0,-\sqrt2,\sqrt2)$. 외적 $(0,-2\sqrt2,-2\sqrt2)\parallel(0,1,1)$. 접평면 $(y-\sqrt2)+(z-\sqrt2)=0$ → $y+z=2\sqrt2$.`},
-      {t:'계수', b:R`$E=4$, $F=0$, $G=4$. $\mathbf n=-\frac1{\sqrt2}(0,1,1)$. $X_{uu}=(0,2\cosh u\cos v,2\cosh u\sin v)\to(0,\sqrt2,\sqrt2)$ → $e=-2$. $X_{uv}\to(0,0,0)$ ($\sinh0=0$) → $f=0$. $X_{vv}=-(0,\sqrt2,\sqrt2)$ → $g=2$.`},
-      {t:R`$K$, $H$`, b:R`$K=\frac{-4-0}{16}=-\frac14$, $H=\frac{eG+gE}{2EG}=\frac{-8+8}{32}=0$.`,
+      {t:'접평면', b:R`$X_u=(2,2\sinh u\cos v,2\sinh u\sin v)$, $X_v=(0,-2\cosh u\sin v,2\cosh u\cos v)$이므로 $P=X(0,\frac\pi4)=(1,\sqrt2,\sqrt2)$에서 $X_u=(2,0,0)$, $X_v=(0,-\sqrt2,\sqrt2)$이다. $X_u\times X_v=(0,-2\sqrt2,-2\sqrt2)$는 $(0,1,1)$에 평행하므로 접평면은 $(y-\sqrt2)+(z-\sqrt2)=0$, 즉 $y+z=2\sqrt2$이다.`},
+      {t:'계수', b:R`$P$에서 $E=4$, $F=0$, $G=4$이고 단위법선은 $\mathbf n=-\frac1{\sqrt2}(0,1,1)$이다. $X_{uu}=(0,\sqrt2,\sqrt2)$이므로 $e=-2$, $X_{uv}=(0,0,0)$ ($\sinh0=0$)이므로 $f=0$, $X_{vv}=-(0,\sqrt2,\sqrt2)$이므로 $g=2$이다.`},
+      {t:R`$K$, $H$`, b:R`따라서
+$$K=\frac{eg-f^2}{EG-F^2}=\frac{-4}{16}=-\frac14,\qquad H=\frac{eG+gE}{2EG}=\frac{-8+8}{32}=0$$이다.`,
        why:R`$x=1+2u$, $\sqrt{y^2+z^2}=2\cosh u$ → 반지름 $=2\cosh\frac{x-1}2$인 현수선을 $x$축으로 돌린 현수면이에요. 현수면은 극소곡면이라 $H=0$이 당연한 결과예요.`}
     ]},
     {name:'회전면 공식 (검산)', steps:[
-      {t:'주곡률', b:R`단면 $r=2\cosh\frac{x-1}2$: 자오선 곡률 $\frac{r''}{(1+r'^2)^{3/2}}=\frac{\frac12\cosh}{\cosh^3}\to\frac12$, 위선 곡률 크기 $\frac1{r\sqrt{1+r'^2}}=\frac12$, 부호 반대 → $K=-\frac14$, $H=0$ ✓`}
+      {t:'주곡률', b:R`(검산) 이 곡면은 $x$축을 회전축으로 하는 회전면이고 단면은 $r=2\cosh\frac{x-1}2$이다. $P$에서 자오선의 곡률은 $\frac{r''}{(1+r'^2)^{3/2}}=\frac12$이고 위선 방향의 법곡률의 크기는 $\frac1{r\sqrt{1+r'^2}}=\frac12$이며 부호가 반대이다. 따라서 $K=-\frac14$, $H=0$이다.`}
     ]}
   ],
   answer:R`접평면 $y+z=2\sqrt2$, $K=-\dfrac14$, $H=0$`,
@@ -610,8 +614,7 @@ $$X(u,v)=(1+2u,\ 2\cosh u\cos v,\ 2\cosh u\sin v)$$
   kind:'서술형',
   title:R`$X=(u\cos v,\ u\sin v,\ \frac1u)$의 $(1,0,1)$에서 주곡률과 $\mathbf w$ 방향 법곡률`,
   problem:R`곡면
-$$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
-위의 점 $p=(1,0,1)$에서 주곡률(principal curvature) $k_1$, $k_2$ $(k_1>k_2)$의 값을 풀이 과정과 함께 쓰시오. 또한 점 $p$에서 단위접벡터(unit tangent vector) $\mathbf w=\frac1{\sqrt3}(1,1,-1)$ 방향으로의 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
+$$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$위의 점 $p=(1,0,1)$에서 주곡률(principal curvature) $k_1$, $k_2$ $(k_1>k_2)$의 값을 풀이 과정과 함께 쓰시오. 또한 점 $p$에서 단위접벡터(unit tangent vector) $\mathbf w=\frac1{\sqrt3}(1,1,-1)$ 방향으로의 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$p$: $u=1,v=0$. $X_u=(1,0,-1)$, $X_v=(0,1,0)$, $E=2,F=0,G=1$; $\mathbf n=\frac1{\sqrt2}(1,0,1)$, $e=\sqrt2$, $f=0$, $g=-\frac{\sqrt2}2$. 주곡률 $\frac{\sqrt2}2,-\frac{\sqrt2}2$. $\mathbf w=\frac1{\sqrt3}(X_u+X_v)$ → $\kappa_n=\frac{e+g}{E+G}=\frac{\sqrt2/2}{3}=\frac{\sqrt2}6$.`,
   flow:[
     {k:'calc', t:'X_u = (1, 0, −1), X_v = (0, 1, 0), E = 2, F = 0, G = 1', d:'u = 1, v = 0'},
@@ -624,13 +627,14 @@ $$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
   concepts:[C.revsurf, C.fundform, C.eulerf],
   methods:[
     {name:'제2기본형식 / 제1기본형식', steps:[
-      {t:'계수', b:R`$X_u=(\cos v,\sin v,-\frac1{u^2})\to(1,0,-1)$, $X_v=(0,1,0)$. $X_u\times X_v=(1,0,1)$ → $\mathbf n=\frac1{\sqrt2}(1,0,1)$. $X_{uu}=(0,0,\frac2{u^3})\to(0,0,2)$: $e=\sqrt2$. $X_{uv}=(0,1,0)\cdot\mathbf n=0$. $X_{vv}=(-1,0,0)$: $g=-\frac1{\sqrt2}$.`},
-      {t:'주곡률', b:R`$F=f=0$ → 좌표방향이 주방향: $\frac eE=\frac{\sqrt2}2$, $\frac gG=-\frac{\sqrt2}2$. $k_1=\frac{\sqrt2}2$, $k_2=-\frac{\sqrt2}2$.`,
+      {t:'계수', b:R`$X_u=(\cos v,\sin v,-\frac1{u^2})$, $X_v=(-u\sin v,u\cos v,0)$이므로 $p$ ($u=1$, $v=0$)에서 $X_u=(1,0,-1)$, $X_v=(0,1,0)$이고 $E=2$, $F=0$, $G=1$이다. $X_u\times X_v=(1,0,1)$이므로 $\mathbf n=\frac1{\sqrt2}(1,0,1)$이다. $X_{uu}=(0,0,2)$, $X_{uv}=(0,1,0)$, $X_{vv}=(-1,0,0)$이므로 $e=\sqrt2$, $f=0$, $g=-\frac1{\sqrt2}$이다.`},
+      {t:'주곡률', b:R`$F=f=0$이므로 좌표방향이 주방향이고, 주곡률은 $\frac eE=\frac{\sqrt2}2$, $\frac gG=-\frac{\sqrt2}2$이다. 따라서 $k_1=\frac{\sqrt2}2$, $k_2=-\frac{\sqrt2}2$이다.`,
        why:R`회전면은 $F=f=0$이라 행렬을 대각화할 필요 없이 $e/E$, $g/G$가 바로 주곡률이에요.`},
-      {t:'법곡률', b:R`$\mathbf w=aX_u+bX_v$: $(a,b,-a)=\frac1{\sqrt3}(1,1,-1)$ → $a=b=\frac1{\sqrt3}$. $\kappa_n=\frac{\mathrm{II}(\mathbf w)}{\mathrm I(\mathbf w)}=\frac{\sqrt2\cdot\frac13-\frac{\sqrt2}2\cdot\frac13}{2\cdot\frac13+\frac13}=\frac{\sqrt2}6$.`}
+      {t:'법곡률', b:R`$\mathbf w=aX_u+bX_v=(a,b,-a)=\frac1{\sqrt3}(1,1,-1)$에서 $a=b=\frac1{\sqrt3}$이다. 따라서
+$$\kappa_n=\frac{\mathrm{II}(\mathbf w)}{\mathrm I(\mathbf w)}=\frac{ea^2+gb^2}{Ea^2+Gb^2}=\frac{\sqrt2\cdot\frac13-\frac{\sqrt2}2\cdot\frac13}{2\cdot\frac13+\frac13}=\frac{\sqrt2}6$$이다.`}
     ]},
     {name:'오일러 공식으로', steps:[
-      {t:'각도', b:R`단위 주방향 $\mathbf e_1=\frac{X_u}{\sqrt2}$: $\cos\theta=\mathbf w\cdot\mathbf e_1=\frac{2}{\sqrt6}$, $\cos^2\theta=\frac23$. $\kappa_n=\frac{\sqrt2}2\cdot\frac23-\frac{\sqrt2}2\cdot\frac13=\frac{\sqrt2}6$ ✓`}
+      {t:'각도', b:R`단위 주방향 $\mathbf e_1=\frac{X_u}{\sqrt2}$와 $\mathbf w$의 사잇각을 $\theta$라 하면 $\cos\theta=\mathbf w\cdot\mathbf e_1=\frac{2}{\sqrt6}$이므로 $\cos^2\theta=\frac23$이다. 오일러 공식에 의하여 $\kappa_n=\frac{\sqrt2}2\cdot\frac23-\frac{\sqrt2}2\cdot\frac13=\frac{\sqrt2}6$이다.`}
     ]}
   ],
   answer:R`$k_1=\dfrac{\sqrt2}2$, $k_2=-\dfrac{\sqrt2}2$, 법곡률 $\dfrac{\sqrt2}6$`,
@@ -655,9 +659,11 @@ $$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
   concepts:[C.revsurf, C.eulerf],
   methods:[
     {name:'회전면 매개화', steps:[
-      {t:'기본형식', b:R`$X(r,\theta)=\left(\frac{r^4}4,r\cos\theta,r\sin\theta\right)$. $X_r=(r^3,\cos\theta,\sin\theta)$, $X_\theta=(0,-r\sin\theta,r\cos\theta)$: $E=1+r^6$, $F=0$, $G=r^2$. $\mathbf n=\frac{(1,-r^3\cos\theta,-r^3\sin\theta)}{\sqrt{1+r^6}}$. $e=X_{rr}\cdot\mathbf n=\frac{3r^2}{\sqrt{1+r^6}}$, $f=0$, $g=X_{\theta\theta}\cdot\mathbf n=\frac{r^4}{\sqrt{1+r^6}}$.`},
-      {t:R`$K$`, b:R`$K=\frac{eg}{EG}=\frac{3r^6/(1+r^6)}{(1+r^6)r^2}=\frac{3r^4}{(1+r^6)^2}$, $r=u$: $K(u)=\frac{3u^4}{(1+u^6)^2}$.`},
-      {t:R`$ab$`, b:R`$p$($\theta=0$)에서 $X_\theta\parallel(0,0,1)$ → $(0,0,1)_p$는 주방향(위선). 오일러 공식: $k(\mathbf w_p)=k_{\text{위}}\cos^2\frac\pi6+k_{\text{자}}\sin^2\frac\pi6=\frac34k_{\text{위}}+\frac14k_{\text{자}}$. 어느 쪽을 $k_1$이라 불러도 $\{a,b\}=\{\frac34,\frac14\}$ → $ab=\frac3{16}$.`,
+      {t:'기본형식', b:R`$M$은 $x$축을 회전축으로 하는 회전면이므로 $X(r,\theta)=\left(\frac{r^4}4,r\cos\theta,r\sin\theta\right)$로 매개화할 수 있다. $X_r=(r^3,\cos\theta,\sin\theta)$, $X_\theta=(0,-r\sin\theta,r\cos\theta)$이므로 $E=1+r^6$, $F=0$, $G=r^2$이고, $\mathbf n=\frac{(1,-r^3\cos\theta,-r^3\sin\theta)}{\sqrt{1+r^6}}$이다. 따라서 $e=X_{rr}\cdot\mathbf n=\frac{3r^2}{\sqrt{1+r^6}}$, $f=0$, $g=X_{\theta\theta}\cdot\mathbf n=\frac{r^4}{\sqrt{1+r^6}}$이다.`},
+      {t:R`$K$`, b:R`따라서
+$$K=\frac{eg}{EG}=\frac{3r^6/(1+r^6)}{(1+r^6)r^2}=\frac{3r^4}{(1+r^6)^2}$$이고, $r=u$를 대입하면 $K(u)=\frac{3u^4}{(1+u^6)^2}$이다.`},
+      {t:R`$ab$`, b:R`$p$는 $\theta=0$에 대응하고, 이때 $X_\theta\parallel(0,0,1)$이므로 $(0,0,1)_p$는 위선 방향의 주방향이다. $\mathbf w_p$와 이 주방향의 사잇각이 $\frac\pi6$이므로 오일러 공식에 의하여
+$$k(\mathbf w_p)=k_{\text{위}}\cos^2\frac\pi6+k_{\text{자}}\sin^2\frac\pi6=\frac34k_{\text{위}}+\frac14k_{\text{자}}$$이다. 어느 쪽을 $k_1$이라 하여도 $\{a,b\}=\{\frac34,\frac14\}$이므로 $ab=\frac3{16}$이다.`,
        why:R`$\mathbf w$의 구체적 성분을 몰라도 "주방향과 이루는 각"만 알면 오일러 공식으로 법곡률이 정해져요. 그래서 $(0,0,1)$이 주방향이라는 걸 보이는 게 핵심이에요.`}
     ]}
   ],
@@ -672,8 +678,7 @@ $$X(u,v)=\left(u\cos v,\ u\sin v,\ \frac1u\right)\quad(u>0,\ -\pi<v<\pi)$$
   isNew:true, year:2027, type:'전공A', cat:'gauss', pts:4, kind:'서술형',
   title:R`타원 $(3\cos t,2\sin t,0)$ 둘레 반지름 1인 관 $S$: 안쪽 $S_0$, 바깥 $S_1$의 $\iint K\,dA$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에 곡선
-$$\gamma(t)=(3\cos t,\ 2\sin t,\ 0)\quad(0\le t<2\pi)$$
-가 있다. 실수 $t$ $(0\le t<2\pi)$에 대하여, $\gamma(t)$를 지나고 $\gamma'(t)$에 수직인 평면 위에 놓여 있고 중심이 $\gamma(t)$이고 반지름의 길이가 1인 원을 $C_t$라 할 때, 곡면 $S$를 $S=\bigcup_{t\in[0,2\pi)}C_t$라 하자. 곡면 $S$와 평면 $z=1$, $z=-1$의 교선을 각각 $\Gamma_+$, $\Gamma_-$라 할 때, $S-(\Gamma_+\cup\Gamma_-)$의 연결성분(connected component) 중에서 점 $(2,0,0)$을 포함하는 것을 $S_0$, 다른 것을 $S_1$이라 하자. $S$의 가우스 곡률(Gaussian curvature)을 $K$라 할 때, $\displaystyle\iint_{S_0}K\,dA$, $\displaystyle\iint_{S_1}K\,dA$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $dA$는 $S$의 면적요소이다.) [4점]`,
+$$\gamma(t)=(3\cos t,\ 2\sin t,\ 0)\quad(0\le t<2\pi)$$가 있다. 실수 $t$ $(0\le t<2\pi)$에 대하여, $\gamma(t)$를 지나고 $\gamma'(t)$에 수직인 평면 위에 놓여 있고 중심이 $\gamma(t)$이고 반지름의 길이가 1인 원을 $C_t$라 할 때, 곡면 $S$를 $S=\bigcup_{t\in[0,2\pi)}C_t$라 하자. 곡면 $S$와 평면 $z=1$, $z=-1$의 교선을 각각 $\Gamma_+$, $\Gamma_-$라 할 때, $S-(\Gamma_+\cup\Gamma_-)$의 연결성분(connected component) 중에서 점 $(2,0,0)$을 포함하는 것을 $S_0$, 다른 것을 $S_1$이라 하자. $S$의 가우스 곡률(Gaussian curvature)을 $K$라 할 때, $\displaystyle\iint_{S_0}K\,dA$, $\displaystyle\iint_{S_1}K\,dA$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $dA$는 $S$의 면적요소이다.) [4점]`,
   idea: R`관 $X=\gamma+\cos\varphi N+\sin\varphi B$ ($B=e_z$): $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$. $\Gamma_\pm$는 $\varphi=\pm\frac\pi2$. $S_0$(안쪽, $|\varphi|<\frac\pi2$): $-\oint\kappa\,ds\cdot2=-4\pi$. $S_1$: $+4\pi$. (합 0 = 토러스 $2\pi\chi$.)`,
   flow:[
     {k:'calc', t:'X(t, φ) = γ + cos φ N + sin φ B, B = (0, 0, 1)', d:'평면곡선 τ = 0'},
@@ -686,13 +691,16 @@ $$\gamma(t)=(3\cos t,\ 2\sin t,\ 0)\quad(0\le t<2\pi)$$
   concepts:[C.tube, C.gaussbonnet],
   methods:[
     {name:'관 매개화', steps:[
-      {t:'매개화', b:R`$\gamma$는 $xy$평면 위 → $\tau=0$, $B=(0,0,1)$. $C_t$는 $N(t),B$가 펼치는 평면의 원 → $X(t,\varphi)=\gamma(t)+\cos\varphi N(t)+\sin\varphi B$. $z=\sin\varphi$라 $\Gamma_\pm$: $\varphi=\pm\frac\pi2$. $t=0$: $\gamma=(3,0,0)$, $N=(-1,0,0)$ → $\varphi=0$에서 $(2,0,0)$ → $S_0=\{|\varphi|<\frac\pi2\}$ (타원 안쪽 절반).`},
-      {t:R`$K\,dA$`, b:R`호의 길이 $s$로: $X_s=(1-\kappa\cos\varphi)T$, $X_\varphi=-\sin\varphi N+\cos\varphi B$, $\mathbf n=\cos\varphi N+\sin\varphi B$. $e=-\kappa\cos\varphi(1-\kappa\cos\varphi)$, $g=1$, $f=0$, $E=(1-\kappa\cos\varphi)^2$, $G=1$ → $K=\frac{-\kappa\cos\varphi}{1-\kappa\cos\varphi}$, $dA=(1-\kappa\cos\varphi)ds\,d\varphi$ → $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$. (타원 최대곡률 $\frac{3}{4}<1$이라 정칙.)`,
+      {t:'매개화', b:R`$\gamma$는 $xy$평면 위의 곡선이므로 $\tau=0$이고 $B=(0,0,1)$이다. $C_t$는 $N(t)$, $B$가 생성하는 평면 위의 원이므로 $S$는
+$$X(t,\varphi)=\gamma(t)+\cos\varphi\,N(t)+\sin\varphi\,B$$로 매개화된다. $z=\sin\varphi$이므로 $\Gamma_\pm$는 $\varphi=\pm\frac\pi2$에 대응한다. $t=0$에서 $\gamma=(3,0,0)$, $N=(-1,0,0)$이고 $\varphi=0$이 $(2,0,0)$이므로, 안쪽 부분 $S_0$은 $|\varphi|<\frac\pi2$에 대응한다.`},
+      {t:R`$K\,dA$`, b:R`호의 길이 $s$를 매개변수로 쓰면 $X_s=(1-\kappa\cos\varphi)T$, $X_\varphi=-\sin\varphi N+\cos\varphi B$이고 $\mathbf n=\cos\varphi N+\sin\varphi B$이다. 따라서 $E=(1-\kappa\cos\varphi)^2$, $F=0$, $G=1$, $e=-\kappa\cos\varphi(1-\kappa\cos\varphi)$, $f=0$, $g=1$이고
+$$K=\frac{-\kappa\cos\varphi}{1-\kappa\cos\varphi},\qquad dA=(1-\kappa\cos\varphi)\,ds\,d\varphi$$이므로 $K\,dA=-\kappa\cos\varphi\,ds\,d\varphi$이다. (타원의 최대곡률은 $\frac34<1$이므로 $S$는 정칙곡면이다.)`,
        why:R`관은 회전면이 아니라 직접 공식을 외우기보다 "프레네 틀로 매개화"하는 게 안전해요. $K\,dA$가 $\kappa$와 $\cos\varphi$의 곱으로 깔끔하게 분리돼서 두 적분이 따로 계산돼요.`},
-      {t:'적분', b:R`$\oint\kappa\,ds=2\pi$ (단순닫힌 볼록 평면곡선의 접선 회전). $\int_{-\pi/2}^{\pi/2}\cos\varphi=2$, $\int_{\pi/2}^{3\pi/2}\cos\varphi=-2$. $\iint_{S_0}=-2\pi\cdot2=-4\pi$, $\iint_{S_1}=4\pi$.`}
+      {t:'적분', b:R`$\gamma$는 단순닫힌 볼록 평면곡선이므로 $\oint\kappa\,ds=2\pi$이다. $\int_{-\pi/2}^{\pi/2}\cos\varphi\,d\varphi=2$, $\int_{\pi/2}^{3\pi/2}\cos\varphi\,d\varphi=-2$이므로
+$$\iint_{S_0}K\,dA=-2\pi\cdot2=-4\pi,\qquad \iint_{S_1}K\,dA=4\pi$$이다.`}
     ]},
     {name:'가우스 사상·가우스–보네로 검산', steps:[
-      {t:'검산', b:R`바깥 절반의 법선은 위쪽 반구 경계 $\Gamma_+$($\mathbf n=e_z$)부터 아래 $\Gamma_-$까지 구 전체를 한 번 덮음 → 넓이 $4\pi$. 전체 합 $0=2\pi\chi(\text{토러스})$ → 안쪽 $-4\pi$ ✓`}
+      {t:'검산', b:R`(검산) 바깥쪽 절반의 가우스 사상은 $\Gamma_+$ ($\mathbf n=e_z$)에서 $\Gamma_-$까지 단위구 전체를 한 번 덮으므로 그 넓이는 $4\pi$이다. 또 가우스–보네 정리에 의하여 원환면 전체의 곡률합은 $2\pi\chi=0$이므로 안쪽은 $-4\pi$이다.`}
     ]}
   ],
   answer:R`$\displaystyle\iint_{S_0}K\,dA=-4\pi$, $\displaystyle\iint_{S_1}K\,dA=4\pi$`,
@@ -705,8 +713,7 @@ $$\gamma(t)=(3\cos t,\ 2\sin t,\ 0)\quad(0\le t<2\pi)$$
   kind:'서술형',
   title:R`회전타원면 $x^2+4y^2+4z^2=4$ 일부의 $K$와 $\iint_MK\,dA$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡면
-$$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$
-위의 점 $\left(\sqrt2,\frac12,\frac12\right)$에서의 가우스곡률(Gaussian curvature) $K$를 구하시오. 또한, 곡면 $M$에서의 가우스 곡률합(가우스 전곡률, total Gaussian curvature) $\displaystyle\iint_MK\,dA$를 풀이 과정과 함께 쓰시오. (단, $dA$는 곡면 $M$의 면적소(area element)이다.) [4점]`,
+$$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$위의 점 $\left(\sqrt2,\frac12,\frac12\right)$에서의 가우스곡률(Gaussian curvature) $K$를 구하시오. 또한, 곡면 $M$에서의 가우스 곡률합(가우스 전곡률, total Gaussian curvature) $\displaystyle\iint_MK\,dA$를 풀이 과정과 함께 쓰시오. (단, $dA$는 곡면 $M$의 면적소(area element)이다.) [4점]`,
   idea: R`$\frac{x^2}4+y^2+z^2=1$: $K=\frac1{a^2b^2c^2\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\right)^2}=\frac1{4(\frac18+\frac12)^2}=\frac{16}{25}$. 가우스 상: 법선 $x$성분 $0\to\frac1{\sqrt2}$, 경도 폭 $\frac\pi3$ → 넓이 $\frac{\pi}3\cdot\frac1{\sqrt2}=\frac{\sqrt2\pi}6$.`,
   flow:[
     {k:'calc', t:'x²/4 + y² + z² = 1 (x축 회전타원면)', d:''},
@@ -719,13 +726,14 @@ $$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$
   concepts:[C.gaussimg, C.revsurf],
   methods:[
     {name:'타원면 공식 + 가우스 사상', steps:[
-      {t:R`$K$`, b:R`$a=2,b=c=1$: $\frac{x^2}{16}+y^2+z^2=\frac2{16}+\frac14+\frac14=\frac58$. $K=\frac1{4\cdot\frac{25}{64}}=\frac{16}{25}$.`},
-      {t:'가우스 상', b:R`단위법선 $\mathbf n\propto\left(\frac x4,y,z\right)$, $y^2+z^2=1-\frac{x^2}4$ → $n_x=\frac{x/4}{\sqrt{1-\frac{3x^2}{16}}}$: $x=0$에서 0, $x=\frac{4\sqrt5}5$에서 $\frac{1/\sqrt5}{\sqrt{2/5}}=\frac1{\sqrt2}$ (증가). $(n_y,n_z)\parallel(y,z)$라 각도 범위는 그대로 $0<\theta<\frac\pi3$.`,
+      {t:R`$K$`, b:R`타원면 $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$의 가우스곡률은 $K=\frac{1}{a^2b^2c^2\left(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\right)^2}$이다. $a=2$, $b=c=1$이고 주어진 점에서 $\frac{x^2}{16}+y^2+z^2=\frac2{16}+\frac14+\frac14=\frac58$이므로
+$$K=\frac1{4\cdot\frac{25}{64}}=\frac{16}{25}$$이다.`},
+      {t:'가우스 상', b:R`$K>0$이므로 $\iint_MK\,dA$는 가우스 사상의 상의 넓이와 같다. 단위법선은 $\mathbf n\propto\left(\frac x4,y,z\right)$이고 $y^2+z^2=1-\frac{x^2}4$이므로 $n_x=\frac{x/4}{\sqrt{1-\frac{3x^2}{16}}}$이다. 이는 $x$에 대하여 증가하고 $x=0$에서 0, $x=\frac{4\sqrt5}5$에서 $\frac{1/\sqrt5}{\sqrt{2/5}}=\frac1{\sqrt2}$이다. 또 $(n_y,n_z)\parallel(y,z)$이므로 경도의 범위는 그대로 $0<\theta<\frac\pi3$이다.`,
        why:R`$K>0$인 곡면에서 가우스 사상은 일대일이라 $\iint K\,dA$는 단위구 위 상의 넓이예요. 회전대칭이라 "높이 차 × 각도" (아르키메데스 띠 공식)로 바로 계산돼요.`},
-      {t:'넓이', b:R`단위구에서 $0<n_x<\frac1{\sqrt2}$, 경도 폭 $\frac\pi3$: 넓이 $=\left(\frac1{\sqrt2}-0\right)\cdot\frac\pi3=\frac{\sqrt2\pi}6$.`}
+      {t:'넓이', b:R`단위구에서 $0<n_x<\frac1{\sqrt2}$이고 경도 폭이 $\frac\pi3$인 영역의 넓이는 아르키메데스 정리에 의하여 $\left(\frac1{\sqrt2}-0\right)\cdot\frac\pi3=\frac{\sqrt2\pi}6$이다. 따라서 $\iint_MK\,dA=\frac{\sqrt2\pi}6$이다.`}
     ]},
     {name:'회전면 공식으로', steps:[
-      {t:'적분', b:R`$x$축 회전, $r(x)=\sqrt{1-\frac{x^2}4}$: $\iint K\,dA=\frac\pi3\left[-\frac{r'}{\sqrt{1+r'^2}}\right]_0^{4\sqrt5/5}$. $-\frac{r'}{\sqrt{1+r'^2}}=n_x$와 같아 $\frac\pi3\cdot\frac1{\sqrt2}$ ✓`}
+      {t:'적분', b:R`(검산) $x$축 회전면으로 보면 $r(x)=\sqrt{1-\frac{x^2}4}$이고 $\iint K\,dA=\frac\pi3\left[-\frac{r'}{\sqrt{1+r'^2}}\right]_0^{4\sqrt5/5}$이다. $-\frac{r'}{\sqrt{1+r'^2}}=n_x$이므로 값은 $\frac\pi3\cdot\frac1{\sqrt2}$이다.`}
     ]}
   ],
   answer:R`$K=\dfrac{16}{25}$, $\displaystyle\iint_MK\,dA=\dfrac{\sqrt2\pi}6$`,
@@ -749,12 +757,13 @@ $$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$
   concepts:[C.revK, C.gaussbonnet],
   methods:[
     {name:'회전면 적분 공식', steps:[
-      {t:'정리', b:R`$E=1+r'^2$, $G=r^2$, $e=-\frac{r''}{\sqrt{1+r'^2}}$, $g=\frac r{\sqrt{1+r'^2}}$ (바깥 법선) → $K=-\frac{r''}{r(1+r'^2)^2}$. $K\,dA=-\frac{r''}{(1+r'^2)^{3/2}}du\,d\theta$.`},
-      {t:'적분', b:R`$\frac{d}{du}\left(\frac{r'}{\sqrt{1+r'^2}}\right)=\frac{r''}{(1+r'^2)^{3/2}}$ → $\iint_SK\,dA=-2\pi\left[\frac{r'}{\sqrt{1+r'^2}}\right]_{-1}^1=0$ ($r'(\pm1)=0$).`,
+      {t:'정리', b:R`회전면 $X(u,\theta)=(r(u)\cos\theta,r(u)\sin\theta,u)$, $r(u)=u^4-2u^2+5$에서 $E=1+r'^2$, $F=0$, $G=r^2$이고, 바깥 법선에 대하여 $e=-\frac{r''}{\sqrt{1+r'^2}}$, $g=\frac r{\sqrt{1+r'^2}}$이다. 따라서 $K=-\frac{r''}{r(1+r'^2)^2}$이고 $K\,dA=-\frac{r''}{(1+r'^2)^{3/2}}du\,d\theta$이다.`},
+      {t:'적분', b:R`$\frac{d}{du}\left(\frac{r'}{\sqrt{1+r'^2}}\right)=\frac{r''}{(1+r'^2)^{3/2}}$이고 $r'(u)=4u^3-4u$이므로 $r'(\pm1)=0$이다. 따라서
+$$\iint_SK\,dA=-2\pi\left[\frac{r'}{\sqrt{1+r'^2}}\right]_{-1}^1=0$$이다.`,
        why:R`$K$를 직접 적분하면 복잡하지만, 회전면에서 $K\,dA$는 완전미분이라 경계의 기울기 $r'$만 보면 돼요. 가우스–보네 관점에선 경계 원이 측지선(평행원이 $r'=0$인 곳)이라 $\kappa_g=0$이고 $\chi(\text{원통})=0$이라 0인 것과 같아요.`}
     ]},
     {name:'가우스–보네', steps:[
-      {t:'경계', b:R`$z=\pm1$인 평행원은 $r'=0$인 곳 → 측지선, $\kappa_g=0$. $S$는 원통(띠) → $\chi=0$. $\iint K\,dA+0=0$ ✓`}
+      {t:'경계', b:R`(검산) $z=\pm1$인 평행원은 $r'=0$인 곳이므로 측지선이고 $\kappa_g=0$이다. $S$는 띠 모양이므로 $\chi=0$이고, 가우스–보네 정리에 의하여 $\iint K\,dA+0=0$이다.`}
     ]}
   ],
   answer:R`$0$`,
@@ -767,8 +776,7 @@ $$M:x^2+4y^2+4z^2=4,\quad0<x<\frac{4\sqrt5}5,\quad0<z<\sqrt3y$$
   kind:'기입형',
   title:R`[기입형 12번] 포물면 $X=(u\cos v,u\sin v,\frac12u^2)$ 반원판 경계의 $\left|\int\kappa_g\,ds\right|$`,
   problem:R`(2014학년도 전공A 기입형 12번) 3차원 유클리드 공간 $\mathbb R^3$에 놓인 곡면
-$$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\pi)$$
-에 포함되는 영역 $S=\{X(u,v)\mid0\le u\le1,\ 0\le v\le\pi\}$가 있다. $S$의 경계(boundary) $\partial S$의 측지곡률을 $\kappa_g$라 할 때, $\partial S$의 측지곡률합(전측지곡률, total geodesic curvature) $\int_{\partial S}\kappa_g\,ds$의 절댓값을 구하시오. (단, $s$는 호의 길이를 나타내는 매개변수이다.) [2점]
+$$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\pi)$$에 포함되는 영역 $S=\{X(u,v)\mid0\le u\le1,\ 0\le v\le\pi\}$가 있다. $S$의 경계(boundary) $\partial S$의 측지곡률을 $\kappa_g$라 할 때, $\partial S$의 측지곡률합(전측지곡률, total geodesic curvature) $\int_{\partial S}\kappa_g\,ds$의 절댓값을 구하시오. (단, $s$는 호의 길이를 나타내는 매개변수이다.) [2점]
 ○ 도움말: 정칙곡선 $\alpha_1,\dots,\alpha_n$들로 이루어진 조각별 정칙곡선 $\alpha$의 측지곡률합은 $\int_\alpha\kappa_g\,ds=\sum_{i=1}^n\int_{\alpha_i}\kappa_g\,ds$로 정의된다.`,
   idea: R`가우스–보네: $\iint K+\int\kappa_g+\sum\theta=2\pi$. $\iint K$ = 가우스 상(반쪽 극관) $\pi\left(1-\frac1{\sqrt2}\right)$. 외각: $u=1$ 호 양 끝 직각 $\frac\pi2\times2$, 원점은 두 자오선이 이어진 매끄러운 점(0). → $\int\kappa_g=\frac\pi{\sqrt2}$.`,
   flow:[
@@ -781,13 +789,14 @@ $$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\p
   concepts:[C.gaussbonnet, C.gaussimg],
   methods:[
     {name:'가우스–보네', steps:[
-      {t:'곡률합', b:R`$\mathbf n\propto(-u\cos v,-u\sin v,1)$, $n_z=\frac1{\sqrt{1+u^2}}\in\left[\frac1{\sqrt2},1\right]$, 경도 폭 $\pi$ → 가우스 상 넓이 $\pi\left(1-\frac1{\sqrt2}\right)$ ($K>0$).`},
-      {t:'외각', b:R`경계: 위선 호($u=1$)와 자오선 $v=0$, $v=\pi$. 위선과 자오선은 직교 → 두 모서리 외각 각 $\frac\pi2$. 원점에서 $v=0$과 $v=\pi$ 자오선은 하나의 포물선(매끄러움) → 외각 0.`,
+      {t:'곡률합', b:R`$\mathbf n\propto(-u\cos v,-u\sin v,1)$이므로 $n_z=\frac1{\sqrt{1+u^2}}\in\left[\frac1{\sqrt2},1\right]$이고 경도의 폭은 $\pi$이다. $K>0$이므로 곡률합은 가우스 사상의 상의 넓이와 같고, $\iint_SK\,dA=\pi\left(1-\frac1{\sqrt2}\right)$이다.`},
+      {t:'외각', b:R`$\partial S$는 위선의 호($u=1$)와 자오선 $v=0$, $v=\pi$로 이루어진다. 위선과 자오선은 직교하므로 두 꼭짓점에서의 외각은 각각 $\frac\pi2$이다. 원점에서 두 자오선은 하나의 포물선을 이루어 매끄럽게 이어지므로 외각은 0이다.`,
        why:R`원점은 매개변수 $(u,v)$로는 꼭짓점처럼 보이지만, 곡면 위에서는 포물선 $z=\frac12x^2$ ($y=0$) 위의 매끄러운 점이에요. 여기서 외각을 $\frac\pi2$로 잘못 넣는 게 가장 흔한 실수예요.`},
-      {t:'답', b:R`$\int\kappa_g=2\pi-\pi\left(1-\frac1{\sqrt2}\right)-\pi=\frac\pi{\sqrt2}$. (자오선은 측지선이라 기여 0, 전부 위선 호에서 나옴.)`}
+      {t:'답', b:R`$S$는 원판과 위상동형이므로 $\chi=1$이고, 가우스–보네 정리에 의하여
+$$\int_{\partial S}\kappa_g\,ds=2\pi-\pi\left(1-\frac1{\sqrt2}\right)-\pi=\frac\pi{\sqrt2}$$이다. (자오선은 측지선이므로 이 값은 모두 위선 호에서 나온다.)`}
     ]},
     {name:'위선의 측지곡률 직접', steps:[
-      {t:'계산', b:R`위선 $u=1$: 반지름 1, 곡률 1, 곡면 법선과의 각 → $\kappa_g=\kappa\cos(\text{주법선과 접평면 사이 각})=\frac1{\sqrt2}$, 길이 $\pi$ → $\frac\pi{\sqrt2}$ ✓`}
+      {t:'계산', b:R`(검산) 위선 $u=1$은 반지름 1인 원이므로 곡률은 1이고, 측지곡률은 $\kappa_g=\kappa\cos\phi$ ($\phi$는 주법선과 접평면 사이의 각)$=\frac1{\sqrt2}$이다. 길이가 $\pi$이므로 측지곡률합은 $\frac\pi{\sqrt2}$이다.`}
     ]}
   ],
   answer:R`$\dfrac{\pi}{\sqrt2}=\dfrac{\sqrt2}2\pi$`,
@@ -813,10 +822,11 @@ $$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\p
   concepts:[C.parallelkg, C.meusnier, C.revsurf],
   methods:[
     {name:'위선의 측지곡률 공식', steps:[
-      {t:R`$\kappa_g$`, b:R`위선(반지름 $f$)의 곡률 $\frac1f$. 곡면 법선 방향 성분 $\kappa_n=\frac1{f\sqrt{1+f'^2}}$ → $\kappa_g=\sqrt{\frac1{f^2}-\kappa_n^2}=\frac{|f'|}{f\sqrt{1+f'^2}}$.`,
+      {t:R`$\kappa_g$`, b:R`반지름이 $f$인 위선의 곡률은 $\frac1f$이고, 그 중 곡면 법선 방향 성분인 법곡률은 $\kappa_n=\frac1{f\sqrt{1+f'^2}}$이다. $\kappa^2=\kappa_n^2+\kappa_g^2$이므로
+$$\kappa_g=\sqrt{\frac1{f^2}-\kappa_n^2}=\frac{|f'|}{f\sqrt{1+f'^2}}$$이다.`,
        why:R`위선이 측지선이 되는 건 단면 곡선이 그 점에서 수평($f'=0$)일 때예요 — 곡면의 "허리나 볼록한 부분"을 도는 원만 곡면 위에서 직진해요.`},
-      {t:R`$f$`, b:R`$f'(0)=f'(\frac23)=0$, 최고차 계수 2 → $f'(x)=6x\left(x-\frac23\right)=6x^2-4x$, $f=2x^3-2x^2+c$. $x=1$: $f'(1)=2$, $f(1)=c$ → $\frac{2}{c\sqrt5}=\frac25$ → $c=\sqrt5$. $f(0)=\sqrt5$.`},
-      {t:R`$K$`, b:R`$x$축 회전면: $K=-\frac{f''}{f(1+f'^2)^2}$. $x=0$: $f''(0)=-4$, $f'(0)=0$ → $K=\frac{4}{\sqrt5}=\frac{4\sqrt5}5$.`}
+      {t:R`$f$`, b:R`$\alpha$, $\beta$가 측지선이므로 $f'(0)=f'(\frac23)=0$이고, 최고차 계수가 2이므로 $f'(x)=6x\left(x-\frac23\right)=6x^2-4x$, $f=2x^3-2x^2+c$이다. $x=1$에서 $f'(1)=2$, $f(1)=c$이므로 $\frac{2}{c\sqrt5}=\frac25$에서 $c=\sqrt5$이고, $f(0)=\sqrt5$이다.`},
+      {t:R`$K$`, b:R`$x$축 회전면의 가우스곡률은 $K=-\frac{f''}{f(1+f'^2)^2}$이다. $x=0$에서 $f''(0)=-4$, $f'(0)=0$, $f(0)=\sqrt5$이므로 $K=\frac{4}{\sqrt5}=\frac{4\sqrt5}5$이다.`}
     ]}
   ],
   answer:R`$f(0)=\sqrt5$, $\alpha$ 위에서 $K=\dfrac{4\sqrt5}5$`,
@@ -829,8 +839,7 @@ $$M:X(u,v)=\left(u\cos v,\ u\sin v,\ \frac12u^2\right)\quad(u\ge0,\ 0\le v\le2\p
   kind:'서술형',
   title:R`$M:z=x^2-y^2$와 평면 $x+y+z=1$의 교선 $\gamma$, $p=(\frac12,\frac12,0)$의 $\kappa_g$, $\kappa_n$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 두 곡면 $M$, $N$을
-$$M=\{(x,y,z)\in\mathbb R^3\mid x^2-y^2-z=0\},$$ $$N=\{(x,y,z)\in\mathbb R^3\mid x+y+z=1\}$$
-이라 하고, 곡선 $\gamma$를 $M$과 $N$의 교선이라 하자. 곡면 $M$에 놓인 곡선으로서 $\gamma$의 점 $p=\left(\frac12,\frac12,0\right)$에서의 측지곡률(geodesic curvature)과 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
+$$M=\{(x,y,z)\in\mathbb R^3\mid x^2-y^2-z=0\},$$ $$N=\{(x,y,z)\in\mathbb R^3\mid x+y+z=1\}$$이라 하고, 곡선 $\gamma$를 $M$과 $N$의 교선이라 하자. 곡면 $M$에 놓인 곡선으로서 $\gamma$의 점 $p=\left(\frac12,\frac12,0\right)$에서의 측지곡률(geodesic curvature)과 법곡률(normal curvature)을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$T\parallel\nabla M\times\nabla N=(1,-1,-1)\times(1,1,1)\parallel(0,-1,1)$. $\kappa_n=\frac{\mathrm{II}(T)}{\mathrm I(T)}$: $\frac{-(2\cdot0-2\cdot\frac12)}{\sqrt3}=\frac1{\sqrt3}$. $\gamma$는 평면곡선 → 주법선 $\parallel T\times\mathbf n_N\parallel(-2,1,1)$, 곡면 법선과의 $\cos\phi=\frac{2\sqrt2}3$ → $\kappa=\frac{\sqrt6}4$, $\kappa_g=\kappa\sin\phi=\frac{\sqrt6}{12}$.`,
   flow:[
     {k:'calc', t:'n_M ∥ (1, −1, −1), n_N ∥ (1, 1, 1) at p', d:''},
@@ -843,14 +852,15 @@ $$M=\{(x,y,z)\in\mathbb R^3\mid x^2-y^2-z=0\},$$ $$N=\{(x,y,z)\in\mathbb R^3\mid
   concepts:[C.meusnier, C.monge],
   methods:[
     {name:'평면곡선의 주법선 이용', steps:[
-      {t:'접선', b:R`$p$에서 $\nabla(x^2-y^2-z)=(1,-1,-1)$, $\nabla(x+y+z)=(1,1,1)$. 외적 $(0,-2,2)$ → $T=\frac1{\sqrt2}(0,-1,1)$.`},
-      {t:R`$\kappa_n$`, b:R`$f=x^2-y^2$, $f_{xx}=2$, $f_{yy}=-2$, $f_{xy}=0$; $\mathbf n=\frac{(f_x,f_y,-1)}{\sqrt3}=\frac{(1,-1,-1)}{\sqrt3}$. 단위 $T=(a,b,c)$에서 $\kappa_n=\frac{-(2a^2-2b^2)}{\sqrt3}=\frac{-(0-1)}{\sqrt3}=\frac{\sqrt3}3$.`,
+      {t:'접선', b:R`$p$에서 $\nabla(x^2-y^2-z)=(1,-1,-1)$, $\nabla(x+y+z)=(1,1,1)$이고, 교선의 접선은 두 법선에 모두 수직이다. 외적이 $(0,-2,2)$이므로 $T=\frac1{\sqrt2}(0,-1,1)$이다.`},
+      {t:R`$\kappa_n$`, b:R`$M$은 $z=f(x,y)=x^2-y^2$의 그래프이고 $f_{xx}=2$, $f_{yy}=-2$, $f_{xy}=0$이다. 단위법선을 $\mathbf n=\frac{(f_x,f_y,-1)}{\sqrt3}=\frac{(1,-1,-1)}{\sqrt3}$으로 잡으면, 단위접벡터 $T=(a,b,c)$ 방향의 법곡률은
+$$\kappa_n=\frac{-(f_{xx}a^2+2f_{xy}ab+f_{yy}b^2)}{\sqrt3}=\frac{-(0-1)}{\sqrt3}=\frac{\sqrt3}3$$이다.`,
        why:R`법곡률은 "곡면과 방향"만으로 정해져서 곡선의 2계 정보가 필요 없어요. 그래프 곡면이면 $f$의 2계 도함수로 바로 계산돼요.`},
-      {t:R`$\kappa$, $\kappa_g$`, b:R`$\gamma$는 평면 $N$ 위 → 주법선 $N_\gamma\perp T$, $\perp\mathbf n_N$ → $N_\gamma\parallel T\times\mathbf n_N\parallel(-2,1,1)$. $\cos\phi=|N_\gamma\cdot\mathbf n_M|=\frac{4}{\sqrt6\sqrt3}=\frac{2\sqrt2}3$, $\sin\phi=\frac13$. $\kappa=\frac{\kappa_n}{\cos\phi}=\frac{1/\sqrt3}{2\sqrt2/3}=\frac{\sqrt6}4$, $\kappa_g=\kappa\sin\phi=\frac{\sqrt6}{12}$.`,
+      {t:R`$\kappa$, $\kappa_g$`, b:R`$\gamma$는 평면 $N$ 위에 있으므로 주법선 $N_\gamma$는 $T$와 $N$의 법선에 모두 수직이고, $N_\gamma\parallel T\times\mathbf n_N\parallel(-2,1,1)$이다. $N_\gamma$와 $\mathbf n_M$의 사잇각 $\phi$는 $\cos\phi=\frac{4}{\sqrt6\sqrt3}=\frac{2\sqrt2}3$, $\sin\phi=\frac13$을 만족한다. 뫼니에 정리 $\kappa_n=\kappa\cos\phi$에 의하여 $\kappa=\frac{1/\sqrt3}{2\sqrt2/3}=\frac{\sqrt6}4$이고, 측지곡률은 $\kappa_g=\kappa\sin\phi=\frac{\sqrt6}{12}$이다.`,
        why:R`교선의 곡률 $\kappa$를 직접 구하려면 매개화가 필요하지만, "평면 안의 곡선"이라는 사실 하나로 주법선 방향이 결정돼요. 그다음은 뫼니에 분해로 끝나요.`}
     ]},
     {name:'매개화 직접 (검산)', steps:[
-      {t:'매개화', b:R`$s=x+y$, $d=x-y$: $s+sd=1$ → $d=\frac{1-s}s$. $s=1$이 $p$. 곡률 공식으로 $\kappa=\frac{\sqrt6}4$, $\kappa_n=\frac{\sqrt3}3$, $\kappa_g=\sqrt{\kappa^2-\kappa_n^2}=\sqrt{\frac38-\frac13}=\frac{\sqrt6}{12}$ ✓`}
+      {t:'매개화', b:R`(검산) $s=x+y$, $d=x-y$라 하면 두 식에서 $s+sd=1$, 즉 $d=\frac{1-s}s$이고 $s=1$이 $p$에 대응한다. 이 매개화로 곡률을 계산하면 $\kappa=\frac{\sqrt6}4$이고, $\kappa_g=\sqrt{\kappa^2-\kappa_n^2}=\sqrt{\frac38-\frac13}=\frac{\sqrt6}{12}$이다.`}
     ]}
   ],
   answer:R`측지곡률 $\dfrac{\sqrt6}{12}$, 법곡률 $\dfrac{\sqrt3}3$`,
@@ -863,8 +873,7 @@ $$M=\{(x,y,z)\in\mathbb R^3\mid x^2-y^2-z=0\},$$ $$N=\{(x,y,z)\in\mathbb R^3\mid
   kind:'서술형',
   title:R`구 $x^2+y^2+z^2=4$와 원기둥 $(x-1)^2+y^2=1$의 교선: $\gamma(\theta)$와 $(0,0,2)$의 $|\kappa_g|$`,
   problem:R`3차원 유클리드 공간 $\mathbb R^3$에서 곡선 $\gamma$를 두 곡면
-$$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ z>0\}$$
-의 교선이라 하자. 그림에서의 각 $\theta$ $(0<\theta<2\pi)$를 매개변수로 하는 곡선 $\gamma:(0,2\pi)\to\mathbb R^3$의 매개변수표현(parametrized representation) $\gamma(\theta)$를 하나 구하시오. 또한 곡면 $S_1$ 위에 놓인 곡선으로서 $\gamma$의 점 $(0,0,2)$에서의 측지곡률(geodesic curvature)의 절댓값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ z>0\}$$의 교선이라 하자. 그림에서의 각 $\theta$ $(0<\theta<2\pi)$를 매개변수로 하는 곡선 $\gamma:(0,2\pi)\to\mathbb R^3$의 매개변수표현(parametrized representation) $\gamma(\theta)$를 하나 구하시오. 또한 곡면 $S_1$ 위에 놓인 곡선으로서 $\gamma$의 점 $(0,0,2)$에서의 측지곡률(geodesic curvature)의 절댓값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$\gamma=(1+\cos\theta,\sin\theta,z)$, $z^2=4-(2+2\cos\theta)=4\sin^2\frac\theta2$ → $z=2\sin\frac\theta2$. $(0,0,2)$: $\theta=\pi$. $\gamma'=(0,-1,0)$, $\gamma''=(1,0,-\frac12)$ → $\kappa=\frac{\sqrt5}2$. 구 반지름 2 → $|\kappa_n|=\frac12$ → $|\kappa_g|=\sqrt{\frac54-\frac14}=1$.`,
   flow:[
     {k:'calc', t:'γ(θ) = (1 + cos θ, sin θ, 2 sin(θ/2))', d:'z² = 2 − 2cos θ'},
@@ -877,9 +886,9 @@ $$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ 
   concepts:[C.meusnier, C.kformula],
   methods:[
     {name:'곡률 → 뫼니에 분해', steps:[
-      {t:'매개화', b:R`$S_2$ 위: $x=1+\cos\theta$, $y=\sin\theta$. $S_1$: $z^2=4-(1+\cos\theta)^2-\sin^2\theta=2-2\cos\theta=4\sin^2\frac\theta2$, $z>0$, $0<\theta<2\pi$ → $z=2\sin\frac\theta2$.`},
-      {t:R`$\kappa$`, b:R`$\gamma'=(-\sin\theta,\cos\theta,\cos\frac\theta2)\to(0,-1,0)$, $\gamma''=(-\cos\theta,-\sin\theta,-\frac12\sin\frac\theta2)\to(1,0,-\frac12)$. $\gamma'\times\gamma''=\left(\frac12,0,1\right)$, 크기 $\frac{\sqrt5}2$, $|\gamma'|=1$ → $\kappa=\frac{\sqrt5}2$.`},
-      {t:R`$\kappa_g$`, b:R`구는 모든 점·방향에서 $|\kappa_n|=\frac1R=\frac12$. $\kappa^2=\kappa_n^2+\kappa_g^2$ → $|\kappa_g|=\sqrt{\frac54-\frac14}=1$.`,
+      {t:'매개화', b:R`$\gamma$는 $S_2$ 위에 있으므로 $x=1+\cos\theta$, $y=\sin\theta$로 놓을 수 있다. $S_1$의 식에 대입하면 $z^2=4-(1+\cos\theta)^2-\sin^2\theta=2-2\cos\theta=4\sin^2\frac\theta2$이고, $z>0$, $0<\theta<2\pi$이므로 $z=2\sin\frac\theta2$이다. 따라서 $\gamma(\theta)=\left(1+\cos\theta,\ \sin\theta,\ 2\sin\frac\theta2\right)$이다.`},
+      {t:R`$\kappa$`, b:R`$\gamma'=(-\sin\theta,\cos\theta,\cos\frac\theta2)$, $\gamma''=(-\cos\theta,-\sin\theta,-\frac12\sin\frac\theta2)$이므로 주어진 점($\theta=\pi$)에서 $\gamma'=(0,-1,0)$, $\gamma''=(1,0,-\frac12)$이다. $\gamma'\times\gamma''=\left(\frac12,0,1\right)$의 크기는 $\frac{\sqrt5}2$이고 $|\gamma'|=1$이므로 $\kappa=\frac{\sqrt5}2$이다.`},
+      {t:R`$\kappa_g$`, b:R`반지름 2인 구는 모든 점과 모든 방향에서 $|\kappa_n|=\frac1R=\frac12$이다. $\kappa^2=\kappa_n^2+\kappa_g^2$이므로 $|\kappa_g|=\sqrt{\frac54-\frac14}=1$이다.`,
        why:R`구면에서는 법곡률이 방향과 상관없이 $\frac1R$이라 계산할 게 없어요. 곡선의 곡률 $\kappa$ 하나만 구하면 측지곡률이 바로 나와요.`}
     ]}
   ],
@@ -905,10 +914,11 @@ $$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ 
   concepts:[C.geodesic, C.eulerf, C.meusnier],
   methods:[
     {name:'전개 + 오일러 공식', steps:[
-      {t:'주곡률', b:R`모선은 직선 → 그 방향 법곡률 0 → 주곡률 $\kappa_1=0$. 위선(반지름 $\rho=3\sin\alpha=\frac34$)의 곡률 $\frac43$, 곡면 법선과 이루는 각이 $\alpha$라 법곡률 $\frac43\cos\alpha=\frac43\cdot\frac{\sqrt{15}}4=\frac{\sqrt{15}}3=\kappa_2$.`,
+      {t:'주곡률', b:R`원뿔의 반꼭지각을 $\alpha$라 하면 $\sin\alpha=\frac14$, $\cos\alpha=\frac{\sqrt{15}}4$이다. 모선은 직선이므로 그 방향의 법곡률은 0이고, 주곡률 하나는 $\kappa_1=0$이다. $p$는 꼭짓점에서 거리가 3이므로 $p$를 지나는 위선의 반지름은 $\rho=3\sin\alpha=\frac34$이고 곡률은 $\frac43$이다. 위선의 주법선과 곡면 법선이 이루는 각이 $\alpha$이므로 $\kappa_2=\frac43\cos\alpha=\frac{\sqrt{15}}3$이다.`,
        why:R`원뿔은 펼칠 수 있는 곡면이라 $K=0$, 한 주곡률이 0이에요(모선 방향). 나머지는 위선을 뫼니에로 분해해 법곡률만 취하면 돼요.`},
-      {t:'측지선 방향', b:R`옆면을 펼치면 반지름 4, 중심각 $2\pi\cdot\frac14=\frac\pi2$인 부채꼴. $q$는 한 변 위 반지름 4, 한 바퀴 돈 $p$는 다른 변 위 반지름 3: $q=(4,0)$, $p=(0,3)$. 측지선 = 선분, 방향 $(-4,3)/5$. $p$에서 모선(반지름 방향 $(0,1)$)과의 각 $\cos\theta=\frac35$, $\sin\theta=\frac45$.`},
-      {t:R`$\kappa$`, b:R`측지선 → $\kappa_g=0$ → $\kappa=|\kappa_n|=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta=\frac{\sqrt{15}}3\cdot\frac{16}{25}=\frac{16\sqrt{15}}{75}$.`}
+      {t:'측지선 방향', b:R`옆면을 펼치면 반지름 4, 중심각 $2\pi\cdot\frac14=\frac\pi2$인 부채꼴이 된다. $q$는 한 변 위의 반지름 4인 점, 한 바퀴 돈 $p$는 다른 변 위의 반지름 3인 점이므로 $q=(4,0)$, $p=(0,3)$으로 놓을 수 있다. 측지선은 전개도에서 선분이므로 방향은 $\frac{(-4,3)}5$이고, $p$에서 모선 방향 $(0,1)$과의 사잇각 $\theta$는 $\cos\theta=\frac35$, $\sin\theta=\frac45$를 만족한다.`},
+      {t:R`$\kappa$`, b:R`$\gamma$는 측지선이므로 $\kappa_g=0$이고 $\kappa=|\kappa_n|$이다. 오일러 공식에 의하여
+$$\kappa=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta=\frac{\sqrt{15}}3\cdot\frac{16}{25}=\frac{16\sqrt{15}}{75}$$이다.`}
     ]}
   ],
   answer:R`$\kappa_1=0$, $\kappa_2=\dfrac{\sqrt{15}}3$, $\kappa=\dfrac{16\sqrt{15}}{75}$`,
@@ -937,8 +947,8 @@ $$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ 
   concepts:[C.frenet],
   methods:[
     {name:'프레네 + 반례', steps:[
-      {t:'ㄱ, ㄴ', b:R`단위속력으로 재매개화. ㄱ: $T'=\kappa N=0$ → $T$ 상수 → 직선. ㄴ: $\kappa\ne0$($\tau$ 정의됨), $B'=-\tau N=0$ → $B$ 상수, $\frac{d}{ds}[(\alpha-\alpha(0))\cdot B]=T\cdot B=0$ → 평면 위.`},
-      {t:'ㄷ', b:R`나선 $(\cos t,\sin t,t)$: $\kappa=\frac12$ 상수인데 평면에 없어 원 아님 ✗. (곡률 상수 + $\tau=0$이어야 원.) 답 ③`,
+      {t:'ㄱ, ㄴ', b:R`단위속력으로 재매개화하여 생각한다. ㄱ: $T'=\kappa N=0$이면 $T$가 상수이므로 $C$는 직선이다. ㄴ: $\tau$가 정의되므로 $\kappa\ne0$이고, $B'=-\tau N=0$이므로 $B$는 상수이다. $\frac{d}{ds}[(\alpha-\alpha(0))\cdot B]=T\cdot B=0$이므로 $(\alpha-\alpha(0))\cdot B=0$이고, $C$는 평면 위에 있다. 따라서 ㄱ, ㄴ은 참이다.`},
+      {t:'ㄷ', b:R`ㄷ: 나선 $(\cos t,\sin t,t)$는 곡률이 $\frac12$로 일정하지만 평면 위에 있지 않으므로 원이 아니다(곡률이 일정하고 $\tau=0$이어야 원이다). 따라서 ㄷ은 거짓이고 답은 ③이다.`,
        why:R`곡선은 곡률과 비틀림률 두 개로 결정돼요(기본정리). 곡률만으로는 부족하다는 걸 나선 하나로 보이는 게 표준 반례예요.`}
     ]}
   ],
@@ -967,8 +977,8 @@ $$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ 
   concepts:[C.egregium],
   methods:[
     {name:'놀라운 정리', steps:[
-      {t:'ㄱ', b:R`위로의 등장사상은 전단사이고 제1기본형식을 보존 → $f^{-1}$도 보존 ✓.`},
-      {t:'ㄴ, ㄷ', b:R`$K$는 제1기본형식만으로 결정 → $K_S=0$ ✓. $H$는 제2기본형식에 의존: 평면을 감은 원기둥($f(u,v)=(\cos u,\sin u,v)$, 위로는 아니지만 국소 등장)은 $H=\frac12\ne0$ ✗. ④`,
+      {t:'ㄱ', b:R`ㄱ: 위로의 등장사상은 전단사이고 제1기본형식을 보존하므로 그 역사상도 제1기본형식을 보존한다. 따라서 $f^{-1}$도 등장사상이고 ㄱ은 참이다.`},
+      {t:'ㄴ, ㄷ', b:R`ㄴ: 가우스의 빼어난 정리에 의하여 $K$는 제1기본형식만으로 결정되므로 $K_S=K_{\mathbb R^2}=0$이고 ㄴ은 참이다. ㄷ: $H$는 제2기본형식에 의존한다. 평면을 감은 원기둥 $f(u,v)=(\cos u,\sin u,v)$는 (위로는 아니지만) 국소 등장사상인데 $H=\frac12\ne0$이므로 ㄷ은 거짓이다. 답은 ④이다.`,
        why:R`"등장사상으로 보존되는 것 = 내재적(intrinsic) 양"이에요. $K$는 내재적이고 $H$는 외재적이라 구분하는 게 이 문제의 전부예요.`}
     ]}
   ],
@@ -983,8 +993,7 @@ $$S_1=\{(x,y,z)\mid x^2+y^2+z^2=4,\ z>0\},$$ $$S_2=\{(x,y,z)\mid(x-1)^2+y^2=1,\ 
   title:R`[1차 33번] 나선 $\alpha=(3\cos\frac t5,3\sin\frac t5,\frac45t)$와 $\beta$ ($z$ 부호 반대): $\kappa$, $\tau$, 회전 합동`,
   problem:R`(2013학년도 1차 33번) 좌표공간에서 두 단위속력 곡선
 $$\alpha(t)=\left(3\cos\tfrac t5,\ 3\sin\tfrac t5,\ \tfrac45t\right),$$
-$$\beta(t)=\left(3\cos\tfrac t5,\ 3\sin\tfrac t5,\ -\tfrac45t\right)$$
-에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
+$$\beta(t)=\left(3\cos\tfrac t5,\ 3\sin\tfrac t5,\ -\tfrac45t\right)$$에 대하여 옳은 것만을 <보기>에서 있는 대로 고른 것은?
 <보기>
 ㄱ. 곡선 $\alpha$의 곡률(curvature) $\kappa_\alpha$와 곡선 $\beta$의 곡률 $\kappa_\beta$에 대하여 $\kappa_\alpha=\kappa_\beta$이다.
 ㄴ. 곡선 $\alpha$의 열률(꼬임률, 비틀림률, torsion) $\tau_\alpha$와 곡선 $\beta$의 열률 $\tau_\beta$에 대하여 $\tau_\alpha=-\tau_\beta$이다.
@@ -1001,8 +1010,8 @@ $$\beta(t)=\left(3\cos\tfrac t5,\ 3\sin\tfrac t5,\ -\tfrac45t\right)$$
   concepts:[C.congr, C.frenet],
   methods:[
     {name:'곡률·비틀림률 계산 + 불변성', steps:[
-      {t:'ㄱ, ㄴ', b:R`$\alpha''=-\frac3{25}(\cos\frac t5,\sin\frac t5,0)$ → $\kappa=\frac3{25}$ (둘 다). $\tau=\frac{\det(\alpha',\alpha'',\alpha''')}{\kappa^2}$: $\alpha$는 $\frac4{25}$, $\beta$는 $z$ 부호만 달라 $-\frac4{25}$ ✓✓.`},
-      {t:'ㄷ', b:R`$\det L=1$인 직교변환(회전)은 $T,N,B$를 회전시켜 $\tau=-B'\cdot N$을 보존. $\tau_\beta\ne\tau_\alpha$이므로 그런 $L$은 없음 ✗. ($z\mapsto-z$ 반사, $\det=-1$은 가능.) ③`,
+      {t:'ㄱ, ㄴ', b:R`ㄱ, ㄴ: $\alpha''=-\frac3{25}(\cos\frac t5,\sin\frac t5,0)$이므로 두 곡선 모두 $\kappa=\frac3{25}$이다. $\tau=\frac{\det(\alpha',\alpha'',\alpha''')}{\kappa^2}$로 계산하면 $\alpha$는 $\frac4{25}$이고, $\beta$는 $z$성분의 부호만 다르므로 $-\frac4{25}$이다. 따라서 ㄱ, ㄴ은 참이다.`},
+      {t:'ㄷ', b:R`ㄷ: $\det L=1$인 직교변환(회전)은 $T,N,B$를 함께 회전시키므로 $\tau=-B'\cdot N$을 보존한다. $\tau_\beta\ne\tau_\alpha$이므로 그러한 $L$은 없고 ㄷ은 거짓이다. ($z\mapsto-z$인 반사는 $\det=-1$이다.) 답은 ③이다.`,
        why:R`반사는 오른손 좌표계를 왼손으로 바꿔서 $B=T\times N$의 방향을 뒤집어요. 그래서 비틀림률 부호가 바뀌어요 — 거울 속 오른나사가 왼나사가 되는 것과 같아요.`}
     ]}
   ],
@@ -1016,8 +1025,7 @@ $$\beta(t)=\left(3\cos\tfrac t5,\ 3\sin\tfrac t5,\ -\tfrac45t\right)$$
   isNew:true, year:2013, type:'1차', cat:'gauss', pts:2, kind:'객관식',
   title:R`[1차 34번] 원환면 $(\sqrt{x^2+y^2}-2)^2+z^2=1$과 $y+z=0$의 교선, $(1,0,0)$의 $|\kappa_n|$`,
   problem:R`(2013학년도 1차 34번) 좌표공간에 원환면(torus)
-$$T=\{(x,y,z)\mid(\sqrt{x^2+y^2}-2)^2+z^2=1\}$$
-과 평면 $P=\{(x,y,z)\mid y+z=0\}$이 있다. 원환면 $T$와 평면 $P$의 교집합에 놓여 있는 단위속력 곡선 $\alpha:(-1,1)\to T\cap P$가 $\alpha(0)=(1,0,0)$을 만족시킬 때, 점 $(1,0,0)$에서 곡선 $\alpha$의 원환면 $T$에 대한 법곡률(normal curvature)의 절댓값은?
+$$T=\{(x,y,z)\mid(\sqrt{x^2+y^2}-2)^2+z^2=1\}$$과 평면 $P=\{(x,y,z)\mid y+z=0\}$이 있다. 원환면 $T$와 평면 $P$의 교집합에 놓여 있는 단위속력 곡선 $\alpha:(-1,1)\to T\cap P$가 $\alpha(0)=(1,0,0)$을 만족시킬 때, 점 $(1,0,0)$에서 곡선 $\alpha$의 원환면 $T$에 대한 법곡률(normal curvature)의 절댓값은?
 ① 0　② $\frac13$　③ $\frac23$　④ 1　⑤ $\frac43$`,
   idea: R`$(1,0,0)$은 안쪽 적도. 주방향: 위선($y$방향, $\kappa_n=+1$)과 자오선($z$방향, $\kappa_n=-1$) (법선 $(-1,0,0)$ 기준). 교선 방향 $T\parallel(0,1,-1)$ → 두 주방향과 $45^\circ$ → 오일러: $\frac12(1)+\frac12(-1)=0$. ①`,
   flow:[
@@ -1030,13 +1038,13 @@ $$T=\{(x,y,z)\mid(\sqrt{x^2+y^2}-2)^2+z^2=1\}$$
   concepts:[C.eulerf, C.revsurf],
   methods:[
     {name:'주방향 + 오일러 공식', steps:[
-      {t:'방향', b:R`$F=(r-2)^2+z^2$: $(1,0,0)$에서 $\nabla F=(-2,0,0)$. $\nabla P=(0,1,1)$. 접선 $\parallel(0,2,-2)$ → $T=\frac{(0,1,-1)}{\sqrt2}$: 위선 방향 $(0,1,0)$과 자오선 방향 $(0,0,1)$ 사이 $45^\circ$.`},
-      {t:'주곡률', b:R`회전면이라 위선·자오선이 주방향. 법선 $\mathbf n=(-1,0,0)$(관 바깥쪽): 자오선 원(중심 $(2,0,0)$, 반지름 1)의 곡률벡터는 $+x$ → $\kappa_n=-1$. 위선 원(중심 원점, 반지름 1)의 곡률벡터는 $-x$ → $\kappa_n=+1$.`,
+      {t:'방향', b:R`$F=(r-2)^2+z^2$ ($r=\sqrt{x^2+y^2}$)이라 하면 $(1,0,0)$에서 $\nabla F=(-2,0,0)$이고 평면의 법선은 $(0,1,1)$이다. 교선의 접선은 두 법선에 수직이므로 $T=\frac{(0,1,-1)}{\sqrt2}$이고, 이는 위선 방향 $(0,1,0)$과 자오선 방향 $(0,0,1)$ 사이의 $45^\circ$ 방향이다.`},
+      {t:'주곡률', b:R`회전면에서는 위선과 자오선 방향이 주방향이다. 법선을 $\mathbf n=(-1,0,0)$(관의 바깥쪽)으로 잡으면, 자오선 원(중심 $(2,0,0)$, 반지름 1)의 곡률벡터는 $+x$ 방향이므로 $\kappa_n=-1$이고, 위선 원(중심 원점, 반지름 1)의 곡률벡터는 $-x$ 방향이므로 $\kappa_n=+1$이다.`,
        why:R`원환면 안쪽은 말안장 모양($K<0$)이라 두 주곡률의 부호가 반대예요. 정확히 $45^\circ$ 방향이면 두 값이 상쇄되어 법곡률이 0 — 점근방향이에요.`},
-      {t:'답', b:R`$\kappa_n=1\cdot\frac12+(-1)\cdot\frac12=0$. ①`}
+      {t:'답', b:R`오일러 공식에 의하여 $\kappa_n=1\cdot\frac12+(-1)\cdot\frac12=0$이므로 답은 ①이다.`}
     ]},
     {name:'헤시안 직접 (검산)', steps:[
-      {t:'계산', b:R`$\kappa_n=\frac{T^THT}{|\nabla F|}$, $(1,0,0)$에서 $F_{yy}=2(r-2)/r\cdot$… $=-2$, $F_{zz}=2$, $F_{yz}=0$ → $T^THT=\frac{-2+2}2=0$ ✓`}
+      {t:'계산', b:R`(검산) 음함수 곡면의 법곡률은 $\kappa_n=\frac{T^THT}{|\nabla F|}$이다. $(1,0,0)$에서 $F_{yy}=-2$, $F_{zz}=2$, $F_{yz}=0$이므로 $T^THT=\frac{-2+2}2=0$이다.`}
     ]}
   ],
   answer:R`① $0$`,
