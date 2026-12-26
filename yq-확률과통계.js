@@ -14,11 +14,11 @@ window.YQ['확률과 통계'] = [
  concepts:[C.mgf, C.indep],
  methods:[
   {name:'재생성', steps:[
-   {t:'MGF', b:R`$M_{X+Y}(t)=M_X(t)M_Y(t)=e^{2(e^t-1)}e^{3(e^t-1)}=e^{5(e^t-1)}$ → $X+Y\sim\mathrm{Poi}(5)$.`, why:R`독립이면 합의 MGF는 MGF의 곱이고, MGF가 같으면 분포가 같아요.`},
-   {t:'확률', b:R`$P(X+Y=2)=e^{-5}\dfrac{5^2}{2!}=\dfrac{25}{2}e^{-5}$.`}
+   {t:'MGF', b:R`$X$와 $Y$가 독립이므로 $M_{X+Y}(t)=M_X(t)M_Y(t)=e^{2(e^t-1)}e^{3(e^t-1)}=e^{5(e^t-1)}$이다. 적률생성함수의 유일성에 의하여 $X+Y\sim\mathrm{Poi}(5)$이다.`, why:R`독립이면 합의 MGF는 MGF의 곱이고, MGF가 같으면 분포가 같아요.`},
+   {t:'확률', b:R`따라서 $P(X+Y=2)=e^{-5}\dfrac{5^2}{2!}=\dfrac{25}{2}e^{-5}$이다.`}
   ]},
   {name:'직접 합', steps:[
-   {t:'경우 나누기', b:R`$\sum_{k=0}^2P(X=k)P(Y=2-k)=e^{-5}\left(\frac{3^2}{2}+2\cdot3+\frac{2^2}{2}\right)=e^{-5}\cdot\frac{9+12+4}{2}=\frac{25}2e^{-5}$ ✓`}
+   {t:'경우 나누기', b:R`$X=k$인 경우로 나누면 독립성에 의하여 $P(X+Y=2)=\sum_{k=0}^2P(X=k)P(Y=2-k)=e^{-5}\left(\frac{3^2}{2}+2\cdot3+\frac{2^2}{2}\right)=e^{-5}\cdot\frac{9+12+4}{2}=\frac{25}2e^{-5}$이다.`}
   ]}
  ],
  answer:R`$\dfrac{25}{2}e^{-5}$`,
@@ -36,15 +36,15 @@ window.YQ['확률과 통계'] = [
  concepts:[C.conv, C.expo, C.gammam],
  methods:[
   {name:'합성곱', steps:[
-   {t:'적분 범위', b:R`$f_X(x)f_Y(z-x)\ne0$ ⟺ $x>0$, $z-x>0$ → $0<x<z$ (그리고 $z>0$).`, why:R`합성곱에서 가장 많이 틀리는 곳이 적분 범위예요. 두 밀도가 동시에 0이 아닌 구간을 먼저 잡아요.`},
-   {t:'(1)', b:R`$f_Z(z)=\int_0^z e^{-x}e^{-(z-x)}dx=\int_0^z e^{-z}dx=ze^{-z}\ (z>0)$.`},
-   {t:'(2)', b:R`$\int_0^2 ze^{-z}dz=\left[-ze^{-z}\right]_0^2+\int_0^2e^{-z}dz=-2e^{-2}+1-e^{-2}=1-3e^{-2}$.`}
+   {t:'적분 범위', b:R`합성곱의 피적분함수 $f_X(x)f_Y(z-x)$가 0이 아니려면 $x>0$이고 $z-x>0$이어야 하므로 적분 범위는 $0<x<z$이고, $z>0$이다.`, why:R`합성곱에서 가장 많이 틀리는 곳이 적분 범위예요. 두 밀도가 동시에 0이 아닌 구간을 먼저 잡아요.`},
+   {t:'(1)', b:R`(1) 따라서 $z>0$에서 $f_Z(z)=\int_0^z e^{-x}e^{-(z-x)}dx=\int_0^z e^{-z}dx=ze^{-z}$이다.`},
+   {t:'(2)', b:R`(2) 부분적분을 하면 $P(Z\le2)=\int_0^2 ze^{-z}dz=\left[-ze^{-z}\right]_0^2+\int_0^2e^{-z}dz=-2e^{-2}+1-e^{-2}=1-3e^{-2}$이다.`}
   ]},
   {name:'MGF와 감마분포', steps:[
-   {t:'MGF', b:R`$M_Z(t)=\left(\frac1{1-t}\right)^2$ → $Z\sim\Gamma(2,1)$, 밀도 $\frac{1}{\Gamma(2)}z e^{-z}=ze^{-z}$ ✓.`}
+   {t:'MGF', b:R`$X$, $Y$의 적률생성함수는 $\frac1{1-t}$이고 독립이므로 $M_Z(t)=\left(\frac1{1-t}\right)^2$이다. 따라서 $Z\sim\Gamma(2,1)$이고 밀도는 $\frac{1}{\Gamma(2)}z e^{-z}=ze^{-z}$이다.`}
   ]},
   {name:'영역의 확률 (2)', steps:[
-   {t:'이중적분', b:R`$P(X+Y\le2)=\int_0^2\int_0^{2-x}e^{-x-y}dy\,dx=\int_0^2(e^{-x}-e^{-2})dx=1-e^{-2}-2e^{-2}$ ✓`}
+   {t:'이중적분', b:R`영역의 확률로 직접 계산하면 $P(X+Y\le2)=\int_0^2\int_0^{2-x}e^{-x-y}dy\,dx=\int_0^2(e^{-x}-e^{-2})dx=1-e^{-2}-2e^{-2}$이다.`}
   ]}
  ],
  answer:R`(1) $f_Z(z)=ze^{-z}\ (z>0)$ (2) $1-3e^{-2}$`,
@@ -60,12 +60,12 @@ window.YQ['확률과 통계'] = [
  concepts:[C.minsurv, C.unif, C.survival],
  methods:[
   {name:'누적분포함수', steps:[
-   {t:'최댓값', b:R`$P(M\le x)=P(\text{셋 다}\le x)=x^3$ → $f_M=3x^2$, $E(M)=\int_0^13x^3dx=\frac34$.`},
-   {t:'최솟값', b:R`$P(m>x)=(1-x)^3$ → $E(m)=\int_0^1P(m>x)dx=\frac14$.`, why:R`음이 아닌 확률변수는 $E(X)=\int_0^\infty P(X>x)dx$로 구하면 빨라요.`},
-   {t:'답', b:R`$E(M-m)=\frac34-\frac14=\frac12$.`}
+   {t:'최댓값', b:R`$M\le x$인 것은 세 값이 모두 $x$ 이하인 것과 동치이므로 독립성에 의하여 $P(M\le x)=x^3$이다. 따라서 $f_M(x)=3x^2$이고 $E(M)=\int_0^13x^3dx=\frac34$이다.`},
+   {t:'최솟값', b:R`$m>x$인 것은 세 값이 모두 $x$보다 큰 것과 동치이므로 $P(m>x)=(1-x)^3$이다. 음이 아닌 확률변수에 대하여 $E(m)=\int_0^1P(m>x)dx$이므로 $E(m)=\frac14$이다.`, why:R`음이 아닌 확률변수는 $E(X)=\int_0^\infty P(X>x)dx$로 구하면 빨라요.`},
+   {t:'답', b:R`기댓값의 선형성에 의하여 $E(M-m)=\frac34-\frac14=\frac12$이다.`}
   ]},
   {name:'균등 순서통계량 공식', steps:[
-   {t:'공식', b:R`$U(0,1)$ $n$개에서 $E(X_{(k)})=\frac{k}{n+1}$ → $\frac34-\frac14=\frac12$.`}
+   {t:'공식', b:R`$U(0,1)$에서 뽑은 $n$개의 표본에서 $k$번째 순서통계량의 기댓값은 $E(X_{(k)})=\frac{k}{n+1}$이므로 $E(M-m)=\frac34-\frac14=\frac12$이다.`}
   ]}
  ],
  answer:R`$\dfrac12$`,
@@ -83,11 +83,11 @@ window.YQ['확률과 통계'] = [
  concepts:[C.minsurv, C.expo, C.survival],
  methods:[
   {name:'생존함수 + 무기억성', steps:[
-   {t:'(1)', b:R`$P(Y>y)=\prod P(X_i>y)=e^{-6y}$ → $Y$는 밀도 $6e^{-6y}$인 지수분포. $P(Y>\frac12)=e^{-3}$.`},
-   {t:'(2) 간격 분해', b:R`$W=Y+(\text{두 번째까지 추가 시간})+(\text{마지막까지 추가 시간})$. 무기억성으로 남은 2개의 최솟값은 율 4, 남은 1개는 율 2인 지수분포 → $E(W)=\frac16+\frac14+\frac12=\frac{11}{12}$.`, why:R`지수분포는 '지금까지 기다린 시간'을 잊기 때문에, 하나가 끝난 순간 남은 것들은 새로 시작한 것과 같아요.`}
+   {t:'(1)', b:R`(1) 독립성에 의하여 $P(Y>y)=\prod P(X_i>y)=(e^{-2y})^3=e^{-6y}$이므로 $Y$는 밀도가 $6e^{-6y}$인 지수분포를 따른다. 따라서 $P(Y>\frac12)=e^{-3}$이다.`},
+   {t:'(2) 간격 분해', b:R`(2) $W$를 첫 고장까지의 시간 $Y$, 두 번째 고장까지의 추가 시간, 마지막 고장까지의 추가 시간의 합으로 분해한다. 지수분포의 무기억성에 의하여 남은 2개 중 최솟값까지의 추가 시간은 율 4, 남은 1개까지의 추가 시간은 율 2인 지수분포를 따른다. 따라서 $E(W)=\frac16+\frac14+\frac12=\frac{11}{12}$이다.`, why:R`지수분포는 '지금까지 기다린 시간'을 잊기 때문에, 하나가 끝난 순간 남은 것들은 새로 시작한 것과 같아요.`}
   ]},
   {name:'적분 (2)', steps:[
-   {t:'생존함수 적분', b:R`$P(W>w)=1-(1-e^{-2w})^3=3e^{-2w}-3e^{-4w}+e^{-6w}$ → $E(W)=\frac32-\frac34+\frac16=\frac{18-9+2}{12}=\frac{11}{12}$.`}
+   {t:'생존함수 적분', b:R`$P(W>w)=1-(1-e^{-2w})^3=3e^{-2w}-3e^{-4w}+e^{-6w}$이므로 $E(W)=\int_0^\infty P(W>w)dw=\frac32-\frac34+\frac16=\frac{18-9+2}{12}=\frac{11}{12}$이다.`}
   ]}
  ],
  answer:R`(1) 밀도 $6e^{-6y}$인 지수분포, $e^{-3}$ (2) $\dfrac{11}{12}$`,
@@ -103,11 +103,11 @@ window.YQ['확률과 통계'] = [
  concepts:[C.monotr, C.expo, C.lotus],
  methods:[
   {name:'분포 구하기', steps:[
-   {t:'생존함수', b:R`$P(Y>y)=P(-2\ln U>y)=P(U<e^{-y/2})=e^{-y/2}$ ($y>0$) → 평균 $2$인 지수분포.`},
-   {t:'2차 적률', b:R`$E(Y)=2$, $\mathrm{Var}(Y)=4$ → $E(Y^2)=4+4=8$.`}
+   {t:'생존함수', b:R`$y>0$에서 $P(Y>y)=P(-2\ln U>y)=P(U<e^{-y/2})=e^{-y/2}$이므로 $Y$는 평균이 2인 지수분포를 따른다.`},
+   {t:'2차 적률', b:R`따라서 $E(Y)=2$, $\mathrm{Var}(Y)=4$이고 $E(Y^2)=\mathrm{Var}(Y)+E(Y)^2=4+4=8$이다.`}
   ]},
   {name:'LOTUS', steps:[
-   {t:'적분', b:R`$E(Y^2)=\int_0^1 4(\ln u)^2du=4\cdot2=8$ ($\int_0^1(\ln u)^2du=2$).`}
+   {t:'적분', b:R`무의식적 통계학자의 법칙(LOTUS)에 의하여 $E(Y^2)=\int_0^1 4(\ln u)^2du$이고 $\int_0^1(\ln u)^2du=2$이므로 $E(Y^2)=8$이다.`}
   ]}
  ],
  answer:R`$8$`,
@@ -125,10 +125,10 @@ window.YQ['확률과 통계'] = [
  concepts:[C.jpdf, C.factor, C.unif],
  methods:[
   {name:'야코비안 변환', steps:[
-   {t:'역변환', b:R`$x=uv,\ y=u-uv$. $x>0,y>0$ ⟺ $u>0,\ 0<v<1$.`},
-   {t:'야코비안', b:R`$J=\det\begin{pmatrix}v&u\\1-v&-u\end{pmatrix}=-uv-u+uv=-u$ → $|J|=u$.`},
-   {t:'(1)', b:R`$f_{U,V}(u,v)=f_{X,Y}(uv,u(1-v))\,|J|=e^{-u}\cdot u$ ($u>0,\ 0<v<1$).`, why:R`$f_{X,Y}(x,y)=e^{-x}e^{-y}=e^{-(x+y)}=e^{-u}$이라 $v$가 사라져요.`},
-   {t:'(2)', b:R`$f_{U,V}(u,v)=(ue^{-u})\cdot1$, 영역도 $(0,\infty)\times(0,1)$로 곱 꼴 → 독립. $f_U(u)=ue^{-u}$, $f_V(v)=1\ (0<v<1)$ → $V\sim U(0,1)$.`}
+   {t:'역변환', b:R`역변환은 $x=uv$, $y=u-uv$이다. $x>0,y>0$인 것은 $u>0$, $0<v<1$인 것과 동치이다.`},
+   {t:'야코비안', b:R`야코비안은 $J=\det\begin{pmatrix}v&u\\1-v&-u\end{pmatrix}=-uv-u+uv=-u$이므로 $|J|=u$이다.`},
+   {t:'(1)', b:R`(1) 변수변환 공식에 의하여 $u>0$, $0<v<1$에서 $f_{U,V}(u,v)=f_{X,Y}(uv,u(1-v))\,|J|=e^{-u}\cdot u$이다.`, why:R`$f_{X,Y}(x,y)=e^{-x}e^{-y}=e^{-(x+y)}=e^{-u}$이라 $v$가 사라져요.`},
+   {t:'(2)', b:R`(2) $f_{U,V}(u,v)=(ue^{-u})\cdot1$이고 영역도 $(0,\infty)\times(0,1)$로 곱의 꼴이므로 $U$와 $V$는 독립이다. 이때 $f_U(u)=ue^{-u}$, $f_V(v)=1$ ($0<v<1$)이므로 $V\sim U(0,1)$이다.`}
   ]}
  ],
  answer:R`(1) $f_{U,V}(u,v)=ue^{-u}\ (u>0,\ 0<v<1)$ (2) 곱으로 분리되므로 독립, $V\sim U(0,1)$`,
@@ -144,10 +144,10 @@ window.YQ['확률과 통계'] = [
  concepts:[C.mgf, C.binom],
  methods:[
   {name:'분포 알아보기', steps:[
-   {t:'식별', b:R`$B(5,\frac23)$ → $\mathrm{Var}=npq=5\cdot\frac23\cdot\frac13=\frac{10}9$.`}
+   {t:'식별', b:R`$(q+pe^t)^n$은 이항분포 $B(n,p)$의 적률생성함수이므로 적률생성함수의 유일성에 의하여 $X\sim B(5,\frac23)$이다. 따라서 $\mathrm{Var}(X)=npq=5\cdot\frac23\cdot\frac13=\frac{10}9$이다.`}
   ]},
   {name:'미분', steps:[
-   {t:'적률', b:R`$M'(0)=5\cdot\frac23=\frac{10}3$, $M''(0)=5\cdot4\cdot\left(\frac23\right)^2+5\cdot\frac23=\frac{80}9+\frac{30}9=\frac{110}9$ → $\mathrm{Var}=\frac{110}9-\frac{100}9=\frac{10}9$ ✓`}
+   {t:'적률', b:R`직접 미분하면 $M'(0)=5\cdot\frac23=\frac{10}3$이고 $M''(0)=5\cdot4\cdot\left(\frac23\right)^2+5\cdot\frac23=\frac{80}9+\frac{30}9=\frac{110}9$이다. 따라서 $\mathrm{Var}(X)=\frac{110}9-\frac{100}9=\frac{10}9$이다.`}
   ]}
  ],
  answer:R`$\dfrac{10}{9}$`,
@@ -165,13 +165,13 @@ window.YQ['확률과 통계'] = [
  concepts:[C.mgf, C.discrete, C.varform, C.survival],
  methods:[
   {name:'MGF 미분', steps:[
-   {t:'MGF', b:R`$M(t)=\sum_{k\ge1}q^{k-1}pe^{kt}=pe^t\sum_{j\ge0}(qe^t)^j=\dfrac{pe^t}{1-qe^t}$ ($t<-\ln q$).`},
-   {t:'평균', b:R`$M'(t)=\dfrac{pe^t}{(1-qe^t)^2}$ → $M'(0)=\dfrac{p}{p^2}=\dfrac1p=4$.`},
-   {t:'분산', b:R`$M''(t)=\dfrac{pe^t(1+qe^t)}{(1-qe^t)^3}$ → $M''(0)=\dfrac{1+q}{p^2}=\dfrac{7/4}{1/16}=28$ → $\mathrm{Var}=28-16=12$.`, why:R`$\ln M(t)$을 두 번 미분하면(누율생성함수) 분산이 바로 나와 계산이 짧아져요.`},
-   {t:'(2)', b:R`$P(X>k)=\sum_{j>k}q^{j-1}p=q^k$ (처음 $k$번 모두 실패). $P(X>m+n\mid X>m)=\dfrac{q^{m+n}}{q^m}=q^n=P(X>n)$.`}
+   {t:'MGF', b:R`(1) $p=\frac14$, $q=\frac34$라 하면 $t<-\ln q$에서 등비급수의 합에 의하여 $M(t)=\sum_{k\ge1}q^{k-1}pe^{kt}=pe^t\sum_{j\ge0}(qe^t)^j=\dfrac{pe^t}{1-qe^t}$이다.`},
+   {t:'평균', b:R`미분하면 $M'(t)=\dfrac{pe^t}{(1-qe^t)^2}$이므로 $E(X)=M'(0)=\dfrac{p}{p^2}=\dfrac1p=4$이다.`},
+   {t:'분산', b:R`다시 미분하면 $M''(t)=\dfrac{pe^t(1+qe^t)}{(1-qe^t)^3}$이므로 $E(X^2)=M''(0)=\dfrac{1+q}{p^2}=\dfrac{7/4}{1/16}=28$이다. 따라서 $\mathrm{Var}(X)=28-16=12$이다.`, why:R`$\ln M(t)$을 두 번 미분하면(누율생성함수) 분산이 바로 나와 계산이 짧아져요.`},
+   {t:'(2)', b:R`(2) $X>k$인 것은 처음 $k$번이 모두 실패인 것이므로 $P(X>k)=\sum_{j>k}q^{j-1}p=q^k$이다. 따라서 조건부확률의 정의에 의하여 $P(X>m+n\mid X>m)=\dfrac{q^{m+n}}{q^m}=q^n=P(X>n)$이다.`}
   ]},
   {name:'급수로 평균 (확인용)', steps:[
-   {t:'꼬리합', b:R`$E(X)=\sum_{k\ge0}P(X>k)=\sum q^k=\frac1{1-q}=4$ ✓`}
+   {t:'꼬리합', b:R`(확인) 자연수 값 확률변수에 대하여 $E(X)=\sum_{k\ge0}P(X>k)$이므로 $E(X)=\sum q^k=\frac1{1-q}=4$이다.`}
   ]}
  ],
  answer:R`(1) $M_X(t)=\dfrac{\frac14e^t}{1-\frac34e^t}$, $E(X)=4$, $\mathrm{Var}(X)=12$ (2) $P(X>k)=\left(\frac34\right)^k$이므로 성립`,
@@ -187,8 +187,8 @@ window.YQ['확률과 통계'] = [
  concepts:[C.normlin, C.standard],
  methods:[
   {name:'선형결합', steps:[
-   {t:'분포', b:R`$E(2X-Y)=2-2=0$, $\mathrm{Var}(2X-Y)=4\mathrm{Var}X+\mathrm{Var}Y=16+9=25$.`, why:R`빼더라도 분산은 더해요: $\mathrm{Var}(-Y)=(-1)^2\mathrm{Var}Y$.`},
-   {t:'확률', b:R`$P(2X-Y>5)=P\left(Z>\frac{5-0}{5}\right)=P(Z>1)=0.5-0.3413=0.1587$.`}
+   {t:'분포', b:R`$X$, $Y$가 독립인 정규분포를 따르므로 $2X-Y$도 정규분포를 따르고, $E(2X-Y)=2-2=0$, $\mathrm{Var}(2X-Y)=4\mathrm{Var}X+\mathrm{Var}Y=16+9=25$이다.`, why:R`빼더라도 분산은 더해요: $\mathrm{Var}(-Y)=(-1)^2\mathrm{Var}Y$.`},
+   {t:'확률', b:R`표준화하면 $P(2X-Y>5)=P\left(Z>\frac{5-0}{5}\right)=P(Z>1)=0.5-0.3413=0.1587$이다.`}
   ]}
  ],
  answer:R`$0.1587$`,
@@ -206,9 +206,9 @@ window.YQ['확률과 통계'] = [
  concepts:[C.xbar, C.s2],
  methods:[
   {name:'정규표본 정리', steps:[
-   {t:'(1)', b:R`$\dfrac{(n-1)S^2}{\sigma^2}=\dfrac{4S^2}{4}=S^2\sim\chi^2(4)$ → $P(S^2>c)=0.05$ ⟺ $c=\chi^2_{0.05}(4)=9.488$.`},
-   {t:'(2) 분해', b:R`$T=\dfrac{(\bar X-\mu)/(\sigma/\sqrt5)}{\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}}=\dfrac{Z}{\sqrt{W/4}}$, $Z\sim N(0,1)$, $W\sim\chi^2(4)$.`, why:R`분자·분모를 $\sigma$로 나누면 모르는 $\sigma$가 사라져요. 그래서 $\sigma$를 모를 때 $t$분포를 써요.`},
-   {t:'(2) 결론', b:R`정규모집단에서 $\bar X$와 $S^2$은 독립 → $Z$와 $W$ 독립 → $T\sim t(4)$ (자유도 $n-1=4$).`}
+   {t:'(1)', b:R`(1) 정규모집단에서 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$이고 여기서 $\dfrac{4S^2}{4}=S^2$이므로 $S^2\sim\chi^2(4)$이다. 따라서 $P(S^2>c)=0.05$인 것은 $c=\chi^2_{0.05}(4)=9.488$인 것과 같다.`},
+   {t:'(2) 분해', b:R`(2) $T$의 분자와 분모를 $\sigma$로 나누어 정리하면 $T=\dfrac{(\bar X-\mu)/(\sigma/\sqrt5)}{\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}}=\dfrac{Z}{\sqrt{W/4}}$이고, $Z\sim N(0,1)$, $W\sim\chi^2(4)$이다.`, why:R`분자·분모를 $\sigma$로 나누면 모르는 $\sigma$가 사라져요. 그래서 $\sigma$를 모를 때 $t$분포를 써요.`},
+   {t:'(2) 결론', b:R`정규모집단에서 $\bar X$와 $S^2$은 독립이므로 $Z$와 $W$도 독립이다. 따라서 $t$분포의 정의에 의하여 $T\sim t(4)$ (자유도 $n-1=4$)이다.`}
   ]}
  ],
  answer:R`(1) $c=9.488$ (2) 자유도 $4$인 $t$분포 ($Z/\sqrt{W/4}$ 꼴, $\bar X$와 $S^2$ 독립)`,
@@ -224,7 +224,7 @@ window.YQ['확률과 통계'] = [
  concepts:[C.ci],
  methods:[
   {name:'부등식', steps:[
-   {t:'풀이', b:R`$\dfrac{39.2}{\sqrt n}\le2$ ⟺ $\sqrt n\ge19.6$ ⟺ $n\ge384.16$ → 최소 자연수 $385$.`}
+   {t:'풀이', b:R`95% 신뢰구간의 길이는 $2\times1.96\times\frac{10}{\sqrt n}=\dfrac{39.2}{\sqrt n}$이다. $\dfrac{39.2}{\sqrt n}\le2$인 것은 $\sqrt n\ge19.6$, 즉 $n\ge384.16$인 것과 동치이므로 최소 자연수는 $385$이다.`}
   ]}
  ],
  answer:R`$385$`,
@@ -242,9 +242,9 @@ window.YQ['확률과 통계'] = [
  concepts:[C.xbar, C.standard],
  methods:[
   {name:'기각역과 p-값', steps:[
-   {t:'(1) 통계량', b:R`$Z=\dfrac{\bar X-100}{15/\sqrt{36}}$, $H_0$ 아래 $N(0,1)$. 값 $z=\dfrac{4}{2.5}=1.6$.`},
-   {t:'(1) 기각역', b:R`$H_1:m>100$ → 우측 단측. $P(Z\ge1.645)=0.05$ → 기각역 $Z\ge1.645$. $1.6<1.645$ → $H_0$를 기각하지 않음.`, why:R`대립가설 방향으로만 기각역을 둬요. 양측이면 $|Z|\ge1.96$.`},
-   {t:'(2)', b:R`p-값 $=P(Z\ge1.6)=0.5-0.4452=0.0548$. p-값 $>0.05$이면 기각하지 않음 → (1)과 일치. (p-값 ≤ α ⟺ 통계량이 기각역에 있음)`}
+   {t:'(1) 통계량', b:R`(1) 검정통계량은 $Z=\dfrac{\bar X-100}{15/\sqrt{36}}$이고 $H_0$ 아래에서 $N(0,1)$을 따른다. 관측값은 $z=\dfrac{4}{2.5}=1.6$이다.`},
+   {t:'(1) 기각역', b:R`대립가설이 $H_1:m>100$이므로 우측 단측검정이고, $P(Z\ge1.645)=0.05$이므로 기각역은 $Z\ge1.645$이다. $1.6<1.645$이므로 검정통계량이 기각역에 속하지 않고, $H_0$를 기각하지 않는다.`, why:R`대립가설 방향으로만 기각역을 둬요. 양측이면 $|Z|\ge1.96$.`},
+   {t:'(2)', b:R`(2) 유의확률은 $P(Z\ge1.6)=0.5-0.4452=0.0548$이다. 유의확률이 유의수준 $0.05$보다 크므로 $H_0$를 기각하지 않고, 이는 (1)의 결과와 일치한다. (유의확률 $\le\alpha$인 것은 검정통계량이 기각역에 속하는 것과 동치이다.)`}
   ]}
  ],
  answer:R`(1) $z=1.6$, 기각역 $Z\ge1.645$, 기각하지 않음 (2) $0.0548$, $0.0548>0.05$이므로 같은 결론`,
@@ -260,7 +260,7 @@ window.YQ['확률과 통계'] = [
  concepts:[],
  methods:[
   {name:'체비셰프', steps:[
-   {t:'적용', b:R`$P(40<X<60)=P(|X-50|<10)\ge1-\dfrac{25}{10^2}=\dfrac34$.`}
+   {t:'적용', b:R`체비셰프 부등식에 의하여 $P(40<X<60)=P(|X-50|<10)\ge1-\dfrac{25}{10^2}=\dfrac34$이다.`}
   ]}
  ],
  answer:R`$\dfrac34$`,
@@ -278,9 +278,9 @@ window.YQ['확률과 통계'] = [
  concepts:[C.clt, C.unif, C.xbar],
  methods:[
   {name:'CLT와 체비셰프', steps:[
-   {t:'(1)', b:R`$E(S)=48\cdot\frac12=24$, $\mathrm{Var}(S)=48\cdot\frac1{12}=4$. 중심극한정리로 $S\approx N(24,2^2)$ → $P(S>26)\approx P(Z>1)=0.1587$.`, why:R`연속분포의 합이라 연속성 수정이 필요 없어요(이항분포 근사와 달라요).`},
-   {t:'(2)', b:R`$\mathrm{Var}(\bar X)=\dfrac{1/12}{48}=\dfrac1{576}$. $P(|\bar X-\frac12|\ge0.1)\le\dfrac{1/576}{0.01}=\dfrac{100}{576}=\dfrac{25}{144}$.`},
-   {t:'의미', b:R`CLT로 같은 확률을 근사하면 $P(|Z|\ge2.4)\approx0.016$으로 훨씬 작아요. 체비셰프는 분포를 몰라도 되는 대신 느슨한 상한이에요.`}
+   {t:'(1)', b:R`(1) $E(S)=48\cdot\frac12=24$이고 독립성에 의하여 $\mathrm{Var}(S)=48\cdot\frac1{12}=4$이다. 중심극한정리에 의하여 $S$는 근사적으로 $N(24,2^2)$을 따르므로 $P(S>26)\approx P(Z>1)=0.1587$이다.`, why:R`연속분포의 합이라 연속성 수정이 필요 없어요(이항분포 근사와 달라요).`},
+   {t:'(2)', b:R`(2) $\mathrm{Var}(\bar X)=\dfrac{1/12}{48}=\dfrac1{576}$이므로 체비셰프 부등식에 의하여 $P(|\bar X-\frac12|\ge0.1)\le\dfrac{1/576}{0.01}=\dfrac{100}{576}=\dfrac{25}{144}$이다.`},
+   {t:'의미', b:R`중심극한정리로 같은 확률을 근사하면 $P(|Z|\ge2.4)\approx0.016$으로 훨씬 작다. 체비셰프 부등식은 분포를 몰라도 쓸 수 있는 대신 상한이 느슨하다.`}
   ]}
  ],
  answer:R`(1) $0.1587$ (2) $\dfrac{25}{144}$`,
@@ -296,7 +296,7 @@ window.YQ['확률과 통계'] = [
  concepts:[C.unif, C.minsurv],
  methods:[
   {name:'최댓값의 기댓값', steps:[
-   {t:'계산', b:R`$E(M)=\int_0^\theta x\cdot\frac{4x^3}{\theta^4}dx=\frac45\theta$ → $E(cM)=\theta$ ⟺ $c=\frac54$.`}
+   {t:'계산', b:R`$P(M\le x)=\left(\frac x\theta\right)^4$이므로 $M$의 밀도는 $\frac{4x^3}{\theta^4}$이고, $E(M)=\int_0^\theta x\cdot\frac{4x^3}{\theta^4}dx=\frac45\theta$이다. 따라서 $E(cM)=\theta$인 것은 $c=\frac54$인 것과 동치이다.`}
   ]}
  ],
  answer:R`$\dfrac54$`,
@@ -314,8 +314,8 @@ window.YQ['확률과 통계'] = [
  concepts:[C.xbar],
  methods:[
   {name:'로그가능도', steps:[
-   {t:'(1)', b:R`$\ln L(\lambda)=-n\lambda+\left(\sum x_i\right)\ln\lambda-\sum\ln(x_i!)$. $\dfrac{d}{d\lambda}\ln L=-n+\dfrac{\sum x_i}{\lambda}=0$ → $\lambda=\bar x$. 이계도함수 $-\frac{\sum x_i}{\lambda^2}<0$ → 최대 → $\hat\lambda=\bar X$.`, why:R`곱을 다루기 어려우니 로그를 취해 합으로 바꿔요. 로그는 증가함수라 최대점이 같아요.`},
-   {t:'(2)', b:R`$E(\bar X)=\frac1n\sum E(X_i)=\lambda$ → 불편. $\mathrm{Var}(\bar X)=\frac{\lambda}{n}$. 추정값 $\frac{2+0+3+1+4}5=2$.`}
+   {t:'(1)', b:R`(1) 로그가능도함수는 $\ln L(\lambda)=-n\lambda+\left(\sum x_i\right)\ln\lambda-\sum\ln(x_i!)$이다. $\dfrac{d}{d\lambda}\ln L=-n+\dfrac{\sum x_i}{\lambda}=0$에서 $\lambda=\bar x$이고, 이계도함수 $-\frac{\sum x_i}{\lambda^2}<0$이므로 이 점에서 최대이다. 따라서 $\hat\lambda=\bar X$이다.`, why:R`곱을 다루기 어려우니 로그를 취해 합으로 바꿔요. 로그는 증가함수라 최대점이 같아요.`},
+   {t:'(2)', b:R`(2) $E(\bar X)=\frac1n\sum E(X_i)=\lambda$이므로 불편추정량이고, 독립성에 의하여 $\mathrm{Var}(\bar X)=\frac{\lambda}{n}$이다. 관측값을 대입하면 추정값은 $\frac{2+0+3+1+4}5=2$이다.`}
   ]}
  ],
  answer:R`(1) $\hat\lambda=\bar X$ (2) $E(\hat\lambda)=\lambda$, $\mathrm{Var}(\hat\lambda)=\dfrac\lambda n$, 추정값 $2$`,
@@ -331,11 +331,11 @@ window.YQ['확률과 통계'] = [
  concepts:[C.condp],
  methods:[
   {name:'베이즈 정리', steps:[
-   {t:'전확률', b:R`$P(+)=0.01\cdot0.95+0.99\cdot0.05=0.0095+0.0495=0.059$.`},
-   {t:'답', b:R`$P(D\mid+)=\dfrac{0.0095}{0.059}=\dfrac{95}{590}=\dfrac{19}{118}\ (\approx0.161)$.`}
+   {t:'전확률', b:R`감염을 $D$, 양성 판정을 $+$라 하자. 전확률 공식에 의하여 $P(+)=0.01\cdot0.95+0.99\cdot0.05=0.0095+0.0495=0.059$이다.`},
+   {t:'답', b:R`베이즈 정리에 의하여 $P(D\mid+)=\dfrac{0.0095}{0.059}=\dfrac{95}{590}=\dfrac{19}{118}\ (\approx0.161)$이다.`}
   ]},
   {name:'인원으로 생각하기', steps:[
-   {t:'10000명', b:R`감염 100명 중 양성 95명, 비감염 9900명 중 양성 495명 → $\frac{95}{590}$ ✓`}
+   {t:'10000명', b:R`10000명으로 생각하면 감염자 100명 중 양성은 95명, 비감염자 9900명 중 양성은 495명이므로 구하는 확률은 $\frac{95}{590}$이다.`}
   ]}
  ],
  answer:R`$\dfrac{19}{118}$`,
@@ -353,12 +353,12 @@ window.YQ['확률과 통계'] = [
  concepts:[C.condpdf, C.condE, C.jpdf],
  methods:[
   {name:'반복 기댓값', steps:[
-   {t:'주변밀도', b:R`$f_X(x)=\int_x^12\,dy=2(1-x)$ ($0<x<1$).`, why:R`$y$의 범위는 $x$보다 크고 1보다 작은 구간이에요. 영역 $0<x<y<1$을 먼저 그려 보세요.`},
-   {t:'(1)', b:R`$f_{Y|X}(y\mid x)=\dfrac{2}{2(1-x)}=\dfrac1{1-x}$ ($x<y<1$) → 구간 $(x,1)$의 균등분포 → $E(Y\mid X=x)=\dfrac{1+x}{2}$.`},
-   {t:'(2)', b:R`$E(X)=\int_0^1x\cdot2(1-x)dx=\frac13$ → $E(Y)=E\left[\frac{1+X}2\right]=\frac{1+\frac13}{2}=\frac23$.`}
+   {t:'주변밀도', b:R`$0<x<1$에서 $X$의 주변밀도는 $f_X(x)=\int_x^12\,dy=2(1-x)$이다.`, why:R`$y$의 범위는 $x$보다 크고 1보다 작은 구간이에요. 영역 $0<x<y<1$을 먼저 그려 보세요.`},
+   {t:'(1)', b:R`(1) 조건부밀도의 정의에 의하여 $x<y<1$에서 $f_{Y|X}(y\mid x)=\dfrac{2}{2(1-x)}=\dfrac1{1-x}$이다. 즉 조건부분포는 구간 $(x,1)$의 균등분포이므로 $E(Y\mid X=x)=\dfrac{1+x}{2}$이다.`},
+   {t:'(2)', b:R`(2) $E(X)=\int_0^1x\cdot2(1-x)dx=\frac13$이므로 반복 기댓값의 법칙에 의하여 $E(Y)=E\left[\frac{1+X}2\right]=\frac{1+\frac13}{2}=\frac23$이다.`}
   ]},
   {name:'직접 확인', steps:[
-   {t:'주변밀도로', b:R`$f_Y(y)=\int_0^y2\,dx=2y$ → $E(Y)=\int_0^12y^2dy=\frac23$ ✓`}
+   {t:'주변밀도로', b:R`(확인) $f_Y(y)=\int_0^y2\,dx=2y$이므로 $E(Y)=\int_0^12y^2dy=\frac23$이다.`}
   ]}
  ],
  answer:R`(1) $f_{Y|X}(y\mid x)=\dfrac1{1-x}\ (x<y<1)$, $E(Y\mid X=x)=\dfrac{1+x}2$ (2) $\dfrac23$`,
@@ -374,7 +374,7 @@ window.YQ['확률과 통계'] = [
  concepts:[C.condE],
  methods:[
   {name:'공식', steps:[
-   {t:'계산', b:R`$E(Y\mid X=2)=0+\frac12\cdot2=1$, $\mathrm{Var}(Y\mid X=2)=1-\frac14=\frac34$ → $\frac74$.`, why:R`이변량 정규에서는 조건부 분산이 $x$에 관계없이 일정해요.`}
+   {t:'계산', b:R`이변량 정규분포에서 $E(Y\mid X=x)=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X)$, $\mathrm{Var}(Y\mid X=x)=\sigma_Y^2(1-\rho^2)$이다. 따라서 $E(Y\mid X=2)=0+\frac12\cdot2=1$, $\mathrm{Var}(Y\mid X=2)=1-\frac14=\frac34$이고, 합은 $\frac74$이다.`, why:R`이변량 정규에서는 조건부 분산이 $x$에 관계없이 일정해요.`}
   ]}
  ],
  answer:R`$\dfrac74$`,
@@ -392,9 +392,9 @@ window.YQ['확률과 통계'] = [
  concepts:[C.cov, C.indepdef, C.unif],
  methods:[
   {name:'반례 사건', steps:[
-   {t:'(1)', b:R`$E(X)=0$, $E(XY)=E(X^3)=\int_{-1}^1\frac{x^3}{2}dx=0$ → $\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$.`},
-   {t:'(2) 독립 아님', b:R`$X>\frac12$이면 $Y=X^2>\frac14$ → $P(X>\frac12,\ Y<\frac14)=0$. 그런데 $P(X>\frac12)=\frac14$, $P(Y<\frac14)=P(|X|<\frac12)=\frac12$ → 곱 $\frac18\ne0$ → 독립 아님.`, why:R`공분산은 '선형' 관계만 재요. $Y=X^2$처럼 비선형으로 완전히 결정돼도 공분산이 0일 수 있어요.`},
-   {t:'(2) 이변량 정규', b:R`밀도 $\propto\exp\left(-\frac{1}{2(1-\rho^2)}\left[\tilde x^2-2\rho\tilde x\tilde y+\tilde y^2\right]\right)$. $\rho=0$이면 교차항이 사라져 $f(x,y)=f_X(x)f_Y(y)$ → 독립.`}
+   {t:'(1)', b:R`(1) $E(X)=0$이고 $E(XY)=E(X^3)=\int_{-1}^1\frac{x^3}{2}dx=0$이므로 $\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$이다.`},
+   {t:'(2) 독립 아님', b:R`(2) $X>\frac12$이면 $Y=X^2>\frac14$이므로 $P(X>\frac12,\ Y<\frac14)=0$이다. 그런데 $P(X>\frac12)=\frac14$, $P(Y<\frac14)=P(|X|<\frac12)=\frac12$이므로 두 확률의 곱은 $\frac18\ne0$이다. 따라서 $X$와 $Y$는 독립이 아니다.`, why:R`공분산은 '선형' 관계만 재요. $Y=X^2$처럼 비선형으로 완전히 결정돼도 공분산이 0일 수 있어요.`},
+   {t:'(2) 이변량 정규', b:R`이변량 정규분포의 밀도는 $\exp\left(-\frac{1}{2(1-\rho^2)}\left[\tilde x^2-2\rho\tilde x\tilde y+\tilde y^2\right]\right)$에 비례한다. 공분산이 0이면 $\rho=0$이므로 교차항이 사라져 $f(x,y)=f_X(x)f_Y(y)$가 되고, 따라서 독립이다.`}
   ]}
  ],
  answer:R`(1) $E(X^3)=0$이므로 $\mathrm{Cov}=0$ (2) $P(X>\frac12,Y<\frac14)=0\ne\frac18$; 이변량 정규는 $\rho=0$이면 밀도가 곱으로 분리`,
@@ -410,8 +410,8 @@ window.YQ['확률과 통계'] = [
  concepts:[C.discrete],
  methods:[
   {name:'지시변수', steps:[
-   {t:'분해', b:R`$X=I_1+\cdots+I_6$, $I_k=1$ ⟺ 눈 $k$가 적어도 한 번 나옴.`, why:R`지시변수들은 독립이 아니지만, 기댓값의 선형성은 독립이 아니어도 성립해요.`},
-   {t:'계산', b:R`$E(I_k)=1-\left(\frac56\right)^5=1-\frac{3125}{7776}=\frac{4651}{7776}$ → $E(X)=6\cdot\frac{4651}{7776}=\frac{4651}{1296}\ (\approx3.59)$.`}
+   {t:'분해', b:R`$I_k$를 눈 $k$가 적어도 한 번 나오면 1, 아니면 0인 지시변수라 하면 $X=I_1+\cdots+I_6$이다.`, why:R`지시변수들은 독립이 아니지만, 기댓값의 선형성은 독립이 아니어도 성립해요.`},
+   {t:'계산', b:R`$E(I_k)=1-\left(\frac56\right)^5=1-\frac{3125}{7776}=\frac{4651}{7776}$이므로 기댓값의 선형성에 의하여 $E(X)=6\cdot\frac{4651}{7776}=\frac{4651}{1296}\ (\approx3.59)$이다.`}
   ]}
  ],
  answer:R`$\dfrac{4651}{1296}$`,
@@ -429,12 +429,13 @@ window.YQ['확률과 통계'] = [
  concepts:[C.cov, C.varform],
  methods:[
   {name:'분산 = 분산 합 + 공분산 합', steps:[
-   {t:'(1)', b:R`$I_i=1$ ⟺ $i$번째 사람이 자기 모자. $P=\frac1n$ → $E(X)=n\cdot\frac1n=1$.`},
-   {t:'공분산', b:R`$i\ne j$: $E(I_iI_j)=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}$ → $\mathrm{Cov}=\frac{1}{n(n-1)}-\frac1{n^2}=\frac{1}{n^2(n-1)}$.`},
-   {t:'(2)', b:R`$\mathrm{Var}(X)=\sum\mathrm{Var}(I_i)+\sum_{i\ne j}\mathrm{Cov}(I_i,I_j)=n\cdot\frac1n\left(1-\frac1n\right)+n(n-1)\cdot\frac{1}{n^2(n-1)}=1-\frac1n+\frac1n=1$.`, why:R`순서쌍 $(i,j)$, $i\ne j$는 $n(n-1)$개예요. 무순서쌍으로 세면 앞에 2를 곱해야 해요.`}
+   {t:'(1)', b:R`(1) $I_i$를 $i$번째 사람이 자기 모자를 가져가면 1인 지시변수라 하면 $X=\sum I_i$이고 $P(I_i=1)=\frac1n$이다. 기댓값의 선형성에 의하여 $E(X)=n\cdot\frac1n=1$이다.`},
+   {t:'공분산', b:R`$i\ne j$이면 $E(I_iI_j)=\frac{(n-2)!}{n!}=\frac{1}{n(n-1)}$이므로 $\mathrm{Cov}(I_i,I_j)=\frac{1}{n(n-1)}-\frac1{n^2}=\frac{1}{n^2(n-1)}$이다.`},
+   {t:'(2)', b:R`(2) 합의 분산은 분산의 합과 공분산의 합이므로
+$$\mathrm{Var}(X)=\sum\mathrm{Var}(I_i)+\sum_{i\ne j}\mathrm{Cov}(I_i,I_j)=n\cdot\frac1n\left(1-\frac1n\right)+n(n-1)\cdot\frac{1}{n^2(n-1)}=1-\frac1n+\frac1n=1$$이다.`, why:R`순서쌍 $(i,j)$, $i\ne j$는 $n(n-1)$개예요. 무순서쌍으로 세면 앞에 2를 곱해야 해요.`}
   ]},
   {name:'$E(X^2)$로', steps:[
-   {t:'계산', b:R`$E(X^2)=E(X)+E(X(X-1))=1+n(n-1)\cdot\frac{1}{n(n-1)}=2$ → $\mathrm{Var}=2-1=1$ ✓`}
+   {t:'계산', b:R`$E(X^2)=E(X)+E(X(X-1))=1+n(n-1)\cdot\frac{1}{n(n-1)}=2$이므로 $\mathrm{Var}(X)=2-1=1$이다.`}
   ]}
  ],
  answer:R`(1) $1$ (2) $1$`,

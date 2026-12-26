@@ -195,46 +195,44 @@ window.V2['확률과 통계'] = {
   methods:[
     {name:'합성곱', steps:[
       {t:'$W=2Y$의 분포',
-       b:R`$$F_W(w)=P(2Y\le w)=P\!\left(Y\le\tfrac w2\right)=1-e^{-w/2}\quad(w>0)$$
-미분하면
-$$f_W(w)=\tfrac12e^{-w/2}\quad(w>0)$$
-$X$와 똑같은 분포예요.`,
+       b:R`$W=2Y$라 하고 $W$의 분포를 먼저 구한다. $w>0$에서
+$$F_W(w)=P(2Y\le w)=P\!\left(Y\le\tfrac w2\right)=1-e^{-w/2}$$이므로 미분하면
+$$f_W(w)=\tfrac12e^{-w/2}\quad(w>0)$$이다. 즉 $W$는 $X$와 같은 분포를 따른다.`,
        why:R`$Z=X+2Y$를 바로 다루면 계수 2 때문에 복잡해요. $2Y$를 하나의 확률변수로 보면 "독립인 두 변수의 합"이라는 익숙한 모양이 돼요.`},
       {t:'합성곱 세우기',
-       b:R`$X, W$는 독립이므로
-$$g(z)=\int f_X(x)f_W(z-x)\,dx$$
-$f_X(x)\ne0$이려면 $x>0$, $f_W(z-x)\ne0$이려면 $z-x>0$이므로 범위는 $0<x<z$예요.`},
+       b:R`$X$와 $W$는 독립이므로 $Z=X+W$의 확률밀도함수는 합성곱
+$$g(z)=\int f_X(x)f_W(z-x)\,dx$$로 주어진다. $f_X(x)\ne0$이려면 $x>0$, $f_W(z-x)\ne0$이려면 $z-x>0$이어야 하므로 적분 범위는 $0<x<z$이다.`},
       {t:'적분 계산',
-       b:R`$$g(z)=\int_0^z\tfrac12e^{-x/2}\cdot\tfrac12e^{-(z-x)/2}\,dx$$
-지수를 합치면 $-\frac x2-\frac{z-x}{2}=-\frac z2$로 $x$가 사라져요.
-$$=\tfrac14e^{-z/2}\int_0^z dx=\tfrac14ze^{-z/2}$$`},
+       b:R`따라서 $z>0$에서
+$$g(z)=\int_0^z\tfrac12e^{-x/2}\cdot\tfrac12e^{-(z-x)/2}\,dx$$이다. 지수를 합치면 $-\frac x2-\frac{z-x}{2}=-\frac z2$로 $x$가 사라지므로
+$$g(z)=\tfrac14e^{-z/2}\int_0^z dx=\tfrac14ze^{-z/2}$$이다.`},
       {t:'검산',
-       b:R`$$\int_0^\infty\tfrac14ze^{-z/2}dz=\tfrac14\cdot\Gamma(2)\cdot2^2=1\ ✓$$
-평균 $E[Z]=E[X]+2E[Y]=2+2=4$이고, $\Gamma(2,2)$의 평균 $k\theta=4$와도 맞아요.`}
+       b:R`(검산)
+$$\int_0^\infty\tfrac14ze^{-z/2}dz=\tfrac14\cdot\Gamma(2)\cdot2^2=1$$이다. 또 $E[Z]=E[X]+2E[Y]=2+2=4$이고, 이는 $\Gamma(2,2)$의 평균 $k\theta=4$와 일치한다.`}
     ]},
     {name:'적률생성함수', steps:[
       {t:'$X$의 MGF',
-       b:R`$$M_X(t)=\int_0^\infty e^{tx}\cdot\tfrac12e^{-x/2}dx=\tfrac12\int_0^\infty e^{-(\frac12-t)x}dx=\frac{1/2}{1/2-t}=\frac{1}{1-2t}\quad\left(t<\tfrac12\right)$$`},
+       b:R`$X$의 적률생성함수를 구하면 $t<\frac12$에서
+$$M_X(t)=\int_0^\infty e^{tx}\cdot\tfrac12e^{-x/2}dx=\tfrac12\int_0^\infty e^{-(\frac12-t)x}dx=\frac{1/2}{1/2-t}=\frac{1}{1-2t}$$이다.`},
       {t:'$2Y$의 MGF',
        b:R`$M_Y(s)=\frac{1}{1-s}$이므로
-$$M_{2Y}(t)=E[e^{t\cdot2Y}]=M_Y(2t)=\frac{1}{1-2t}$$
-$X$와 지문이 같아요 → 같은 분포.`},
+$$M_{2Y}(t)=E[e^{t\cdot2Y}]=M_Y(2t)=\frac{1}{1-2t}$$이다. 적률생성함수가 같으면 분포가 같으므로 $2Y$는 $X$와 같은 분포를 따른다.`},
       {t:'곱해서 분포 알아보기',
-       b:R`독립이므로
-$$M_Z(t)=M_X(t)\,M_{2Y}(t)=\frac{1}{(1-2t)^2}$$
-이것은 $\Gamma(k=2,\theta=2)$의 MGF예요. 따라서
-$$g(z)=\frac{1}{\Gamma(2)\,2^2}z^{2-1}e^{-z/2}=\tfrac14ze^{-z/2}\quad(z>0)$$`,
+       b:R`$X$와 $2Y$는 독립이므로
+$$M_Z(t)=M_X(t)\,M_{2Y}(t)=\frac{1}{(1-2t)^2}$$이고, 이는 $\Gamma(k=2,\theta=2)$의 적률생성함수이다. 적률생성함수의 유일성에 의하여
+$$g(z)=\frac{1}{\Gamma(2)\,2^2}z^{2-1}e^{-z/2}=\tfrac14ze^{-z/2}\quad(z>0)$$이다.`,
        why:R`적분을 한 번도 안 하고 "지문 맞추기"로 끝나요. 감마분포의 MGF 모양 $\frac{1}{(1-\theta t)^k}$를 외워 두면 기입형에서 가장 빨라요.`}
     ]},
     {name:'누적분포 직접', steps:[
       {t:'$Y$로 조건을 나눠 확률 쓰기',
-       b:R`$z>0$에서 $X+2Y\le z$이려면 $0<y<\frac z2$이고 $X\le z-2y$예요.
-$$G(z)=P(X+2Y\le z)=\int_0^{z/2}e^{-y}\,P(X\le z-2y)\,dy=\int_0^{z/2}e^{-y}\left(1-e^{-(z-2y)/2}\right)dy$$`},
+       b:R`$z>0$에서 $X+2Y\le z$이려면 $0<y<\frac z2$이고 $X\le z-2y$이어야 한다. $Y$의 값으로 조건을 나누면
+$$G(z)=P(X+2Y\le z)=\int_0^{z/2}e^{-y}\,P(X\le z-2y)\,dy=\int_0^{z/2}e^{-y}\left(1-e^{-(z-2y)/2}\right)dy$$이다.`},
       {t:'적분 계산',
        b:R`$e^{-y}\cdot e^{-(z-2y)/2}=e^{-z/2}$이므로
-$$G(z)=\int_0^{z/2}e^{-y}dy-e^{-z/2}\int_0^{z/2}dy=\left(1-e^{-z/2}\right)-\tfrac z2e^{-z/2}$$`},
+$$G(z)=\int_0^{z/2}e^{-y}dy-e^{-z/2}\int_0^{z/2}dy=\left(1-e^{-z/2}\right)-\tfrac z2e^{-z/2}$$이다.`},
       {t:'미분',
-       b:R`$$g(z)=G'(z)=\tfrac12e^{-z/2}-\left(\tfrac12e^{-z/2}-\tfrac z4e^{-z/2}\right)=\tfrac14ze^{-z/2}$$`,
+       b:R`이를 미분하면
+$$g(z)=G'(z)=\tfrac12e^{-z/2}-\left(\tfrac12e^{-z/2}-\tfrac z4e^{-z/2}\right)=\tfrac14ze^{-z/2}$$이다.`,
        why:R`정의대로 가는 가장 기본적인 길이에요. 공식이 기억나지 않을 때도 항상 쓸 수 있어요.`}
     ]}
   ],
@@ -291,31 +289,31 @@ $$G(z)=\int_0^{z/2}e^{-y}dy-e^{-z/2}\int_0^{z/2}dy=\left(1-e^{-z/2}\right)-\tfra
   methods:[
     {name:'이항분포로 세기', steps:[
       {t:'사건 바꾸기',
-       b:R`$0\le y\le1$을 고정하고 $N=(y\text{ 이하인 }X_i\text{의 개수})$라 해요.
-$$Y\le y\iff N\ge2$$`,
+       b:R`$0\le y\le1$을 고정하고 $N$을 $y$ 이하인 $X_i$의 개수라 하자. 세 값의 중앙값이 $y$ 이하인 것은 적어도 두 개의 값이 $y$ 이하인 것과 같으므로
+$$Y\le y\iff N\ge2$$이다.`,
        why:R`줄 세웠을 때 가운데 값이 $y$ 이하라면, 맨 앞과 가운데 두 개가 모두 $y$ 이하예요. 거꾸로 2개 이상이 $y$ 이하라면 가운데 값도 $y$ 이하예요. "정확히 2개"가 아니라 "**2개 이상**"인 점이 중요해요.`},
       {t:'$N$의 분포',
        b:R`$X_1,X_2,X_3$은 독립이고 각각 $P(X_i\le y)=y$이므로
-$$N\sim B(3,\,y)$$`},
+$$N\sim B(3,\,y)$$이다.`},
       {t:'누적분포함수',
-       b:R`$$F_Y(y)=P(N=2)+P(N=3)=\binom32y^2(1-y)+\binom33y^3=3y^2-2y^3$$
-따라서
-$$F_Y(y)=\begin{cases}0 & y<0\\ 3y^2-2y^3 & 0\le y\le1\\ 1 & y>1\end{cases}$$`,
+       b:R`따라서
+$$F_Y(y)=P(N=2)+P(N=3)=\binom32y^2(1-y)+\binom33y^3=3y^2-2y^3$$이고, 정리하면
+$$F_Y(y)=\begin{cases}0 & y<0\\ 3y^2-2y^3 & 0\le y\le1\\ 1 & y>1\end{cases}$$이다.`,
        why:R`누적분포함수는 모든 실수에서 정의해야 해요. 범위 밖을 빠뜨리면 서술형에서 감점될 수 있어요.`},
       {t:'확률밀도함수',
-       b:R`$$f_Y(y)=F_Y'(y)=6y-6y^2=6y(1-y)\quad(0<y<1),\qquad\text{그 외 }0$$`},
+       b:R`확률밀도함수는 누적분포함수를 미분하여
+$$f_Y(y)=F_Y'(y)=6y-6y^2=6y(1-y)\quad(0<y<1),\qquad\text{그 외 }0$$이다.`},
       {t:'검산',
-       b:R`$F_Y(0)=0$, $F_Y(1)=1$, $F_Y(\tfrac12)=\tfrac34-\tfrac14=\tfrac12$ (가운데 대칭) ✓
-$\int_0^16y(1-y)dy=6\left(\tfrac12-\tfrac13\right)=1$ ✓`}
+       b:R`(검산) $F_Y(0)=0$, $F_Y(1)=1$이고 $F_Y(\tfrac12)=\tfrac34-\tfrac14=\tfrac12$로 대칭성과 맞는다. 또 $\int_0^16y(1-y)dy=6\left(\tfrac12-\tfrac13\right)=1$이다.`}
     ]},
     {name:'밀도 공식 먼저', steps:[
       {t:'공식에 대입',
-       b:R`$n=3,\ k=2,\ F(y)=y,\ f(y)=1$이므로
-$$f_Y(y)=\frac{3!}{1!\,1!}\,y^{1}\cdot1\cdot(1-y)^{1}=6y(1-y)\quad(0<y<1)$$`,
+       b:R`$k$번째 순서통계량의 밀도 공식 $f_{(k)}(y)=\frac{n!}{(k-1)!(n-k)!}F(y)^{k-1}f(y)(1-F(y))^{n-k}$에 $n=3$, $k=2$, $F(y)=y$, $f(y)=1$을 대입하면
+$$f_Y(y)=\frac{3!}{1!\,1!}\,y^{1}\cdot1\cdot(1-y)^{1}=6y(1-y)\quad(0<y<1)$$이다.`,
        why:R`"$y$ 근처에 오는 값 1개, 아래 1개, 위 1개"로 3개를 나누는 방법이 $3!=6$가지이고, 각각의 확률(밀도)이 $1\cdot y\cdot(1-y)$예요.`},
       {t:'적분해서 누적분포함수',
-       b:R`$$F_Y(y)=\int_0^y6t(1-t)\,dt=3y^2-2y^3\quad(0\le y\le1)$$
-$y<0$이면 $0$, $y>1$이면 $1$.`}
+       b:R`이를 적분하면 $0\le y\le1$에서
+$$F_Y(y)=\int_0^y6t(1-t)\,dt=3y^2-2y^3$$이고, $y<0$이면 $0$, $y>1$이면 $1$이다.`}
     ]}
   ],
   answer:R`$F_Y(y)=3y^2-2y^3\ (0\le y\le1)$, $y<0$이면 $0$, $y>1$이면 $1$
@@ -337,8 +335,7 @@ $f_Y(y)=6y(1-y)\ (0<y<1)$, 그 외 $0$`,
   isNew:true, year:2027, type:'전공A', cat:'joint', pts:2,
   title:R`$M_X=M_Y=\frac1{1-t}$, $Z=X(Y-1)$의 기댓값과 분산`,
   problem:R`서로 독립인 두 연속확률변수 $X$, $Y$의 적률생성함수(moment generating function)가
-$$M_X(t)=M_Y(t)=\frac{1}{1-t}\quad(t<1)$$
-이다. 확률변수 $Z$가 $Z=X(Y-1)$일 때, 기댓값 $\mathrm{E}(Z)$와 분산 $\mathrm{V}(Z)$의 값을 구하여 순서대로 쓰시오. [2점]`,
+$$M_X(t)=M_Y(t)=\frac{1}{1-t}\quad(t<1)$$이다. 확률변수 $Z$가 $Z=X(Y-1)$일 때, 기댓값 $\mathrm{E}(Z)$와 분산 $\mathrm{V}(Z)$의 값을 구하여 순서대로 쓰시오. [2점]`,
   kind:'기입형',
   idea: R`$\frac1{1-t}$는 **평균 1인 지수분포**의 지문이에요. 그러면 $E=1$, $E[X^2]=2$, $V=1$을 바로 알고, $X$와 $Y$가 독립이라 곱의 평균은 평균의 곱으로 쪼개져요. $E(Z)=1\times0=0$, $V(Z)=E[Z^2]=2\times1=2$.`,
   flow:[
@@ -351,25 +348,24 @@ $$M_X(t)=M_Y(t)=\frac{1}{1-t}\quad(t<1)$$
   methods:[
     {name:'분포 알아보기', steps:[
       {t:'$X,Y$는 평균 1인 지수분포',
-       b:R`평균 $\theta$인 지수분포의 MGF는 $\frac1{1-\theta t}$이므로 $\theta=1$.
-$$E[X]=E[Y]=1,\quad V(X)=V(Y)=1,\quad E[X^2]=V(X)+1^2=2$$`},
+       b:R`평균이 $\theta$인 지수분포의 적률생성함수는 $\frac1{1-\theta t}$이므로, 적률생성함수의 유일성에 의하여 $X$, $Y$는 평균 1인 지수분포를 따른다. 따라서
+$$E[X]=E[Y]=1,\quad V(X)=V(Y)=1,\quad E[X^2]=V(X)+1^2=2$$이다.`},
       {t:'$E(Z)$',
-       b:R`독립이므로
-$$E(Z)=E[X]\cdot E[Y-1]=1\cdot(1-1)=0$$`},
+       b:R`$X$와 $Y$가 독립이므로 $X$와 $Y-1$도 독립이고
+$$E(Z)=E[X]\cdot E[Y-1]=1\cdot(1-1)=0$$이다.`},
       {t:'$V(Z)$',
-       b:R`$$E[Z^2]=E[X^2(Y-1)^2]=E[X^2]\cdot E[(Y-1)^2]=2\cdot V(Y)=2\cdot1=2$$
-$E[(Y-1)^2]$은 평균이 1이므로 그대로 분산이에요.
-$$V(Z)=E[Z^2]-(E[Z])^2=2-0=2$$`,
+       b:R`같은 이유로
+$$E[Z^2]=E[X^2(Y-1)^2]=E[X^2]\cdot E[(Y-1)^2]=2\cdot V(Y)=2\cdot1=2$$이다. 여기서 $Y$의 평균이 1이므로 $E[(Y-1)^2]$은 $V(Y)$와 같다. 따라서
+$$V(Z)=E[Z^2]-(E[Z])^2=2-0=2$$이다.`,
        why:R`$V(Z)\ne V(X)\cdot V(Y-1)$이에요. 분산은 곱으로 쪼개지지 않으니 반드시 $E[Z^2]$를 먼저 구해요.`}
     ]},
     {name:'MGF 미분만으로', steps:[
       {t:'적률 구하기',
-       b:R`$$M(t)=(1-t)^{-1},\ M'(t)=(1-t)^{-2},\ M''(t)=2(1-t)^{-3}$$
-$$E[X]=M'(0)=1,\qquad E[X^2]=M''(0)=2$$`},
+       b:R`적률생성함수를 미분하면
+$$M(t)=(1-t)^{-1},\ M'(t)=(1-t)^{-2},\ M''(t)=2(1-t)^{-3}$$이므로
+$$E[X]=M'(0)=1,\qquad E[X^2]=M''(0)=2$$이다.`},
       {t:'전개해서 계산',
-       b:R`$E[Z]=E[XY]-E[X]=1\cdot1-1=0$
-$E[Z^2]=E[X^2]\,E[Y^2-2Y+1]=2\,(2-2+1)=2$
-$V(Z)=2-0^2=2$`,
+       b:R`독립성을 이용하여 전개하면 $E[Z]=E[XY]-E[X]=1\cdot1-1=0$이고, $E[Z^2]=E[X^2]\,E[Y^2-2Y+1]=2\,(2-2+1)=2$이다. 따라서 $V(Z)=2-0^2=2$이다.`,
        why:R`분포 이름이 기억나지 않아도 미분 두 번이면 필요한 값이 다 나와요.`}
     ]}
   ],
@@ -389,10 +385,8 @@ $V(Z)=2-0^2=2$`,
   isNew:true, year:2027, type:'전공B', cat:'joint', pts:4,
   title:R`$Y$가 $X$의 함수일 때 $\mathrm{Cov}(X,Y)$와 독립성 판단`,
   problem:R`이산확률변수 $X$의 확률분포가 다음과 같다.
-$$\begin{array}{c|ccccc|c} k & 1 & 2 & 3 & 4 & 5 & \text{계}\\ \hline P(X=k) & \frac15 & \frac15 & \frac15 & \frac15 & \frac15 & 1\end{array}$$
-확률변수 $Y$가
-$$Y=\begin{cases}5X, & X\in\{1,2,3\}\\ 30-5X, & X\in\{4,5\}\end{cases}$$
-일 때, 공분산(covariance) $\mathrm{Cov}(X,Y)$를 풀이 과정과 함께 쓰시오. 또한 $X$와 $Y$가 서로 독립인지 판단하고, 그 이유를 쓰시오. [4점]`,
+$$\begin{array}{c|ccccc|c} k & 1 & 2 & 3 & 4 & 5 & \text{계}\\ \hline P(X=k) & \frac15 & \frac15 & \frac15 & \frac15 & \frac15 & 1\end{array}$$확률변수 $Y$가
+$$Y=\begin{cases}5X, & X\in\{1,2,3\}\\ 30-5X, & X\in\{4,5\}\end{cases}$$일 때, 공분산(covariance) $\mathrm{Cov}(X,Y)$를 풀이 과정과 함께 쓰시오. 또한 $X$와 $Y$가 서로 독립인지 판단하고, 그 이유를 쓰시오. [4점]`,
   kind:'서술형',
   idea: R`표를 만들면 $Y$는 $5,10,15,10,5$로 **$X=3$을 기준으로 좌우 대칭인 산 모양**이에요. 직선적인 경향이 없으니 공분산은 0. 그런데 $Y$는 $X$로 완전히 결정되니 독립은 아니에요. **"공분산 0이어도 독립이 아닐 수 있다"**를 묻는 문제예요.`,
   diagram:`<svg viewBox="0 0 300 190" width="300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="11">
@@ -416,25 +410,26 @@ $$Y=\begin{cases}5X, & X\in\{1,2,3\}\\ 30-5X, & X\in\{4,5\}\end{cases}$$
   methods:[
     {name:'공식 $E[XY]-E[X]E[Y]$', steps:[
       {t:'$Y$의 값 표',
-       b:R`$$\begin{array}{c|ccccc} X & 1&2&3&4&5\\ \hline Y & 5&10&15&10&5\\ XY & 5&20&45&40&25\end{array}$$
-($X=4$: $30-20=10$, $X=5$: $30-25=5$)`},
+       b:R`$X=4$이면 $Y=30-20=10$, $X=5$이면 $Y=30-25=5$이므로 각 값을 표로 정리하면
+$$\begin{array}{c|ccccc} X & 1&2&3&4&5\\ \hline Y & 5&10&15&10&5\\ XY & 5&20&45&40&25\end{array}$$이다.`},
       {t:'평균 세 개',
        b:R`각 확률이 $\frac15$이므로
-$$E[X]=\frac{15}5=3,\quad E[Y]=\frac{45}5=9,\quad E[XY]=\frac{135}5=27$$`},
+$$E[X]=\frac{15}5=3,\quad E[Y]=\frac{45}5=9,\quad E[XY]=\frac{135}5=27$$이다.`},
       {t:'공분산',
-       b:R`$$\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y]=27-3\cdot9=0$$`},
+       b:R`따라서
+$$\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y]=27-3\cdot9=0$$이다.`},
       {t:'독립 판단',
-       b:R`$P(X=1)=\frac15$, $P(Y=15)=P(X=3)=\frac15$인데
-$$P(X=1,\ Y=15)=0\ne\frac15\cdot\frac15=\frac1{25}$$
-따라서 $X$와 $Y$는 **독립이 아니에요**.`,
+       b:R`그러나 $P(X=1)=\frac15$, $P(Y=15)=P(X=3)=\frac15$인데
+$$P(X=1,\ Y=15)=0\ne\frac15\cdot\frac15=\frac1{25}$$이므로 $X$와 $Y$는 **독립이 아니다**. 즉 공분산이 0이라고 해서 독립인 것은 아니다.`,
        why:R`독립이 아님을 보일 때는 **반례 한 칸**이면 충분해요. $X=1$이면 $Y$는 무조건 5라서 $Y=15$가 될 수 없어요.`}
     ]},
     {name:'편차의 곱 / 대칭', steps:[
       {t:'편차표',
-       b:R`$$\begin{array}{c|ccccc} X-3 & -2&-1&0&1&2\\ Y-9 & -4&1&6&1&-4\\ \hline \text{곱} & 8&-1&0&1&-8\end{array}$$
-$$\mathrm{Cov}=\frac15(8-1+0+1-8)=0$$`},
+       b:R`편차의 곱을 표로 정리하면
+$$\begin{array}{c|ccccc} X-3 & -2&-1&0&1&2\\ Y-9 & -4&1&6&1&-4\\ \hline \text{곱} & 8&-1&0&1&-8\end{array}$$이므로
+$$\mathrm{Cov}=\frac15(8-1+0+1-8)=0$$이다.`},
       {t:'왜 0이 되나 (그림)',
-       b:R`$Y$는 $X=3$을 기준으로 좌우 대칭($Y(3-d)=Y(3+d)$)이고, $X-3$은 좌우가 부호만 반대예요. 그래서 왼쪽과 오른쪽의 곱이 서로 지워져요. 위의 그래프처럼 "산 모양"은 오르는 경향도 내리는 경향도 없어서 공분산이 0이에요.`,
+       b:R`$Y$는 $X=3$을 기준으로 좌우 대칭이고($Y(3-d)=Y(3+d)$), $X-3$은 좌우에서 부호만 반대이다. 따라서 왼쪽과 오른쪽의 편차의 곱이 서로 상쇄된다. 이처럼 "산 모양"의 관계는 증가하는 경향도 감소하는 경향도 없으므로 공분산이 0이 된다.`,
        why:R`공분산은 **직선적인** 관계만 재요. 산 모양처럼 곡선 관계는 아무리 강해도 공분산이 0이 될 수 있어요.`}
     ]}
   ],
@@ -469,17 +464,17 @@ $X$의 기댓값이 $E(X)=\dfrac{11}{12}$일 때, $p\times\dfrac1q$의 값과 �
   methods:[
     {name:'분모 24로 통일', steps:[
       {t:'표를 24분의 몇으로',
-       b:R`$$\begin{array}{c|cccc|c} X\backslash Y&1&2&3&4&\text{행 합}\\ \hline 0&24p&1&2&3&24p+6\\ 1&0&2&3&1&6\\ 2&2&3&2&24q&24q+7\end{array}\quad(\times\tfrac1{24})$$`},
+       b:R`모든 칸을 분모 24로 통일하면
+$$\begin{array}{c|cccc|c} X\backslash Y&1&2&3&4&\text{행 합}\\ \hline 0&24p&1&2&3&24p+6\\ 1&0&2&3&1&6\\ 2&2&3&2&24q&24q+7\end{array}\quad(\times\tfrac1{24})$$이다.`},
       {t:'두 식 세우기',
-       b:R`전체 합: $\frac{24p+6+6+24q+7}{24}=1\Rightarrow p+q=\frac5{24}$
-$E(X)=0\cdot P(X=0)+1\cdot\frac6{24}+2\cdot\frac{24q+7}{24}=\frac{11}{12}=\frac{22}{24}$
-$\Rightarrow 6+48q+14=22\Rightarrow q=\frac1{24}$, $p=\frac4{24}=\frac16$`},
+       b:R`확률의 전체 합이 1이므로 $\frac{24p+6+6+24q+7}{24}=1$이고 $p+q=\frac5{24}$이다. 또
+$$E(X)=0\cdot P(X=0)+1\cdot\frac6{24}+2\cdot\frac{24q+7}{24}=\frac{11}{12}=\frac{22}{24}$$에서 $6+48q+14=22$이므로 $q=\frac1{24}$이고, $p=\frac4{24}=\frac16$이다.`},
       {t:R`$p\times\frac1q$`,
-       b:R`$$p\times\frac1q=\frac16\times24=4$$`},
+       b:R`따라서
+$$p\times\frac1q=\frac16\times24=4$$이다.`},
       {t:'조건부확률',
-       b:R`$Y-X=2$인 칸: $(0,2)=\frac1{24}$, $(1,3)=\frac3{24}$, $(2,4)=q=\frac1{24}$ → 합 $\frac5{24}$.
-그중 $X+Y\le4$: $(0,2)$ 합 2 ✓, $(1,3)$ 합 4 ✓, $(2,4)$ 합 6 ✗ → $\frac4{24}$.
-$$P(X+Y\le4\mid Y-X=2)=\frac{4/24}{5/24}=\frac45$$`,
+       b:R`$Y-X=2$인 칸은 $(0,2)$, $(1,3)$, $(2,4)$이고 확률은 각각 $\frac1{24}$, $\frac3{24}$, $q=\frac1{24}$이므로 합은 $\frac5{24}$이다. 그중 $X+Y\le4$인 것은 $(0,2)$와 $(1,3)$이고 확률의 합은 $\frac4{24}$이다. 따라서 조건부확률의 정의에 의하여
+$$P(X+Y\le4\mid Y-X=2)=\frac{4/24}{5/24}=\frac45$$이다.`,
        why:R`조건이 주어지면 표 전체가 아니라 **조건에 맞는 칸들만의 세계**에서 비율을 재면 돼요. 분모 24는 약분되어 사라져요.`}
     ]}
   ],
@@ -501,8 +496,7 @@ $$P(X+Y\le4\mid Y-X=2)=\frac{4/24}{5/24}=\frac45$$`,
   kind:'서술형',
   title:R`결합밀도 $\frac1{\sqrt{2\pi}}e^{-\frac12(x+y^2)}$의 독립성 판정과 $P(X\le2\mid Y\le2)$`,
   problem:R`두 확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function)가
-$$f(x,y)=\begin{cases}\dfrac{1}{\sqrt{2\pi}}e^{-\frac12(x+y^2)}, & x>0,\ y>0\\[4pt] 0, & \text{그 외의 경우}\end{cases}$$
-일 때, 확률변수 $X$와 $Y$가 서로 독립인지를 판별하고 그 이유를 쓰시오.
+$$f(x,y)=\begin{cases}\dfrac{1}{\sqrt{2\pi}}e^{-\frac12(x+y^2)}, & x>0,\ y>0\\[4pt] 0, & \text{그 외의 경우}\end{cases}$$일 때, 확률변수 $X$와 $Y$가 서로 독립인지를 판별하고 그 이유를 쓰시오.
 또한 조건부확률 $P(X\le2\mid Y\le2)$의 값을 풀이 과정과 함께 쓰시오. [4점]
 ※ 다음은 필요하면 사용할 수 있다.
 $$\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-\frac{t^2}{2}}dt=1$$`,
@@ -518,27 +512,24 @@ $$\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-\frac{t^2}{2}}dt=1$$`,
   methods:[
     {name:'주변밀도 구하고 곱 확인', steps:[
       {t:'$X$의 주변밀도',
-       b:R`$x>0$에서
-$$f_X(x)=\int_0^\infty\frac1{\sqrt{2\pi}}e^{-\frac x2}e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac1{\sqrt{2\pi}}\int_0^\infty e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac12$$
-($\frac1{\sqrt{2\pi}}\int_0^\infty e^{-y^2/2}dy=\frac12$: 주어진 식의 절반, 대칭이니까)`},
+       b:R`$x>0$에서 $X$의 주변밀도는
+$$f_X(x)=\int_0^\infty\frac1{\sqrt{2\pi}}e^{-\frac x2}e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac1{\sqrt{2\pi}}\int_0^\infty e^{-\frac{y^2}2}dy=e^{-\frac x2}\cdot\frac12$$이다. 여기서 $\frac1{\sqrt{2\pi}}\int_0^\infty e^{-y^2/2}dy=\frac12$은 표준정규밀도의 대칭성에 의하여 주어진 적분값의 절반이다.`},
       {t:'$Y$의 주변밀도',
-       b:R`$y>0$에서
-$$f_Y(y)=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\int_0^\infty e^{-\frac x2}dx=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\cdot2=\sqrt{\frac2\pi}\,e^{-\frac{y^2}2}$$`},
+       b:R`$y>0$에서 $Y$의 주변밀도는
+$$f_Y(y)=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\int_0^\infty e^{-\frac x2}dx=\frac1{\sqrt{2\pi}}e^{-\frac{y^2}2}\cdot2=\sqrt{\frac2\pi}\,e^{-\frac{y^2}2}$$이다.`},
       {t:'독립 판정',
        b:R`$x>0,y>0$에서
-$$f_X(x)f_Y(y)=\frac12e^{-\frac x2}\cdot\frac2{\sqrt{2\pi}}e^{-\frac{y^2}2}=\frac1{\sqrt{2\pi}}e^{-\frac12(x+y^2)}=f(x,y)$$
-그 외 영역에서도 양쪽 모두 0이므로 모든 $(x,y)$에서 $f=f_Xf_Y$ → **독립**.`,
+$$f_X(x)f_Y(y)=\frac12e^{-\frac x2}\cdot\frac2{\sqrt{2\pi}}e^{-\frac{y^2}2}=\frac1{\sqrt{2\pi}}e^{-\frac12(x+y^2)}=f(x,y)$$이고, 그 외의 영역에서는 양쪽 모두 0이다. 따라서 모든 $(x,y)$에서 $f=f_Xf_Y$이므로 $X$와 $Y$는 **독립**이다.`,
        why:R`"모든 점에서" 같아야 해요. 범위가 $x>0,\ y>0$처럼 서로 얽혀 있지 않은(직사각형) 덕분에 영역 밖에서도 성립해요. 만약 범위가 $0<x<y$였다면 독립이 아니에요.`},
       {t:'조건부확률',
        b:R`독립이므로
-$$P(X\le2\mid Y\le2)=\frac{P(X\le2,\ Y\le2)}{P(Y\le2)}=\frac{P(X\le2)P(Y\le2)}{P(Y\le2)}=P(X\le2)$$
-$X$는 평균 2인 지수분포이므로
-$$P(X\le2)=\int_0^2\tfrac12e^{-x/2}dx=1-e^{-1}$$`}
+$$P(X\le2\mid Y\le2)=\frac{P(X\le2,\ Y\le2)}{P(Y\le2)}=\frac{P(X\le2)P(Y\le2)}{P(Y\le2)}=P(X\le2)$$이다. $X$는 평균 2인 지수분포를 따르므로
+$$P(X\le2)=\int_0^2\tfrac12e^{-x/2}dx=1-e^{-1}$$이다.`}
     ]},
     {name:'바로 적분', steps:[
       {t:'분자·분모 직접 계산',
-       b:R`$$\frac{\int_0^2\!\int_0^2 f\,dx\,dy}{\int_0^2\!\int_0^\infty f\,dx\,dy}=\frac{(1-e^{-1})\cdot\Phi_+}{1\cdot\Phi_+}=1-e^{-1}$$
-여기서 $\Phi_+=\int_0^2\sqrt{\frac2\pi}e^{-y^2/2}dy$는 계산하지 않아도 약분돼요.`,
+       b:R`분자와 분모를 직접 적분하면
+$$\frac{\int_0^2\!\int_0^2 f\,dx\,dy}{\int_0^2\!\int_0^\infty f\,dx\,dy}=\frac{(1-e^{-1})\cdot\Phi_+}{1\cdot\Phi_+}=1-e^{-1}$$이다. 여기서 $\Phi_+=\int_0^2\sqrt{\frac2\pi}e^{-y^2/2}dy$는 계산하지 않아도 약분된다.`,
        why:R`독립을 모를 때도 이렇게 직접 쓰면 $y$ 부분이 분자·분모에서 똑같이 나와서 지워져요. 독립의 의미를 계산으로 확인하는 셈이에요.`}
     ]}
   ],
@@ -559,8 +550,7 @@ $$P(X\le2)=\int_0^2\tfrac12e^{-x/2}dx=1-e^{-1}$$`}
   kind:'기입형',
   title:R`결합확률분포 표에서 조건부기댓값 $E[X\mid Y=1]$`,
   problem:R`두 이산확률변수 $X$, $Y$의 결합확률분포가 다음과 같다.
-$$\begin{array}{c|cccc} X\backslash Y & 0 & 1 & 2 & 3\\ \hline 0 & \frac1{15} & \frac2{15} & 0 & \frac15\\ 1 & 0 & \frac15 & \frac2{15} & \frac1{15}\\ 2 & \frac1{15} & \frac1{15} & \frac1{15} & 0\end{array}$$
-조건 $Y=1$이 주어졌을 때, 확률변수 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=1]$을 구하시오. [2점]`,
+$$\begin{array}{c|cccc} X\backslash Y & 0 & 1 & 2 & 3\\ \hline 0 & \frac1{15} & \frac2{15} & 0 & \frac15\\ 1 & 0 & \frac15 & \frac2{15} & \frac1{15}\\ 2 & \frac1{15} & \frac1{15} & \frac1{15} & 0\end{array}$$조건 $Y=1$이 주어졌을 때, 확률변수 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=1]$을 구하시오. [2점]`,
   idea: R`$Y=1$인 **세로 한 줄**만 보면 돼요. 분모 15로 통일하면 $2,3,1$ → 합 6. 그 줄 안에서의 비율 $\frac26,\frac36,\frac16$이 조건부확률이고, 평균은 $\frac{0\cdot2+1\cdot3+2\cdot1}6=\frac56$.`,
   flow:[
     {k:'calc', t:'Y=1 열: 2/15, 3/15, 1/15', d:'P(Y=1) = 6/15'},
@@ -571,10 +561,11 @@ $$\begin{array}{c|cccc} X\backslash Y & 0 & 1 & 2 & 3\\ \hline 0 & \frac1{15} & 
   methods:[
     {name:'열 하나만 보기', steps:[
       {t:'$Y=1$ 열',
-       b:R`$P(X=0,Y=1)=\frac2{15}$, $P(X=1,Y=1)=\frac15=\frac3{15}$, $P(X=2,Y=1)=\frac1{15}$ → $P(Y=1)=\frac6{15}$.`},
+       b:R`$Y=1$인 열을 보면 $P(X=0,Y=1)=\frac2{15}$, $P(X=1,Y=1)=\frac15=\frac3{15}$, $P(X=2,Y=1)=\frac1{15}$이므로 $P(Y=1)=\frac6{15}$이다.`},
       {t:'조건부확률과 평균',
-       b:R`$$P(X=x\mid Y=1)=\frac{2}{6},\ \frac36,\ \frac16\quad(x=0,1,2)$$
-$$E[X\mid Y=1]=0\cdot\frac26+1\cdot\frac36+2\cdot\frac16=\frac56$$`,
+       b:R`따라서 조건부확률은
+$$P(X=x\mid Y=1)=\frac{2}{6},\ \frac36,\ \frac16\quad(x=0,1,2)$$이고, 조건부기댓값은
+$$E[X\mid Y=1]=0\cdot\frac26+1\cdot\frac36+2\cdot\frac16=\frac56$$이다.`,
        why:R`분모 15가 약분되어 사라지므로, 처음부터 분자 $2,3,1$만 가지고 가중평균을 내면 빨라요.`}
     ]}
   ],
@@ -599,19 +590,18 @@ $$E[X\mid Y=1]=0\cdot\frac26+1\cdot\frac36+2\cdot\frac16=\frac56$$`,
   methods:[
     {name:'이항분포 식', steps:[
       {t:'분자',
-       b:R`$q=1-p$. A가 1번, B가 1번:
-$$P(A=1,B=1)=\binom n1pq^{n-1}\cdot\binom{2n}1pq^{2n-1}=2n^2p^2q^{3n-2}$$`},
+       b:R`$q=1-p$라 하자. A가 1번, B가 1번 앞면이 나올 확률은 A와 B의 시행이 독립이므로
+$$P(A=1,B=1)=\binom n1pq^{n-1}\cdot\binom{2n}1pq^{2n-1}=2n^2p^2q^{3n-2}$$이다.`},
       {t:'분모',
-       b:R`A와 B의 앞면 수의 합은 $B(3n,p)$를 따르므로
-$$P(\text{합}=2)=\binom{3n}2p^2q^{3n-2}=\frac{3n(3n-1)}2p^2q^{3n-2}$$`},
+       b:R`A와 B의 앞면 횟수의 합은 독립인 $3n$번의 시행에서 앞면의 횟수이므로 $B(3n,p)$를 따르고
+$$P(\text{합}=2)=\binom{3n}2p^2q^{3n-2}=\frac{3n(3n-1)}2p^2q^{3n-2}$$이다.`},
       {t:'방정식',
-       b:R`$$\frac{2n^2}{\frac{3n(3n-1)}2}=\frac{4n}{3(3n-1)}=\frac6{13}$$
-$52n=18(3n-1)=54n-18$ → $n=9$.`}
+       b:R`조건부확률의 정의에 의하여
+$$\frac{2n^2}{\frac{3n(3n-1)}2}=\frac{4n}{3(3n-1)}=\frac6{13}$$이므로 $52n=18(3n-1)=54n-18$이고, $n=9$이다.`}
     ]},
     {name:'자리 세기', steps:[
       {t:'$3n$개의 던지기 중 앞면 2개의 자리',
-       b:R`합이 2라는 조건 아래에서는 앞면 2개가 $3n$번 중 어느 두 자리에 있는지가 **모두 같은 확률**이에요(각각 $p^2q^{3n-2}$).
-A에 1개(자리 $n$가지), B에 1개(자리 $2n$가지) → $\dfrac{n\cdot2n}{\binom{3n}2}=\dfrac6{13}$ → $n=9$.`,
+       b:R`합이 2라는 조건 아래에서 앞면 2개가 $3n$번 중 어느 두 자리에 있는지는 각각 확률이 $p^2q^{3n-2}$로 **모두 같다**. A에 1개(자리 $n$가지), B에 1개(자리 $2n$가지)인 경우이므로 $\dfrac{n\cdot2n}{\binom{3n}2}=\dfrac6{13}$이고, $n=9$이다.`,
        why:R`확률 문제를 "경우의 수 비율"로 바꾸는 시각이에요. 기입형에서 가장 빨라요.`}
     ]}
   ],
@@ -625,8 +615,7 @@ A에 1개(자리 $n$가지), B에 1개(자리 $2n$가지) → $\dfrac{n\cdot2n}{
   kind:'서술형',
   title:R`[서술형 5번] 결합밀도에서 $f_Y(y)$, $f_{X|Y}(x\mid2)$, $E[X\mid Y=2]$`,
   problem:R`(2014학년도 전공A 서술형 5번) 두 연속확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
-$$f(x,y)=\begin{cases}\dfrac15xy(1-x+y), & 0<x<1,\ 1<y<3\\ 0, & \text{그 외의 경우}\end{cases}$$
-라 하자. $Y$의 주변확률밀도함수(marginal probability density function) $f_Y(y)$를 구하고, 이를 이용하여 $Y=2$가 주어졌다는 가정 하에 $X$의 조건부확률밀도함수(conditional probability density function) $f_{X|Y}(x\mid2)$와 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=2]$를 구하시오. [3점]`,
+$$f(x,y)=\begin{cases}\dfrac15xy(1-x+y), & 0<x<1,\ 1<y<3\\ 0, & \text{그 외의 경우}\end{cases}$$라 하자. $Y$의 주변확률밀도함수(marginal probability density function) $f_Y(y)$를 구하고, 이를 이용하여 $Y=2$가 주어졌다는 가정 하에 $X$의 조건부확률밀도함수(conditional probability density function) $f_{X|Y}(x\mid2)$와 $X$의 조건부기댓값(conditional expectation) $E[X\mid Y=2]$를 구하시오. [3점]`,
   idea: R`세 단계가 순서대로 이어져요: ① $x$로 적분해서 $f_Y$ ② $y=2$를 넣고 $f_Y(2)$로 나눠 조건부밀도 ③ $x$를 곱해 적분. 각 단계에서 **적분이 1인지** 검산하면 실수를 잡을 수 있어요.`,
   flow:[
     {k:'calc', t:'f_Y(y) = ∫₀¹ f dx', d:'= y(3y+1)/30, 1<y<3'},
@@ -638,16 +627,15 @@ $$f(x,y)=\begin{cases}\dfrac15xy(1-x+y), & 0<x<1,\ 1<y<3\\ 0, & \text{그 외의
   methods:[
     {name:'정의대로 3단계', steps:[
       {t:'주변밀도 $f_Y$',
-       b:R`$1<y<3$에서
-$$f_Y(y)=\int_0^1\frac15xy(1-x+y)dx=\frac y5\int_0^1\big((1+y)x-x^2\big)dx=\frac y5\left(\frac{1+y}2-\frac13\right)=\frac{y(3y+1)}{30}$$
-그 외에는 0. 검산: $\int_1^3\frac{3y^2+y}{30}dy=\frac{1}{30}\Big[y^3+\frac{y^2}2\Big]_1^3=\frac{30}{30}=1$ ✓`},
+       b:R`$1<y<3$에서 $Y$의 주변확률밀도함수는
+$$f_Y(y)=\int_0^1\frac15xy(1-x+y)dx=\frac y5\int_0^1\big((1+y)x-x^2\big)dx=\frac y5\left(\frac{1+y}2-\frac13\right)=\frac{y(3y+1)}{30}$$이고, 그 외에서는 0이다. (검산: $\int_1^3\frac{3y^2+y}{30}dy=\frac{1}{30}\Big[y^3+\frac{y^2}2\Big]_1^3=\frac{30}{30}=1$이다.)`},
       {t:'조건부밀도',
-       b:R`$f_Y(2)=\frac{2\cdot7}{30}=\frac7{15}$, $f(x,2)=\frac25x(3-x)$이므로 $0<x<1$에서
-$$f_{X|Y}(x\mid2)=\frac{\frac25x(3-x)}{\frac7{15}}=\frac67x(3-x)=\frac{18x-6x^2}7$$
-그 외에는 0. 검산: $\frac67\left(\frac32-\frac13\right)=1$ ✓`,
+       b:R`$f_Y(2)=\frac{2\cdot7}{30}=\frac7{15}$이고 $f(x,2)=\frac25x(3-x)$이므로, 조건부확률밀도함수의 정의에 의하여 $0<x<1$에서
+$$f_{X|Y}(x\mid2)=\frac{\frac25x(3-x)}{\frac7{15}}=\frac67x(3-x)=\frac{18x-6x^2}7$$이고, 그 외에서는 0이다. (검산: $\frac67\left(\frac32-\frac13\right)=1$이다.)`,
        why:R`$y=2$로 결합밀도를 "자른" 단면은 넓이가 1이 아니라 $f_Y(2)$예요. 그래서 나눠서 넓이를 1로 맞춰요.`},
       {t:'조건부기댓값',
-       b:R`$$E[X\mid Y=2]=\int_0^1x\cdot\frac67x(3-x)dx=\frac67\int_0^1(3x^2-x^3)dx=\frac67\left(1-\frac14\right)=\frac9{14}$$`}
+       b:R`따라서
+$$E[X\mid Y=2]=\int_0^1x\cdot\frac67x(3-x)dx=\frac67\int_0^1(3x^2-x^3)dx=\frac67\left(1-\frac14\right)=\frac9{14}$$이다.`}
     ]}
   ],
   answer:R`$f_Y(y)=\dfrac{y(3y+1)}{30}\ (1<y<3)$, $f_{X|Y}(x\mid2)=\dfrac67x(3-x)\ (0<x<1)$, $E[X\mid Y=2]=\dfrac9{14}$`,
@@ -668,8 +656,7 @@ $$f_{X|Y}(x\mid2)=\frac{\frac25x(3-x)}{\frac7{15}}=\frac67x(3-x)=\frac{18x-6x^2}
   kind:'서술형',
   title:R`삼각형 위 균일 결합밀도, $Z=Y-X$의 누적분포 $G(z)$와 $P(g(Z)>\frac12)$`,
   problem:R`두 확률변수 $X$와 $Y$의 결합확률밀도함수(joint probability density function) $f(x,y)$를
-$$f(x,y)=\begin{cases}2, & 0<x<2-y<1\\ 0, & \text{그 외의 경우}\end{cases}$$
-라 하고 확률변수 $Z$를 $Z=Y-X$라 하자. $Z$의 누적분포함수(cumulative distribution function) $G(z)$를 풀이 과정과 함께 쓰시오. 또한 $g(z)$를 $Z$의 확률밀도함수(probability density function)라 할 때, $\mathrm{P}\left(g(Z)>\dfrac12\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$f(x,y)=\begin{cases}2, & 0<x<2-y<1\\ 0, & \text{그 외의 경우}\end{cases}$$라 하고 확률변수 $Z$를 $Z=Y-X$라 하자. $Z$의 누적분포함수(cumulative distribution function) $G(z)$를 풀이 과정과 함께 쓰시오. 또한 $g(z)$를 $Z$의 확률밀도함수(probability density function)라 할 때, $\mathrm{P}\left(g(Z)>\dfrac12\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`조건 $0<x<2-y<1$을 풀면 꼭짓점 $(0,1),(1,1),(0,2)$인 **삼각형**(넓이 $\frac12$)이고 밀도 2는 상수 → 확률 = 2 × 넓이. 직선 $y-x=z$가 삼각형을 자르는 모양이 $z=1$을 기준으로 바뀌어서 두 경우로 나눠요. 마지막은 "$g(Z)>\frac12$"를 **$Z$의 범위**로 바꾸는 게 포인트.`,
   diagram:`<svg viewBox="0 0 300 220" width="300" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans KR, sans-serif" font-size="11">
 <line x1="40" y1="190" x2="280" y2="190" stroke="#7a6e63"/><line x1="60" y1="210" x2="60" y2="10" stroke="#7a6e63"/>
@@ -694,28 +681,23 @@ $$f(x,y)=\begin{cases}2, & 0<x<2-y<1\\ 0, & \text{그 외의 경우}\end{cases}$
   methods:[
     {name:'넓이로 누적분포', steps:[
       {t:'영역 그리기',
-       b:R`$0<x<2-y<1$ ⟺ $1<y<2$ 그리고 $0<x<2-y$. 꼭짓점 $(0,1),(1,1),(0,2)$인 직각삼각형, 넓이 $\frac12$. 밀도 2 × 넓이 $\frac12$ = 1 ✓.
-$Z=Y-X$의 값 범위: 꼭짓점에서 $1,0,2$ → $0<Z<2$.`},
+       b:R`$0<x<2-y<1$은 $1<y<2$이고 $0<x<2-y$인 것과 동치이다. 따라서 영역은 꼭짓점이 $(0,1),(1,1),(0,2)$인 직각삼각형이고 넓이는 $\frac12$이며, 밀도 2와 곱하면 1이 되어 확률밀도함수의 조건을 만족한다. $Z=Y-X$의 값은 세 꼭짓점에서 $1,0,2$이므로 $0<Z<2$이다.`},
       {t:R`$0<z\le1$`,
-       b:R`$y-x\le z$인 부분은 꼭짓점 $(1,1)$ 근처의 작은 삼각형: $(1-z,1),(1,1)$과 빗변 위의 점 $\left(1-\frac z2,1+\frac z2\right)$.
-밑변 $z$, 높이 $\frac z2$ → 넓이 $\frac{z^2}4$ → $G(z)=2\cdot\frac{z^2}4=\frac{z^2}2$.`,
+       b:R`$0<z\le1$이면 $y-x\le z$인 부분은 꼭짓점 $(1,1)$ 근처의 작은 삼각형으로, 꼭짓점은 $(1-z,1)$, $(1,1)$과 빗변 위의 점 $\left(1-\frac z2,1+\frac z2\right)$이다. 밑변이 $z$, 높이가 $\frac z2$이므로 넓이는 $\frac{z^2}4$이고, $G(z)=2\cdot\frac{z^2}4=\frac{z^2}2$이다.`,
        why:R`빗변은 $x+y=2$. 직선 $y-x=z$와 만나는 점은 두 식을 연립해 $x=1-\frac z2,\ y=1+\frac z2$.`},
       {t:R`$1<z<2$`,
-       b:R`여사건 $y-x>z$는 꼭짓점 $(0,2)$ 근처의 작은 삼각형: $(0,z),(0,2)$, $\left(1-\frac z2,1+\frac z2\right)$.
-밑변(세로) $2-z$, 높이(가로) $1-\frac z2=\frac{2-z}2$ → 넓이 $\frac{(2-z)^2}4$ → $G(z)=1-\frac{(2-z)^2}2$.`},
+       b:R`$1<z<2$이면 여사건 $y-x>z$는 꼭짓점 $(0,2)$ 근처의 작은 삼각형으로, 꼭짓점은 $(0,z)$, $(0,2)$, $\left(1-\frac z2,1+\frac z2\right)$이다. 세로 밑변이 $2-z$, 가로 높이가 $1-\frac z2=\frac{2-z}2$이므로 넓이는 $\frac{(2-z)^2}4$이고, $G(z)=1-\frac{(2-z)^2}2$이다.`},
       {t:'정리',
-       b:R`$$G(z)=\begin{cases}0 & z\le0\\ \frac{z^2}2 & 0<z\le1\\ 1-\frac{(2-z)^2}2 & 1<z<2\\ 1 & z\ge2\end{cases}$$`},
+       b:R`따라서
+$$G(z)=\begin{cases}0 & z\le0\\ \frac{z^2}2 & 0<z\le1\\ 1-\frac{(2-z)^2}2 & 1<z<2\\ 1 & z\ge2\end{cases}$$이다.`},
       {t:R`$P(g(Z)>\frac12)$`,
-       b:R`$g(z)=G'(z)=z$ $(0<z\le1)$, $2-z$ $(1<z<2)$, 그 외 0 (삼각형 모양).
-$g(z)>\frac12$ ⟺ $\frac12<z<\frac32$이므로
-$$P\left(g(Z)>\tfrac12\right)=P\left(\tfrac12<Z<\tfrac32\right)=G\left(\tfrac32\right)-G\left(\tfrac12\right)=\tfrac78-\tfrac18=\tfrac34$$`,
+       b:R`$G$를 미분하면 $g(z)=z$ $(0<z\le1)$, $2-z$ $(1<z<2)$이고 그 외에서는 0이다. $g(z)>\frac12$인 것은 $\frac12<z<\frac32$인 것과 동치이므로
+$$P\left(g(Z)>\tfrac12\right)=P\left(\tfrac12<Z<\tfrac32\right)=G\left(\tfrac32\right)-G\left(\tfrac12\right)=\tfrac78-\tfrac18=\tfrac34$$이다.`,
        why:R`$g(Z)$는 "확률변수 $Z$를 함수 $g$에 넣은 것"이에요. 그래서 $g$가 $\frac12$보다 큰 $z$ 구간을 먼저 찾고, $Z$가 그 구간에 있을 확률을 구해요.`}
     ]},
     {name:'치환 $s=x+(2-y)$로', steps:[
       {t:'좌표 바꾸기',
-       b:R`$u=2-y$로 두면 영역은 $0<x<u<1$ (밀도 2), $Z=2-(x+u)$. 즉 $S=X+U$의 분포만 알면 돼요.
-$s<1$: $P(S\le s)=2\cdot\frac{s^2}4=\frac{s^2}2$, $s\ge1$: $P(S>s)=\frac{(2-s)^2}2$.
-$G(z)=P(S\ge2-z)$에 넣으면 같은 결과.`,
+       b:R`$u=2-y$로 치환하면 영역은 $0<x<u<1$ (밀도 2)이고 $Z=2-(x+u)$이므로 $S=X+U$의 분포만 구하면 된다. $s<1$이면 $P(S\le s)=2\cdot\frac{s^2}4=\frac{s^2}2$이고, $s\ge1$이면 $P(S>s)=\frac{(2-s)^2}2$이다. 이를 $G(z)=P(S\ge2-z)$에 대입하면 같은 결과를 얻는다.`,
        why:R`영역을 "$0<x<u<1$"이라는 표준 삼각형으로 바꾸는 시각이에요. 계산은 같지만 그림이 단순해져요.`}
     ]}
   ],
@@ -744,19 +726,16 @@ $G(z)=P(S\ge2-z)$에 넣으면 같은 결과.`,
   methods:[
     {name:'합성곱', steps:[
       {t:'식 세우기',
-       b:R`$f_X=f_Y=\frac12$ on $(0,2)$. $f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac14\times L(z)$ ($L(z)$: $0<x<2$와 $0<z-x<2$를 동시에 만족하는 $x$ 구간의 길이).`},
+       b:R`$X$, $Y$의 밀도는 $(0,2)$에서 $\frac12$이고 둘은 독립이므로 합성곱 공식에 의하여 $f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac14\times L(z)$이다. 여기서 $L(z)$는 $0<x<2$와 $0<z-x<2$를 동시에 만족하는 $x$ 구간의 길이이다.`},
       {t:'경우 나누기',
-       b:R`• $0<z\le2$: $0<x<z$ → 길이 $z$ → $f_Z=\frac z4$
-• $2<z<4$: $z-2<x<2$ → 길이 $4-z$ → $f_Z=\frac{4-z}4$
-• 그 외 0`,
+       b:R`$0<z\le2$이면 조건은 $0<x<z$이므로 길이는 $z$이고 $f_Z(z)=\frac z4$이다. $2<z<4$이면 조건은 $z-2<x<2$이므로 길이는 $4-z$이고 $f_Z(z)=\frac{4-z}4$이다. 그 외에서는 $f_Z(z)=0$이다.`,
        why:R`$x$는 $(0,2)$ 안, $z-x$도 $(0,2)$ 안 ⟺ $z-2<x<z$. 두 구간 $(0,2)$와 $(z-2,z)$의 겹치는 길이를 재는 거예요.`},
       {t:'평균',
-       b:R`$E[Z]=E[X]+E[Y]=1+1=2$. (또는 $f_Z$가 $z=2$ 기준 좌우 대칭이라 평균 2.)`}
+       b:R`기댓값의 선형성에 의하여 $E[Z]=E[X]+E[Y]=1+1=2$이다. (또는 $f_Z$가 $z=2$를 기준으로 좌우 대칭이므로 평균이 2이다.)`}
     ]},
     {name:'넓이(누적분포)로', steps:[
       {t:R`$F_Z(z)=\frac14\times$넓이`,
-       b:R`$0<z\le2$: 직각삼각형 넓이 $\frac{z^2}2$ → $F=\frac{z^2}8$ → $f=\frac z4$.
-$2<z<4$: 전체 4에서 귀퉁이 삼각형 $\frac{(4-z)^2}2$ 빼기 → $F=1-\frac{(4-z)^2}8$ → $f=\frac{4-z}4$.`}
+       b:R`결합밀도가 $\frac14$이므로 $F_Z(z)$는 $\frac14\times(\text{넓이})$이다. $0<z\le2$이면 직각삼각형의 넓이 $\frac{z^2}2$에서 $F=\frac{z^2}8$이고 $f=\frac z4$이다. $2<z<4$이면 전체 넓이 4에서 귀퉁이 삼각형 $\frac{(4-z)^2}2$를 빼서 $F=1-\frac{(4-z)^2}8$이고 $f=\frac{4-z}4$이다.`}
     ]}
   ],
   answer:R`$f_Z(z)=\frac z4\ (0<z\le2),\ \frac{4-z}4\ (2<z<4)$, 그 외 $0$; $\ E[Z]=2$`,
@@ -769,8 +748,7 @@ $2<z<4$: 전체 4에서 귀퉁이 삼각형 $\frac{(4-z)^2}2$ 빼기 → $F=1-\f
   kind:'기입형',
   title:R`직렬 시스템(지수분포 두 부품)의 수명 $Z$: $P(Z>10)$`,
   problem:R`두 개의 부품 ㉮와 ㉯로 구성된 시스템이 있다. 이 시스템의 수명은 작동을 시작한 후 두 부품 중 하나가 고장 날 때까지 걸리는 시간이다. 부품 ㉮가 고장 날 때까지 걸린 시간 $X$와 부품 ㉯가 고장 날 때까지 걸린 시간 $Y$는 서로 독립이고, 두 확률변수 $X$, $Y$의 확률밀도함수는 각각
-$$f_X(x)=\frac15e^{-\frac x5}\ (x>0),\qquad f_Y(y)=\frac1{10}e^{-\frac y{10}}\ (y>0)$$
-이다. 이 시스템의 수명 $Z$에 대하여 확률 $P(Z>10)$을 구하시오. [2점]`,
+$$f_X(x)=\frac15e^{-\frac x5}\ (x>0),\qquad f_Y(y)=\frac1{10}e^{-\frac y{10}}\ (y>0)$$이다. 이 시스템의 수명 $Z$에 대하여 확률 $P(Z>10)$을 구하시오. [2점]`,
   idea: R`"둘 중 하나가 고장 나면 끝" → $Z=\min\{X,Y\}$. $Z>10$ ⟺ **둘 다** 10보다 오래 버팀 → $e^{-10/5}\cdot e^{-10/10}=e^{-3}$.`,
   flow:[
     {k:'thm',  t:'Z = min{X, Y}', d:'하나라도 고장 나면 시스템 정지'},
@@ -782,9 +760,9 @@ $$f_X(x)=\frac15e^{-\frac x5}\ (x>0),\qquad f_Y(y)=\frac1{10}e^{-\frac y{10}}\ (
   methods:[
     {name:'생존확률의 곱', steps:[
       {t:'정리',
-       b:R`$Z=\min\{X,Y\}$이고 $P(Z>10)=P(X>10)P(Y>10)$.`},
+       b:R`시스템은 두 부품 중 하나가 고장 나면 멈추므로 $Z=\min\{X,Y\}$이다. $Z>10$인 것은 $X>10$이고 $Y>10$인 것과 동치이고, $X$와 $Y$가 독립이므로 $P(Z>10)=P(X>10)P(Y>10)$이다.`},
       {t:'계산',
-       b:R`$P(X>10)=e^{-10/5}=e^{-2}$, $P(Y>10)=e^{-10/10}=e^{-1}$ → $P(Z>10)=e^{-3}$.`,
+       b:R`$P(X>10)=e^{-10/5}=e^{-2}$, $P(Y>10)=e^{-10/10}=e^{-1}$이므로 $P(Z>10)=e^{-3}$이다.`,
        why:R`참고: $Z$ 자체도 지수분포이고 "고장률"이 더해져요: $\frac15+\frac1{10}=\frac3{10}$ → $P(Z>t)=e^{-3t/10}$, $t=10$이면 $e^{-3}$.`}
     ]}
   ],
@@ -798,8 +776,7 @@ $$f_X(x)=\frac15e^{-\frac x5}\ (x>0),\qquad f_Y(y)=\frac1{10}e^{-\frac y{10}}\ (
   kind:'기입형',
   title:R`$f_X=\frac29(x-1)$ on $(1,4)$, 두 독립 표본의 최솟값 $Y$: $P(Y<\frac52)$`,
   problem:R`연속확률변수 $X$의 확률밀도함수(probability density function) $f_X(x)$는
-$$f_X(x)=\frac29x-\frac29\quad(1<x<4)$$
-이다. $X$와 같은 분포를 따르고 서로 독립인 2개의 연속확률변수 $X_1$, $X_2$에 대하여 $Y=\min\{X_1,X_2\}$일 때, 확률 $P\left(Y<\dfrac52\right)$를 구하시오. (단, $\min\{a,b\}$는 $a$와 $b$ 중 크지 않은 수이다.) [2점]`,
+$$f_X(x)=\frac29x-\frac29\quad(1<x<4)$$이다. $X$와 같은 분포를 따르고 서로 독립인 2개의 연속확률변수 $X_1$, $X_2$에 대하여 $Y=\min\{X_1,X_2\}$일 때, 확률 $P\left(Y<\dfrac52\right)$를 구하시오. (단, $\min\{a,b\}$는 $a$와 $b$ 중 크지 않은 수이다.) [2점]`,
   idea: R`최솟값은 여사건으로: $P(Y<\frac52)=1-P(\text{둘 다}\ge\frac52)$. $P(X\le\frac52)$는 삼각형 넓이 $\frac{(x-1)^2}9$에서 $\frac14$ → $P(X>\frac52)=\frac34$ → $1-\left(\frac34\right)^2=\frac7{16}$.`,
   flow:[
     {k:'calc', t:'F(x) = (x−1)²/9', d:'F(5/2) = (3/2)²/9 = 1/4'},
@@ -810,10 +787,11 @@ $$f_X(x)=\frac29x-\frac29\quad(1<x<4)$$
   methods:[
     {name:'여사건', steps:[
       {t:'누적분포',
-       b:R`$F(x)=\int_1^x\frac29(t-1)dt=\frac{(x-1)^2}9$ ($1<x<4$). $F\left(\frac52\right)=\frac{(3/2)^2}9=\frac14$.`,
+       b:R`$1<x<4$에서 누적분포함수는 $F(x)=\int_1^x\frac29(t-1)dt=\frac{(x-1)^2}9$이므로 $F\left(\frac52\right)=\frac{(3/2)^2}9=\frac14$이다.`,
        why:R`밀도가 일차함수라 그래프 아래는 삼각형이에요. 밑변 $x-1$, 높이 $\frac29(x-1)$ → 넓이 $\frac{(x-1)^2}9$.`},
       {t:'최솟값',
-       b:R`$$P\left(Y<\tfrac52\right)=1-P\left(X_1\ge\tfrac52\right)P\left(X_2\ge\tfrac52\right)=1-\left(\tfrac34\right)^2=\tfrac7{16}$$`}
+       b:R`$Y\ge\frac52$인 것은 $X_1\ge\frac52$이고 $X_2\ge\frac52$인 것과 동치이므로, 여사건과 독립성을 이용하면
+$$P\left(Y<\tfrac52\right)=1-P\left(X_1\ge\tfrac52\right)P\left(X_2\ge\tfrac52\right)=1-\left(\tfrac34\right)^2=\tfrac7{16}$$이다.`}
     ]}
   ],
   answer:R`$\dfrac7{16}$`,
@@ -837,13 +815,13 @@ $$f_X(x)=\frac29x-\frac29\quad(1<x<4)$$
   methods:[
     {name:'누적분포법', steps:[
       {t:R`$U=F(X)$의 누적분포`,
-       b:R`$0<u<1$에서 $F$가 순증가·연속이므로 역함수가 있고
-$$P(U\le u)=P(F(X)\le u)=P(X\le F^{-1}(u))=F(F^{-1}(u))=u$$
-$u\le0$이면 0, $u\ge1$이면 1.`},
+       b:R`$U=F(X)$라 하자. $F$가 연속인 순증가함수이므로 역함수가 존재하고, $0<u<1$에서
+$$P(U\le u)=P(F(X)\le u)=P(X\le F^{-1}(u))=F(F^{-1}(u))=u$$이다. 또 $u\le0$이면 $P(U\le u)=0$이고, $u\ge1$이면 1이다.`},
       {t:'밀도',
-       b:R`미분하면 $f_U(u)=1$ ($0<u<1$), 그 외 0. 즉 $F(X)\sim U(0,1)$.`},
+       b:R`이를 미분하면 $f_U(u)=1$ ($0<u<1$)이고 그 외에서는 0이다. 즉 $F(X)$는 균등분포 $U(0,1)$을 따른다.`},
       {t:'확률',
-       b:R`$$P(-2<\ln U<1)=P(e^{-2}<U<e)=P(e^{-2}<U<1)=1-e^{-2}$$`,
+       b:R`$\ln$은 증가함수이고 $0<U<1$이므로
+$$P(-2<\ln U<1)=P(e^{-2}<U<e)=P(e^{-2}<U<1)=1-e^{-2}$$이다.`,
        why:R`$\ln$은 증가함수라 부등호 방향이 그대로예요. $U$는 항상 1보다 작으니 $U<e$는 언제나 참이에요.`}
     ]}
   ],
@@ -869,14 +847,14 @@ $u\le0$이면 0, $u\ge1$이면 1.`},
   methods:[
     {name:'부등식 풀기', steps:[
       {t:'범위',
-       b:R`$0<X<3$ → $0<3-X<3$ → $\frac3{3-X}>1$ → $Y>0$. 그래서 $y\le0$이면 $F_Y(y)=0$.`},
+       b:R`$0<X<3$이면 $0<3-X<3$이므로 $\frac3{3-X}>1$이고, 따라서 $Y>0$이다. 그러므로 $y\le0$이면 $F_Y(y)=0$이다.`},
       {t:R`$y>0$에서 $F_Y$`,
-       b:R`$$Y\le y\iff\ln\frac3{3-X}\le\frac y2\iff\frac3{3-X}\le e^{y/2}\iff3-X\ge3e^{-y/2}\iff X\le3-3e^{-y/2}$$
-$$F_Y(y)=\frac{3-3e^{-y/2}}3=1-e^{-y/2}$$`,
+       b:R`$y>0$이면 $\ln$과 지수함수가 증가함수이므로
+$$Y\le y\iff\ln\frac3{3-X}\le\frac y2\iff\frac3{3-X}\le e^{y/2}\iff3-X\ge3e^{-y/2}\iff X\le3-3e^{-y/2}$$이다. $X\sim U(0,3)$이므로
+$$F_Y(y)=\frac{3-3e^{-y/2}}3=1-e^{-y/2}$$이다.`,
        why:R`$\ln$, 지수함수는 증가함수라 부등호 방향이 그대로. $\frac3{3-X}$는 $X$가 커질수록 커지는 함수예요.`},
       {t:'밀도와 확률',
-       b:R`$f_Y(y)=\frac12e^{-y/2}$ ($y>0$) → 평균 2인 지수분포.
-$|Y-2|>2$ ⟺ $Y>4$ 또는 $Y<0$. $P(Y<0)=0$이므로 $P(Y>4)=e^{-4/2}=e^{-2}$.`}
+       b:R`이를 미분하면 $f_Y(y)=\frac12e^{-y/2}$ ($y>0$)이므로 $Y$는 평균 2인 지수분포를 따른다. $|Y-2|>2$인 것은 $Y>4$ 또는 $Y<0$인 것과 동치이고 $P(Y<0)=0$이므로, 구하는 확률은 $P(Y>4)=e^{-4/2}=e^{-2}$이다.`}
     ]}
   ],
   answer:R`$F_Y(y)=1-e^{-y/2}\ (y>0)$, $0\ (y\le0)$; $f_Y(y)=\frac12e^{-y/2}\ (y>0)$; $P(|Y-2|>2)=e^{-2}$`,
@@ -899,10 +877,10 @@ $|Y-2|>2$ ⟺ $Y>4$ 또는 $Y<0$. $P(Y<0)=0$이므로 $P(Y>4)=e^{-4/2}=e^{-2}$.`
   concepts:[C.floor, C.jpdf, C.unif],
   methods:[
     {name:'조건부로 적분', steps:[
-      {t:'사건 바꾸기', b:R`$M=2\iff2\le\frac XY<3\iff\frac X3<Y\le\frac X2$ ($Y>0$).`},
+      {t:'사건 바꾸기', b:R`$M=2$인 것은 $2\le\frac XY<3$인 것과 동치이고, $Y>0$이므로 이는 $\frac X3<Y\le\frac X2$와 같다.`},
       {t:'적분',
-       b:R`독립이므로 결합밀도 $2x\cdot1$.
-$$P(M=2)=\int_0^1\int_{x/3}^{x/2}2x\,dy\,dx=\int_0^12x\cdot\frac x6dx=\frac13\int_0^1x^2dx=\frac19$$`,
+       b:R`$X$와 $Y$가 독립이므로 결합밀도는 $2x\cdot1$이다. 따라서
+$$P(M=2)=\int_0^1\int_{x/3}^{x/2}2x\,dy\,dx=\int_0^12x\cdot\frac x6dx=\frac13\int_0^1x^2dx=\frac19$$이다.`,
        why:R`$x/2<1$이라 $Y$의 범위가 $(0,1)$을 벗어나지 않아요. 그래서 경우를 나눌 필요가 없어요.`}
     ]}
   ],
@@ -916,8 +894,7 @@ $$P(M=2)=\int_0^1\int_{x/3}^{x/2}2x\,dy\,dx=\int_0^12x\cdot\frac x6dx=\frac13\in
   kind:'서술형',
   title:R`조각별 밀도의 상수 $c$, $P(X\ge4)$, 4개 중 우수 제품이 더 많을 확률`,
   problem:R`어떤 공장에서 생산하는 제품의 수명 $X$의 확률밀도함수(probability density function)가 다음과 같다.
-$$f(x)=\begin{cases}\dfrac{c}{x^3}, & x>2\\[4pt] \dfrac{c}{16}x, & 0\le x\le2\\[4pt] 0, & x<0\end{cases}$$
-이 공장에서 생산하는 제품은 수명이 $4$ 이상인 경우 우수 제품으로 분류되고, $4$ 미만인 경우 일반 제품으로 분류된다. 상수 $c$의 값과 임의로 선택한 제품이 우수 제품일 확률 $P(X\ge4)$의 값을 순서대로 구하시오.
+$$f(x)=\begin{cases}\dfrac{c}{x^3}, & x>2\\[4pt] \dfrac{c}{16}x, & 0\le x\le2\\[4pt] 0, & x<0\end{cases}$$이 공장에서 생산하는 제품은 수명이 $4$ 이상인 경우 우수 제품으로 분류되고, $4$ 미만인 경우 일반 제품으로 분류된다. 상수 $c$의 값과 임의로 선택한 제품이 우수 제품일 확률 $P(X\ge4)$의 값을 순서대로 구하시오.
 또한 임의로 4개의 제품을 선택했을 때, 우수 제품이 일반 제품보다 더 많이 포함되어 있을 확률을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`두 조각의 넓이가 각각 $\frac c8$로 같아서 합 $\frac c4=1$ → $c=4$. $P(X\ge4)=\int_4^\infty\frac4{x^3}=\frac18$. 4개 중 우수가 더 많다 = 우수 3개 또는 4개 → 이항분포 $B(4,\frac18)$.`,
   flow:[
@@ -931,12 +908,12 @@ $$f(x)=\begin{cases}\dfrac{c}{x^3}, & x>2\\[4pt] \dfrac{c}{16}x, & 0\le x\le2\\[
   methods:[
     {name:'넓이 → 이항분포', steps:[
       {t:R`$c$`,
-       b:R`$\int_0^2\frac c{16}x\,dx=\frac c{16}\cdot2=\frac c8$, $\int_2^\infty\frac c{x^3}dx=\frac c{2\cdot2^2}=\frac c8$. 합 $\frac c4=1$ → $c=4$.`},
+       b:R`확률밀도함수의 전체 적분은 1이어야 한다. $\int_0^2\frac c{16}x\,dx=\frac c{16}\cdot2=\frac c8$이고 $\int_2^\infty\frac c{x^3}dx=\frac c{2\cdot2^2}=\frac c8$이므로 합은 $\frac c4=1$이고, $c=4$이다.`},
       {t:R`$P(X\ge4)$`,
-       b:R`$\int_4^\infty\frac4{x^3}dx=\frac4{2\cdot16}=\frac18$.`},
+       b:R`따라서 $P(X\ge4)=\int_4^\infty\frac4{x^3}dx=\frac4{2\cdot16}=\frac18$이다.`},
       {t:'4개 중 우수가 더 많을 확률',
-       b:R`우수 제품 수 $N\sim B\left(4,\frac18\right)$. "우수 > 일반" ⟺ $N\ge3$.
-$$P(N=3)+P(N=4)=\binom43\left(\tfrac18\right)^3\tfrac78+\left(\tfrac18\right)^4=\frac{28+1}{4096}=\frac{29}{4096}$$`,
+       b:R`4개 중 우수 제품의 수를 $N$이라 하면 각 제품은 독립이므로 $N\sim B\left(4,\frac18\right)$이다. "우수 제품이 일반 제품보다 많다"는 것은 $N\ge3$인 것과 동치이므로
+$$P(N=3)+P(N=4)=\binom43\left(\tfrac18\right)^3\tfrac78+\left(\tfrac18\right)^4=\frac{28+1}{4096}=\frac{29}{4096}$$이다.`,
        why:R`4개를 나눠 갖는 경우라 $N=2$이면 "같다"예요. 더 많으려면 3개 이상.`}
     ]}
   ],
@@ -950,10 +927,8 @@ $$P(N=3)+P(N=4)=\binom43\left(\tfrac18\right)^3\tfrac78+\left(\tfrac18\right)^4=
   kind:'서술형',
   title:R`점화식 $a_n+a_{n-1}=(-1)^n$의 생성함수 $g$, 밀도 $f=g$ on $(-\frac13,1)$의 기댓값`,
   problem:R`점화식
-$$a_0=1,\quad a_n+a_{n-1}=(-1)^n\ (n\ge1)$$
-을 만족하는 수열 $\{a_n\}$의 생성함수(generating function) $g(x)$를 풀이 과정과 함께 쓰시오. 또한 함수
-$$f(x)=\begin{cases}g(x), & -\frac13<x<1\\ 0, & \text{그 외의 경우}\end{cases}$$
-가 연속확률변수 $X$의 확률밀도함수일 때, 확률변수 $X$의 기댓값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$a_0=1,\quad a_n+a_{n-1}=(-1)^n\ (n\ge1)$$을 만족하는 수열 $\{a_n\}$의 생성함수(generating function) $g(x)$를 풀이 과정과 함께 쓰시오. 또한 함수
+$$f(x)=\begin{cases}g(x), & -\frac13<x<1\\ 0, & \text{그 외의 경우}\end{cases}$$가 연속확률변수 $X$의 확률밀도함수일 때, 확률변수 $X$의 기댓값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`점화식에 $x^n$을 곱해 $n\ge1$까지 더하면 $(g-1)+xg=\frac1{1+x}-1$ → $g=\frac1{(1+x)^2}$. 그다음은 $E[X]=\int_{-1/3}^1\frac x{(1+x)^2}dx$를 $\frac1{1+x}-\frac1{(1+x)^2}$로 쪼개 적분 → $\ln3-1$.`,
   flow:[
     {k:'calc', t:'Σ(aₙ + aₙ₋₁)xⁿ = Σ(−x)ⁿ (n≥1)', d:'(g − 1) + xg = 1/(1+x) − 1'},
@@ -966,16 +941,15 @@ $$f(x)=\begin{cases}g(x), & -\frac13<x<1\\ 0, & \text{그 외의 경우}\end{cas
   methods:[
     {name:'생성함수 방정식', steps:[
       {t:R`$g$에 대한 식`,
-       b:R`$g(x)=\sum_{n\ge0}a_nx^n$. 점화식에 $x^n$을 곱해 $n=1$부터 더하면
-$$\sum_{n\ge1}a_nx^n+\sum_{n\ge1}a_{n-1}x^n=\sum_{n\ge1}(-x)^n$$
-$$(g-1)+xg=\frac1{1+x}-1$$
-$$g(1+x)=\frac1{1+x}\ \Rightarrow\ g(x)=\frac1{(1+x)^2}$$`,
+       b:R`$g(x)=\sum_{n\ge0}a_nx^n$이라 하자. 점화식의 양변에 $x^n$을 곱하여 $n=1$부터 더하면
+$$\sum_{n\ge1}a_nx^n+\sum_{n\ge1}a_{n-1}x^n=\sum_{n\ge1}(-x)^n$$이므로
+$$(g-1)+xg=\frac1{1+x}-1$$이다. 따라서 $g(1+x)=\frac1{1+x}$이고 $g(x)=\frac1{(1+x)^2}$이다.`,
        why:R`검산: $a_1=(-1)-a_0=-2$, $a_2=1-(-2)=3$. $\frac1{(1+x)^2}=1-2x+3x^2-\cdots$ ✓ (일반항 $a_n=(-1)^n(n+1)$)`},
       {t:'밀도 확인',
-       b:R`$\int_{-1/3}^1\frac{dx}{(1+x)^2}=\left[-\frac1{1+x}\right]_{-1/3}^1=-\frac12+\frac32=1$ ✓`},
+       b:R`$\int_{-1/3}^1\frac{dx}{(1+x)^2}=\left[-\frac1{1+x}\right]_{-1/3}^1=-\frac12+\frac32=1$이고 $f\ge0$이므로 $f$는 확률밀도함수의 조건을 만족한다.`},
       {t:'기댓값',
        b:R`$\frac x{(1+x)^2}=\frac{(1+x)-1}{(1+x)^2}=\frac1{1+x}-\frac1{(1+x)^2}$이므로
-$$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\left(\ln\tfrac23+\tfrac32\right)=\ln3-1$$`}
+$$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\left(\ln\tfrac23+\tfrac32\right)=\ln3-1$$이다.`}
     ]}
   ],
   answer:R`$g(x)=\dfrac1{(1+x)^2}$, $\ E[X]=\ln3-1$`,
@@ -998,9 +972,9 @@ $$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\le
   concepts:[C.normlin, C.standard],
   methods:[
     {name:'표준화 + 대칭', steps:[
-      {t:'분포', b:R`$E(Y)=0$, $V(Y)=\sum(\pm1)^2\cdot1=9$ → $Y\sim N(0,3^2)$.`,
+      {t:'분포', b:R`정규분포를 따르는 독립인 확률변수의 일차결합은 정규분포를 따른다. $E(Y)=0$이고 $V(Y)=\sum(\pm1)^2\cdot1=9$이므로 $Y\sim N(0,3^2)$이다.`,
        why:R`확률을 구하려면 먼저 '무슨 분포인지'를 알아야 표준화나 공식을 쓸 수 있어요. 분포 → 평균·분산 → 표준화 순서가 기본이에요.`},
-      {t:'확률', b:R`$P(Y\ge-7)=P\left(Z\ge-\frac73\right)=P\left(Z\le\frac73\right)=P\left(X_1\le\frac73\right)$ → $a=\frac73$.`}
+      {t:'확률', b:R`표준화하면 $P(Y\ge-7)=P\left(Z\ge-\frac73\right)$이고, 표준정규분포의 대칭성에 의하여 이는 $P\left(Z\le\frac73\right)=P\left(X_1\le\frac73\right)$이다. 따라서 $a=\frac73$이다.`}
     ]}
   ],
   answer:R`$V(Y)=9,\ a=\dfrac73$`,
@@ -1013,8 +987,7 @@ $$E[X]=\left[\ln(1+x)+\frac1{1+x}\right]_{-1/3}^1=\left(\ln2+\tfrac12\right)-\le
   kind:'기입형',
   title:R`두 회사 배터리 표본평균의 차 $\bar X-\bar Y$: 분산 $a$와 $P(\bar X-\bar Y\le320)=P(Z\le b)$`,
   problem:R`A 회사와 B 회사에서 생산하는 전기자동차용 배터리의 수명은 각각 정규분포 $N(2500,80^2)$, $N(2200,66^2)$을 따른다고 한다. A 회사의 제품에서 $100$개를 임의로 추출한 표본의 평균수명을 $\overline X$, B 회사의 제품에서 $121$개를 임의로 추출한 표본의 평균수명을 $\overline Y$라 할 때, $\overline X-\overline Y$의 분산 $\mathrm{Var}(\overline X-\overline Y)$는 $a$이고,
-$$P(\overline X-\overline Y\le320)=P(Z\le b)$$
-이다. 상수 $a$와 $b$의 값을 각각 구하시오. (단, 배터리 수명의 단위는 $100\,\mathrm{km}$이고, $Z$는 표준정규분포를 따르는 확률변수이다.) [2점]`,
+$$P(\overline X-\overline Y\le320)=P(Z\le b)$$이다. 상수 $a$와 $b$의 값을 각각 구하시오. (단, 배터리 수명의 단위는 $100\,\mathrm{km}$이고, $Z$는 표준정규분포를 따르는 확률변수이다.) [2점]`,
   idea: R`$V(\bar X)=\frac{80^2}{100}=64$, $V(\bar Y)=\frac{66^2}{121}=36$ (숫자가 딱 떨어지게 설계). 차의 분산은 **합** → $a=100$, 표준편차 10. 평균 차 300 → $\frac{320-300}{10}=2=b$.`,
   flow:[
     {k:'thm',  t:'표본평균: 분산 σ²/n', d:'64, 36'},
@@ -1025,8 +998,8 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   concepts:[C.xbar, C.normlin, C.standard],
   methods:[
     {name:'표본평균 → 선형결합', steps:[
-      {t:'분산', b:R`$V(\bar X)=\frac{6400}{100}=64$, $V(\bar Y)=\frac{4356}{121}=36$, 독립이므로 $V(\bar X-\bar Y)=64+36=100$.`},
-      {t:'표준화', b:R`$E(\bar X-\bar Y)=300$ → $P(\bar X-\bar Y\le320)=P\left(Z\le\frac{20}{10}\right)$ → $b=2$.`,
+      {t:'분산', b:R`$V(\bar X)=\frac{6400}{100}=64$, $V(\bar Y)=\frac{4356}{121}=36$이고 $\bar X$와 $\bar Y$는 독립이므로 $V(\bar X-\bar Y)=64+36=100$이다. 따라서 $a=100$이다.`},
+      {t:'표준화', b:R`$\bar X-\bar Y$는 정규분포를 따르고 $E(\bar X-\bar Y)=300$이므로, 표준화하면 $P(\bar X-\bar Y\le320)=P\left(Z\le\frac{20}{10}\right)$이다. 따라서 $b=2$이다.`,
        why:R`정규분포 확률은 표준정규분포표로만 읽을 수 있어서, $Z=\frac{X-\mu}\sigma$로 바꿔 표의 값과 맞춰요.`}
     ]}
   ],
@@ -1050,9 +1023,9 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   concepts:[C.normlin, C.standard],
   methods:[
     {name:'선형결합', steps:[
-      {t:R`$T$의 분포`, b:R`$X,Y$ 독립 정규 → $T=\frac12X+\frac12Y$도 정규. $E(T)=81$, $V(T)=\left(\frac12\right)^2\cdot36+\left(\frac12\right)^2\cdot64=25$ → $T\sim N(81,5^2)$.`,
+      {t:R`$T$의 분포`, b:R`$X,Y$가 독립인 정규분포를 따르므로 $T=\frac12X+\frac12Y$도 정규분포를 따른다. $E(T)=81$이고 $V(T)=\left(\frac12\right)^2\cdot36+\left(\frac12\right)^2\cdot64=25$이므로 $T\sim N(81,5^2)$이다.`,
        why:R`독립인 정규확률변수의 일차결합은 다시 정규분포예요. 그래서 $T$의 평균·분산만 구하면 분포가 완전히 정해져요.`},
-      {t:'표준화', b:R`$P(T\ge90)=P\left(Z\ge\frac{90-81}5\right)=P(Z\ge1.8)$ → $k=1.8$.`}
+      {t:'표준화', b:R`표준화하면 $P(T\ge90)=P\left(Z\ge\frac{90-81}5\right)=P(Z\ge1.8)$이므로 $k=1.8$이다.`}
     ]}
   ],
   answer:R`$k=1.8$`,
@@ -1074,8 +1047,8 @@ $$P(\overline X-\overline Y\le320)=P(Z\le b)$$
   concepts:[C.normlin, C.standard],
   methods:[
     {name:'선형결합', steps:[
-      {t:'분포', b:R`$X,\alpha$ 독립 정규 → $Y\sim N\left(70,\ \frac4{25}\cdot25+12\right)=N(70,4^2)$.`},
-      {t:'표준화', b:R`$P(Y>72)=P\left(Z>\frac24\right)$ → $k=0.5$.`,
+      {t:'분포', b:R`$X$와 $\alpha$가 독립인 정규분포를 따르므로 $Y=\frac25X+\alpha$도 정규분포를 따르고, $E(Y)=70$, $V(Y)=\frac4{25}\cdot25+12=16$이다. 따라서 $Y\sim N(70,4^2)$이다.`},
+      {t:'표준화', b:R`표준화하면 $P(Y>72)=P\left(Z>\frac24\right)$이므로 $k=0.5$이다.`,
        why:R`표준화하면 어떤 정규분포든 $N(0,1)$ 하나로 통일돼서, 문제에 주어진 표 값을 그대로 쓸 수 있어요.`}
     ]}
   ],
@@ -1099,9 +1072,9 @@ A 과수원에서 임의로 추출한 수박 100개의 무게의 표본평균이
   concepts:[C.normlin, C.xbar, C.ci],
   methods:[
     {name:'분산 더하기', steps:[
-      {t:R`$X+Y$`, b:R`$V(X+Y)=400^2+300^2=250000$ → 표준편차 500.`,
+      {t:R`$X+Y$`, b:R`$X$와 $Y$가 독립이므로 $V(X+Y)=400^2+300^2=250000$이고, 표준편차는 500이다.`,
        why:R`독립이면 분산이 더해져요(표준편차는 더하면 안 됨). $400^2+300^2=500^2$인 3:4:5 구조도 같이 기억하면 계산이 빨라요.`},
-      {t:R`$c$`, b:R`$\bar X+\bar Y$의 표준편차 $=\sqrt{\frac{160000}{100}+\frac{90000}{100}}=\sqrt{2500}=50$. 95% 신뢰구간 $5000\pm1.96\times50$ → $c=50$.`}
+      {t:R`$c$`, b:R`$\bar X+\bar Y$의 표준편차는 $\sqrt{\frac{160000}{100}+\frac{90000}{100}}=\sqrt{2500}=50$이다. $\bar x+\bar y=5000$이므로 95% 신뢰구간은 $5000\pm1.96\times50$이고, $c=50$이다.`}
     ]}
   ],
   answer:R`표준편차 $500$, $c=50$`,
@@ -1125,8 +1098,9 @@ A, B 두 도시의 이 정책에 대한 찬성 비율을 각각 $p_1$, $p_2$라 
   concepts:[C.ci, C.normlin],
   methods:[
     {name:'표준오차 결합', steps:[
-      {t:R`$a$`, b:R`$\hat p_1=0.7$, $\hat p_2=0.8$ → $a=0.75$.`},
-      {t:R`$b$`, b:R`$$b^2=\frac14\left(\frac{0.21}{350}+\frac{0.16}{160}\right)$$ $$=\frac14(0.0006+0.001)=0.0004$$ → $b=0.02$`,
+      {t:R`$a$`, b:R`표본비율은 $\hat p_1=0.7$, $\hat p_2=0.8$이므로 $\frac{p_1+p_2}2$의 추정값은 $a=0.75$이다.`},
+      {t:R`$b$`, b:R`두 표본은 독립이므로 $\frac{\hat p_1+\hat p_2}2$의 분산의 추정값은
+$$b^2=\frac14\left(\frac{0.21}{350}+\frac{0.16}{160}\right)=\frac14(0.0006+0.001)=0.0004$$이다. 따라서 $b=0.02$이다.`,
        why:R`$\frac{p_1+p_2}2=\frac12p_1+\frac12p_2$라서 계수 $\frac12$의 제곱 $\frac14$이 분산에 곱해져요.`}
     ]}
   ],
@@ -1140,8 +1114,7 @@ A, B 두 도시의 이 정책에 대한 찬성 비율을 각각 $p_1$, $p_2$라 
   kind:'서술형',
   title:R`$N(\mu,9^2)$에서 $n=36$: $P(|\bar X-\mu|>c)=0.1$인 $c$, $\bar x=60$일 때 90% 신뢰구간`,
   problem:R`어느 지역 고등학생들의 몸무게(kg)는 정규분포 $N(\mu,9^2)$을 따른다고 한다. 이 지역의 고등학생 중에서 임의로 추출한 36명의 몸무게에 대한 표본평균을 $\overline X$라 하자.
-$$P(|\overline X-\mu|>c)=0.1$$
-을 만족시키는 상수 $c$의 값을 풀이 과정과 함께 쓰시오.
+$$P(|\overline X-\mu|>c)=0.1$$을 만족시키는 상수 $c$의 값을 풀이 과정과 함께 쓰시오.
 또한 36명의 표본으로부터 관측된 표본평균의 값이 60일 때, 모평균 $\mu$에 대한 90% 신뢰구간(confidence interval)을 풀이 과정과 함께 쓰시오. (단, 표준정규분포를 따르는 확률변수 $Z$에 대하여 $P(Z<1.64)=0.95$이고, 모평균에 대한 신뢰구간은 양면신뢰구간(two-sided confidence interval)을 의미한다.) [4점]`,
   idea: R`$\bar X\sim N(\mu,1.5^2)$. 양쪽 꼬리 합이 0.1 → 한쪽 0.05 → $\frac c{1.5}=1.64$ → $c=2.46$. 신뢰구간은 바로 그 $c$를 써서 $60\pm2.46$.`,
   flow:[
@@ -1154,9 +1127,9 @@ $$P(|\overline X-\mu|>c)=0.1$$
   concepts:[C.xbar, C.standard, C.ci],
   methods:[
     {name:'표준화', steps:[
-      {t:'표본평균 분포', b:R`$\bar X\sim N\left(\mu,\frac{81}{36}\right)=N(\mu,1.5^2)$.`},
-      {t:R`$c$`, b:R`$P(|\bar X-\mu|>c)=P\left(|Z|>\frac c{1.5}\right)=0.1$ → $P\left(Z<\frac c{1.5}\right)=0.95$ → $\frac c{1.5}=1.64$ → $c=2.46$.`},
-      {t:'신뢰구간', b:R`$P(|\bar X-\mu|\le2.46)=0.9$ ⟺ $P(\bar X-2.46\le\mu\le\bar X+2.46)=0.9$. $\bar x=60$ 대입 → $(57.54,\ 62.46)$.`,
+      {t:'표본평균 분포', b:R`모집단이 정규분포를 따르므로 표본평균은 $\bar X\sim N\left(\mu,\frac{81}{36}\right)=N(\mu,1.5^2)$을 따른다.`},
+      {t:R`$c$`, b:R`표준화하면 $P(|\bar X-\mu|>c)=P\left(|Z|>\frac c{1.5}\right)=0.1$이고, 대칭성에 의하여 $P\left(Z<\frac c{1.5}\right)=0.95$이다. 따라서 $\frac c{1.5}=1.64$이고 $c=2.46$이다.`},
+      {t:'신뢰구간', b:R`$P(|\bar X-\mu|\le2.46)=0.9$는 $P(\bar X-2.46\le\mu\le\bar X+2.46)=0.9$와 같다. 관측값 $\bar x=60$을 대입하면 90% 신뢰구간은 $(57.54,\ 62.46)$이다.`,
        why:R`신뢰구간은 "$\mu$에서 $c$ 이내"를 "$\bar X$에서 $c$ 이내"로 뒤집은 것이에요. 그래서 앞에서 구한 $c$를 그대로 써요.`}
     ]}
   ],
@@ -1170,8 +1143,7 @@ $$P(|\overline X-\mu|>c)=0.1$$
   kind:'서술형',
   title:R`$M_X(t)=\frac1{(1-2t)^4}$의 분산, 중심극한정리로 $P(\bar X\ge9)=P(Z\ge c)$`,
   problem:R`확률변수 $X$의 적률생성함수(moment generating function) $M_X(t)$가
-$$M_X(t)=\frac1{(1-2t)^4}\quad\left(t<\frac12\right)$$
-이다. 확률변수 $X$의 분산을 풀이 과정과 함께 쓰시오.
+$$M_X(t)=\frac1{(1-2t)^4}\quad\left(t<\frac12\right)$$이다. 확률변수 $X$의 분산을 풀이 과정과 함께 쓰시오.
 또한, $X_1,X_2,\cdots,X_{100}$이 적률생성함수가 $M_X(t)$인 분포로부터 뽑힌 확률표본일 때, 이들의 평균 $\overline X=\frac1{100}\sum_{i=1}^{100}X_i$에 대하여 $\overline X$가 9 이상이 될 확률은 중심극한정리(central limit theorem)를 적용하면 근사적으로 $P(Z\ge c)$이다. 상수 $c$의 값을 풀이 과정과 함께 쓰시오. (단, $Z$는 표준정규분포를 따르는 확률변수이다.) [4점]`,
   idea: R`$\frac1{(1-2t)^4}$는 감마 $\Gamma(4,2)$: 평균 8, 분산 $4\cdot2^2=16$. 중심극한정리로 $\bar X\approx N\left(8,\frac{16}{100}\right)=N(8,0.4^2)$ → $\frac{9-8}{0.4}=2.5$.`,
   flow:[
@@ -1184,15 +1156,13 @@ $$M_X(t)=\frac1{(1-2t)^4}\quad\left(t<\frac12\right)$$
   methods:[
     {name:'MGF 미분', steps:[
       {t:'적률',
-       b:R`$M(t)=(1-2t)^{-4}$, $M'(t)=8(1-2t)^{-5}$, $M''(t)=80(1-2t)^{-6}$.
-$E[X]=8$, $E[X^2]=80$, $V(X)=80-64=16$.`},
+       b:R`적률생성함수를 미분하면 $M(t)=(1-2t)^{-4}$, $M'(t)=8(1-2t)^{-5}$, $M''(t)=80(1-2t)^{-6}$이다. 따라서 $E[X]=M'(0)=8$, $E[X^2]=M''(0)=80$이고 $V(X)=80-64=16$이다.`},
       {t:'중심극한정리',
-       b:R`$\bar X\approx N\left(8,\frac{16}{100}\right)$, 표준편차 0.4.
-$P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.`,
+       b:R`중심극한정리에 의하여 $\bar X$는 근사적으로 $N\left(8,\frac{16}{100}\right)$을 따르고 표준편차는 0.4이다. 따라서 $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$이고 $c=2.5$이다.`,
        why:R`원래 분포가 정규가 아니어도 $n$이 크면 표본평균은 정규분포에 가까워져요. 그래서 감마분포여도 표준정규로 바꿀 수 있어요.`}
     ]},
     {name:'감마분포로', steps:[
-      {t:'이름 맞히기', b:R`$(1-\theta t)^{-k}$ 꼴 → $\Gamma(k=4,\theta=2)$: 평균 $k\theta=8$, 분산 $k\theta^2=16$.`}
+      {t:'이름 맞히기', b:R`$(1-\theta t)^{-k}$ 꼴은 감마분포 $\Gamma(k,\theta)$의 적률생성함수이므로 $X\sim\Gamma(k=4,\theta=2)$이다. 따라서 평균은 $k\theta=8$, 분산은 $k\theta^2=16$이다.`}
     ]}
   ],
   answer:R`$V(X)=16$, $c=2.5$`,
@@ -1217,9 +1187,9 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   methods:[
     {name:'공식', steps:[
       {t:'공식 유도(참고)',
-       b:R`$\sum(X_i-\bar X)^2=\sum X_i^2-n\bar X^2$. $E[X_i^2]=\sigma^2+\mu^2$, $E[\bar X^2]=\frac{\sigma^2}n+\mu^2$ → $n(\sigma^2+\mu^2)-(\sigma^2+n\mu^2)=(n-1)\sigma^2$.`,
+       b:R`$\sum(X_i-\bar X)^2=\sum X_i^2-n\bar X^2$이다. $E[X_i^2]=\sigma^2+\mu^2$, $E[\bar X^2]=\frac{\sigma^2}n+\mu^2$이므로 $E\left(\sum(X_i-\bar X)^2\right)=n(\sigma^2+\mu^2)-(\sigma^2+n\mu^2)=(n-1)\sigma^2$이다.`,
        why:R`표본분산을 $n-1$로 나누는 이유가 바로 이 공식이에요: 편차제곱합의 기댓값이 $n\sigma^2$이 아니라 $(n-1)\sigma^2$이거든요.`},
-      {t:'답', b:R`$5(n-1)=140$ → $n=29$.`}
+      {t:'답', b:R`포아송분포 $Poisson(5)$의 분산은 5이므로 $5(n-1)=140$이고, $n=29$이다.`}
     ]}
   ],
   answer:'$29$',
@@ -1241,9 +1211,9 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   concepts:[C.binnorm, C.standard],
   methods:[
     {name:'표준화', steps:[
-      {t:'근사', b:R`$np=80$, $npq=64$ → $X\approx N(80,8^2)$.`,
+      {t:'근사', b:R`이용자 수를 $X$라 하면 $X\sim B(400,0.2)$이고 $np=80$, $npq=64$이다. $n$이 충분히 크므로 $X$는 근사적으로 $N(80,8^2)$을 따른다.`,
        why:R`이항분포는 $n$이 크면 $N(np,npq)$와 모양이 거의 같아요. 400번이나 더하는 대신 정규분포 넓이로 바꿔 계산해요.`},
-      {t:'답', b:R`$P(80\le X\le92)\approx P(0\le Z\le1.5)$ → $k=1.5$.`}
+      {t:'답', b:R`표준화하면 $P(80\le X\le92)\approx P\left(\frac{80-80}8\le Z\le\frac{92-80}8\right)=P(0\le Z\le1.5)$이므로 $k=1.5$이다.`}
     ]}
   ],
   answer:R`$k=1.5$`,
@@ -1272,11 +1242,11 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   concepts:[C.binom, C.negbin],
   methods:[
     {name:'마지막 시행 고정', steps:[
-      {t:'성공확률', b:R`세 동전이 모두 앞면: $p=\left(\frac12\right)^3=\frac18$, $q=\frac78$.`},
-      {t:'ㄱ', b:R`4회 이하로는 성공이 많아야 4번 → $P(X\le4)=0$. **참**.`},
-      {t:'ㄴ', b:R`$P(X=k)={}_{k-1}\mathrm C_4p^5q^{k-5}$ ($k\ge5$), 합은 $p^5\sum_{j\ge0}{}_{j+4}\mathrm C_4q^j=p^5(1-q)^{-5}=1$. **참**.`,
+      {t:'성공확률', b:R`세 동전이 모두 앞면일 확률은 $p=\left(\frac12\right)^3=\frac18$이므로 $q=\frac78$이다. $X$는 5번째 성공까지의 시행 횟수이므로 음이항분포를 따른다.`},
+      {t:'ㄱ', b:R`ㄱ: 4회 이하의 시행에서는 성공이 많아야 4번이므로 $P(X\le4)=0$이다. ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`ㄴ: $k\ge5$에서 $P(X=k)={}_{k-1}\mathrm C_4p^5q^{k-5}$이고, 음이항급수에 의하여 그 합은 $p^5\sum_{j\ge0}{}_{j+4}\mathrm C_4q^j=p^5(1-q)^{-5}=1$이다. ㄴ은 **참**이다.`,
        why:R`$\sum_j{}_{j+4}\mathrm C_4q^j=(1-q)^{-5}$은 음이항 전개예요. 직관적으로는 "결국 5번 성공한다"는 확률이 1.`},
-      {t:'ㄷ', b:R`$X=13$: 13번째가 성공이고 앞 12번 중 정확히 4번 성공 → $\,{}_{12}\mathrm C_4\left(\frac18\right)^4\left(\frac78\right)^8\cdot\frac18={}_{12}\mathrm C_4\left(\frac18\right)^5\left(\frac78\right)^8$. **참**.`}
+      {t:'ㄷ', b:R`ㄷ: $X=13$인 것은 13번째 시행이 성공이고 앞의 12번 중 정확히 4번 성공하는 것이므로 $P(X=13)={}_{12}\mathrm C_4\left(\frac18\right)^4\left(\frac78\right)^8\cdot\frac18={}_{12}\mathrm C_4\left(\frac18\right)^5\left(\frac78\right)^8$이다. ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'⑤ ㄱ, ㄴ, ㄷ',
@@ -1288,8 +1258,7 @@ $P(\bar X\ge9)\approx P\left(Z\ge\frac{9-8}{0.4}\right)=P(Z\ge2.5)$ → $c=2.5$.
   isNew:true, year:2013, type:'1차', cat:'trans', pts:2, kind:'객관식',
   title:R`[1차 36번] $f(x)=\frac23x\ (1<x<2)$일 때 $E\!\left[\frac2X\right]$`,
   problem:R`(2013학년도 1차 36번) 연속확률변수 $X$의 확률밀도함수(probability density function) $f(x)$가
-$$f(x)=\frac23x\quad(1<x<2)$$
-이다. 확률변수 $Y=\dfrac2X$에 대하여 $Y$의 기댓값 $E[Y]$의 값은?
+$$f(x)=\frac23x\quad(1<x<2)$$이다. 확률변수 $Y=\dfrac2X$에 대하여 $Y$의 기댓값 $E[Y]$의 값은?
 ① $\frac13$　② $\frac23$　③ $1$　④ $\frac43$　⑤ $\frac53$`,
   idea: R`$Y$의 밀도를 구할 필요 없이 $E[g(X)]=\int g(x)f(x)dx$. $\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43dx=\frac43$. 답 ④.`,
   flow:[
@@ -1300,12 +1269,12 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.pdfnorm, C.lotus],
   methods:[
     {name:'바로 적분', steps:[
-      {t:'계산', b:R`$E\left[\frac2X\right]=\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43\,dx=\frac43$.`,
+      {t:'계산', b:R`기댓값의 정의에 의하여 $E\left[\frac2X\right]=\int_1^2\frac2x\cdot\frac23x\,dx=\int_1^2\frac43\,dx=\frac43$이다. 따라서 답은 ④이다.`,
        why:R`$Y$의 분포를 새로 구하지 않아도, $X$의 밀도에 $\frac2x$를 곱해 적분하면 $E[Y]$가 나와요. 이 문제는 $x$가 약분돼서 특히 간단해요.`}
     ]},
     {name:'Y의 밀도 구하기 (확인용)', steps:[
-      {t:'변환', b:R`$y=\frac2x$, $x=\frac2y$, $1<y<2$, $\left|\frac{dx}{dy}\right|=\frac2{y^2}$. $f_Y(y)=\frac23\cdot\frac2y\cdot\frac2{y^2}=\frac8{3y^3}$.`},
-      {t:'기댓값', b:R`$\int_1^2y\cdot\frac8{3y^3}dy=\frac83\left[-\frac1y\right]_1^2=\frac83\cdot\frac12=\frac43$. 같은 값.`}
+      {t:'변환', b:R`$y=\frac2x$라 하면 $x=\frac2y$, $1<y<2$이고 $\left|\frac{dx}{dy}\right|=\frac2{y^2}$이다. 변수변환 공식에 의하여 $f_Y(y)=\frac23\cdot\frac2y\cdot\frac2{y^2}=\frac8{3y^3}$이다.`},
+      {t:'기댓값', b:R`따라서 $E[Y]=\int_1^2y\cdot\frac8{3y^3}dy=\frac83\left[-\frac1y\right]_1^2=\frac83\cdot\frac12=\frac43$으로 같은 값이다.`}
     ]}
   ],
   answer:R`④ $\frac43$`,
@@ -1328,9 +1297,9 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.ci, C.binnorm],
   methods:[
     {name:'공식 대입', steps:[
-      {t:'표준오차', b:R`$\sqrt{\frac{0.6\times0.4}{300}}=\sqrt{\frac{0.24}{300}}=\sqrt{0.0008}=\sqrt{8\times10^{-4}}=0.02\sqrt2\approx0.0282$.`,
+      {t:'표준오차', b:R`표본비율은 $\hat p=\frac{180}{300}=0.6$이므로 표준오차는 $\sqrt{\frac{0.6\times0.4}{300}}=\sqrt{\frac{0.24}{300}}=\sqrt{0.0008}=0.02\sqrt2\approx0.0282$이다.`,
        why:R`모비율의 신뢰구간 폭은 '표준오차 × $z$값'이에요. 표준오차 $\sqrt{\hat p\hat q/n}$을 먼저 정확히 구해야 보기와 비교할 수 있어요.`},
-      {t:'구간', b:R`$0.6\pm2.58\times0.0282=0.6\pm0.072756$ → $(0.527244,\ 0.672756)$ → 반올림 $(0.5272,\ 0.6728)$.`}
+      {t:'구간', b:R`따라서 99% 신뢰구간은 $0.6\pm2.58\times0.0282=0.6\pm0.072756$, 즉 $(0.527244,\ 0.672756)$이고, 반올림하면 $(0.5272,\ 0.6728)$이다.`}
     ]}
   ],
   answer:R`③ $(0.5272,\ 0.6728)$`,
@@ -1353,9 +1322,9 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   concepts:[C.condp],
   methods:[
     {name:'베이즈 정리', steps:[
-      {t:'전체 흰 공 확률', b:R`$P(A\mid W)=\frac{P(A\cap W)}{P(W)}$ → $\frac27=\frac{1/5}{P(W)}$ → $P(W)=\frac7{10}$.`,
+      {t:'전체 흰 공 확률', b:R`흰 공을 꺼내는 사건을 $W$라 하자. $P(A\cap W)=\frac13\cdot\frac35=\frac15$이고 베이즈 정리에 의하여 $P(A\mid W)=\frac{P(A\cap W)}{P(W)}$이므로 $\frac27=\frac{1/5}{P(W)}$이고, $P(W)=\frac7{10}$이다.`,
        why:R`'흰 공일 때 A에서 나왔을 확률'은 베이즈 정리로 $\frac{P(A\cap W)}{P(W)}$예요. 분모 $P(W)$를 먼저 구하면 $m$에 대한 식이 하나 나와요.`},
-      {t:'B 쪽', b:R`$P(B\cap W)=\frac7{10}-\frac15=\frac12=\frac23\cdot\frac m{m+2}$ → $4m=3(m+2)$ → $m=6$.`}
+      {t:'B 쪽', b:R`따라서 $P(B\cap W)=\frac7{10}-\frac15=\frac12$이고, 이것이 $\frac23\cdot\frac m{m+2}$와 같으므로 $4m=3(m+2)$이고 $m=6$이다.`}
     ]}
   ],
   answer:'② 6',
@@ -1367,8 +1336,7 @@ $$f(x)=\frac23x\quad(1<x<2)$$
   isNew:true, year:2012, type:'1차', cat:'joint', pts:2, kind:'객관식',
   title:R`[1차 37번] $f(x,y)=\frac{3x-y}{12}$일 때 $E(X\mid Y=1)$`,
   problem:R`(2012학년도 1차 37번) 두 이산형 확률변수 $X$와 $Y$의 결합확률질량함수(joint probability mass function) $f(x,y)=P(X=x,\ Y=y)$를
-$$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$
-라 하자. $Y=1$일 때, $X$의 조건부 기댓값(조건부 평균) $E(X\mid Y=1)$의 값은?
+$$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$라 하자. $Y=1$일 때, $X$의 조건부 기댓값(조건부 평균) $E(X\mid Y=1)$의 값은?
 ① $\frac54$　② $\frac43$　③ $\frac{13}9$　④ $\frac{12}7$　⑤ $\frac95$`,
   idea: R`$Y=1$ 행만 보면 $f(1,1)=\frac2{12}$, $f(2,1)=\frac5{12}$ → 합 $\frac7{12}$. 조건부 확률 $\frac27,\frac57$ → $E=1\cdot\frac27+2\cdot\frac57=\frac{12}7$. 답 ④.`,
   flow:[
@@ -1379,8 +1347,8 @@ $$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$
   concepts:[C.jpmf, C.condE],
   methods:[
     {name:'표로', steps:[
-      {t:'Y = 1인 칸', b:R`$x=1$: $\frac{3-1}{12}=\frac2{12}$, $x=2$: $\frac{6-1}{12}=\frac5{12}$, 합 $\frac7{12}$.`},
-      {t:'조건부 기댓값', b:R`$E(X\mid Y=1)=\frac{1\cdot2+2\cdot5}{2+5}=\frac{12}7$.`,
+      {t:'Y = 1인 칸', b:R`$Y=1$인 칸의 확률은 $x=1$일 때 $\frac{3-1}{12}=\frac2{12}$, $x=2$일 때 $\frac{6-1}{12}=\frac5{12}$이므로 $P(Y=1)=\frac7{12}$이다.`},
+      {t:'조건부 기댓값', b:R`따라서 조건부기댓값은 $E(X\mid Y=1)=\frac{1\cdot2+2\cdot5}{2+5}=\frac{12}7$이고, 답은 ④이다.`,
        why:R`조건부 기댓값은 "그 행만 남기고 다시 확률이 1이 되도록 나눈 평균"이에요. 분모 12는 약분돼요.`}
     ]}
   ],
@@ -1403,8 +1371,8 @@ $$f(x,y)=\frac{3x-y}{12},\quad x=1,2,\ y=1,2$$
   concepts:[C.xbar, C.normlin, C.ci],
   methods:[
     {name:'길이 공식', steps:[
-      {t:'표준오차', b:R`$\sigma_{\bar X-\bar Y}=\sqrt{\frac{36}n+\frac{64}n}=\frac{10}{\sqrt n}$.`},
-      {t:'길이', b:R`$2\times1.96\times\frac{10}{\sqrt n}=\frac{39.2}{\sqrt n}=4.9$ → $\sqrt n=8$ → $n=64$.`,
+      {t:'표준오차', b:R`두 표본은 독립이므로 $\bar X-\bar Y$의 표준편차는 $\sigma_{\bar X-\bar Y}=\sqrt{\frac{36}n+\frac{64}n}=\frac{10}{\sqrt n}$이다.`},
+      {t:'길이', b:R`95% 신뢰구간의 길이는 $2\times1.96\times\frac{10}{\sqrt n}=\frac{39.2}{\sqrt n}$이고 이것이 $4.9$이므로 $\sqrt n=8$, 즉 $n=64$이다.`,
        why:R`신뢰구간의 '길이'는 위아래 폭을 합친 것이라 반폭의 2배예요. 여기서 2를 빼먹으면 $n=16$으로 틀려요.`}
     ]}
   ],
