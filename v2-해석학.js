@@ -153,8 +153,7 @@ window.V2['해석학'] = {
   kind:'서술형',
   title:R`$f_n=\frac{x}{1+e^{nx}}+\sum_{k=0}^{n-1}x^k(e^{-kx}-e^{-(k+1)x})$의 고른수렴과 $\lim\int_0^1f_n$`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:[0,\infty)\to\mathbb{R}$이
-$$f_n(x)=\frac{x}{1+e^{nx}}+\sum_{k=0}^{n-1}x^k\left(e^{-kx}-e^{-(k+1)x}\right)$$
-일 때, 함수열 $\{f_n\}$이 $[0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이시오. 또한, $\displaystyle\lim_{n\to\infty}\int_0^1f_n(x)\,dx$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$f_n(x)=\frac{x}{1+e^{nx}}+\sum_{k=0}^{n-1}x^k\left(e^{-kx}-e^{-(k+1)x}\right)$$일 때, 함수열 $\{f_n\}$이 $[0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이시오. 또한, $\displaystyle\lim_{n\to\infty}\int_0^1f_n(x)\,dx$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`합은 공비 $r=xe^{-x}$인 **등비급수**: $\sum x^ke^{-kx}(1-e^{-x})=(1-e^{-x})\frac{1-r^n}{1-r}$. $r\le\frac1e$이라 $r^n\le e^{-n}$으로 $x$와 무관하게 작아지고, 앞의 $\frac x{1+e^{nx}}\le xe^{-nx}\le\frac1{en}$. 극한 $f=\frac{1-e^{-x}}{1-xe^{-x}}=\frac{e^x-1}{e^x-x}$, 적분은 분자=분모의 도함수 → $\ln(e-1)$.`,
   flow:[
     {k:'calc', t:'합 = (1 − e⁻ˣ)·(1 − rⁿ)/(1 − r), r = xe⁻ˣ', d:'등비급수'},
@@ -167,15 +166,18 @@ $$f_n(x)=\frac{x}{1+e^{nx}}+\sum_{k=0}^{n-1}x^k\left(e^{-kx}-e^{-(k+1)x}\right)$
   concepts:[C.geom, C.unif, C.intlim, C.ftc],
   methods:[
     {name:'등비급수로 정리 → sup으로 누르기', steps:[
-      {t:'합 정리', b:R`$x^k(e^{-kx}-e^{-(k+1)x})=(xe^{-x})^k(1-e^{-x})$. $r=xe^{-x}$라 두면
-$$\sum_{k=0}^{n-1}r^k(1-e^{-x})=(1-e^{-x})\frac{1-r^n}{1-r}\quad(r<1)$$`},
-      {t:R`$r$의 범위`, b:R`$\varphi(x)=xe^{-x}$, $\varphi'=(1-x)e^{-x}$ → $x=1$에서 최대 $\frac1e$. 그래서 $0\le r\le\frac1e$, $\frac1{1-r}\le\frac{1}{1-1/e}=\frac e{e-1}$.`},
-      {t:'점별극한', b:R`$f(x)=\frac{1-e^{-x}}{1-xe^{-x}}=\frac{e^x-1}{e^x-x}$ ($x=0$에서도 $f_n(0)=0=f(0)$).`},
-      {t:'차이 누르기', b:R`$$|f_n(x)-f(x)|\le\frac{x}{1+e^{nx}}+\frac{(1-e^{-x})r^n}{1-r}$$ $$\le xe^{-nx}+\frac{e}{e-1}e^{-n}$$
-$xe^{-nx}$은 $x=\frac1n$에서 최대 $\frac1{en}$. 따라서 $\sup_{x\ge0}|f_n-f|\le\frac1{en}+\frac{e^{1-n}}{e-1}\to0$ → **고른수렴**.`,
+      {t:'합 정리', b:R`$x^k(e^{-kx}-e^{-(k+1)x})=(xe^{-x})^k(1-e^{-x})$이므로 $r=xe^{-x}$라 하면, $r<1$일 때 등비급수의 부분합 공식에 의하여
+$$\sum_{k=0}^{n-1}r^k(1-e^{-x})=(1-e^{-x})\frac{1-r^n}{1-r}$$이다.`},
+      {t:R`$r$의 범위`, b:R`$\varphi(x)=xe^{-x}$라 하면 $\varphi'(x)=(1-x)e^{-x}$이므로 $\varphi$는 $x=1$에서 최댓값 $\frac1e$를 가진다. 따라서 $0\le r\le\frac1e$이고
+$$\frac1{1-r}\le\frac{1}{1-1/e}=\frac e{e-1}$$이다.`},
+      {t:'점별극한', b:R`$x>0$이면 $\frac{x}{1+e^{nx}}\to0$, $r^n\to0$이므로 점별극한은
+$$f(x)=\frac{1-e^{-x}}{1-xe^{-x}}=\frac{e^x-1}{e^x-x}$$이다. $x=0$에서도 $f_n(0)=0=f(0)$이다.`},
+      {t:'차이 누르기', b:R`$x\ge0$에서 $1+e^{nx}\ge e^{nx}$, $1-e^{-x}\le1$, $r\le\frac1e$이므로
+$$|f_n(x)-f(x)|\le\frac{x}{1+e^{nx}}+\frac{(1-e^{-x})r^n}{1-r}\le xe^{-nx}+\frac{e}{e-1}e^{-n}$$이다. $xe^{-nx}$은 $x=\frac1n$에서 최댓값 $\frac1{en}$을 가지므로
+$$\sup_{x\ge0}|f_n(x)-f(x)|\le\frac1{en}+\frac{e^{1-n}}{e-1}\to0$$이다. 따라서 $\{f_n\}$은 $[0,\infty)$에서 $f$로 **고른수렴**한다.`,
        why:R`고른수렴은 "$x$가 들어가지 않은 상한"을 만들면 끝이에요. $r^n$은 $r\le\frac1e$ 덕분에, $\frac x{1+e^{nx}}$는 미분해서 최댓값을 구해 $x$를 없앴어요.`},
-      {t:'적분 극한', b:R`$[0,1]$에서도 고른수렴이므로
-$$\lim\int_0^1f_n=\int_0^1\frac{e^x-1}{e^x-x}dx$$ $$=\Big[\ln(e^x-x)\Big]_0^1=\ln(e-1)$$`}
+      {t:'적분 극한', b:R`$\{f_n\}$은 유계구간 $[0,1]$에서도 고른수렴하므로 적분과 극한의 순서를 바꿀 수 있다. 따라서
+$$\lim_{n\to\infty}\int_0^1f_n(x)\,dx=\int_0^1\frac{e^x-1}{e^x-x}dx=\Big[\ln(e^x-x)\Big]_0^1=\ln(e-1)$$이다.`}
     ]}
   ],
   answer:R`고른수렴함, $\displaystyle\lim\int_0^1f_n=\ln(e-1)$`,
@@ -188,8 +190,7 @@ $$\lim\int_0^1f_n=\int_0^1\frac{e^x-1}{e^x-x}dx$$ $$=\Big[\ln(e^x-x)\Big]_0^1=\l
   kind:'서술형',
   title:R`$g_n(x)=\int_0^x\{1+(x-y)^n\sin^n(xy)\}dy$의 고른수렴과 $\lim a_n$`,
   problem:R`자연수 $n$에 대하여 함수 $g_n:[0,1]\to\mathbb{R}$을
-$$g_n(x)=\int_0^x\left\{1+(x-y)^n\sin^n(xy)\right\}dy$$
-로 정의하고, $a_n=\displaystyle\int_0^1g_n(x)\,dx$라 하자. 함수열 $\{g_n\}$이 $[0,1]$에서 어떤 함수 $g$로 균등수렴(고른수렴, 평등수렴, uniform convergence)함을 보이고, $\displaystyle\lim_{n\to\infty}a_n$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$g_n(x)=\int_0^x\left\{1+(x-y)^n\sin^n(xy)\right\}dy$$로 정의하고, $a_n=\displaystyle\int_0^1g_n(x)\,dx$라 하자. 함수열 $\{g_n\}$이 $[0,1]$에서 어떤 함수 $g$로 균등수렴(고른수렴, 평등수렴, uniform convergence)함을 보이고, $\displaystyle\lim_{n\to\infty}a_n$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$1$을 적분한 부분은 $x$. 나머지는 $|\sin|\le1$이라 $\le\int_0^x(x-y)^ndy=\frac{x^{n+1}}{n+1}\le\frac1{n+1}$. 그래서 $g_n\rightrightarrows g(x)=x$, $\lim a_n=\int_0^1x\,dx=\frac12$.`,
   flow:[
     {k:'calc', t:'gₙ(x) = x + ∫₀ˣ (x − y)ⁿ sinⁿ(xy) dy', d:''},
@@ -200,13 +201,11 @@ $$g_n(x)=\int_0^x\left\{1+(x-y)^n\sin^n(xy)\right\}dy$$
   concepts:[C.unif, C.intlim],
   methods:[
     {name:'적분 부등식', steps:[
-      {t:'쪼개기', b:R`$g_n(x)=\int_0^x1\,dy+\int_0^x(x-y)^n\sin^n(xy)\,dy=x+R_n(x)$.`},
-      {t:'나머지 누르기', b:R`$0\le y\le x\le1$에서 $|\sin^n(xy)|\le1$, $(x-y)^n\ge0$:
-$$|R_n(x)|\le\int_0^x(x-y)^ndy=\frac{x^{n+1}}{n+1}\le\frac1{n+1}$$
-그래서 $\sup_{[0,1]}|g_n(x)-x|\le\frac1{n+1}\to0$ → $g(x)=x$로 고른수렴.`,
+      {t:'쪼개기', b:R`$g_n(x)=\int_0^x1\,dy+\int_0^x(x-y)^n\sin^n(xy)\,dy$이므로 $R_n(x)=\int_0^x(x-y)^n\sin^n(xy)\,dy$라 하면 $g_n(x)=x+R_n(x)$이다.`},
+      {t:'나머지 누르기', b:R`$0\le y\le x\le1$에서 $|\sin^n(xy)|\le1$이고 $(x-y)^n\ge0$이므로
+$$|R_n(x)|\le\int_0^x(x-y)^ndy=\frac{x^{n+1}}{n+1}\le\frac1{n+1}$$이다. 따라서 $\sup_{[0,1]}|g_n(x)-x|\le\frac1{n+1}\to0$이고, $\{g_n\}$은 $g(x)=x$로 고른수렴한다.`,
        why:R`고른수렴을 보이려면 $x$가 없는 상한이 필요해요. $\sin^n$은 0으로 안 갈 수도 있어서, 확실히 작아지는 $(x-y)^n$ 쪽을 이용해 적분 상한을 만들었어요.`},
-      {t:R`$\lim a_n$`, b:R`$[0,1]$(유한구간)에서 고른수렴이므로 $\lim a_n=\int_0^1x\,dx=\frac12$.
-(직접: $|a_n-\frac12|\le\int_0^1|R_n|\le\frac1{n+1}\to0$.)`}
+      {t:R`$\lim a_n$`, b:R`유계구간 $[0,1]$에서 고른수렴하므로 $\lim_{n\to\infty}a_n=\int_0^1x\,dx=\frac12$이다. (직접 확인하면 $|a_n-\frac12|\le\int_0^1|R_n|\le\frac1{n+1}\to0$이다.)`}
     ]}
   ],
   answer:R`$g(x)=x$로 고른수렴, $\lim a_n=\frac12$`,
@@ -219,11 +218,9 @@ $$|R_n(x)|\le\int_0^x(x-y)^ndy=\frac{x^{n+1}}{n+1}\le\frac1{n+1}$$
   kind:'서술형',
   title:R`$h(x)=\int_0^1\frac{x^2}{x^4+t^2}dt$의 $x\to0$ 극한, 리만합 $h_n$의 고른수렴 판별`,
   problem:R`함수 $h:\mathbb{R}\to\mathbb{R}$가
-$$h(x)=\begin{cases}\displaystyle\int_0^1\frac{x^2}{x^4+t^2}\,dt,&x\neq0\\[4pt]0,&x=0\end{cases}$$
-일 때, 극한값 $\displaystyle\lim_{x\to0}h(x)$를 풀이 과정과 함께 쓰시오.
+$$h(x)=\begin{cases}\displaystyle\int_0^1\frac{x^2}{x^4+t^2}\,dt,&x\neq0\\[4pt]0,&x=0\end{cases}$$일 때, 극한값 $\displaystyle\lim_{x\to0}h(x)$를 풀이 과정과 함께 쓰시오.
 또한 자연수 $n$에 대하여 함수 $h_n:\mathbb{R}\to\mathbb{R}$가
-$$h_n(x)=\sum_{k=1}^n\frac{nx^2}{n^2x^4+k^2}$$
-일 때, $\mathbb{R}$에서 함수열 $\{h_n\}$이 $h$로 평등수렴(균등수렴, 고른수렴, uniform convergence)하는지를 판별하고 그 이유를 쓰시오. [4점]`,
+$$h_n(x)=\sum_{k=1}^n\frac{nx^2}{n^2x^4+k^2}$$일 때, $\mathbb{R}$에서 함수열 $\{h_n\}$이 $h$로 평등수렴(균등수렴, 고른수렴, uniform convergence)하는지를 판별하고 그 이유를 쓰시오. [4점]`,
   idea: R`$\int_0^1\frac{x^2}{x^4+t^2}dt=\arctan\frac1{x^2}\to\frac\pi2$인데 $h(0)=0$ → **$h$는 0에서 불연속**. $h_n=\frac1n\sum\frac{x^2}{x^4+(k/n)^2}$은 리만합이라 $h$로 점별수렴하고, 각 $h_n$은 연속 → 고른수렴이면 $h$도 연속이어야 하므로 **고른수렴 아님**.`,
   flow:[
     {k:'calc', t:'x ≠ 0: h(x) = [arctan(t/x²)]₀¹ = arctan(1/x²)', d:''},
@@ -235,9 +232,10 @@ $$h_n(x)=\sum_{k=1}^n\frac{nx^2}{n^2x^4+k^2}$$
   concepts:[C.riemann, C.unifcont, C.unif],
   methods:[
     {name:'연속성으로 판별', steps:[
-      {t:'극한값', b:R`$x\neq0$: $\int_0^1\frac{x^2}{x^4+t^2}dt=\Big[\arctan\frac t{x^2}\Big]_0^1=\arctan\frac1{x^2}$. $x\to0$이면 $\frac1{x^2}\to\infty$ → $\lim_{x\to0}h(x)=\frac\pi2$.`},
-      {t:'점별수렴', b:R`$h_n(x)=\frac1n\sum_{k=1}^n\frac{x^2}{x^4+(k/n)^2}$은 $t\mapsto\frac{x^2}{x^4+t^2}$의 $[0,1]$ 리만합 → $x\neq0$에서 $h(x)$로 수렴. $x=0$: $h_n(0)=0=h(0)$.`},
-      {t:'판별', b:R`각 $h_n$은 분모가 $\ge k^2>0$인 유리함수들의 합이라 $\mathbb{R}$에서 연속. 만약 $h_n\rightrightarrows h$이면 $h$도 연속이어야 하지만 $\lim_{x\to0}h(x)=\frac\pi2\neq0=h(0)$. 따라서 **고른수렴하지 않는다**.`,
+      {t:'극한값', b:R`$x\neq0$이면
+$$h(x)=\int_0^1\frac{x^2}{x^4+t^2}dt=\Big[\arctan\frac t{x^2}\Big]_0^1=\arctan\frac1{x^2}$$이다. $x\to0$이면 $\frac1{x^2}\to\infty$이므로 $\lim_{x\to0}h(x)=\frac\pi2$이다.`},
+      {t:'점별수렴', b:R`$h_n(x)=\frac1n\sum_{k=1}^n\frac{x^2}{x^4+(k/n)^2}$은 $[0,1]$에서 연속인 함수 $t\mapsto\frac{x^2}{x^4+t^2}$의 리만합이므로, $x\neq0$에서 $h_n(x)\to h(x)$이다. $x=0$이면 $h_n(0)=0=h(0)$이다. 따라서 $\{h_n\}$은 $\mathbb R$에서 $h$로 점별수렴한다.`},
+      {t:'판별', b:R`각 $h_n$은 분모가 $k^2$ 이상인 유리함수들의 합이므로 $\mathbb{R}$에서 연속이다. 만약 $\{h_n\}$이 $h$로 고른수렴한다면 연속함수열의 고른극한인 $h$도 연속이어야 한다. 그러나 $\lim_{x\to0}h(x)=\frac\pi2\neq0=h(0)$이므로 $h$는 $0$에서 불연속이다. 따라서 $\{h_n\}$은 $\mathbb R$에서 **고른수렴하지 않는다**.`,
        why:R`고른수렴 아님을 보이는 가장 빠른 길은 '연속함수들의 고른극한은 연속'의 대우예요. 극한함수가 끊어져 있으면 바로 끝나요.`}
     ]}
   ],
@@ -251,10 +249,8 @@ $$h_n(x)=\sum_{k=1}^n\frac{nx^2}{n^2x^4+k^2}$$
   kind:'기입형',
   title:R`삼각형 모양 $f_n$: $\lim\int_0^\infty f_n+\int_0^\infty\lim f_n$`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:[0,\infty)\to\mathbb{R}$를
-$$f_n(x)=\max\left\{0,\ \frac1n\left(1-\frac1n|x-2n|\right)\right\}$$
-으로 정의할 때,
-$$\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx+\int_0^\infty\left(\lim_{n\to\infty}f_n(x)\right)dx$$
-의 값을 구하시오. (단, $\max\{a,b\}$는 $a$와 $b$ 중 작지 않은 수이다.) [2점]`,
+$$f_n(x)=\max\left\{0,\ \frac1n\left(1-\frac1n|x-2n|\right)\right\}$$으로 정의할 때,
+$$\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx+\int_0^\infty\left(\lim_{n\to\infty}f_n(x)\right)dx$$의 값을 구하시오. (단, $\max\{a,b\}$는 $a$와 $b$ 중 작지 않은 수이다.) [2점]`,
   idea: R`$f_n$은 꼭짓점 $(2n,\frac1n)$, 밑변 $[n,3n]$인 삼각형 → 넓이 $\frac12\cdot2n\cdot\frac1n=1$. 고정된 $x$는 결국 $n>x$가 되어 삼각형 밖 → $\lim f_n=0$. 합 $1+0=1$.`,
   flow:[
     {k:'calc', t:'fₙ > 0 ⇔ |x − 2n| < n ⇔ n < x < 3n', d:'높이 1/n'},
@@ -265,11 +261,11 @@ $$\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx+\int_0^\infty\left(\lim_{n\to\infty}
   concepts:[C.intlim, C.unif],
   methods:[
     {name:'그림(삼각형 넓이)', steps:[
-      {t:'모양', b:R`$\frac1n(1-\frac1n|x-2n|)>0$ ⟺ $|x-2n|<n$ ⟺ $n<x<3n$. 꼭짓점 $x=2n$에서 높이 $\frac1n$.`},
-      {t:'넓이', b:R`$\int_0^\infty f_n=\frac12\times2n\times\frac1n=1$ → 극한도 1.`,
+      {t:'모양', b:R`$\frac1n(1-\frac1n|x-2n|)>0$인 것은 $|x-2n|<n$, 즉 $n<x<3n$인 것과 동치이다. 따라서 $f_n$의 그래프는 밑변이 $[n,3n]$이고 $x=2n$에서 높이가 $\frac1n$인 삼각형이다.`},
+      {t:'넓이', b:R`따라서 $\int_0^\infty f_n(x)\,dx=\frac12\times2n\times\frac1n=1$이고, $\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx=1$이다.`,
        why:R`이 삼각형은 점점 낮아지지만(높이 $\frac1n$) 옆으로 넓어져서(밑변 $2n$) 넓이가 계속 1이에요. 무한구간에서는 고른수렴해도 적분이 보존되지 않는 대표 예예요.`},
-      {t:'점별극한', b:R`$x$ 고정, $n>x$이면 $x<n$이라 $f_n(x)=0$ → $\lim f_n(x)=0$ → 적분 0.`},
-      {t:'답', b:R`$1+0=1$`}
+      {t:'점별극한', b:R`$x\ge0$을 고정하면 $n>x$일 때 $x<n$이므로 $f_n(x)=0$이다. 따라서 $\lim_{n\to\infty}f_n(x)=0$이고 $\int_0^\infty\left(\lim_{n\to\infty}f_n(x)\right)dx=0$이다.`},
+      {t:'답', b:R`따라서 구하는 값은 $1+0=1$이다.`}
     ]}
   ],
   answer:'$1$',
@@ -282,8 +278,7 @@ $$\lim_{n\to\infty}\int_0^\infty f_n(x)\,dx+\int_0^\infty\left(\lim_{n\to\infty}
   kind:'서술형',
   title:R`$g_n=2^n\{f(x+2^{-n})-f(x)\}$가 $[0,1]$에서 $f'$으로 고른수렴, $\lim\int_0^1g_n=f(1)-f(0)$`,
   problem:R`함수 $f:\mathbb{R}\to\mathbb{R}$는 미분가능하고 도함수 $f'$이 $\mathbb{R}$에서 연속이다. 자연수 $n$에 대하여 함수 $g_n$을
-$$g_n(x)=2^n\left\{f(x+2^{-n})-f(x)\right\}$$
-라 하자. 함수열 $\{g_n\}$이 닫힌구간 $[0,1]$에서 $f'$으로 평등수렴(균등수렴, 고른수렴, uniform convergence)함을 보이시오. 또한 $\displaystyle\lim_{n\to\infty}\int_0^1g_n(x)\,dx=f(1)-f(0)$임을 보이시오. [4점]`,
+$$g_n(x)=2^n\left\{f(x+2^{-n})-f(x)\right\}$$라 하자. 함수열 $\{g_n\}$이 닫힌구간 $[0,1]$에서 $f'$으로 평등수렴(균등수렴, 고른수렴, uniform convergence)함을 보이시오. 또한 $\displaystyle\lim_{n\to\infty}\int_0^1g_n(x)\,dx=f(1)-f(0)$임을 보이시오. [4점]`,
   idea: R`평균값 정리로 $g_n(x)=f'(c_n)$, $|c_n-x|<2^{-n}$. $f'$은 $[0,2]$에서 고른연속이니 $|f'(c_n)-f'(x)|<\varepsilon$이 $x$와 무관하게 성립 → 고른수렴. 그러면 적분과 극한을 바꿔 $\int_0^1f'=f(1)-f(0)$.`,
   flow:[
     {k:'thm',  t:'평균값 정리: gₙ(x) = f′(cₙ), x < cₙ < x + 2⁻ⁿ', d:''},
@@ -295,17 +290,19 @@ $$g_n(x)=2^n\left\{f(x+2^{-n})-f(x)\right\}$$
   concepts:[C.mvt, C.ucont, C.unif, C.intlim, C.ftc],
   methods:[
     {name:'평균값 정리 + 고른연속', steps:[
-      {t:'평균값 정리', b:R`$x\in[0,1]$마다 $c_n(x)\in(x,x+2^{-n})$가 있어 $g_n(x)=\frac{f(x+2^{-n})-f(x)}{2^{-n}}=f'(c_n(x))$.`},
-      {t:'고른연속', b:R`$f'$은 닫힌구간 $[0,2]$에서 연속 → 고른연속: $\varepsilon>0$에 대해 $\delta>0$가 있어 $|s-t|<\delta$, $s,t\in[0,2]$이면 $|f'(s)-f'(t)|<\varepsilon$.`},
-      {t:'고른수렴', b:R`$N$을 $2^{-N}<\delta$로 잡으면 $n\ge N$, 모든 $x\in[0,1]$에 대해 $|c_n(x)-x|<2^{-n}<\delta$ →
-$$|g_n(x)-f'(x)|=|f'(c_n(x))-f'(x)|<\varepsilon$$
-$N$이 $x$와 무관 → $g_n\rightrightarrows f'$ on $[0,1]$.`,
+      {t:'평균값 정리', b:R`각 $x\in[0,1]$에 대하여 $f$는 $[x,x+2^{-n}]$에서 미분가능하므로, 평균값 정리에 의하여
+$$g_n(x)=\frac{f(x+2^{-n})-f(x)}{2^{-n}}=f'(c_n(x))$$인 $c_n(x)\in(x,x+2^{-n})$가 존재한다.`},
+      {t:'고른연속', b:R`$f'$은 닫힌구간 $[0,2]$에서 연속이므로 고른연속이다. 즉 임의의 $\varepsilon>0$에 대하여 $\delta>0$가 존재하여, $s,t\in[0,2]$이고 $|s-t|<\delta$이면 $|f'(s)-f'(t)|<\varepsilon$이다.`},
+      {t:'고른수렴', b:R`$2^{-N}<\delta$인 자연수 $N$을 택하자. $n\ge N$이면 모든 $x\in[0,1]$에 대하여 $|c_n(x)-x|<2^{-n}<\delta$이므로
+$$|g_n(x)-f'(x)|=|f'(c_n(x))-f'(x)|<\varepsilon$$이다. $N$은 $x$에 무관하므로 $\{g_n\}$은 $[0,1]$에서 $f'$으로 고른수렴한다.`,
        why:R`$c_n$은 $x$마다 다르지만, 고른연속 덕분에 "$\delta$ 안이면 무조건 $\varepsilon$ 안"이라서 $x$를 신경 쓸 필요가 없어요. 그래서 $[0,1]$이 아니라 $x+2^{-n}$까지 덮는 $[0,2]$에서 고른연속을 써요.`},
-      {t:'적분', b:R`$g_n$은 연속이고 $[0,1]$에서 고른수렴하므로 $\lim\int_0^1g_n=\int_0^1f'(x)dx=f(1)-f(0)$ ($f'$ 연속, 미적분 기본정리). ∎`}
+      {t:'적분', b:R`$g_n$은 연속이고 $[0,1]$에서 $f'$으로 고른수렴하므로 적분과 극한의 순서를 바꿀 수 있다. $f'$이 연속이므로 미적분학의 기본정리에 의하여
+$$\lim_{n\to\infty}\int_0^1g_n(x)\,dx=\int_0^1f'(x)\,dx=f(1)-f(0)$$이다. ∎`}
     ]},
     {name:'적분 부분 직접 계산 (다른 풀이)', steps:[
-      {t:'평행이동', b:R`$\int_0^1g_n=2^n\left(\int_{2^{-n}}^{1+2^{-n}}f-\int_0^1f\right)=2^n\int_1^{1+2^{-n}}f-2^n\int_0^{2^{-n}}f$.`},
-      {t:'극한', b:R`$f$ 연속이니 적분의 평균값 정리로 각각 $f(1)$, $f(0)$로 수렴 → $f(1)-f(0)$.`}
+      {t:'평행이동', b:R`적분 구간을 평행이동하면
+$$\int_0^1g_n=2^n\left(\int_{2^{-n}}^{1+2^{-n}}f-\int_0^1f\right)=2^n\int_1^{1+2^{-n}}f-2^n\int_0^{2^{-n}}f$$이다.`},
+      {t:'극한', b:R`$f$가 연속이므로 적분의 평균값 정리에 의하여 $2^n\int_1^{1+2^{-n}}f\to f(1)$, $2^n\int_0^{2^{-n}}f\to f(0)$이다. 따라서 $\lim\int_0^1g_n=f(1)-f(0)$이다.`}
     ]}
   ],
   answer:R`$g_n\rightrightarrows f'$ on $[0,1]$ (평균값 정리 + 고른연속), $\lim\int_0^1g_n=f(1)-f(0)$`,
@@ -319,8 +316,7 @@ $N$이 $x$와 무관 → $g_n\rightrightarrows f'$ on $[0,1]$.`,
   kind:'서술형',
   title:R`$n^\alpha\sin^2\frac{\pi(x-n^7)}{n^7}$: $f_n$ 고른수렴 ✗, $f_n'$ 고른수렴 ○인 $\alpha$, $\alpha=4$일 때 $\sum f_n'$`,
   problem:R`실수 $\alpha$와 자연수 $n$에 대하여 함수 $f_n:(0,\infty)\to\mathbb{R}$을
-$$f_n(x)=\begin{cases}0,&0<x\le n^7\\[2pt] n^\alpha\sin^2\left(\dfrac{\pi(x-n^7)}{n^7}\right),&n^7<x\le2n^7\\[2pt] 0,&x>2n^7\end{cases}$$
-으로 정의하자. 함수열 $\{f_n\}$은 구간 $(0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하지 않고 함수열 $\{f_n'\}$은 구간 $(0,\infty)$에서 고른수렴하도록 하는 $\alpha$의 범위를 풀이 과정과 함께 쓰시오. 또한 $\alpha=4$일 때 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n'(x)$가 구간 $(0,\infty)$에서 고른수렴하는지 판별하고, 그 이유를 쓰시오. [4점]`,
+$$f_n(x)=\begin{cases}0,&0<x\le n^7\\[2pt] n^\alpha\sin^2\left(\dfrac{\pi(x-n^7)}{n^7}\right),&n^7<x\le2n^7\\[2pt] 0,&x>2n^7\end{cases}$$으로 정의하자. 함수열 $\{f_n\}$은 구간 $(0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하지 않고 함수열 $\{f_n'\}$은 구간 $(0,\infty)$에서 고른수렴하도록 하는 $\alpha$의 범위를 풀이 과정과 함께 쓰시오. 또한 $\alpha=4$일 때 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n'(x)$가 구간 $(0,\infty)$에서 고른수렴하는지 판별하고, 그 이유를 쓰시오. [4점]`,
   idea: R`$x$ 고정이면 결국 $x\le n^7$ → $f_n(x)=0$, $f_n'(x)=0$: 점별극한은 둘 다 0. 고른수렴은 최댓값으로 판정: $\sup f_n=n^\alpha$ (가운데에서 $\sin^2=1$) → 고른수렴 ✗ ⟺ $\alpha\ge0$. $f_n'=\frac{\pi n^\alpha}{n^7}\sin\frac{2\pi(x-n^7)}{n^7}$, $\sup|f_n'|=\pi n^{\alpha-7}$ → 고른수렴 ⟺ $\alpha<7$. 답 $0\le\alpha<7$. $\alpha=4$: $|f_n'|\le\frac\pi{n^3}$, M-판정법 → 고른수렴.`,
   flow:[
     {k:'calc', t:'x 고정, n⁷ ≥ x → fₙ(x) = fₙ′(x) = 0', d:'점별극한 0'},
@@ -333,15 +329,13 @@ $$f_n(x)=\begin{cases}0,&0<x\le n^7\\[2pt] n^\alpha\sin^2\left(\dfrac{\pi(x-n^7)
   concepts:[C.unif, C.mtest],
   methods:[
     {name:'sup 계산', steps:[
-      {t:'점별극한', b:R`$x>0$ 고정. $n^7\ge x$인 $n$부터 $f_n(x)=0$ → $\lim f_n(x)=0$. 같은 이유로 $\lim f_n'(x)=0$.`},
-      {t:R`$f_n$ 고른수렴 ✗`, b:R`$\sup_{x>0}|f_n(x)-0|=n^\alpha$ ($x=\frac32n^7$에서 $\sin^2\frac\pi2=1$).
-$n^\alpha\to0$ ⟺ $\alpha<0$. 그래서 고른수렴하지 **않을** 조건은 $\alpha\ge0$.`},
-      {t:R`$f_n'$`, b:R`$n^7<x<2n^7$에서 $f_n'(x)=n^\alpha\cdot2\sin\theta\cos\theta\cdot\frac\pi{n^7}=\frac{\pi n^\alpha}{n^7}\sin2\theta$ ($\theta=\frac{\pi(x-n^7)}{n^7}$).
-끝점 $x=n^7,2n^7$에서는 양쪽 미분계수가 모두 0이라 미분가능, 바깥은 0.
-$\sup|f_n'|=\pi n^{\alpha-7}$ ($\sin2\theta=\pm1$인 점이 있음) → 0 ⟺ $\alpha<7$.`,
+      {t:'점별극한', b:R`$x>0$을 고정하면 $n^7\ge x$인 모든 $n$에 대하여 $f_n(x)=0$이므로 $\lim_{n\to\infty}f_n(x)=0$이다. 같은 이유로 $\lim_{n\to\infty}f_n'(x)=0$이다. 따라서 두 함수열의 점별극한은 모두 0이다.`},
+      {t:R`$f_n$ 고른수렴 ✗`, b:R`$x=\frac32n^7$에서 $\sin^2\frac\pi2=1$이므로 $\sup_{x>0}|f_n(x)-0|=n^\alpha$이다. 따라서 $\{f_n\}$이 고른수렴하는 것은 $n^\alpha\to0$, 즉 $\alpha<0$인 것과 동치이고, 고른수렴하지 않을 조건은 $\alpha\ge0$이다.`},
+      {t:R`$f_n'$`, b:R`$\theta=\frac{\pi(x-n^7)}{n^7}$라 하면 $n^7<x<2n^7$에서
+$$f_n'(x)=n^\alpha\cdot2\sin\theta\cos\theta\cdot\frac\pi{n^7}=\frac{\pi n^\alpha}{n^7}\sin2\theta$$이다. 끝점 $x=n^7,2n^7$에서는 좌우 미분계수가 모두 0이므로 미분가능하고, 그 밖에서는 $f_n'=0$이다. $\sin2\theta=\pm1$인 점이 있으므로 $\sup|f_n'|=\pi n^{\alpha-7}$이고, 이것이 0으로 수렴하는 것은 $\alpha<7$인 것과 동치이다.`,
        why:R`$\sin^2$의 미분 $2\sin\cos=\sin2\theta$에 안쪽 미분 $\frac\pi{n^7}$이 곱해져서 높이가 $n^7$만큼 줄어요. 그래서 $f_n$은 고르게 안 가도 $f_n'$은 고르게 갈 수 있어요.`},
-      {t:'범위', b:R`$\alpha\ge0$ 그리고 $\alpha<7$ → $0\le\alpha<7$.`},
-      {t:R`$\alpha=4$의 급수`, b:R`모든 $x>0$에서 $|f_n'(x)|\le\pi n^{-3}$이고 $\sum\frac\pi{n^3}<\infty$ → 바이어슈트라스 M-판정법에 의해 $\sum f_n'$은 $(0,\infty)$에서 **고른수렴**.`}
+      {t:'범위', b:R`따라서 $\{f_n\}$은 고른수렴하지 않고 $\{f_n'\}$은 고른수렴하는 $\alpha$의 범위는 $0\le\alpha<7$이다.`},
+      {t:R`$\alpha=4$의 급수`, b:R`$\alpha=4$이면 모든 $x>0$에 대하여 $|f_n'(x)|\le\pi n^{-3}$이고 $\sum\frac\pi{n^3}<\infty$이다. 따라서 바이어슈트라스 M-판정법에 의하여 $\sum f_n'$은 $(0,\infty)$에서 **고른수렴**한다.`}
     ]}
   ],
   answer:R`$0\le\alpha<7$; $\alpha=4$이면 $|f_n'|\le\frac\pi{n^3}$이므로 $\sum f_n'$은 고른수렴`,
@@ -354,8 +348,7 @@ $\sup|f_n'|=\pi n^{\alpha-7}$ ($\sin2\theta=\pm1$인 점이 있음) → 0 ⟺ $\
   kind:'서술형',
   title:R`$\sum\frac{x^4+\sqrt nx^3}{n(x^2+2\sqrt nx+2n)}$: $[-L,L]$ 고른수렴, $\mathbb{R}$에서 연속`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:\mathbb{R}\to\mathbb{R}$을
-$$f_n(x)=\frac{x^4+\sqrt n\,x^3}{n(x^2+2\sqrt n\,x+2n)}$$
-으로 정의하자. 모든 양의 실수 $L$에 대하여 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 닫힌구간 $[-L,L]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하는지 판별하고 그 이유를 쓰시오. 또한 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $\mathbb{R}$에서 연속인지 판별하고 그 이유를 쓰시오. [4점]`,
+$$f_n(x)=\frac{x^4+\sqrt n\,x^3}{n(x^2+2\sqrt n\,x+2n)}$$으로 정의하자. 모든 양의 실수 $L$에 대하여 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 닫힌구간 $[-L,L]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하는지 판별하고 그 이유를 쓰시오. 또한 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $\mathbb{R}$에서 연속인지 판별하고 그 이유를 쓰시오. [4점]`,
   idea: R`분모 $x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n$ → $|f_n|\le\frac{L^4+\sqrt nL^3}{n^2}\le\frac{L^4+L^3}{n^{3/2}}$. M-판정법 → $[-L,L]$에서 고른수렴. 연속은 국소적 성질: 어떤 $x_0$든 $[-L,L]$ 안에 들어가니 거기서 연속 → $\mathbb{R}$ 전체 연속.`,
   flow:[
     {k:'calc', t:'분모 = (x + √n)² + n ≥ n > 0', d:'완전제곱'},
@@ -367,11 +360,10 @@ $$f_n(x)=\frac{x^4+\sqrt n\,x^3}{n(x^2+2\sqrt n\,x+2n)}$$
   concepts:[C.mtest, C.unifcont],
   methods:[
     {name:'완전제곱 + M-판정법', steps:[
-      {t:'분모', b:R`$x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n$. 분모가 0이 안 되니 $f_n$은 $\mathbb{R}$에서 연속.`},
+      {t:'분모', b:R`$x^2+2\sqrt nx+2n=(x+\sqrt n)^2+n\ge n>0$이므로 분모는 0이 되지 않고, $f_n$은 $\mathbb{R}$에서 연속이다.`},
       {t:'누르기', b:R`$|x|\le L$이면
-$$|f_n(x)|\le\frac{L^4+\sqrt nL^3}{n\cdot n}=\frac{L^4}{n^2}+\frac{L^3}{n^{3/2}}\le\frac{L^4+L^3}{n^{3/2}}=M_n$$
-$\sum M_n=(L^4+L^3)\sum n^{-3/2}<\infty$ → M-판정법 → **고른수렴**.`},
-      {t:'연속', b:R`$x_0\in\mathbb{R}$을 잡고 $L>|x_0|$. $[-L,L]$에서 연속함수의 고른수렴 급수이므로 합 $S$는 $[-L,L]$에서 연속 → $x_0$에서 연속. $x_0$가 임의 → $S$는 $\mathbb{R}$에서 **연속**.`,
+$$|f_n(x)|\le\frac{L^4+\sqrt nL^3}{n\cdot n}=\frac{L^4}{n^2}+\frac{L^3}{n^{3/2}}\le\frac{L^4+L^3}{n^{3/2}}=M_n$$이다. $\sum M_n=(L^4+L^3)\sum n^{-3/2}<\infty$이므로 바이어슈트라스 M-판정법에 의하여 $\sum f_n$은 $[-L,L]$에서 **고른수렴**한다.`},
+      {t:'연속', b:R`임의의 $x_0\in\mathbb{R}$에 대하여 $L>|x_0|$인 $L$을 택하자. $\sum f_n$은 $[-L,L]$에서 연속함수들의 고른수렴 급수이므로 그 합 $S$는 $[-L,L]$에서 연속이고, 특히 $x_0$에서 연속이다. $x_0$는 임의이므로 $S$는 $\mathbb{R}$에서 **연속**이다.`,
        why:R`$\mathbb{R}$ 전체에서 고른수렴은 아닐 수 있어요($x$가 커지면 상한이 커짐). 그래도 연속성은 "그 점 근처"만 보면 되니까 유계구간마다 고른수렴이면 충분해요.`}
     ]}
   ],
@@ -385,8 +377,7 @@ $\sum M_n=(L^4+L^3)\sum n^{-3/2}<\infty$ → M-판정법 → **고른수렴**.`}
   kind:'서술형',
   title:R`조각 정의 $f_n$ (직선 + 사인 한 주기): $\sum f_n$ 고른수렴, $\sum\int_0^\infty f_n$`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:[0,\infty)\to\mathbb{R}$이
-$$f_n(x)=\begin{cases}-\dfrac{x}{\{n\ln(2n)\}^2}+\dfrac{1}{n^2\ln(2n)},&0\le x\le\ln(2n)\\[6pt]\dfrac1{n^2}\sin\left(\dfrac{2\pi x}{\ln(2n)}\right),&\ln(2n)<x\le2\ln(2n)\\[6pt]0,&x>2\ln(2n)\end{cases}$$
-일 때, 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $[0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이시오.
+$$f_n(x)=\begin{cases}-\dfrac{x}{\{n\ln(2n)\}^2}+\dfrac{1}{n^2\ln(2n)},&0\le x\le\ln(2n)\\[6pt]\dfrac1{n^2}\sin\left(\dfrac{2\pi x}{\ln(2n)}\right),&\ln(2n)<x\le2\ln(2n)\\[6pt]0,&x>2\ln(2n)\end{cases}$$일 때, 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $[0,\infty)$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)함을 보이시오.
 또한 $a_n=\displaystyle\int_0^\infty f_n(x)\,dx$라고 할 때, 급수 $\displaystyle\sum_{n=1}^\infty a_n$의 값을 풀이 과정과 함께 쓰시오. (단, $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$이다.) [4점]`,
   idea: R`첫 조각은 $(0,\frac1{n^2\ln2n})$에서 $(\ln2n,0)$으로 내려가는 직선 → 넓이 $\frac12\cdot\ln2n\cdot\frac1{n^2\ln2n}=\frac1{2n^2}$. 둘째 조각은 사인 **한 주기** → 넓이 0. 크기는 $|f_n|\le\frac1{n^2\ln2}$ → M-판정법. $\sum a_n=\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}$.`,
   flow:[
@@ -399,11 +390,13 @@ $$f_n(x)=\begin{cases}-\dfrac{x}{\{n\ln(2n)\}^2}+\dfrac{1}{n^2\ln(2n)},&0\le x\l
   concepts:[C.mtest, C.unif],
   methods:[
     {name:'그림으로 넓이', steps:[
-      {t:'모양', b:R`$L_n=\ln(2n)$. 첫 조각은 $x$에 대한 일차식: $x=0$에서 $\frac1{n^2L_n}$, $x=L_n$에서 $-\frac{L_n}{n^2L_n^2}+\frac1{n^2L_n}=0$. 둘째 조각은 $x\in(L_n,2L_n]$에서 $\frac{2\pi x}{L_n}$가 $2\pi\to4\pi$ — 사인 한 주기, 진폭 $\frac1{n^2}$.`},
-      {t:'고른수렴', b:R`$|f_n(x)|\le\max\left\{\frac1{n^2L_n},\frac1{n^2}\right\}\le\frac1{n^2\ln2}$ ($L_n\ge\ln2$). $\sum\frac1{n^2\ln2}<\infty$ → M-판정법 → $[0,\infty)$에서 고른수렴.`},
-      {t:R`$a_n$`, b:R`$\int_0^{L_n}(\text{직선})=\frac12\cdot L_n\cdot\frac1{n^2L_n}=\frac1{2n^2}$, $\int_{L_n}^{2L_n}\frac1{n^2}\sin\frac{2\pi x}{L_n}dx=0$ (한 주기). 그래서 $a_n=\frac1{2n^2}$.`,
+      {t:'모양', b:R`$L_n=\ln(2n)$이라 하자. 첫째 구간에서 $f_n$은 일차함수이고 $f_n(0)=\frac1{n^2L_n}$, $f_n(L_n)=-\frac{L_n}{n^2L_n^2}+\frac1{n^2L_n}=0$이다. 둘째 구간 $(L_n,2L_n]$에서는 $\frac{2\pi x}{L_n}$가 $2\pi$에서 $4\pi$까지 변하므로 $f_n$은 진폭이 $\frac1{n^2}$인 사인함수의 한 주기이다.`},
+      {t:'고른수렴', b:R`$L_n\ge\ln2$이므로 모든 $x\ge0$에 대하여
+$$|f_n(x)|\le\max\left\{\frac1{n^2L_n},\frac1{n^2}\right\}\le\frac1{n^2\ln2}$$이다. $\sum\frac1{n^2\ln2}<\infty$이므로 바이어슈트라스 M-판정법에 의하여 $\sum f_n$은 $[0,\infty)$에서 고른수렴한다.`},
+      {t:R`$a_n$`, b:R`첫째 구간의 적분은 밑변 $L_n$, 높이 $\frac1{n^2L_n}$인 삼각형의 넓이이므로 $\frac12\cdot L_n\cdot\frac1{n^2L_n}=\frac1{2n^2}$이다. 둘째 구간의 적분은 사인함수의 한 주기에 대한 적분이므로 $\int_{L_n}^{2L_n}\frac1{n^2}\sin\frac{2\pi x}{L_n}dx=0$이다. 따라서 $a_n=\frac1{2n^2}$이다.`,
        why:R`사인함수 한 주기의 적분은 위아래 넓이가 상쇄돼서 0이에요. 그래서 둘째 조각은 계산할 필요가 없고 삼각형 넓이만 남아요.`},
-      {t:'합', b:R`$\sum a_n=\frac12\sum\frac1{n^2}=\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}$.`}
+      {t:'합', b:R`따라서
+$$\sum_{n=1}^\infty a_n=\frac12\sum_{n=1}^\infty\frac1{n^2}=\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}$$이다.`}
     ]}
   ],
   answer:R`$\sum f_n$은 $[0,\infty)$에서 고른수렴, $\sum a_n=\frac{\pi^2}{12}$`,
@@ -416,8 +409,7 @@ $$f_n(x)=\begin{cases}-\dfrac{x}{\{n\ln(2n)\}^2}+\dfrac{1}{n^2\ln(2n)},&0\le x\l
   kind:'서술형',
   title:R`$f_n=(nx)^n(1-x)^{n^2}$의 최댓값 $M_n$: $\sum M_nx^n$ 수렴반경, $\sum f_n$ 고른수렴`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:[0,1]\to\mathbb{R}$를
-$$f_n(x)=(nx)^n(1-x)^{n^2}$$
-으로 정의하고, $f_n$의 최댓값을 $M_n$이라 하자. 거듭제곱 급수(멱급수, power series) $\displaystyle\sum_{n=1}^\infty M_nx^n$의 수렴반경(수렴반지름, radius of convergence)을 풀이 과정과 함께 쓰시오.
+$$f_n(x)=(nx)^n(1-x)^{n^2}$$으로 정의하고, $f_n$의 최댓값을 $M_n$이라 하자. 거듭제곱 급수(멱급수, power series) $\displaystyle\sum_{n=1}^\infty M_nx^n$의 수렴반경(수렴반지름, radius of convergence)을 풀이 과정과 함께 쓰시오.
 또한 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 $[0,1]$에서 고른수렴(평등수렴, 균등수렴, uniform convergence)하는지 판별하고 그 이유를 쓰시오. [4점]`,
   idea: R`로그미분: $\frac nx-\frac{n^2}{1-x}=0$ → $x=\frac1{n+1}$. $M_n=\left(\frac n{n+1}\right)^{n(n+1)}=\left(1+\frac1n\right)^{-n(n+1)}$. $M_n^{1/n}=\left(1+\frac1n\right)^{-(n+1)}\to\frac1e$ → $R=e$. 그리고 $(1+\frac1n)^{n+1}>e$라 $M_n<e^{-n}$ → M-판정법 → 고른수렴.`,
   flow:[
@@ -430,11 +422,10 @@ $$f_n(x)=(nx)^n(1-x)^{n^2}$$
   concepts:[C.mtest, C.unif],
   methods:[
     {name:'최댓값 → 근판정·M-판정', steps:[
-      {t:'최댓값', b:R`$0<x<1$에서 $\ln f_n=n\ln n+n\ln x+n^2\ln(1-x)$, 미분 $\frac nx-\frac{n^2}{1-x}=0$ → $1-x=nx$ → $x=\frac1{n+1}$ (끝점은 값 0).
-$$M_n=\left(\frac n{n+1}\right)^n\left(\frac n{n+1}\right)^{n^2}=\left(\frac n{n+1}\right)^{n(n+1)}$$`},
-      {t:'수렴반경', b:R`$\sqrt[n]{M_n}=\left(\frac n{n+1}\right)^{n+1}=\left(1+\frac1n\right)^{-(n+1)}\to e^{-1}$. 코시–아다마르: $\frac1R=\frac1e$ → $R=e$.`},
-      {t:'고른수렴', b:R`$\left(1+\frac1n\right)^{n+1}$은 감소하며 $e$로 가므로 항상 $>e$ → $M_n=\left[\left(1+\frac1n\right)^{n+1}\right]^{-n}<e^{-n}$.
-$0\le f_n\le M_n<e^{-n}$, $\sum e^{-n}<\infty$ → M-판정법 → **고른수렴**.`,
+      {t:'최댓값', b:R`$f_n$은 끝점에서 값이 0이므로 최댓값은 $(0,1)$에서 얻어진다. $0<x<1$에서 $\ln f_n=n\ln n+n\ln x+n^2\ln(1-x)$이고, 이를 미분하면 $\frac nx-\frac{n^2}{1-x}=0$에서 $1-x=nx$, 즉 $x=\frac1{n+1}$이다. 따라서
+$$M_n=\left(\frac n{n+1}\right)^n\left(\frac n{n+1}\right)^{n^2}=\left(\frac n{n+1}\right)^{n(n+1)}$$이다.`},
+      {t:'수렴반경', b:R`$\sqrt[n]{M_n}=\left(\frac n{n+1}\right)^{n+1}=\left(1+\frac1n\right)^{-(n+1)}\to e^{-1}$이므로 코시–아다마르 공식에 의하여 $\frac1R=\frac1e$이고, 수렴반경은 $R=e$이다.`},
+      {t:'고른수렴', b:R`$\left(1+\frac1n\right)^{n+1}$은 감소하면서 $e$로 수렴하므로 항상 $e$보다 크다. 따라서 $M_n=\left[\left(1+\frac1n\right)^{n+1}\right]^{-n}<e^{-n}$이다. $0\le f_n\le M_n<e^{-n}$이고 $\sum e^{-n}<\infty$이므로, 바이어슈트라스 M-판정법에 의하여 $\sum f_n$은 $[0,1]$에서 **고른수렴**한다.`,
        why:R`사실 $R=e>1$이라 $x=1$을 넣은 $\sum M_n$도 수렴해요. 그게 바로 M-판정법의 $\sum M_n<\infty$ — 앞 질문이 뒷 질문의 힌트.`}
     ]}
   ],
@@ -448,8 +439,7 @@ $0\le f_n\le M_n<e^{-n}$, $\sum e^{-n}<\infty$ → M-판정법 → **고른수�
   kind:'서술형',
   title:R`$f_n=\frac{8\sin^{2n-1}x\cos x}{1+\sin^{2n}x}$: $\sum\frac{a_n}{n+2}$, $[0,\frac\pi2]$ 고른수렴 판별`,
   problem:R`자연수 $n$에 대하여 함수 $f_n:\mathbb{R}\to\mathbb{R}$를
-$$f_n(x)=\frac{8(\sin x)^{2n-1}\cos x}{1+(\sin x)^{2n}}$$
-로 정의하자. $a_n=\displaystyle\int_0^{\frac\pi2}f_n(x)\,dx$일 때, $\displaystyle\sum_{n=1}^\infty\frac{a_n}{n+2}$의 값을 풀이 과정과 함께 쓰시오.
+$$f_n(x)=\frac{8(\sin x)^{2n-1}\cos x}{1+(\sin x)^{2n}}$$로 정의하자. $a_n=\displaystyle\int_0^{\frac\pi2}f_n(x)\,dx$일 때, $\displaystyle\sum_{n=1}^\infty\frac{a_n}{n+2}$의 값을 풀이 과정과 함께 쓰시오.
 또한, 함수항 급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 닫힌구간 $\left[0,\frac\pi2\right]$에서 균등수렴(평등수렴, 고른수렴, uniform convergence)하는지를 판별하고 그 이유를 쓰시오. [4점]`,
   idea: R`$u=\sin^{2n}x$로 치환: $du=2n\sin^{2n-1}x\cos x\,dx$ → $a_n=\frac4n\int_0^1\frac{du}{1+u}=\frac{4\ln2}n$. $\sum\frac{4\ln2}{n(n+2)}=4\ln2\cdot\frac34=3\ln2$. 고른수렴: $x=\frac\pi2$에서 합은 0인데 그 근처에서 합 $\ge\frac{4\sin x}{\cos x}\to\infty$ → 극한함수가 불연속 → **고른수렴 아님**.`,
   flow:[
@@ -463,14 +453,13 @@ $$f_n(x)=\frac{8(\sin x)^{2n-1}\cos x}{1+(\sin x)^{2n}}$$
   concepts:[C.unifcont, C.geom, C.unif],
   methods:[
     {name:'치환 + 연속성 논법', steps:[
-      {t:R`$a_n$`, b:R`$u=\sin^{2n}x$, $du=2n\sin^{2n-1}x\cos x\,dx$, $x:0\to\frac\pi2$ ↔ $u:0\to1$.
-$$a_n=\frac{8}{2n}\int_0^1\frac{du}{1+u}=\frac{4\ln2}n$$`},
-      {t:'급수 합', b:R`$\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$ → $\sum=\frac12\left(1+\frac12\right)=\frac34$. $\sum\frac{a_n}{n+2}=4\ln2\cdot\frac34=3\ln2$.`},
-      {t:'합함수', b:R`$s=\sin x$, $c=\cos x$. $x=\frac\pi2$이면 $c=0$ → 모든 항 0 → 합 $0$.
-$0\le x<\frac\pi2$: $0\le s<1$, $1+s^{2n}\le2$이므로
-$$\sum f_n(x)\ge\sum4s^{2n-1}c=\frac{4sc}{1-s^2}=\frac{4s}{c}$$
-$x\to\frac\pi2^-$이면 $\frac{4s}c\to\infty$. 즉 합 $S(x)$는 $\frac\pi2$에서 불연속(유계도 아님).`},
-      {t:'판별', b:R`각 $f_n$은 연속인데 합 $S$가 $\left[0,\frac\pi2\right]$에서 불연속 → **고른수렴하지 않는다**.`,
+      {t:R`$a_n$`, b:R`$u=\sin^{2n}x$로 치환하면 $du=2n\sin^{2n-1}x\cos x\,dx$이고 $x$가 $0$에서 $\frac\pi2$까지 변할 때 $u$는 $0$에서 $1$까지 변한다. 따라서
+$$a_n=\frac{8}{2n}\int_0^1\frac{du}{1+u}=\frac{4\ln2}n$$이다.`},
+      {t:'급수 합', b:R`$\frac1{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)$이므로 $\sum_{n=1}^\infty\frac1{n(n+2)}=\frac12\left(1+\frac12\right)=\frac34$이다. 따라서
+$$\sum_{n=1}^\infty\frac{a_n}{n+2}=4\ln2\cdot\frac34=3\ln2$$이다.`},
+      {t:'합함수', b:R`$s=\sin x$, $c=\cos x$라 하자. $x=\frac\pi2$이면 $c=0$이므로 모든 항이 0이고 합은 $0$이다. $0\le x<\frac\pi2$이면 $0\le s<1$, $1+s^{2n}\le2$이므로
+$$\sum f_n(x)\ge\sum4s^{2n-1}c=\frac{4sc}{1-s^2}=\frac{4s}{c}$$이다. $x\to\frac\pi2^-$이면 $\frac{4s}c\to\infty$이므로 합 $S(x)$는 $\frac\pi2$에서 불연속이다.`},
+      {t:'판별', b:R`각 $f_n$은 연속인데 합 $S$는 $\left[0,\frac\pi2\right]$에서 불연속이다. 연속함수들의 고른수렴 급수의 합은 연속이어야 하므로, $\sum f_n$은 $\left[0,\frac\pi2\right]$에서 **고른수렴하지 않는다**.`,
        why:R`고르게 수렴하는 연속함수 급수의 합은 연속이어야 해요. 그 대우.`}
     ]}
   ],
@@ -499,15 +488,16 @@ $\displaystyle\sum_{n=0}^\infty f_n(x)$는 $[0,1]$에서 고른수렴(평등수�
   concepts:[C.taylorrem, C.mtest, C.intlim],
   methods:[
     {name:'테일러 나머지 + 미분방정식', steps:[
-      {t:'일반항', b:R`귀납법: $f_n=e^x-\sum_{k=0}^{n-1}\frac{x^k}{k!}$이면 $f_{n+1}=\int_0^xf_n=e^x-1-\sum_{k=0}^{n-1}\frac{x^{k+1}}{(k+1)!}=e^x-\sum_{k=0}^{n}\frac{x^k}{k!}$ ✓`},
-      {t:'고른수렴', b:R`라그랑주 나머지: $f_n(x)=\frac{e^c}{n!}x^n$ ($0<c<x$) → $0\le f_n(x)\le\frac e{n!}$ on $[0,1]$. $\sum\frac e{n!}=e^2<\infty$ → M-판정법 → **고른수렴**.`},
-      {t:'합', b:R`$S=\sum_{n\ge0}f_n$. 고른수렴이라 항별 적분 가능:
-$$S(x)=f_0+\sum_{n\ge1}\int_0^xf_{n-1}=e^x+\int_0^xS(t)dt$$
-양변 미분 $S'=e^x+S$, $S(0)=1$. $(Se^{-x})'=1$ → $Se^{-x}=x+1$ → $S=(x+1)e^x$.`,
+      {t:'일반항', b:R`수학적 귀납법으로 $f_n(x)=e^x-\sum_{k=0}^{n-1}\frac{x^k}{k!}$임을 보인다. $n=0$이면 성립하고, $n$에서 성립하면
+$$f_{n+1}=\int_0^xf_n=e^x-1-\sum_{k=0}^{n-1}\frac{x^{k+1}}{(k+1)!}=e^x-\sum_{k=0}^{n}\frac{x^k}{k!}$$이므로 $n+1$에서도 성립한다.`},
+      {t:'고른수렴', b:R`테일러 정리의 라그랑주 나머지에 의하여 $f_n(x)=\frac{e^c}{n!}x^n$ ($0<c<x$)이므로 $[0,1]$에서 $0\le f_n(x)\le\frac e{n!}$이다. $\sum\frac e{n!}=e^2<\infty$이므로 바이어슈트라스 M-판정법에 의하여 $\sum f_n$은 $[0,1]$에서 **고른수렴**한다.`},
+      {t:'합', b:R`$S=\sum_{n\ge0}f_n$이라 하자. 고른수렴하므로 항별 적분이 가능하고
+$$S(x)=f_0+\sum_{n\ge1}\int_0^xf_{n-1}=e^x+\int_0^xS(t)dt$$이다. 양변을 미분하면 $S'=e^x+S$, $S(0)=1$이다. 따라서 $(Se^{-x})'=1$이고 $Se^{-x}=x+1$, 즉 $S(x)=(x+1)e^x$이다.`,
        why:R`주어진 부분적분 공식은 $\int_0^xS(t)e^{-t}dt$를 계산하는 다른 길을 위한 힌트예요. 미분방정식으로 풀면 $(Se^{-x})'=1$ 한 줄로 끝나요.`}
     ]},
     {name:'이중합 순서 바꾸기', steps:[
-      {t:'직접', b:R`$f_n=\sum_{k\ge n}\frac{x^k}{k!}$ → $\sum_nf_n=\sum_k\frac{x^k}{k!}\cdot(k+1)=x\sum_{k\ge1}\frac{x^{k-1}}{(k-1)!}+e^x=(x+1)e^x$. (양항이라 순서 교환 가능)`}
+      {t:'직접', b:R`$f_n=\sum_{k\ge n}\frac{x^k}{k!}$이고 각 항이 음이 아니므로 합의 순서를 바꿀 수 있다. 각 $\frac{x^k}{k!}$은 $n=0,1,\dots,k$의 $k+1$개의 $f_n$에 나타나므로
+$$\sum_nf_n=\sum_k\frac{x^k}{k!}\cdot(k+1)=x\sum_{k\ge1}\frac{x^{k-1}}{(k-1)!}+e^x=(x+1)e^x$$이다.`}
     ]}
   ],
   answer:R`고른수렴 ($0\le f_n\le\frac e{n!}$), $\sum f_n=(x+1)e^x$`,
@@ -530,15 +520,15 @@ $$S(x)=f_0+\sum_{n\ge1}\int_0^xf_{n-1}=e^x+\int_0^xS(t)dt$$
   concepts:[C.mvt, C.lips, C.mtest],
   methods:[
     {name:'립시츠 (가장 짧음)', steps:[
-      {t:'기본 부등식', b:R`$(\tan^{-1})'(t)=\frac1{1+t^2}\le1$ → 평균값 정리로 $|\tan^{-1}a-\tan^{-1}b|\le|a-b|$, 특히 $|\tan^{-1}t|\le|t|$.`},
-      {t:'점별수렴', b:R`$x$ 고정: $\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$, $\sum\frac{|x|}{n^2}<\infty$ → 절대수렴 → 수렴.`},
-      {t:'고른연속', b:R`$$|f(x)-f(y)|\le\sum\frac1n\left|\tan^{-1}\frac xn-\tan^{-1}\frac yn\right|\le\sum\frac1n\cdot\frac{|x-y|}n=\frac{\pi^2}6|x-y|$$
-$\varepsilon>0$에 대해 $\delta=\frac{6\varepsilon}{\pi^2}$이면 $|x-y|<\delta$ ⇒ $|f(x)-f(y)|<\varepsilon$. ∎`,
+      {t:'기본 부등식', b:R`$(\tan^{-1})'(t)=\frac1{1+t^2}\le1$이므로 평균값 정리에 의하여 $|\tan^{-1}a-\tan^{-1}b|\le|a-b|$이고, 특히 $|\tan^{-1}t|\le|t|$이다.`},
+      {t:'점별수렴', b:R`$x$를 고정하면 $\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$이고 $\sum\frac{|x|}{n^2}<\infty$이다. 비교판정법에 의하여 급수는 절대수렴하므로 각 $x$에서 수렴한다. 따라서 $\mathbb R$에서 점별수렴한다.`},
+      {t:'고른연속', b:R`임의의 $x,y\in\mathbb R$에 대하여
+$$|f(x)-f(y)|\le\sum\frac1n\left|\tan^{-1}\frac xn-\tan^{-1}\frac yn\right|\le\sum\frac1n\cdot\frac{|x-y|}n=\frac{\pi^2}6|x-y|$$이다. 따라서 임의의 $\varepsilon>0$에 대하여 $\delta=\frac{6\varepsilon}{\pi^2}$라 하면 $|x-y|<\delta$일 때 $|f(x)-f(y)|<\varepsilon$이므로 $f$는 고른연속이다. ∎`,
        why:R`$\mathbb{R}$ 전체에서는 급수가 고르게 수렴하지 않아서 '고른수렴 → 연속'을 못 써요. 대신 립시츠 부등식은 $x,y$가 어디 있든 성립해서 고른연속을 바로 줘요.`}
     ]},
     {name:'항별 미분', steps:[
-      {t:'도함수 급수', b:R`$\left(\frac1n\tan^{-1}\frac xn\right)'=\frac1{n^2+x^2}\le\frac1{n^2}$ → M-판정법으로 $\mathbb{R}$에서 고른수렴, $x=0$에서 원래 급수 수렴 → (각 $[a,b]$에서) 항별 미분 정리: $f'(x)=\sum\frac1{n^2+x^2}\le\frac{\pi^2}6$.`},
-      {t:'결론', b:R`$|f'|\le\frac{\pi^2}6$ → 평균값 정리로 립시츠 → 고른연속.`}
+      {t:'도함수 급수', b:R`$\left(\frac1n\tan^{-1}\frac xn\right)'=\frac1{n^2+x^2}\le\frac1{n^2}$이므로 M-판정법에 의하여 도함수 급수는 $\mathbb{R}$에서 고른수렴하고, $x=0$에서 원래 급수는 수렴한다. 따라서 각 유계 닫힌구간에서 항별 미분 정리를 적용하면 $f'(x)=\sum\frac1{n^2+x^2}\le\frac{\pi^2}6$이다.`},
+      {t:'결론', b:R`$|f'|\le\frac{\pi^2}6$이므로 평균값 정리에 의하여 $|f(x)-f(y)|\le\frac{\pi^2}6|x-y|$이고, $f$는 립시츠 함수이므로 고른연속이다.`}
     ]}
   ],
   answer:R`$\left|\frac1n\tan^{-1}\frac xn\right|\le\frac{|x|}{n^2}$로 점별수렴, $|f(x)-f(y)|\le\frac{\pi^2}6|x-y|$로 고른연속`,
@@ -551,8 +541,7 @@ $\varepsilon>0$에 대해 $\delta=\frac{6\varepsilon}{\pi^2}$이면 $|x-y|<\delt
   kind:'서술형',
   title:R`$\sum\left(e^{x/n^2}-\cos\frac x{n^2}\right)$이 $[-1,1]$에서 미분가능 함수로 고른수렴`,
   problem:R`양의 정수 $n$에 대하여 함수 $f_n:[-1,1]\to\mathbb{R}$를
-$$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$
-로 정의할 때, 함수급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 구간 $[-1,1]$에서 미분가능한 함수로 평등수렴(균등수렴, 고른수렴, uniform convergence)함을 보이시오. [4점]
+$$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$로 정의할 때, 함수급수 $\displaystyle\sum_{n=1}^\infty f_n(x)$가 구간 $[-1,1]$에서 미분가능한 함수로 평등수렴(균등수렴, 고른수렴, uniform convergence)함을 보이시오. [4점]
 ※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
 <정리> 구간 $[a,b]$에서 정의된 미분가능한 함수열 $\{f_n\}$에 대하여, 다음 두 조건 (가), (나)를 모두 만족하는 함수급수 $\sum f_n(x)$는 $[a,b]$에서 미분가능한 함수로 평등수렴한다.
 (가) 급수 $\sum f_n(x_0)$가 수렴하는 점 $x_0\in[a,b]$가 존재한다.
@@ -568,13 +557,13 @@ $$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$
   concepts:[C.termdiff, C.mtest],
   methods:[
     {name:'정리 조건 확인', steps:[
-      {t:'(가)', b:R`$x_0=0$: $f_n(0)=e^0-\cos0=0$ → $\sum f_n(0)=0$ 수렴.`},
-      {t:'(나)', b:R`$f_n'(x)=\frac1{n^2}e^{x/n^2}+\frac1{n^2}\sin\frac x{n^2}$. $|x|\le1$이면 $e^{x/n^2}\le e$, $|\sin|\le1$ → $|f_n'(x)|\le\frac{e+1}{n^2}$. $\sum\frac{e+1}{n^2}<\infty$ → M-판정법 → $\sum f_n'$ 고른수렴.`,
+      {t:'(가)', b:R`정리의 조건 (가)를 확인한다. $x_0=0$에서 $f_n(0)=e^0-\cos0=0$이므로 $\sum f_n(0)=0$은 수렴한다.`},
+      {t:'(나)', b:R`조건 (나)를 확인한다. $f_n'(x)=\frac1{n^2}e^{x/n^2}+\frac1{n^2}\sin\frac x{n^2}$이고, $|x|\le1$이면 $e^{x/n^2}\le e$, $|\sin\frac x{n^2}|\le1$이므로 $|f_n'(x)|\le\frac{e+1}{n^2}$이다. $\sum\frac{e+1}{n^2}<\infty$이므로 M-판정법에 의하여 $\sum f_n'$은 $[-1,1]$에서 고른수렴한다.`,
        why:R`도함수의 급수는 각 항에 $\frac1{n^2}$이 붙어 있어 M-판정법이 바로 돼요. 원래 급수보다 도함수 급수가 다루기 쉬운 경우라서 정리를 쓰는 거예요.`},
-      {t:'결론', b:R`각 $f_n$은 미분가능하고 (가)(나)를 만족 → 정리에 의해 $\sum f_n$은 $[-1,1]$에서 미분가능한 함수로 고른수렴. ∎`}
+      {t:'결론', b:R`각 $f_n$은 미분가능하고 (가), (나)를 만족하므로, 주어진 정리에 의하여 $\sum f_n$은 $[-1,1]$에서 미분가능한 함수로 고른수렴한다. ∎`}
     ]},
     {name:'직접 M-판정 (고른수렴 부분만)', steps:[
-      {t:'평균값 정리', b:R`$f_n(x)=f_n(x)-f_n(0)=f_n'(c)x$ → $|f_n(x)|\le\frac{e+1}{n^2}$ → $\sum f_n$ 자체도 M-판정법으로 고른수렴. (미분가능성은 여전히 정리가 필요)`}
+      {t:'평균값 정리', b:R`평균값 정리에 의하여 $f_n(x)=f_n(x)-f_n(0)=f_n'(c)x$이므로 $|f_n(x)|\le\frac{e+1}{n^2}$이고, M-판정법에 의하여 $\sum f_n$ 자체도 고른수렴한다. (다만 합이 미분가능함을 보이려면 주어진 정리가 필요하다.)`}
     ]}
   ],
   answer:R`(가) $\sum f_n(0)=0$, (나) $|f_n'|\le\frac{e+1}{n^2}$ → 정리에 의해 미분가능 함수로 고른수렴`,
@@ -587,8 +576,7 @@ $$f_n(x)=e^{\frac x{n^2}}-\cos\frac x{n^2}$$
   kind:'서술형',
   title:R`$f(x)=x^p\cos\frac1x$: $p=\frac13$일 때 0에서 연속, $p=-1$일 때 모든 $L>0$을 값으로 가짐`,
   problem:R`실수 $p$에 대하여 함수 $f:[0,\infty)\to\mathbb{R}$이
-$$f(x)=\begin{cases}x^p\cos\dfrac1x,&x>0\\[4pt]0,&x=0\end{cases}$$
-이라고 하자. $p=\frac13$일 때, 함수 $f$가 $x=0$에서 연속인지를 판별하고 그 이유를 쓰시오.
+$$f(x)=\begin{cases}x^p\cos\dfrac1x,&x>0\\[4pt]0,&x=0\end{cases}$$이라고 하자. $p=\frac13$일 때, 함수 $f$가 $x=0$에서 연속인지를 판별하고 그 이유를 쓰시오.
 또한 $p=-1$일 때, 임의의 양수 $L$에 대하여 $f(x_0)=L$을 만족시키는 $x_0$이 존재함을 증명하시오. [4점]`,
   idea: R`$p=\frac13$: $|x^{1/3}\cos\frac1x|\le x^{1/3}\to0=f(0)$ → 연속. $p=-1$: $x_k=\frac1{2k\pi}$에서 $f=2k\pi$ (얼마든지 큼), $x=\frac2\pi$에서 $f=0$이에요. 그래서 $2k\pi>L$인 $k$를 잡고 $[\frac1{2k\pi},\frac2\pi]$에서 중간값 정리.`,
   flow:[
@@ -601,9 +589,10 @@ $$f(x)=\begin{cases}x^p\cos\dfrac1x,&x>0\\[4pt]0,&x=0\end{cases}$$
   concepts:[C.squeeze, C.ivt],
   methods:[
     {name:'조임 + 중간값 정리', steps:[
-      {t:R`$p=\frac13$`, b:R`$x>0$: $|f(x)-f(0)|=x^{1/3}\left|\cos\frac1x\right|\le x^{1/3}\to0$ ($x\to0^+$). 따라서 $\lim_{x\to0^+}f(x)=0=f(0)$ → $x=0$에서 **연속** (정의역이 $[0,\infty)$라 우극한만 보면 됨).`},
-      {t:R`$p=-1$: 두 점`, b:R`$f(x)=\frac1x\cos\frac1x$ ($x>0$). $x_k=\frac1{2k\pi}$: $f(x_k)=2k\pi\cos2k\pi=2k\pi$. $x=\frac2\pi$: $f=\frac\pi2\cos\frac\pi2=0$.`},
-      {t:'중간값 정리', b:R`$L>0$에 대해 $2k\pi>L$인 자연수 $k$를 잡으면 $x_k=\frac1{2k\pi}<\frac2\pi$. $f$는 $[x_k,\frac2\pi]\subset(0,\infty)$에서 연속이고 $f(\frac2\pi)=0<L<2k\pi=f(x_k)$ → $f(x_0)=L$인 $x_0\in(x_k,\frac2\pi)$ 존재. ∎`,
+      {t:R`$p=\frac13$`, b:R`$p=\frac13$이면 $x>0$에서
+$$|f(x)-f(0)|=x^{1/3}\left|\cos\frac1x\right|\le x^{1/3}\to0\quad(x\to0^+)$$이다. 따라서 $\lim_{x\to0^+}f(x)=0=f(0)$이고, 정의역이 $[0,\infty)$이므로 $f$는 $x=0$에서 **연속**이다.`},
+      {t:R`$p=-1$: 두 점`, b:R`$p=-1$이면 $x>0$에서 $f(x)=\frac1x\cos\frac1x$이다. $x_k=\frac1{2k\pi}$이면 $f(x_k)=2k\pi\cos2k\pi=2k\pi$이고, $x=\frac2\pi$이면 $f(\frac2\pi)=\frac\pi2\cos\frac\pi2=0$이다.`},
+      {t:'중간값 정리', b:R`임의의 $L>0$에 대하여 $2k\pi>L$인 자연수 $k$를 택하면 $x_k=\frac1{2k\pi}<\frac2\pi$이다. $f$는 $[x_k,\frac2\pi]\subset(0,\infty)$에서 연속이고 $f(\frac2\pi)=0<L<2k\pi=f(x_k)$이므로, 중간값 정리에 의하여 $f(x_0)=L$인 $x_0\in(x_k,\frac2\pi)$가 존재한다. ∎`,
        why:R`$f$는 $x=0$에서 연속이 아니므로 $[0,\cdot]$ 구간을 쓰면 안 돼요. $0$을 피한 닫힌구간을 골라야 중간값 정리를 쓸 수 있어요.`}
     ]}
   ],
@@ -627,15 +616,13 @@ $$f(x)=\begin{cases}x^p\cos\dfrac1x,&x>0\\[4pt]0,&x=0\end{cases}$$
   concepts:[C.ivt, C.mvt],
   methods:[
     {name:'존재(중간값) + 유일(평균값)', steps:[
-      {t:'존재', b:R`$g(x)=f(x)-x$는 $[0,1]$에서 연속. 치역이 $[0,1]$이므로 $g(0)=f(0)\ge0$, $g(1)=f(1)-1\le0$.
-$g(0)=0$이면 $a=0$, $g(1)=0$이면 $a=1$. 아니면 $g(0)>0>g(1)$ → 중간값 정리로 $g(a)=0$인 $a\in(0,1)$ 존재.`},
-      {t:'유일', b:R`$f(a)=a$, $f(b)=b$, $0\le a<b\le1$이라 하자. $f$는 $[a,b]$에서 연속, $(a,b)$에서 미분가능 → 평균값 정리로 $c\in(a,b)\subset(0,1)$가 있어
-$$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$
-가정 $f'(x)\neq1$에 모순. 따라서 고정점은 하나뿐. ∎`,
+      {t:'존재', b:R`$g(x)=f(x)-x$라 하면 $g$는 $[0,1]$에서 연속이다. $f$의 치역이 $[0,1]$에 포함되므로 $g(0)=f(0)\ge0$, $g(1)=f(1)-1\le0$이다. $g(0)=0$이면 $a=0$, $g(1)=0$이면 $a=1$로 택하면 된다. 그렇지 않으면 $g(0)>0>g(1)$이므로 중간값 정리에 의하여 $g(a)=0$인 $a\in(0,1)$가 존재한다.`},
+      {t:'유일', b:R`$f(a)=a$, $f(b)=b$, $0\le a<b\le1$이라 가정하자. $f$는 $[a,b]$에서 연속이고 $(a,b)$에서 미분가능하므로 평균값 정리에 의하여
+$$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$인 $c\in(a,b)\subset(0,1)$가 존재한다. 이는 $f'(x)\neq1$이라는 가정에 모순이므로 고정점은 유일하다. ∎`,
        why:R`$(a,b)\subset(0,1)$이 꼭 필요해요: $f'\neq1$은 열린구간 $(0,1)$에서만 주어졌으니까요. $a=0$, $b=1$이어도 $c$는 내부에 있어서 괜찮아요.`}
     ]},
     {name:R`유일성: 롤의 정리로`, steps:[
-      {t:'g에 롤', b:R`$g(a)=g(b)=0$ → 롤의 정리로 $g'(c)=f'(c)-1=0$ → 같은 모순.`}
+      {t:'g에 롤', b:R`$g(a)=g(b)=0$이므로 롤의 정리에 의하여 $g'(c)=f'(c)-1=0$인 $c\in(a,b)$가 존재하고, 이는 가정에 모순이다.`}
     ]}
   ],
   answer:R`존재: $g=f-x$에 중간값 정리. 유일: 두 고정점이면 평균값 정리로 $f'(c)=1$ 모순`,
@@ -660,10 +647,10 @@ $$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$
   concepts:[C.supp, C.bw, C.squeeze],
   methods:[
     {name:'상한 근사 수열', steps:[
-      {t:'1. 수열 만들기', b:R`$M$이 최소상계이므로 각 $n$에 대해 $M-\frac1n$은 상계가 아님 → $f(x_n)>M-\frac1n$인 $x_n\in[0,1]$ 존재. 또 $M$은 상계라 $f(x_n)\le M$.`},
-      {t:'2. 부분수열', b:R`$0\le x_n\le1$로 유계 → <정리 1>로 수렴하는 부분수열 $x_{n_k}\to x^*$. $0\le x_{n_k}\le1$이므로 극한도 $0\le x^*\le1$.`},
-      {t:'3. 연속성', b:R`$f$가 $x^*$에서 연속 → $f(x_{n_k})\to f(x^*)$.`},
-      {t:'4. 조임', b:R`$M-\frac1{n_k}<f(x_{n_k})\le M$, $k\to\infty$이면 $n_k\to\infty$ → $f(x^*)=M$. ∎`,
+      {t:'1. 수열 만들기', b:R`$M$은 최소상계이므로 각 자연수 $n$에 대하여 $M-\frac1n$은 상계가 아니다. 따라서 $f(x_n)>M-\frac1n$인 $x_n\in[0,1]$이 존재한다. 또 $M$은 상계이므로 $f(x_n)\le M$이다.`},
+      {t:'2. 부분수열', b:R`$0\le x_n\le1$이므로 $\{x_n\}$은 유계이고, <정리 1>에 의하여 수렴하는 부분수열 $x_{n_k}\to x^*$가 존재한다. $0\le x_{n_k}\le1$이므로 $0\le x^*\le1$이다.`},
+      {t:'3. 연속성', b:R`$f$가 $x^*$에서 연속이므로 $f(x_{n_k})\to f(x^*)$이다.`},
+      {t:'4. 조임', b:R`$M-\frac1{n_k}<f(x_{n_k})\le M$이고 $k\to\infty$일 때 $n_k\to\infty$이므로, 조임 정리에 의하여 $f(x^*)=M$이다. ∎`,
        why:R`$x^*\in[0,1]$을 꼭 써야 해요. 정의역 밖이면 $f(x^*)$ 자체가 정의되지 않아요 — 닫힌구간이 필요한 이유.`}
     ]}
   ],
@@ -677,8 +664,7 @@ $$f'(c)=\frac{f(b)-f(a)}{b-a}=\frac{b-a}{b-a}=1$$
   kind:'서술형',
   title:R`$f=e^{-1/x^2}$: $S=\{f(x)/x\}$의 상한·하한, $\lim_{s\to0^+}\int_0^1\frac{f(x)}se^{-x^2/s^2}dx$`,
   problem:R`함수 $f:\mathbb{R}\to\mathbb{R}$을
-$$f(x)=\begin{cases}e^{-\frac1{x^2}},&x\neq0\\0,&x=0\end{cases}$$
-이라 하고, $S=\left\{\dfrac{f(x)}x\ \middle|\ x\text{는 양의 실수}\right\}$라 하자. 집합 $S$의 상한(supremum)과 하한(infimum)을 순서대로 구하시오.
+$$f(x)=\begin{cases}e^{-\frac1{x^2}},&x\neq0\\0,&x=0\end{cases}$$이라 하고, $S=\left\{\dfrac{f(x)}x\ \middle|\ x\text{는 양의 실수}\right\}$라 하자. 집합 $S$의 상한(supremum)과 하한(infimum)을 순서대로 구하시오.
 또한 $\displaystyle\lim_{s\to0^+}\int_0^1\frac{f(x)}se^{-\frac{x^2}{s^2}}dx$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$h(x)=\frac{e^{-1/x^2}}x$: 로그미분 $\frac2{x^3}-\frac1x=0$ → $x=\sqrt2$, $h(\sqrt2)=\frac1{\sqrt{2e}}$. 양 끝에서 $h\to0$이고 $h>0$ → 하한 0. 적분은 $x=st$로 치환하면 $\int_0^{1/s}f(st)e^{-t^2}dt$이고 $f(st)\le\frac{st}{\sqrt{2e}}$ (상한 이용) → $\le\frac{s}{2\sqrt{2e}}\to0$.`,
   flow:[
@@ -692,17 +678,17 @@ $$f(x)=\begin{cases}e^{-\frac1{x^2}},&x\neq0\\0,&x=0\end{cases}$$
   concepts:[C.supp, C.squeeze, C.amgm],
   methods:[
     {name:'상한을 이용한 치환', steps:[
-      {t:'상한', b:R`$h(x)=\frac{e^{-1/x^2}}x$ ($x>0$), $\ln h=-\frac1{x^2}-\ln x$, $(\ln h)'=\frac2{x^3}-\frac1x=\frac{2-x^2}{x^3}$.
-$0<x<\sqrt2$에서 증가, $x>\sqrt2$에서 감소 → 최댓값 $h(\sqrt2)=\frac{e^{-1/2}}{\sqrt2}=\frac1{\sqrt{2e}}$ = 상한.`},
-      {t:'하한', b:R`$h>0$이고 $x\to\infty$이면 $h\le\frac1x\to0$ → 하한 $0$ (어떤 $x$에서도 0이 아님).`},
-      {t:'적분 치환', b:R`$x=st$, $dx=s\,dt$: $\int_0^1\frac{f(x)}se^{-x^2/s^2}dx=\int_0^{1/s}f(st)e^{-t^2}dt$.`},
-      {t:'누르기', b:R`$f(st)=st\cdot h(st)\le\frac{st}{\sqrt{2e}}$ →
-$$0\le\int_0^{1/s}f(st)e^{-t^2}dt\le\frac{s}{\sqrt{2e}}\int_0^\infty te^{-t^2}dt=\frac{s}{2\sqrt{2e}}\to0$$
-→ 극한 $0$.`,
+      {t:'상한', b:R`$h(x)=\frac{e^{-1/x^2}}x$ ($x>0$)라 하면 $\ln h=-\frac1{x^2}-\ln x$이고
+$$(\ln h)'=\frac2{x^3}-\frac1x=\frac{2-x^2}{x^3}$$이다. 따라서 $h$는 $0<x<\sqrt2$에서 증가하고 $x>\sqrt2$에서 감소하므로, 최댓값은 $h(\sqrt2)=\frac{e^{-1/2}}{\sqrt2}=\frac1{\sqrt{2e}}$이고 이것이 $S$의 상한이다.`},
+      {t:'하한', b:R`$h(x)>0$이고 $x\to\infty$이면 $h(x)\le\frac1x\to0$이므로 $S$의 하한은 $0$이다(0은 $S$에 속하지 않는다).`},
+      {t:'적분 치환', b:R`$x=st$로 치환하면 $dx=s\,dt$이므로
+$$\int_0^1\frac{f(x)}se^{-x^2/s^2}dx=\int_0^{1/s}f(st)e^{-t^2}dt$$이다.`},
+      {t:'누르기', b:R`$t>0$에서 $f(st)=st\cdot h(st)\le\frac{st}{\sqrt{2e}}$이므로
+$$0\le\int_0^{1/s}f(st)e^{-t^2}dt\le\frac{s}{\sqrt{2e}}\int_0^\infty te^{-t^2}dt=\frac{s}{2\sqrt{2e}}\to0$$이다. 따라서 구하는 극한값은 $0$이다.`,
        why:R`문제가 앞에서 $S$의 상한을 묻는 이유가 바로 이것: "$f(x)\le\frac{x}{\sqrt{2e}}$"라는 부등식을 뒤에서 쓰라는 설계예요.`}
     ]},
     {name:'산술–기하 평균으로 바로', steps:[
-      {t:'지수 누르기', b:R`$\frac1{x^2}+\frac{x^2}{s^2}\ge\frac2s$ → 피적분함수 $\le\frac1se^{-2/s}$ → 적분 $\le\frac1se^{-2/s}\to0$ ($s\to0^+$).`}
+      {t:'지수 누르기', b:R`산술–기하 평균 부등식에 의하여 $\frac1{x^2}+\frac{x^2}{s^2}\ge\frac2s$이므로 피적분함수는 $\frac1se^{-2/s}$ 이하이다. 따라서 적분값은 $\frac1se^{-2/s}$ 이하이고, $s\to0^+$일 때 $\frac1se^{-2/s}\to0$이므로 극한값은 $0$이다.`}
     ]}
   ],
   answer:R`$\sup S=\frac1{\sqrt{2e}}$, $\inf S=0$, 극한값 $0$`,
@@ -715,8 +701,7 @@ $$0\le\int_0^{1/s}f(st)e^{-t^2}dt\le\frac{s}{\sqrt{2e}}\int_0^\infty te^{-t^2}dt
   kind:'서술형',
   title:R`$f(0)=f'(0)=0$, $g=f(x)\cos\frac1{x^2}$의 $x=0$ 미분가능성과 $g'(0)$`,
   problem:R`$f(0)=f'(0)=0$인 함수 $f:\mathbb{R}\to\mathbb{R}$에 대하여 함수 $g$를
-$$g(x)=\begin{cases}f(x)\cos\left(\dfrac1{x^2}\right),&x\neq0\\0,&x=0\end{cases}$$
-이라 하자. 함수 $g$가 $x=0$에서 미분가능함을 보이고, $g'(0)$의 값을 구하시오. [4점]`,
+$$g(x)=\begin{cases}f(x)\cos\left(\dfrac1{x^2}\right),&x\neq0\\0,&x=0\end{cases}$$이라 하자. 함수 $g$가 $x=0$에서 미분가능함을 보이고, $g'(0)$의 값을 구하시오. [4점]`,
   idea: R`정의대로: $\frac{g(x)-g(0)}x=\frac{f(x)}x\cos\frac1{x^2}$. $\frac{f(x)}x=\frac{f(x)-f(0)}{x-0}\to f'(0)=0$이고 $|\cos|\le1$ → 조임 → $g'(0)=0$.`,
   flow:[
     {k:'calc', t:'(g(x) − g(0))/x = (f(x)/x)·cos(1/x²)', d:''},
@@ -727,9 +712,10 @@ $$g(x)=\begin{cases}f(x)\cos\left(\dfrac1{x^2}\right),&x\neq0\\0,&x=0\end{cases}
   concepts:[C.diffq, C.squeeze],
   methods:[
     {name:'정의 + 조임', steps:[
-      {t:'차분몫', b:R`$x\neq0$: $\frac{g(x)-g(0)}{x-0}=\frac{f(x)}x\cos\frac1{x^2}$.`},
-      {t:'누르기', b:R`$\left|\frac{f(x)}x\cos\frac1{x^2}\right|\le\left|\frac{f(x)-f(0)}{x-0}\right|\xrightarrow{x\to0}|f'(0)|=0$.
-따라서 극한이 존재하고 $g'(0)=0$ → $g$는 $x=0$에서 미분가능. ∎`,
+      {t:'차분몫', b:R`$x\neq0$에서 $g$의 $0$에서의 차분몫은
+$$\frac{g(x)-g(0)}{x-0}=\frac{f(x)}x\cos\frac1{x^2}$$이다.`},
+      {t:'누르기', b:R`$|\cos\frac1{x^2}|\le1$이고 $f(0)=0$이므로
+$$\left|\frac{f(x)}x\cos\frac1{x^2}\right|\le\left|\frac{f(x)-f(0)}{x-0}\right|\to|f'(0)|=0\quad(x\to0)$$이다. 조임 정리에 의하여 차분몫의 극한이 존재하고 $g'(0)=0$이다. 따라서 $g$는 $x=0$에서 미분가능하다. ∎`,
        why:R`$f$의 연속성이나 $f'$의 연속성은 필요 없어요. 0에서의 미분가능성($f'(0)=0$) 하나면 충분해요.`}
     ]}
   ],
@@ -743,8 +729,7 @@ $$g(x)=\begin{cases}f(x)\cos\left(\dfrac1{x^2}\right),&x\neq0\\0,&x=0\end{cases}
   kind:'서술형',
   title:R`$|f^{(n)}(x)|\le n^2(|x|+2)$인 비상수 $f$의 $(-1,1)$ 영점은 유한개`,
   problem:R`상수함수가 아닌 함수 $f:\mathbb{R}\to\mathbb{R}$가 무한번 미분가능하고 모든 실수 $x$와 자연수 $n$에 대하여
-$$|f^{(n)}(x)|\le n^2(|x|+2)$$
-를 만족시킬 때, 집합 $\{x\in\mathbb{R}\mid f(x)=0,\ |x|<1\}$이 유한집합임을 보이시오. [5점]
+$$|f^{(n)}(x)|\le n^2(|x|+2)$$를 만족시킬 때, 집합 $\{x\in\mathbb{R}\mid f(x)=0,\ |x|<1\}$이 유한집합임을 보이시오. [5점]
 ※ 다음 정리들은 필요하면 증명 없이 사용할 수 있다.
 (가) $c\in(a,b)$이고 함수 $f(x)$가 열린구간 $(a,b)$에서 $(n+1)$번 미분가능할 때, $T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(c)}{k!}(x-c)^k$, $R_n(x)=f(x)-T_n(x)$로 놓으면 $R_n(x)=\frac{f^{(n+1)}(t_x)}{(n+1)!}(x-c)^{n+1}$이 되는 $t_x$가 $c$와 $x$ 사이에 존재한다.
 (나) 함수 $g(x)$가 $|x-c|<r$ ($r>0$, $c$는 상수)인 모든 $x\in\mathbb{R}$에 대하여 $g(x)=\sum_{n=0}^\infty a_n(x-c)^n$일 때, 모든 자연수 $n$에 대하여 $x_n\neq c$, $g(x_n)=0$이고 $\lim x_n=c$인 수열 $\{x_n\}$이 존재하면 $|x-c|<r$인 모든 $x\in\mathbb{R}$에 대하여 $g(x)=0$이다.`,
@@ -760,13 +745,12 @@ $$|f^{(n)}(x)|\le n^2(|x|+2)$$
   concepts:[C.bw, C.taylorrem, C.analytic],
   methods:[
     {name:'귀류 + 테일러 + 항등정리', steps:[
-      {t:'1. 집적점', b:R`$Z=\{x:f(x)=0,|x|<1\}$가 무한집합이라 하자. 서로 다른 원소로 수열을 만들면 $[-1,1]$에서 유계 → 수렴하는 부분수열 $x_n\to c\in[-1,1]$. 서로 다르니 $c$와 같은 항은 많아야 하나 → 빼면 $x_n\neq c$.`},
-      {t:'2. 나머지항', b:R`$r>0$ 고정, $|x-c|<r$. (가)에서 $t_x$는 $c$와 $x$ 사이라 $|t_x|\le|c|+r\le1+r$:
-$$|R_n(x)|\le\frac{(n+1)^2(r+3)}{(n+1)!}r^{n+1}\xrightarrow{n\to\infty}0$$
-따라서 $f(x)=\sum_{k=0}^\infty\frac{f^{(k)}(c)}{k!}(x-c)^k$ ($|x-c|<r$).`,
+      {t:'1. 집적점', b:R`$Z=\{x\mid f(x)=0,\ |x|<1\}$가 무한집합이라고 가정하자. $Z$의 서로 다른 원소로 수열을 만들면 이 수열은 $[-1,1]$에서 유계이므로, 볼차노–바이어슈트라스 정리에 의하여 수렴하는 부분수열 $x_n\to c\in[-1,1]$이 존재한다. 각 항이 서로 다르므로 $c$와 같은 항은 많아야 하나이고, 그 항을 제외하면 $x_n\neq c$라 할 수 있다.`},
+      {t:'2. 나머지항', b:R`$r>0$을 고정하고 $|x-c|<r$이라 하자. (가)에서 $t_x$는 $c$와 $x$ 사이에 있으므로 $|t_x|\le|c|+r\le1+r$이고, 주어진 조건에 의하여
+$$|R_n(x)|\le\frac{(n+1)^2(r+3)}{(n+1)!}r^{n+1}\to0\quad(n\to\infty)$$이다. 따라서 $|x-c|<r$에서 $f(x)=\sum_{k=0}^\infty\frac{f^{(k)}(c)}{k!}(x-c)^k$이다.`,
        why:R`$\frac{(n+1)^2r^{n+1}}{(n+1)!}$은 비율판정으로 보면 $\frac{(n+2)^2r}{(n+1)^2(n+2)}\to0$이라 0으로 가요. 계승은 거듭제곱·다항식보다 빨라요.`},
-      {t:'3. 항등정리', b:R`$x_n\to c$, $x_n\neq c$, $f(x_n)=0$ → (나)에 의해 $|x-c|<r$에서 $f\equiv0$. $r$이 임의이므로 $f\equiv0$ on $\mathbb{R}$ → 상수함수. 가정에 모순.`},
-      {t:'결론', b:R`따라서 $\{x:f(x)=0,|x|<1\}$은 유한집합. ∎`}
+      {t:'3. 항등정리', b:R`$x_n\to c$, $x_n\neq c$, $f(x_n)=0$이므로 (나)에 의하여 $|x-c|<r$에서 $f\equiv0$이다. $r$은 임의의 양수이므로 $\mathbb{R}$ 전체에서 $f\equiv0$이고, $f$는 상수함수가 되어 가정에 모순이다.`},
+      {t:'결론', b:R`따라서 $\{x\mid f(x)=0,\ |x|<1\}$은 유한집합이다. ∎`}
     ]}
   ],
   answer:R`귀류법: 무한이면 집적점 $c$ → 나머지항 $\to0$으로 $f$=테일러급수 → (나)로 $f\equiv0$, 상수함수라 모순`,
@@ -791,15 +775,13 @@ $$|R_n(x)|\le\frac{(n+1)^2(r+3)}{(n+1)!}r^{n+1}\xrightarrow{n\to\infty}0$$
   concepts:[C.mvt, C.ivt, C.monod],
   methods:[
     {name:'평균값 + 중간값 + 단조', steps:[
-      {t:'부등식', b:R`$x>0$: 평균값 정리로 $c\in(0,x)$가 있어 $f(x)-f(0)=f'(c)x\le|f'(c)|x\le Mx$. $x=0$은 등호. 따라서 $f(x)\le f(0)+Mx$.`},
-      {t:'존재', b:R`$g(x)=f(x)-x$는 연속(미분가능하니까). $g(0)=f(0)>0$.
-$g(x)\le f(0)+Mx-x=f(0)-(1-M)x$이고 $1-M>0$ → $x_1=\frac{f(0)}{1-M}+1$이면 $g(x_1)\le-(1-M)<0$.
-중간값 정리로 $g(a)=0$인 $a\in(0,x_1)$ 존재.`},
-      {t:'유일', b:R`$g'(x)=f'(x)-1\le M-1<0$ → $g$는 순감소(평균값 정리: $a<b$면 $g(b)-g(a)=g'(c)(b-a)<0$) → $g=0$의 해는 하나뿐. ∎`,
+      {t:'부등식', b:R`$x>0$이면 평균값 정리에 의하여 $f(x)-f(0)=f'(c)x$인 $c\in(0,x)$가 존재하고, $|f'(c)|\le M$이므로 $f(x)-f(0)\le Mx$이다. $x=0$에서는 등호가 성립한다. 따라서 모든 $x\ge0$에 대하여 $f(x)\le f(0)+Mx$이다.`},
+      {t:'존재', b:R`$g(x)=f(x)-x$라 하면 $f$가 미분가능하므로 $g$는 연속이고 $g(0)=f(0)>0$이다. 앞의 부등식에서 $g(x)\le f(0)+Mx-x=f(0)-(1-M)x$이고 $1-M>0$이므로, $x_1=\frac{f(0)}{1-M}+1$이라 하면 $g(x_1)\le-(1-M)<0$이다. 중간값 정리에 의하여 $g(a)=0$인 $a\in(0,x_1)$가 존재한다.`},
+      {t:'유일', b:R`$g'(x)=f'(x)-1\le M-1<0$이므로, 평균값 정리에 의하여 $a<b$이면 $g(b)-g(a)=g'(c)(b-a)<0$이다. 즉 $g$는 순감소함수이므로 $g(x)=0$의 해는 하나뿐이다. 따라서 $f(x)=x$의 해는 유일하다. ∎`,
        why:R`$M<1$이 두 군데에서 쓰여요: 존재($-(1-M)x$가 음수로 커짐)와 유일($g'<0$).`}
     ]},
     {name:'유일성: 귀류 + 평균값 정리', steps:[
-      {t:'두 해 a < b', b:R`$f(a)=a$, $f(b)=b$ → $f'(c)=\frac{b-a}{b-a}=1>M$ → $|f'|\le M$에 모순.`}
+      {t:'두 해 a < b', b:R`두 해 $a<b$가 있다고 가정하면 $f(a)=a$, $f(b)=b$이고, 평균값 정리에 의하여 $f'(c)=\frac{b-a}{b-a}=1>M$인 $c$가 존재한다. 이는 $|f'|\le M$에 모순이다.`}
     ]}
   ],
   answer:R`평균값 정리로 $f(x)\le f(0)+Mx$; $g=f-x$에 중간값 정리(존재), $g'\le M-1<0$(유일)`,
@@ -812,8 +794,7 @@ $g(x)\le f(0)+Mx-x=f(0)-(1-M)x$이고 $1-M>0$ → $x_1=\frac{f(0)}{1-M}+1$이면
   kind:'기입형',
   title:R`[기입형 9번] $x^6\sin\frac1{x^r}+x^r\sin\frac1{x^2}$의 $f'$이 0에서 연속인 $r$의 조건`,
   problem:R`(2014학년도 전공A 기입형 9번) 양수 $r>0$에 대하여 함수 $f:\mathbb{R}\to\mathbb{R}$를 다음과 같이 정의하자.
-$$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{cases}$$
-함수 $f$의 도함수 $f'$이 $x=0$에서 연속이기 위한 필요충분조건을 $r$에 대한 부등식으로 나타내시오. [2점]`,
+$$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{cases}$$함수 $f$의 도함수 $f'$이 $x=0$에서 연속이기 위한 필요충분조건을 $r$에 대한 부등식으로 나타내시오. [2점]`,
   idea: R`$f'(0)$ 존재: $\frac{f(x)}x=x^5\sin\frac1{x^r}+x^{r-1}\sin\frac1{x^2}\to0$ ⟺ $r>1$. $x>0$에서 $f'=6x^5\sin(\cdot)-rx^{5-r}\cos\frac1{x^r}+rx^{r-1}\sin\frac1{x^2}-2x^{r-3}\cos\frac1{x^2}$ → 0이려면 진동항의 지수가 양수: $5-r>0$, $r-3>0$. 답 $3<r<5$.`,
   flow:[
     {k:'calc', t:'f′(0⁻) = 0, f(x)/x → 0 ⇔ r > 1', d:'f′(0) = 0'},
@@ -824,10 +805,10 @@ $$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{c
   concepts:[C.diffq, C.squeeze],
   methods:[
     {name:'지수 비교', steps:[
-      {t:R`$f'(0)$`, b:R`왼쪽은 0. 오른쪽 $\frac{f(x)}x=x^5\sin\frac1{x^r}+x^{r-1}\sin\frac1{x^2}\to0$ ⟺ $r>1$. 그때 $f'(0)=0$.`},
-      {t:R`$x>0$의 $f'$`, b:R`$$f'(x)=6x^5\sin\tfrac1{x^r}-rx^{5-r}\cos\tfrac1{x^r}$$ $$+rx^{r-1}\sin\tfrac1{x^2}-2x^{r-3}\cos\tfrac1{x^2}$$`},
-      {t:'조건', b:R`$\lim_{x\to0^+}f'(x)=0$이려면 진동하는 항의 거듭제곱 지수가 양수여야 해요: $5-r>0$, $r-1>0$, $r-3>0$ → $3<r<5$. (이때 네 항 모두 $|x^a|\to0$으로 눌림)
-역으로 $r\ge5$이거나 $r\le3$이면 해당 항이 0으로 가지 않아요(진동 주기가 서로 달라 다른 항이 상쇄해 주지 못함).`,
+      {t:R`$f'(0)$`, b:R`$x\le0$에서 $f=0$이므로 좌미분계수는 0이다. $x>0$에서 $\frac{f(x)}x=x^5\sin\frac1{x^r}+x^{r-1}\sin\frac1{x^2}$이고, 이것이 $x\to0^+$일 때 0으로 수렴하는 것은 $r>1$인 것과 동치이다. 이때 $f'(0)=0$이다.`},
+      {t:R`$x>0$의 $f'$`, b:R`$x>0$에서
+$$f'(x)=6x^5\sin\tfrac1{x^r}-rx^{5-r}\cos\tfrac1{x^r}+rx^{r-1}\sin\tfrac1{x^2}-2x^{r-3}\cos\tfrac1{x^2}$$이다.`},
+      {t:'조건', b:R`$\lim_{x\to0^+}f'(x)=0$이려면 진동하는 각 항의 거듭제곱 지수가 양수이어야 하므로 $5-r>0$, $r-1>0$, $r-3>0$, 즉 $3<r<5$이다. 이때 네 항은 모두 $|x^a|$ ($a>0$)로 눌려 0으로 수렴한다. 역으로 $r\ge5$ 또는 $r\le3$이면 해당 항이 0으로 수렴하지 않고, 진동 주기가 서로 달라 다른 항이 이를 상쇄할 수 없다. 따라서 구하는 조건은 $3<r<5$이다.`,
        why:R`$x^a\times$(진동하는 값)은 $a>0$이면 0으로 눌리고, $a\le0$이면 진동이 살아남아요. 그래서 각 항의 지수가 양수인지만 보면 돼요.`}
     ]}
   ],
@@ -841,8 +822,7 @@ $$f(x)=\begin{cases}x^6\sin\dfrac1{x^r}+x^r\sin\dfrac1{x^2},&x>0\\0,&x\le0\end{c
   kind:'서술형',
   title:R`명제 $P$: "모든 $x$에서 $f\neq0$ 또는 $f'\neq0$이면 $S=\{f=0,|x|\le1\}$은 유한" — 대우와 증명`,
   problem:R`실수 전체의 집합에서 미분가능한 함수 $f$에 대하여
-$$S=\{x\mid f(x)=0,\ -1\le x\le1\}$$
-라 하자. 다음 명제 $P$의 대우명제를 쓰고, $P$를 증명하시오. [4점]
+$$S=\{x\mid f(x)=0,\ -1\le x\le1\}$$라 하자. 다음 명제 $P$의 대우명제를 쓰고, $P$를 증명하시오. [4점]
 $P$: 모든 $x\in\mathbb{R}$에 대하여 $f(x)\neq0$이거나 $f'(x)\neq0$이면 $S$는 유한집합이다.`,
   idea: R`대우: "$S$가 무한집합이면 $f(c)=0$이고 $f'(c)=0$인 $c\in\mathbb{R}$이 존재한다." 증명: 무한집합 → $[-1,1]$에서 볼차노–바이어슈트라스로 $x_n\to c$, $x_n\neq c$. 연속성 $f(c)=0$, 미분 정의 $f'(c)=\lim\frac{f(x_n)-f(c)}{x_n-c}=0$.`,
   flow:[
@@ -855,11 +835,11 @@ $P$: 모든 $x\in\mathbb{R}$에 대하여 $f(x)\neq0$이거나 $f'(x)\neq0$이�
   concepts:[C.contra, C.bw, C.diffq],
   methods:[
     {name:'대우 + 집적점', steps:[
-      {t:'대우명제', b:R`"$S$가 무한집합이면, $f(x)=0$이고 $f'(x)=0$인 $x\in\mathbb{R}$가 존재한다."`},
-      {t:'집적점', b:R`$S$가 무한 → 서로 다른 $x_n\in S$를 뽑을 수 있음. $[-1,1]$에서 유계 → 수렴하는 부분수열(다시 $x_n$)$\to c\in[-1,1]$. 서로 다르므로 $c$와 같은 항은 많아야 하나 → 버리면 $x_n\neq c$.`},
-      {t:R`$f(c)=0$`, b:R`미분가능 → 연속 → $f(c)=\lim f(x_n)=0$.`},
-      {t:R`$f'(c)=0$`, b:R`$f'(c)$는 존재하므로 수열로 계산 가능: $f'(c)=\lim_{n\to\infty}\frac{f(x_n)-f(c)}{x_n-c}=\lim\frac{0-0}{x_n-c}=0$.
-대우가 참이므로 $P$도 참. ∎`,
+      {t:'대우명제', b:R`$P$의 대우명제는 "$S$가 무한집합이면, $f(x)=0$이고 $f'(x)=0$인 $x\in\mathbb{R}$가 존재한다."이다.`},
+      {t:'집적점', b:R`$S$가 무한집합이라 하면 서로 다른 $x_n\in S$를 택할 수 있다. 이 수열은 $[-1,1]$에서 유계이므로 볼차노–바이어슈트라스 정리에 의하여 수렴하는 부분수열이 있고, 이를 다시 $x_n$이라 하면 $x_n\to c\in[-1,1]$이다. 각 항이 서로 다르므로 $c$와 같은 항은 많아야 하나이고, 이를 제외하면 $x_n\neq c$이다.`},
+      {t:R`$f(c)=0$`, b:R`$f$는 미분가능하므로 연속이고, 따라서 $f(c)=\lim f(x_n)=0$이다.`},
+      {t:R`$f'(c)=0$`, b:R`$f'(c)$가 존재하므로 수열을 이용하여 계산할 수 있고
+$$f'(c)=\lim_{n\to\infty}\frac{f(x_n)-f(c)}{x_n-c}=\lim_{n\to\infty}\frac{0-0}{x_n-c}=0$$이다. 따라서 대우명제가 참이므로 $P$도 참이다. ∎`,
        why:R`$f'(c)$가 존재한다는 걸 알고 있으니, 아무 수열 $x_n\to c$ ($x_n\neq c$)로 극한을 계산해도 같은 값이 나와요.`}
     ]}
   ],
@@ -873,8 +853,7 @@ $P$: 모든 $x\in\mathbb{R}$에 대하여 $f(x)\neq0$이거나 $f'(x)\neq0$이�
   kind:'서술형',
   title:R`$\frac1{(1-x)^3}=\sum a_nx^n$, $\frac{x(1+x)}{(1-x)^3}=\sum b_nx^n$: $\lim\frac{b_n}{a_n}$, $\sum\frac{n^2}{3^n}$`,
   problem:R`$|x|<1$인 실수 $x$에 대하여
-$$\frac1{(1-x)^3}=\sum_{n=0}^\infty a_nx^n,\qquad\frac{x(1+x)}{(1-x)^3}=\sum_{n=0}^\infty b_nx^n$$
-일 때, $\displaystyle\lim_{n\to\infty}\frac{b_n}{a_n}$의 값을 풀이 과정과 함께 쓰시오. 또한, 무한급수 $\displaystyle\sum_{n=1}^\infty\frac{n^2}{3^n}$의 값을 쓰시오. [4점]
+$$\frac1{(1-x)^3}=\sum_{n=0}^\infty a_nx^n,\qquad\frac{x(1+x)}{(1-x)^3}=\sum_{n=0}^\infty b_nx^n$$일 때, $\displaystyle\lim_{n\to\infty}\frac{b_n}{a_n}$의 값을 풀이 과정과 함께 쓰시오. 또한, 무한급수 $\displaystyle\sum_{n=1}^\infty\frac{n^2}{3^n}$의 값을 쓰시오. [4점]
 ※ $|x|<1$인 실수 $x$에 대하여 $\frac1{1-x}=\sum_{n=0}^\infty x^n$이다. (필요하면 증명 없이 사용)`,
   idea: R`$\frac1{1-x}$을 두 번 미분: $\frac2{(1-x)^3}=\sum n(n-1)x^{n-2}$ → $a_n=\frac{(n+1)(n+2)}2$. $b_n=a_{n-1}+a_{n-2}=\frac{n(n+1)}2+\frac{(n-1)n}2=n^2$. 비 $\to2$. $x=\frac13$ 대입하면 $\sum\frac{n^2}{3^n}=\frac{\frac13\cdot\frac43}{\frac8{27}}=\frac32$.`,
   flow:[
@@ -887,11 +866,13 @@ $$\frac1{(1-x)^3}=\sum_{n=0}^\infty a_nx^n,\qquad\frac{x(1+x)}{(1-x)^3}=\sum_{n=
   concepts:[C.pwdiff, C.radius],
   methods:[
     {name:'항별 미분 + 계수 비교', steps:[
-      {t:R`$a_n$`, b:R`$\frac1{1-x}=\sum x^n$을 두 번 미분: $\frac2{(1-x)^3}=\sum_{n\ge2}n(n-1)x^{n-2}=\sum_{m\ge0}(m+2)(m+1)x^m$ → $a_n=\frac{(n+1)(n+2)}2$.`},
-      {t:R`$b_n$`, b:R`$(x+x^2)\sum a_kx^k$에서 $x^n$의 계수: $b_n=a_{n-1}+a_{n-2}$ ($a_{-1}=a_{-2}=0$).
-$b_n=\frac{n(n+1)}2+\frac{(n-1)n}2=\frac{n(2n)}2=n^2$ ($n\ge1$), $b_0=0$.`},
-      {t:'극한', b:R`$\frac{b_n}{a_n}=\frac{2n^2}{(n+1)(n+2)}\to2$.`},
-      {t:'급수', b:R`$\sum n^2x^n=\frac{x(1+x)}{(1-x)^3}$에 $x=\frac13$: $\frac{\frac13\cdot\frac43}{(\frac23)^3}=\frac49\cdot\frac{27}8=\frac32$.`,
+      {t:R`$a_n$`, b:R`$\frac1{1-x}=\sum x^n$을 수렴반경 안에서 두 번 항별 미분하면
+$$\frac2{(1-x)^3}=\sum_{n\ge2}n(n-1)x^{n-2}=\sum_{m\ge0}(m+2)(m+1)x^m$$이므로 $a_n=\frac{(n+1)(n+2)}2$이다.`},
+      {t:R`$b_n$`, b:R`$\frac{x(1+x)}{(1-x)^3}=(x+x^2)\sum a_kx^k$에서 $x^n$의 계수를 비교하면 $b_n=a_{n-1}+a_{n-2}$ ($a_{-1}=a_{-2}=0$)이다. 따라서 $n\ge1$이면
+$$b_n=\frac{n(n+1)}2+\frac{(n-1)n}2=n^2$$이고 $b_0=0$이다.`},
+      {t:'극한', b:R`따라서 $\frac{b_n}{a_n}=\frac{2n^2}{(n+1)(n+2)}\to2$이다.`},
+      {t:'급수', b:R`$\sum n^2x^n=\frac{x(1+x)}{(1-x)^3}$에 $x=\frac13$을 대입하면
+$$\sum_{n=1}^\infty\frac{n^2}{3^n}=\frac{\frac13\cdot\frac43}{(\frac23)^3}=\frac49\cdot\frac{27}8=\frac32$$이다.`,
        why:R`$b_n=n^2$이라는 게 이 문제의 핵심 연결고리예요. 둘째 질문은 첫째 결과에 $x=\frac13$을 넣으라는 뜻.`}
     ]}
   ],
@@ -915,11 +896,10 @@ $b_n=\frac{n(n+1)}2+\frac{(n-1)n}2=\frac{n(2n)}2=n^2$ ($n\ge1$), $b_0=0$.`},
   concepts:[C.radius],
   methods:[
     {name:'반경 + 끝점', steps:[
-      {t:'반경', b:R`$a_n=\frac{(-1)^n}{5^n\sqrt n}$, $\left|\frac{a_{n+1}}{a_n}\right|=\frac15\sqrt{\frac n{n+1}}\to\frac15$ → $R=5$.`},
-      {t:'끝점', b:R`$x=5$: $\sum\frac{(-1)^n}{\sqrt n}$, $\frac1{\sqrt n}$ 감소하며 $\to0$ → 교대급수 판정으로 수렴.
-$x=-5$: $(-1)^n(-5)^n=5^n$ → $\sum\frac1{\sqrt n}$ 발산.`,
+      {t:'반경', b:R`$a_n=\frac{(-1)^n}{5^n\sqrt n}$이라 하면 $\left|\frac{a_{n+1}}{a_n}\right|=\frac15\sqrt{\frac n{n+1}}\to\frac15$이므로 비판정법에 의하여 수렴반경은 $R=5$이다.`},
+      {t:'끝점', b:R`$x=5$이면 급수는 $\sum\frac{(-1)^n}{\sqrt n}$이고, $\frac1{\sqrt n}$은 감소하면서 0으로 수렴하므로 교대급수 판정법에 의하여 수렴한다. $x=-5$이면 $(-1)^n(-5)^n=5^n$이므로 급수는 $\sum\frac1{\sqrt n}$이 되어 발산한다.`,
        why:R`비판정은 반경 안·밖만 알려주고, 경계 $|x|=R$에서는 아무 말도 안 해요. 그래서 끝점은 직접 넣어 확인해야 해요.`},
-      {t:'답', b:R`$(-5,\ 5]$`}
+      {t:'답', b:R`따라서 수렴구간은 $(-5,\ 5]$이다.`}
     ]}
   ],
   answer:R`$(-5,\ 5]$`,
@@ -944,14 +924,11 @@ $x=-5$: $(-1)^n(-5)^n=5^n$ → $\sum\frac1{\sqrt n}$ 발산.`,
   concepts:[C.intmvt, C.subseq],
   methods:[
     {name:'적분의 평균값 정리', steps:[
-      {t:'평균값', b:R`$s_n=\sin\frac{n\pi}2$, $h_n=\frac{s_n}n$. $h_n\neq0$이면 적분의 평균값 정리로 $c_n$(6과 $6+h_n$ 사이)이 있어
-$$x_n=n\cdot h_n\sqrt{1+c_n^2}=s_n\sqrt{1+c_n^2}$$
-$h_n=0$(짝수 $n$)이면 $x_n=0$.`},
-      {t:R`$\lim y_n$`, b:R`$n$이 홀수면 $s_n=\pm1$이므로 $\sqrt{1+y_n^2}=\sqrt{1+c_n^2}$, $y_n,c_n>0$ → $y_n=c_n$. $|c_n-6|\le\frac1n\to0$.
-$\{y_n\}$이 수렴하므로 극한은 홀수항 부분수열의 극한과 같아 $\lim y_n=6$.`,
+      {t:'평균값', b:R`$s_n=\sin\frac{n\pi}2$, $h_n=\frac{s_n}n$이라 하자. $h_n\neq0$이면 적분의 평균값 정리에 의하여 $6$과 $6+h_n$ 사이의 $c_n$이 존재하여
+$$x_n=n\cdot h_n\sqrt{1+c_n^2}=s_n\sqrt{1+c_n^2}$$이다. $h_n=0$, 즉 $n$이 짝수이면 $x_n=0$이다.`},
+      {t:R`$\lim y_n$`, b:R`$n$이 홀수이면 $s_n=\pm1$이므로 $\sqrt{1+y_n^2}=\sqrt{1+c_n^2}$이고, $y_n,c_n>0$이므로 $y_n=c_n$이다. $|c_n-6|\le\frac1n\to0$이므로 홀수항 부분수열은 6으로 수렴한다. $\{y_n\}$이 수렴하므로 그 극한은 부분수열의 극한과 같고, $\lim y_n=6$이다.`,
        why:R`짝수항에서는 $x_n=0$이라 $y_n$이 무엇이든 식이 성립해요. 그래서 "수렴한다"는 조건으로 홀수항의 극한을 전체 극한으로 씁니다.`},
-      {t:'부분수열 극한', b:R`$n\equiv1\pmod4$: $x_n=\sqrt{1+c_n^2}\to\sqrt{37}$. $n\equiv3$: $x_n\to-\sqrt{37}$. 짝수: $x_n=0$.
-세 부분수열이 $\mathbb N$을 덮으므로 수렴하는 부분수열의 극한은 $\sqrt{37},\ 0,\ -\sqrt{37}$뿐.`}
+      {t:'부분수열 극한', b:R`$n\equiv1\pmod4$이면 $x_n=\sqrt{1+c_n^2}\to\sqrt{37}$, $n\equiv3\pmod4$이면 $x_n=-\sqrt{1+c_n^2}\to-\sqrt{37}$, $n$이 짝수이면 $x_n=0$이다. 이 세 부분수열이 $\mathbb N$ 전체를 덮으므로, 수렴하는 부분수열의 극한은 $\sqrt{37},\ 0,\ -\sqrt{37}$뿐이다.`}
     ]}
   ],
   answer:R`$\lim y_n=6$; $\{x_n\}$의 수렴하는 부분수열의 극한: $\sqrt{37},\ 0,\ -\sqrt{37}$`,
@@ -977,16 +954,15 @@ $\{y_n\}$이 수렴하므로 극한은 홀수항 부분수열의 극한과 같�
   concepts:[C.pseries],
   methods:[
     {name:'부분적분 + 스털링 부등식', steps:[
-      {t:R`$f(n)$`, b:R`$a_{n+1}=\left[x(1-x^2)^{n+1}\right]_0^1+2(n+1)\int_0^1x^2(1-x^2)^ndx$.
-$x^2=1-(1-x^2)$ → $\int x^2(1-x^2)^n=a_n-a_{n+1}$. 따라서 $a_{n+1}=2(n+1)(a_n-a_{n+1})$ → $(2n+3)a_{n+1}=(2n+2)a_n$ → $f(n)=\frac{2(n+1)}{2n+3}$.`},
-      {t:'닫힌 꼴', b:R`$a_0=1$, $a_n=\prod_{k=1}^n\frac{2k}{2k+1}=\frac{(2^nn!)^2}{(2n+1)!}$.`},
-      {t:'크기', b:R`주어진 부등식에서 $(n!)^2\le n^{2n+1}e^{2-2n}$, $(2n+1)!\ge(2n+1)^{2n+\frac32}e^{-2n-1}$:
-$$a_n\le e^3\left(\tfrac{2n}{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\le\frac{e^3}{\sqrt{2n}}$$
-반대로 $(n!)^2\ge n^{2n+1}e^{-2n}$, $(2n+1)!\le(2n+1)^{2n+\frac32}e^{-2n}$:
-$$a_n\ge\left(1-\tfrac1{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\ge\frac{e^{-1}}{3\sqrt3\sqrt n}$$`,
+      {t:R`$f(n)$`, b:R`부분적분에 의하여
+$$a_{n+1}=\left[x(1-x^2)^{n+1}\right]_0^1+2(n+1)\int_0^1x^2(1-x^2)^ndx$$이다. $x^2=1-(1-x^2)$이므로 $\int_0^1x^2(1-x^2)^ndx=a_n-a_{n+1}$이고, 따라서 $a_{n+1}=2(n+1)(a_n-a_{n+1})$, 즉 $(2n+3)a_{n+1}=(2n+2)a_n$이다. 그러므로 $f(n)=\frac{2(n+1)}{2n+3}$이다.`},
+      {t:'닫힌 꼴', b:R`$a_0=1$이므로
+$$a_n=\prod_{k=1}^n\frac{2k}{2k+1}=\frac{(2^nn!)^2}{(2n+1)!}$$이다.`},
+      {t:'크기', b:R`주어진 부등식에서 $(n!)^2\le n^{2n+1}e^{2-2n}$, $(2n+1)!\ge(2n+1)^{2n+\frac32}e^{-2n-1}$이므로
+$$a_n\le e^3\left(\tfrac{2n}{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\le\frac{e^3}{\sqrt{2n}}$$이다. 반대로 $(n!)^2\ge n^{2n+1}e^{-2n}$, $(2n+1)!\le(2n+1)^{2n+\frac32}e^{-2n}$이므로
+$$a_n\ge\left(1-\tfrac1{2n+1}\right)^{2n}\frac{n}{(2n+1)^{3/2}}\ge\frac{e^{-1}}{3\sqrt3\sqrt n}$$이다. 따라서 양의 상수 $c_1,c_2$에 대하여 $c_1n^{-1/2}\le a_n\le c_2n^{-1/2}$이다.`,
        why:R`정확한 상수는 중요하지 않아요. "$a_n$이 $\frac1{\sqrt n}$과 같은 속도"라는 것만 보이면 돼요. (실제로 $a_n\sqrt n\to\frac{\sqrt\pi}2$)`},
-      {t:'수렴 범위', b:R`$\alpha>0$: $c_1^\alpha n^{-\alpha/2}\le a_n^\alpha\le c_2^\alpha n^{-\alpha/2}$ → 비교판정으로 수렴 ⟺ $\frac\alpha2>1$ ⟺ $\alpha>2$.
-$\alpha\le0$: $a_n^\alpha\ge1$ ($0<a_n\le1$)이라 항이 0으로 안 가 발산. 답: $\alpha>2$.`}
+      {t:'수렴 범위', b:R`$\alpha>0$이면 $c_1^\alpha n^{-\alpha/2}\le a_n^\alpha\le c_2^\alpha n^{-\alpha/2}$이므로, 비교판정법에 의하여 $\sum a_n^\alpha$가 수렴하는 것은 $\frac\alpha2>1$, 즉 $\alpha>2$인 것과 동치이다. $\alpha\le0$이면 $0<a_n\le1$이므로 $a_n^\alpha\ge1$이고, 일반항이 0으로 수렴하지 않아 발산한다. 따라서 구하는 범위는 $\alpha>2$이다.`}
     ]}
   ],
   answer:R`$f(n)=\frac{2(n+1)}{2n+3}$, $\alpha>2$`,
@@ -999,8 +975,7 @@ $\alpha\le0$: $a_n^\alpha\ge1$ ($0<a_n\le1$)이라 항이 0으로 안 가 발산
   kind:'서술형',
   title:R`$a_1=1$, $a_{n+1}=(2a_n^2+1)^{1/5}$: $1\le a_n\le2$이고 수렴함`,
   problem:R`실수열 $\{a_n\}$을
-$$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$
-로 정의하자. 모든 자연수 $n$에 대하여 $1\le a_n\le2$임을 보이고, 수열 $\{a_n\}$이 수렴함을 보이시오. [5점]`,
+$$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$로 정의하자. 모든 자연수 $n$에 대하여 $1\le a_n\le2$임을 보이고, 수열 $\{a_n\}$이 수렴함을 보이시오. [5점]`,
   idea: R`범위: $1\le a_n\le2$ → $3\le2a_n^2+1\le9$ → $3^{1/5}\le a_{n+1}\le9^{1/5}$, 그리고 $1<3^{1/5}$, $9^{1/5}<32^{1/5}=2$. 단조: $g(x)=(2x^2+1)^{1/5}$은 $x\ge0$에서 증가, $a_2=3^{1/5}>a_1$ → 귀납적으로 증가. 단조수렴 정리.`,
   flow:[
     {k:'calc', t:'1 ≤ aₙ ≤ 2 → 3 ≤ 2aₙ² + 1 ≤ 9', d:''},
@@ -1012,9 +987,9 @@ $$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$
   concepts:[C.monobd],
   methods:[
     {name:'귀납법 두 번 + 단조수렴', steps:[
-      {t:'유계', b:R`$n=1$: $a_1=1$ ✓. $1\le a_n\le2$이면 $3\le2a_n^2+1\le9$, 5제곱근은 증가함수라 $3^{1/5}\le a_{n+1}\le9^{1/5}$. $3>1$이니 $3^{1/5}>1$, $9<32$이니 $9^{1/5}<2$ → $1\le a_{n+1}\le2$.`},
-      {t:'증가', b:R`$a_2=3^{1/5}>1=a_1$. $a_{n+1}>a_n\ (\ge1>0)$이면 $a_{n+1}^2>a_n^2$ → $2a_{n+1}^2+1>2a_n^2+1$ → $a_{n+2}>a_{n+1}$. 귀납법으로 증가수열.`},
-      {t:'수렴', b:R`위로 유계($\le2$)인 증가수열 → 단조수렴 정리로 수렴. ∎`,
+      {t:'유계', b:R`수학적 귀납법으로 $1\le a_n\le2$를 보인다. $a_1=1$이므로 $n=1$에서 성립한다. $1\le a_n\le2$이면 $3\le2a_n^2+1\le9$이고, 5제곱근은 증가함수이므로 $3^{1/5}\le a_{n+1}\le9^{1/5}$이다. $3>1$이므로 $3^{1/5}>1$이고 $9<32$이므로 $9^{1/5}<2$이다. 따라서 $1\le a_{n+1}\le2$이다.`},
+      {t:'증가', b:R`다음으로 $\{a_n\}$이 증가수열임을 귀납법으로 보인다. $a_2=3^{1/5}>1=a_1$이다. $a_{n+1}>a_n\ (\ge1>0)$이면 $a_{n+1}^2>a_n^2$이므로 $2a_{n+1}^2+1>2a_n^2+1$이고, 따라서 $a_{n+2}>a_{n+1}$이다.`},
+      {t:'수렴', b:R`$\{a_n\}$은 위로 유계($a_n\le2$)인 증가수열이므로 단조수렴 정리에 의하여 수렴한다. ∎`,
        why:R`극한값 $L$은 $L^5=2L^2+1$의 해(약 1.364)지만, 문제는 **수렴함**만 물어요. 극한을 구할 필요는 없어요.`}
     ]}
   ],
@@ -1039,15 +1014,15 @@ $$a_1=1,\quad a_{n+1}=(2a_n^2+1)^{\frac15}\ (n\ge1)$$
   concepts:[C.invder, C.diffq, C.ftc],
   methods:[
     {name:'가지 명시 + 치환', steps:[
-      {t:R`$g$의 식`, b:R`$y\in(\frac\pi2,\frac{3\pi}2)$, $\tan y=x$ ⟺ $y-\pi\in(-\frac\pi2,\frac\pi2)$, $\tan(y-\pi)=x$ ⟺ $y=\pi+\arctan x$.`},
-      {t:'극한', b:R`$g$는 미분가능, $g'(x)=\frac1{1+x^2}$ (또는 $g'(x)=\frac1{\sec^2g(x)}=\frac1{1+x^2}$).
-$n\left\{g(1+\frac3n)-g(1)\right\}=3\cdot\frac{g(1+h)-g(1)}h$ ($h=\frac3n\to0$) $\to3g'(1)=\frac32$.`},
-      {t:'적분', b:R`$u=g(x)$로 치환하면 $du=\frac{dx}{1+x^2}$, $x:0\to\infty$ ↔ $u:\pi\to\frac{3\pi}2$:
-$$\int_\pi^{3\pi/2}u\,du=\frac12\left(\frac{9\pi^2}4-\pi^2\right)=\frac{5\pi^2}8$$`,
+      {t:R`$g$의 식`, b:R`$y\in(\frac\pi2,\frac{3\pi}2)$에 대하여 $\tan y=x$인 것은 $y-\pi\in(-\frac\pi2,\frac\pi2)$이고 $\tan(y-\pi)=x$인 것과 동치이다. 따라서 $g(x)=\pi+\arctan x$이다.`},
+      {t:'극한', b:R`$g$는 미분가능하고 $g'(x)=\frac1{1+x^2}$이다. $h=\frac3n$이라 하면 $h\to0$이고
+$$n\left\{g\left(1+\tfrac3n\right)-g(1)\right\}=3\cdot\frac{g(1+h)-g(1)}h\to3g'(1)=\frac32$$이다.`},
+      {t:'적분', b:R`$u=g(x)$로 치환하면 $du=\frac{dx}{1+x^2}$이고 $x$가 $0$에서 $\infty$로 갈 때 $u$는 $\pi$에서 $\frac{3\pi}2$로 간다. 따라서
+$$\int_0^\infty\frac{g(x)}{1+x^2}dx=\int_\pi^{3\pi/2}u\,du=\frac12\left(\frac{9\pi^2}4-\pi^2\right)=\frac{5\pi^2}8$$이다.`,
        why:R`$u=g(x)$ 치환이 가장 깔끔해요. 끝값이 $\arctan$이면 $0\to\frac\pi2$인데, 이 가지에서는 $\pi\to\frac{3\pi}2$로 $\pi$만큼 밀려요.`}
     ]},
     {name:'직접 적분', steps:[
-      {t:'나눠서', b:R`$\int_0^\infty\frac{\pi}{1+x^2}=\frac{\pi^2}2$, $\int_0^\infty\frac{\arctan x}{1+x^2}=\left[\frac{(\arctan x)^2}2\right]_0^\infty=\frac{\pi^2}8$. 합 $\frac{5\pi^2}8$.`}
+      {t:'나눠서', b:R`$g(x)=\pi+\arctan x$이므로 적분을 나누면 $\int_0^\infty\frac{\pi}{1+x^2}dx=\frac{\pi^2}2$이고 $\int_0^\infty\frac{\arctan x}{1+x^2}dx=\left[\frac{(\arctan x)^2}2\right]_0^\infty=\frac{\pi^2}8$이다. 따라서 합은 $\frac{5\pi^2}8$이다.`}
     ]}
   ],
   answer:R`$\frac32$, $\frac{5\pi^2}8$`,
@@ -1073,10 +1048,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.improper],
   methods:[
     {name:'수렴 조건으로 거르기', steps:[
-      {t:'조건', b:R`$r\ge1$이면 $r^t\ge1$이라 발산. $0<r<1$이면 $\int_1^\infty r^tdt=\left[\frac{r^t}{\ln r}\right]_1^\infty=\frac{-r}{\ln r}$. $r=0$이면 0.`,
+      {t:'조건', b:R`$r=f(n)\ge0$이라 하자. $r\ge1$이면 $r^t\ge1$이므로 적분은 발산한다. $0<r<1$이면 $\int_1^\infty r^tdt=\left[\frac{r^t}{\ln r}\right]_1^\infty=\frac{-r}{\ln r}$로 수렴한다. $r=0$이면 적분값은 0이다.`,
        why:R`$a_n$의 정의가 '수렴할 때만 값'이라서, 어떤 $n$이 수렴하는지 먼저 걸러야 해요. $r^t$ 적분은 $r<1$일 때만 유한해요.`},
-      {t:'해당 n', b:R`$\frac{(n-10)^2}2<1$ ⟺ $(n-10)^2<2$ ⟺ $n=9,10,11$.`},
-      {t:'합', b:R`$a_9=a_{11}=\frac{-1/2}{\ln(1/2)}=\frac1{2\ln2}$, $a_{10}=0$ → $\sum a_n=\frac1{\ln2}$.`}
+      {t:'해당 n', b:R`따라서 적분이 수렴하는 것은 $f(n)=\frac{(n-10)^2}2<1$, 즉 $(n-10)^2<2$인 경우이고 $n=9,10,11$이다.`},
+      {t:'합', b:R`$f(9)=f(11)=\frac12$이므로 $a_9=a_{11}=\frac{-1/2}{\ln(1/2)}=\frac1{2\ln2}$이고, $f(10)=0$이므로 $a_{10}=0$이다. 나머지 $a_n$은 0이므로 $\sum a_n=\frac1{\ln2}$이다.`}
     ]}
   ],
   answer:R`$\frac1{\ln2}$`,
@@ -1099,13 +1074,13 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.paramd, C.mvt],
   methods:[
     {name:'매개변수 미분', steps:[
-      {t:'끝점', b:R`$t=0$: $(x,y)=(0,1)$, $t=1$: $(3,2)$ → 할선 기울기 $\frac{2-1}{3-0}=\frac13$.`},
-      {t:'접선', b:R`$\frac{dy}{dx}=\frac{2t}{4-2t}=\frac t{2-t}=\frac13$ → $3t=2-t$ → $t=\frac12$.`,
+      {t:'끝점', b:R`$t=0$이면 $(x,y)=(0,1)$, $t=1$이면 $(x,y)=(3,2)$이므로 두 점을 잇는 직선의 기울기는 $\frac{2-1}{3-0}=\frac13$이다.`},
+      {t:'접선', b:R`$\frac{dy}{dx}=\frac{2t}{4-2t}=\frac t{2-t}$이므로 $\frac t{2-t}=\frac13$에서 $3t=2-t$, 즉 $t=\frac12$이다.`,
        why:R`$y$를 $x$의 식으로 바꾸지 않아도 $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$로 기울기를 구할 수 있어요. 다만 답은 $t$가 아니라 $x$좌표로 바꿔야 해요.`},
-      {t:'답', b:R`$c=4\cdot\frac12-\frac14=\frac74$.`}
+      {t:'답', b:R`따라서 $c=4\cdot\frac12-\frac14=\frac74$이다.`}
     ]},
     {name:R`$y=f(x)$로 직접`, steps:[
-      {t:'소거', b:R`$t=2-\sqrt{4-x}$ ($0\le t\le1$) → $f(x)=(2-\sqrt{4-x})^2+1$, $f'(x)=\frac{2-\sqrt{4-x}}{\sqrt{4-x}}=\frac13$ → $\sqrt{4-x}=\frac32$ → $x=\frac74$.`}
+      {t:'소거', b:R`$0\le t\le1$에서 $x=4t-t^2$을 $t$에 대하여 풀면 $t=2-\sqrt{4-x}$이므로 $f(x)=(2-\sqrt{4-x})^2+1$이고 $f'(x)=\frac{2-\sqrt{4-x}}{\sqrt{4-x}}$이다. $f'(x)=\frac13$에서 $\sqrt{4-x}=\frac32$이므로 $x=\frac74$이다.`}
     ]}
   ],
   answer:R`$c=\frac74$`,
@@ -1131,9 +1106,9 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.absconv],
   methods:[
     {name:'판정법 적용', steps:[
-      {t:'ㄱ', b:R`$|(-1)^{n+1}a_n|=a_n$ → 절대수렴 → 수렴.`},
-      {t:'ㄴ', b:R`$a_n\to0$이므로 $\sqrt{a_n^2+1}\to1\neq0$ → 발산.`},
-      {t:'ㄷ', b:R`$\lim_{t\to0}\frac{e^t-1}t=1$, $a_n\to0^+$ → $\frac{e^{a_n}-1}{a_n}\to1$ → 양항 극한비교로 수렴.`,
+      {t:'ㄱ', b:R`$|(-1)^{n+1}a_n|=a_n$이고 $\sum a_n$이 수렴하므로 ㄱ의 급수는 절대수렴하고, 따라서 수렴한다.`},
+      {t:'ㄴ', b:R`$\sum a_n$이 수렴하므로 $a_n\to0$이고, $\sqrt{a_n^2+1}\to1\neq0$이다. 따라서 ㄴ의 급수는 발산한다.`},
+      {t:'ㄷ', b:R`$\lim_{t\to0}\frac{e^t-1}t=1$이고 $a_n\to0^+$이므로 $\frac{e^{a_n}-1}{a_n}\to1$이다. 양항급수의 극한비교판정법에 의하여 ㄷ의 급수는 수렴한다. 따라서 답은 ㄱ, ㄷ이다.`,
        why:R`$e^t-1$은 $t$가 작을 때 거의 $t$와 같아요($\frac{e^t-1}t\to1$). 그래서 $\sum(e^{a_n}-1)$은 $\sum a_n$과 같은 운명이에요(극한비교).`}
     ]}
   ],
@@ -1159,9 +1134,9 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.absconv, C.improper],
   methods:[
     {name:'비교판정', steps:[
-      {t:'ㄱ', b:R`$x\ge1$: $\frac{x+1}{x\sqrt{x^4+1}}\le\frac{2x}{x\cdot x^2}=\frac2{x^2}$ → 수렴.`},
-      {t:'ㄴ', b:R`$x\ge2$에서 $\ln x<x$ → $\frac1{\ln x}>\frac1x$, $\int_2^\infty\frac{dx}x=\infty$ → 발산.`},
-      {t:'ㄷ', b:R`$u=\frac\pi2-x\to0^+$: $\cos x=\sin u\approx u$, $1-\sin x=1-\cos u\approx\frac{u^2}2$ → 분모 $\approx\left(1+\frac1{\sqrt2}\right)u$. $\int_0\frac{du}u$ 발산 → 극한비교로 **발산**.`,
+      {t:'ㄱ', b:R`$x\ge1$이면 $\frac{x+1}{x\sqrt{x^4+1}}\le\frac{2x}{x\cdot x^2}=\frac2{x^2}$이고 $\int_1^\infty\frac2{x^2}dx<\infty$이므로, 비교판정법에 의하여 ㄱ은 수렴한다.`},
+      {t:'ㄴ', b:R`$x\ge2$에서 $\ln x<x$이므로 $\frac1{\ln x}>\frac1x$이고 $\int_2^\infty\frac{dx}x=\infty$이다. 따라서 비교판정법에 의하여 ㄴ은 발산한다.`},
+      {t:'ㄷ', b:R`$u=\frac\pi2-x\to0^+$이라 하면 $\cos x=\sin u\approx u$이고 $1-\sin x=1-\cos u\approx\frac{u^2}2$이므로 분모는 $\left(1+\frac1{\sqrt2}\right)u$와 같은 차수이다. $\int_0\frac{du}u$가 발산하므로 극한비교판정법에 의하여 ㄷ은 **발산**한다. 따라서 수렴하는 것은 ㄱ뿐이다.`,
        why:R`분모가 0이 되는 끝점 $\frac\pi2$가 특이점이에요. 분모가 $u$의 1차로 0에 가면 $\int\frac{du}u$처럼 발산.`}
     ]}
   ],
@@ -1189,10 +1164,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.ivt, C.ucont, C.squeeze],
   methods:[
     {name:'보기 하나씩', steps:[
-      {t:'ㄱ', b:R`$x_n=\frac1{2n\pi+\frac\pi6}$은 순감소, $\to0$, $f(x_n)=\sin\left(2n\pi+\frac\pi6\right)=\frac12=f(0)$. **참**.`},
-      {t:'ㄴ', b:R`$a,b$ 사이에 0이 없으면 $f$는 그 구간에서 연속 → 중간값 정리. 0이 있거나 끝점이면: 0 쪽 아무리 작은 구간 $(0,\delta)$에서도 $\frac1x$가 $2\pi$ 이상 변해 $\sin\frac1x$가 $[-1,1]$ 전부를 지남 → $\gamma\in[-1,1]$이 꼭 나타남. **참**.`,
+      {t:'ㄱ', b:R`$x_n=\frac1{2n\pi+\frac\pi6}$은 순감소하며 0으로 수렴하고, $f(x_n)=\sin\left(2n\pi+\frac\pi6\right)=\frac12=f(0)$이다. 따라서 ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`$a,b$ 사이에 0이 없으면 $f$는 그 구간에서 연속이므로 중간값 정리에 의하여 성립한다. $0$이 $a,b$ 사이에 있거나 끝점이면, 0에 가까운 임의의 구간 $(0,\delta)$에서 $\frac1x$가 $2\pi$ 이상 변하므로 $\sin\frac1x$는 $[-1,1]$의 모든 값을 가진다. $f(a)<\gamma<f(b)$이면 $\gamma\in[-1,1]$이므로 $f(c)=\gamma$인 $c$가 존재한다. 따라서 ㄴ은 **참**이다.`,
        why:R`이 함수는 0에서 불연속이지만, 0 근처에서 $\sin\frac1x$가 $-1$부터 $1$까지 모든 값을 무한히 지나가요. 그래서 연속이 아니어도 중간값 성질은 성립해요.`},
-      {t:'ㄷ', b:R`$|x\sin\frac1x|\le x\to0$ → $g$를 $g(0)=0$, $g(1)=\sin1$로 $[0,1]$에 연속 확장 가능 → 닫힌구간 연속 → 고른연속 → $(0,1)$에서도 고른연속. **참**.`}
+      {t:'ㄷ', b:R`$|x\sin\frac1x|\le x\to0$이므로 $g(0)=0$, $g(1)=\sin1$로 정의하면 $g$는 $[0,1]$에서 연속인 함수로 확장된다. 닫힌구간에서 연속인 함수는 고른연속이므로 $g$는 $(0,1)$에서도 고른연속이다. 따라서 ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'⑤ ㄱ, ㄴ, ㄷ',
@@ -1219,9 +1194,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.cauchymvt, C.darboux, C.diffq],
   methods:[
     {name:'보기 하나씩', steps:[
-      {t:'ㄱ', b:R`$f$는 우함수. $f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}h=\lim_{h\to0}\frac{f(-h)-f(0)}h=-\lim\frac{f(-h)-f(0)}{-h}=-f'(0)$ → $f'(0)=0$. **참**.`},
-      {t:'ㄴ', b:R`코시 평균값 정리를 $f$와 $g(x)=x^2$에 $[0,1]$: $\{f(1)-f(0)\}\cdot2c=\{1-0\}f'(c)$, $c\in(0,1)$ → $f(1)-f(0)=\frac{f'(c)}{2c}$. **참**.`},
-      {t:'ㄷ', b:R`$t\mapsto t^{1/3}$은 증가 → $f'=((f')^3)^{1/3}$도 단조증가. 단조함수의 불연속은 도약뿐인데, 도함수는 중간값 성질(다르부)이 있어 도약할 수 없음 → 연속. **참**.`,
+      {t:'ㄱ', b:R`$f$는 우함수이므로
+$$f'(0)=\lim_{h\to0}\frac{f(h)-f(0)}h=\lim_{h\to0}\frac{f(-h)-f(0)}h=-\lim_{h\to0}\frac{f(-h)-f(0)}{-h}=-f'(0)$$이고, 따라서 $f'(0)=0$이다. ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`$f$와 $g(x)=x^2$에 $[0,1]$에서 코시 평균값 정리를 적용하면 $\{f(1)-f(0)\}\cdot2c=\{1-0\}f'(c)$인 $c\in(0,1)$가 존재한다. 따라서 $f(1)-f(0)=\frac{f'(c)}{2c}$이고 ㄴ은 **참**이다.`},
+      {t:'ㄷ', b:R`$t\mapsto t^{1/3}$은 증가함수이므로 $f'=((f')^3)^{1/3}$도 단조증가함수이다. 단조함수의 불연속점은 도약 불연속점뿐인데, 다르부 정리에 의하여 도함수는 중간값 성질을 가지므로 도약할 수 없다. 따라서 $f'$은 연속이고 ㄷ은 **참**이다.`,
        why:R`도함수는 연속이 아닐 수 있지만 값을 '건너뛰지는' 않아요(다르부 정리). 단조함수가 끊어지는 방법은 건너뛰기뿐이라, 단조인 도함수는 연속이에요.`}
     ]}
   ],
@@ -1249,10 +1225,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.unifcont, C.ucont, C.intlim, C.termdiff],
   methods:[
     {name:'정리 + 반례', steps:[
-      {t:'ㄱ', b:R`미분가능 → 연속, 고른극한은 연속 → $f$는 $[0,1]$에서 연속 → 고른연속. **참**.`},
-      {t:'ㄴ', b:R`$f_n(x)=nx(1-x^2)^n$: 각 $x$에서 $\to0$ ($x=0$, $x>0$ 모두), $f=0$ 적분가능. 그런데 $\int_0^1f_n=\frac n2\int_0^1(1-u)^ndu=\frac{n}{2(n+1)}\to\frac12\neq0$. **거짓**.`,
+      {t:'ㄱ', b:R`미분가능한 함수는 연속이고, 연속함수열의 고른극한은 연속이므로 $f$는 $[0,1]$에서 연속이다. 닫힌구간에서 연속인 함수는 고른연속이므로 ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`$f_n(x)=nx(1-x^2)^n$이라 하면 각 $x\in[0,1]$에서 $f_n(x)\to0$이므로 $f=0$은 적분가능하다. 그러나 $\int_0^1f_n=\frac n2\int_0^1(1-u)^ndu=\frac{n}{2(n+1)}\to\frac12\neq0$이다. 따라서 ㄴ은 **거짓**이다.`,
        why:R`점별수렴만으로는 넓이가 보존되지 않아요. 높이 $n$만큼 솟았다 사라지는 뾰족한 함수가 대표 반례예요 — 그래서 적분 교환에는 고른수렴이 필요해요.`},
-      {t:'ㄷ', b:R`$g=f_n-f_m$에 평균값 정리: $|g(x)|\le|g(0)|+|g'(c)|x\le|f_n(0)-f_m(0)|+\sup|f_n'-f_m'|$. 둘 다 작아짐($f_n(0)$ 수렴, $f_n'$ 균등 코시) → $f_n$ 균등 코시 → 고른수렴. **참**.`}
+      {t:'ㄷ', b:R`$g=f_n-f_m$에 평균값 정리를 적용하면 $|g(x)|\le|g(0)|+|g'(c)|x\le|f_n(0)-f_m(0)|+\sup|f_n'-f_m'|$이다. $\{f_n(0)\}$은 수렴하고 $\{f_n'\}$은 고른 코시 조건을 만족하므로 우변은 충분히 작아진다. 따라서 $\{f_n\}$은 고른 코시 조건을 만족하고 고른수렴한다. ㄷ은 **참**이다.`}
     ]}
   ],
   answer:'④ ㄱ, ㄷ',
@@ -1279,9 +1255,9 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.cauchyseq, C.bw],
   methods:[
     {name:'반례 + 정리', steps:[
-      {t:'ㄱ', b:R`$a_n=(-1)^n$ (유계), $b_n=1$ (코시) → $a_nb_n=(-1)^n$은 코시 아님. **거짓**.`},
-      {t:'ㄴ', b:R`볼차노–바이어슈트라스로 $a_{n_k}\to L$. $a_n\not\to L$이므로 $|a_n-L|\ge\varepsilon$인 항이 무한개, 이들도 유계 → 다시 수렴 부분수열 $a_{m_k}\to L'$, $|L'-L|\ge\varepsilon$. **참**.`},
-      {t:'ㄷ', b:R`상극한은 위쪽만 통제: $a_n>1+\varepsilon$인 항이 유한개. 아래쪽은 무관 → $a_n=(-1)^n$ 반례. **거짓**.`,
+      {t:'ㄱ', b:R`$a_n=(-1)^n$은 유계이고 $b_n=1$은 코시수열이지만 $a_nb_n=(-1)^n$은 코시수열이 아니다. 따라서 ㄱ은 **거짓**이다.`},
+      {t:'ㄴ', b:R`볼차노–바이어슈트라스 정리에 의하여 수렴하는 부분수열 $a_{n_k}\to L$이 있다. $a_n$은 $L$로 수렴하지 않으므로 어떤 $\varepsilon>0$에 대하여 $|a_n-L|\ge\varepsilon$인 항이 무한히 많고, 이들도 유계이므로 다시 수렴하는 부분수열 $a_{m_k}\to L'$이 있으며 $|L'-L|\ge\varepsilon$이다. 따라서 ㄴ은 **참**이다.`},
+      {t:'ㄷ', b:R`상극한은 위쪽만 통제하므로, $\limsup a_n=1$이면 $a_n>1+\varepsilon$인 항은 유한개이지만 아래쪽의 항에 대해서는 아무것도 말할 수 없다. $a_n=(-1)^n$이 반례이므로 ㄷ은 **거짓**이다.`,
        why:R`상극한은 '위쪽으로 얼마나 높이 가는가'만 말해 줘요. 아래로 내려가는 항은 아무리 많아도 상극한에 영향이 없어서 $(-1)^n$이 반례가 돼요.`}
     ]}
   ],
@@ -1304,9 +1280,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.radius],
   methods:[
     {name:'비판정', steps:[
-      {t:'반경', b:R`$\frac{a_{n+1}}{a_n}=\frac{(n+1)!\,n^n}{(n+1)^{n+1}n!}=\left(\frac n{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to e^{-1}$ → $R=e$.`,
+      {t:'반경', b:R`$a_n=\frac{n!}{n^n}$이라 하면
+$$\frac{a_{n+1}}{a_n}=\frac{(n+1)!\,n^n}{(n+1)^{n+1}n!}=\left(\frac n{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to e^{-1}$$이므로 비판정법에 의하여 수렴반경은 $R=e$이다.`,
        why:R`$n!$과 $n^n$이 섞인 계수는 비판정이 편해요. 나누면 $(1+\frac1n)^{-n}$이 나오고 이건 $e^{-1}$로 가는 유명한 극한이에요.`},
-      {t:'정수', b:R`$|x-3|<e$: $|x-3|\le2$인 정수 $1,2,3,4,5$. $|x-3|=3>e$는 발산. → 5개.`}
+      {t:'정수', b:R`$|x-3|<e$인 정수는 $|x-3|\le2$인 $1,2,3,4,5$이고, $|x-3|\ge3>e$이면 발산한다. 따라서 구하는 정수는 5개이다.`}
     ]}
   ],
   answer:'③ 5',
@@ -1335,10 +1312,10 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.ucont, C.lips, C.absconv],
   methods:[
     {name:'선택지 확인', steps:[
-      {t:'①②④', b:R`① 닫힌구간에서 연속이면 고른연속. ② $\sum x_n^3$ 수렴 → $x_n^3\to0$ → $x_n\to0$ → 연속이라 $f(x_n)\to f(0)$ → 수렴수열은 코시. ④ 평균값 정리로 $|f(x)-f(y)|\le M|x-y|$ → 고른연속.`},
-      {t:'③ (거짓)', b:R`$f(x)=e^x$, $x_n=-n$: $\sum e^{-n}$ 수렴이지만 $x_n\to-\infty$. 또 $f\equiv0$(상수, 단조증가)이면 $x_n$ 아무 수열이어도 됨.`,
+      {t:'①②④', b:R`①은 닫힌구간에서 연속인 함수는 고른연속이므로 옳다. ②는 $\sum x_n^3$이 수렴하면 $x_n^3\to0$, 즉 $x_n\to0$이고, $f$가 연속이므로 $f(x_n)\to f(0)$이며 수렴수열은 코시수열이므로 옳다. ④는 평균값 정리에 의하여 $|f(x)-f(y)|\le M|x-y|$이므로 옳다.`},
+      {t:'③ (거짓)', b:R`③은 옳지 않다. $f(x)=e^x$, $x_n=-n$이라 하면 $\sum e^{-n}$은 수렴하지만 $x_n\to-\infty$이다. (또 $f\equiv0$도 단조증가이므로 $x_n$이 임의의 수열이어도 조건을 만족한다.)`,
        why:R`'옳지 않은 것'은 반례 하나면 확정돼요. 단조증가 함수가 0에 닿지 않으면($e^x$), $f(x_n)\to0$이어도 $x_n$은 $-\infty$로 도망갈 수 있어요.`},
-      {t:'⑤', b:R`아벨 판정: $\sum x_n$ 수렴, $\frac1n$ 단조·유계 → $\sum\frac{x_n}n$ 수렴. (부분합 $S_n$으로 부분합 공식 $\sum\frac{x_n}n=\frac{S_N}N+\sum S_n\left(\frac1n-\frac1{n+1}\right)$.)`}
+      {t:'⑤', b:R`⑤는 아벨 판정법에 의하여 옳다. $\sum x_n$이 수렴하고 $\frac1n$은 단조이고 유계이므로 $\sum\frac{x_n}n$은 수렴한다. (부분합 $S_n$을 이용하면 $\sum_{n\le N}\frac{x_n}n=\frac{S_N}N+\sum_{n<N}S_n\left(\frac1n-\frac1{n+1}\right)$이다.)`}
     ]}
   ],
   answer:'③',
@@ -1365,9 +1342,9 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.monod, C.invder, C.diffq],
   methods:[
     {name:'반례', steps:[
-      {t:'ㄱ', b:R`$f(x)=(x-\frac12)^2\sin\frac1{x-1/2}$ ($x\neq\frac12$), $f(\frac12)=0$: 미분가능이지만 $f'$은 $\frac12$에서 진동 → 불연속. **거짓**.`},
-      {t:'ㄴ', b:R`평균값 정리로 $f$ 순감소 → 단사 → 치역 $D$ 위에서 역함수 존재. **참**.`},
-      {t:'ㄷ', b:R`$f(x)=\tan^3\!\left(\pi(x-\frac12)\right)$은 $(0,1)\to\mathbb{R}$ 전단사, 미분가능, $f'(\frac12)=0$. 역함수 $f^{-1}(y)=\frac12+\frac1\pi\arctan(y^{1/3})$은 $y=0$에서 기울기 무한 → 미분 불가. **거짓**.`,
+      {t:'ㄱ', b:R`$f(x)=(x-\frac12)^2\sin\frac1{x-1/2}$ ($x\neq\frac12$), $f(\frac12)=0$이라 하면 $f$는 $(0,1)$에서 미분가능하지만 $f'$은 $\frac12$ 근처에서 진동하여 $\frac12$에서 불연속이다. 따라서 ㄱ은 **거짓**이다.`},
+      {t:'ㄴ', b:R`모든 $x$에서 $f'(x)<0$이면 평균값 정리에 의하여 $f$는 순감소함수이므로 단사이고, 치역 $D$ 위에서 역함수가 존재한다. 따라서 ㄴ은 **참**이다.`},
+      {t:'ㄷ', b:R`$f(x)=\tan^3\!\left(\pi(x-\frac12)\right)$는 $(0,1)$에서 $\mathbb{R}$로의 미분가능한 전단사이고 $f'(\frac12)=0$이다. 그 역함수 $f^{-1}(y)=\frac12+\frac1\pi\arctan(y^{1/3})$은 $y=0$에서 미분계수가 무한대이므로 미분가능하지 않다. 따라서 ㄷ은 **거짓**이다.`,
        why:R`역함수 미분 $\frac1{f'}$은 $f'\neq0$일 때만 가능해요. 접선이 수평이면 역함수 그래프는 수직 접선.`}
     ]}
   ],
@@ -1395,9 +1372,9 @@ $\displaystyle\sum_{n=1}^\infty a_n$의 값을 구하시오. [2점]`,
   concepts:[C.unifcont, C.ucont],
   methods:[
     {name:'ε/3 논법', steps:[
-      {t:'ㄱ·ㄴ', b:R`연속함수의 고른극한은 연속 → $f$는 $[0,1]$에서 연속(적분가능), $g$는 $(0,1)$에서 연속 → $fg$ 연속.`},
-      {t:'ㄷ', b:R`$\sup|g-g_N|<\frac\varepsilon3$인 $N$, $g_N$의 고른연속에서 $\delta$: $|x-y|<\delta$ ⇒ $|g_N(x)-g_N(y)|<\frac\varepsilon3$.
-$|g(x)-g(y)|\le|g(x)-g_N(x)|+|g_N(x)-g_N(y)|+|g_N(y)-g(y)|<\varepsilon$. $\delta$가 $x,y$와 무관 → 고른연속.`,
+      {t:'ㄱ·ㄴ', b:R`연속함수열의 고른극한은 연속이므로 $f$는 $[0,1]$에서 연속이고 따라서 적분가능하며, $g$는 $(0,1)$에서 연속이다. 그러므로 $fg$는 $(0,1)$에서 연속이다. 따라서 ㄱ, ㄴ은 참이다.`},
+      {t:'ㄷ', b:R`임의의 $\varepsilon>0$에 대하여 $\sup|g-g_N|<\frac\varepsilon3$인 $N$을 택하고, $g_N$의 고른연속성에 의하여 $|x-y|<\delta$이면 $|g_N(x)-g_N(y)|<\frac\varepsilon3$인 $\delta>0$를 택하자. 그러면 $|x-y|<\delta$일 때
+$$|g(x)-g(y)|\le|g(x)-g_N(x)|+|g_N(x)-g_N(y)|+|g_N(y)-g(y)|<\varepsilon$$이다. $\delta$는 $x,y$에 무관하므로 $g$는 고른연속이고 ㄷ도 참이다.`,
        why:R`열린구간에서는 '닫힌구간 연속 → 고른연속'을 쓸 수 없어요. 그래서 $g$와 가까운 $g_N$의 고른연속을 빌려 오는 $\varepsilon/3$ 논법을 써요.`}
     ]}
   ],
@@ -1425,9 +1402,9 @@ $|g(x)-g(y)|\le|g(x)-g_N(x)|+|g_N(x)-g_N(y)|+|g_N(y)-g(y)|<\varepsilon$. $\delta
   concepts:[C.improper, C.riemann2],
   methods:[
     {name:'계산 + 반례', steps:[
-      {t:'ㄱ', b:R`$\int_\varepsilon^1\ln x\,dx=[x\ln x-x]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon\to-1$ ($\varepsilon\ln\varepsilon\to0$). **참**.`},
-      {t:'ㄴ', b:R`어느 소구간에도 유리수·무리수가 있어 상합 $=1$, 하합 $=0$ → 리만적분 불가. **거짓**.`},
-      {t:'ㄷ', b:R`$f=\mathbf 1_{[1/2,1]}$ (적분가능): $F(x)=\max(x-\frac12,0)$ → $x=\frac12$에서 좌미분 0, 우미분 1 → 미분 불가. **거짓**.`,
+      {t:'ㄱ', b:R`$\int_\varepsilon^1\ln x\,dx=[x\ln x-x]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon$이고 $\varepsilon\ln\varepsilon\to0$이므로 $\varepsilon\to0^+$일 때 $-1$로 수렴한다. 따라서 ㄱ은 **참**이다.`},
+      {t:'ㄴ', b:R`임의의 분할의 각 소구간에는 유리수와 무리수가 모두 있으므로 상합은 1, 하합은 0이다. 따라서 상적분과 하적분이 다르므로 리만적분가능하지 않고 ㄴ은 **거짓**이다.`},
+      {t:'ㄷ', b:R`$f=\mathbf 1_{[1/2,1]}$은 적분가능하지만 $F(x)=\max(x-\frac12,0)$은 $x=\frac12$에서 좌미분계수 0, 우미분계수 1이므로 미분가능하지 않다. 따라서 ㄷ은 **거짓**이다.`,
        why:R`미적분 기본정리 $F'=f$는 $f$가 연속인 점에서만 보장돼요. 계단처럼 끊어진 $f$를 적분하면 $F$에 꺾인 점이 생겨요.`}
     ]}
   ],
@@ -1458,14 +1435,14 @@ $|g(x)-g(y)|\le|g(x)-g_N(x)|+|g_N(x)-g_N(y)|+|g_N(y)-g(y)|<\varepsilon$. $\delta
   concepts:[C.taylorrem, C.analytic],
   methods:[
     {name:'테일러 정리 세 번', steps:[
-      {t:'(Ⅰ)', b:R`$n=3$ 테일러: $f(x)=f(c)+0+0+0+\frac{f^{(4)}(t_x)}{24}(x-c)^4$.
-$f^{(4)}$ 연속, $f^{(4)}(c)>0$ → $\delta>0$가 있어 $|t-c|<\delta$이면 $f^{(4)}(t)>0$. $|x-c|<\delta$이면 $t_x$도 그 안 → $f(x)-f(c)=\frac{f^{(4)}(t_x)}{24}(x-c)^4\ge0$ → 극솟값.`},
-      {t:'(Ⅱ)', b:R`$x_1,x_2\in(a,b)$, $0<t<1$ ($t=0,1$은 자명), $x=(1-t)x_1+tx_2$. $n=1$ 테일러 (중심 $x$):
-$f(x_i)=f(x)+f'(x)(x_i-x)+\frac{f''(s_i)}2(x_i-x)^2\ge f(x)+f'(x)(x_i-x)$.
-$(1-t)$, $t$를 곱해 더하면 $(1-t)f(x_1)+tf(x_2)\ge f(x)+f'(x)\{(1-t)x_1+tx_2-x\}=f(x)$. ∎`,
+      {t:'(Ⅰ)', b:R`(Ⅰ) $n=3$인 테일러 정리와 $f'(c)=f''(c)=f^{(3)}(c)=0$에 의하여
+$$f(x)=f(c)+\frac{f^{(4)}(t_x)}{24}(x-c)^4$$인 $t_x$가 $c$와 $x$ 사이에 존재한다. $f^{(4)}$가 연속이고 $f^{(4)}(c)>0$이므로 $|t-c|<\delta$이면 $f^{(4)}(t)>0$인 $\delta>0$가 있다. $|x-c|<\delta$이면 $t_x$도 이 범위에 있으므로 $f(x)-f(c)=\frac{f^{(4)}(t_x)}{24}(x-c)^4\ge0$이고, $f(c)$는 극솟값이다.`},
+      {t:'(Ⅱ)', b:R`(Ⅱ) $x_1,x_2\in(a,b)$, $0<t<1$이라 하고 ($t=0,1$이면 자명하다) $x=(1-t)x_1+tx_2$라 하자. 중심이 $x$인 $n=1$의 테일러 정리와 $f''\ge0$에 의하여
+$$f(x_i)=f(x)+f'(x)(x_i-x)+\frac{f''(s_i)}2(x_i-x)^2\ge f(x)+f'(x)(x_i-x)$$이다. 이 두 부등식에 각각 $1-t$, $t$를 곱하여 더하면
+$$(1-t)f(x_1)+tf(x_2)\ge f(x)+f'(x)\{(1-t)x_1+tx_2-x\}=f(x)$$이다. ∎`,
        why:R`중심을 "볼록 결합한 점 $x$"로 잡는 게 핵심. 그러면 일차항이 정확히 상쇄돼요.`},
-      {t:'(Ⅲ)', b:R`$|f(x)-p_n(x)|=\frac{|f^{(n+1)}(t_x)|}{(n+1)!}|x-c|^{n+1}\le\frac{(2|x-c|)^{n+1}}{(n+1)!}$.
-$r=2|x-c|$ 고정이면 $\frac{r^{n+1}}{(n+1)!}\to0$ (지수급수 $e^r$의 일반항) → $p_n(x)\to f(x)$. ∎`}
+      {t:'(Ⅲ)', b:R`(Ⅲ) 테일러 정리와 주어진 조건에 의하여
+$$|f(x)-p_n(x)|=\frac{|f^{(n+1)}(t_x)|}{(n+1)!}|x-c|^{n+1}\le\frac{(2|x-c|)^{n+1}}{(n+1)!}$$이다. $r=2|x-c|$를 고정하면 $\frac{r^{n+1}}{(n+1)!}$은 수렴하는 급수 $e^r$의 일반항이므로 0으로 수렴하고, 따라서 $p_n(x)\to f(x)$이다. ∎`}
     ]}
   ],
   answer:R`(Ⅰ) $f(x)-f(c)=\frac{f^{(4)}(t)}{24}(x-c)^4\ge0$ (근방). (Ⅱ) 중심 $x=(1-t)x_1+tx_2$의 1차 테일러 가중합. (Ⅲ) 나머지 $\le\frac{(2|x-c|)^{n+1}}{(n+1)!}\to0$`,
@@ -1477,8 +1454,7 @@ $r=2|x-c|$ 고정이면 $\frac{r^{n+1}}{(n+1)!}\to0$ (지수급수 $e^r$의 일�
   isNew:true, old:true, year:2013, type:'2차', cat:'uniform', pts:20, kind:'서술형',
   title:R`[2차 4번] $K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac{dt}{a^2\cos^2t+b^2\sin^2t}$, $s(x)=\sum K(m,2m)|x|\cos mx$의 $\int_{-\pi}^\pi s$`,
   problem:R`(2013학년도 2차 2교시 4번) 두 양수 $a,b$에 대하여
-$$K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac1{a^2\cos^2t+b^2\sin^2t}dt$$
-를 구하시오. 그리고 실수 $x$에 대하여 $s_n(x)=\sum_{m=1}^nK(m,2m)|x|\cos(mx)$, $s(x)=\lim_{n\to\infty}s_n(x)$라 할 때 $\int_{-\pi}^\pi s(x)dx$를 구하시오. [20점]
+$$K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac1{a^2\cos^2t+b^2\sin^2t}dt$$를 구하시오. 그리고 실수 $x$에 대하여 $s_n(x)=\sum_{m=1}^nK(m,2m)|x|\cos(mx)$, $s(x)=\lim_{n\to\infty}s_n(x)$라 할 때 $\int_{-\pi}^\pi s(x)dx$를 구하시오. [20점]
 ※ 필요하면 증명 없이 사용: (가) 두 양수 $a,b$에 대해 $C:z(t)=a\cos t+ib\sin t$ $(0\le t\le2\pi)$일 때 $\int_C\frac1zdz=2\pi i$. (나) $\sum\frac1{n^4}=\frac{\pi^4}{90}$. (다) $\int_0^\pi x\cos(mx)dx=\frac{(-1)^m-1}{m^2}$. (라) $|f_n(x)|\le M_n$, $\sum M_n$ 수렴이면 $\sum f_n$은 균등수렴. (마) $[a,b]$에서 적분가능한 $f_n$이 $f$로 균등수렴하면 $f$도 적분가능하고 $\lim\int f_n=\int f$.`,
   idea: R`(가)의 적분을 $t$로 풀면 $\frac{dz}z=\frac{(b^2-a^2)\sin t\cos t+iab}{a^2\cos^2t+b^2\sin^2t}dt$ → 허수부 비교: $ab\int_0^{2\pi}\frac{dt}{D}=2\pi$ → $K=\frac1{ab}$. $K(m,2m)=\frac1{2m^2}$. M-판정법으로 고른수렴 → 항별 적분: $\int|x|\cos mx=\frac{2((-1)^m-1)}{m^2}$ → $\sum\frac{(-1)^m-1}{m^4}=-2\sum_{\text{홀수}}\frac1{m^4}=-2\cdot\frac{15}{16}\cdot\frac{\pi^4}{90}=-\frac{\pi^4}{48}$.`,
   flow:[
@@ -1492,14 +1468,13 @@ $$K(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\frac1{a^2\cos^2t+b^2\sin^2t}dt$$
   concepts:[C.mtest, C.intlim],
   methods:[
     {name:'복소적분으로 K → 항별 적분', steps:[
-      {t:R`$K(a,b)$`, b:R`$z=a\cos t+ib\sin t$, $dz=(-a\sin t+ib\cos t)dt$. 분자·분모에 $\bar z$를 곱하면
-$$\frac{dz}z=\frac{(-a\sin t+ib\cos t)(a\cos t-ib\sin t)}{a^2\cos^2t+b^2\sin^2t}dt$$ $$=\frac{(b^2-a^2)\sin t\cos t+iab}{D}dt$$
-(가)에서 허수부: $ab\int_0^{2\pi}\frac{dt}D=2\pi$. 피적분함수의 주기 $2\pi$ → $\int_{-\pi}^\pi\frac{dt}D=\frac{2\pi}{ab}$ → $K(a,b)=\frac1{ab}$.`},
-      {t:'고른수렴', b:R`$K(m,2m)=\frac1{2m^2}$. $[-\pi,\pi]$에서 $\left|\frac{|x|\cos mx}{2m^2}\right|\le\frac\pi{2m^2}$, $\sum\frac\pi{2m^2}<\infty$ → (라)로 고른수렴 → (마)로 항별 적분.`,
+      {t:R`$K(a,b)$`, b:R`$z=a\cos t+ib\sin t$라 하면 $dz=(-a\sin t+ib\cos t)dt$이고, $D=a^2\cos^2t+b^2\sin^2t=|z|^2$이다. 분자와 분모에 $\bar z$를 곱하면
+$$\frac{dz}z=\frac{(-a\sin t+ib\cos t)(a\cos t-ib\sin t)}{D}dt=\frac{(b^2-a^2)\sin t\cos t+iab}{D}dt$$이다. (가)에서 $\oint\frac{dz}z=2\pi i$이므로 허수부를 비교하면 $ab\int_0^{2\pi}\frac{dt}D=2\pi$이다. 피적분함수의 주기가 $2\pi$이므로 $\int_{-\pi}^\pi\frac{dt}D=\frac{2\pi}{ab}$이고, 따라서 $K(a,b)=\frac1{ab}$이다.`},
+      {t:'고른수렴', b:R`$K(m,2m)=\frac1{2m^2}$이다. $[-\pi,\pi]$에서 $\left|\frac{|x|\cos mx}{2m^2}\right|\le\frac\pi{2m^2}$이고 $\sum\frac\pi{2m^2}<\infty$이므로, (라)에 의하여 $s_n$은 고른수렴하고 (마)에 의하여 항별 적분이 가능하다.`,
        why:R`무한급수를 항별로 적분하려면 근거(고른수렴)가 필요해요. 문제가 성질 (라), (마)를 준 이유가 바로 이 단계 때문이에요.`},
-      {t:'항별 적분', b:R`$|x|\cos mx$는 우함수: $\int_{-\pi}^\pi=2\int_0^\pi x\cos mx\,dx=\frac{2((-1)^m-1)}{m^2}$.
-$$\int_{-\pi}^\pi s=\sum_{m\ge1}\frac1{2m^2}\cdot\frac{2((-1)^m-1)}{m^2}=\sum\frac{(-1)^m-1}{m^4}=-2\sum_{m\text{ 홀수}}\frac1{m^4}$$`},
-      {t:'홀수 합', b:R`$\sum_{\text{홀수}}\frac1{m^4}=\sum\frac1{m^4}-\sum\frac1{(2m)^4}=\frac{15}{16}\cdot\frac{\pi^4}{90}=\frac{\pi^4}{96}$ → 답 $-\frac{\pi^4}{48}$.`}
+      {t:'항별 적분', b:R`$|x|\cos mx$는 우함수이므로 $\int_{-\pi}^\pi|x|\cos mx\,dx=2\int_0^\pi x\cos mx\,dx=\frac{2((-1)^m-1)}{m^2}$이다. 따라서
+$$\int_{-\pi}^\pi s(x)dx=\sum_{m\ge1}\frac1{2m^2}\cdot\frac{2((-1)^m-1)}{m^2}=\sum\frac{(-1)^m-1}{m^4}=-2\sum_{m\text{ 홀수}}\frac1{m^4}$$이다.`},
+      {t:'홀수 합', b:R`$\sum_{m\text{ 홀수}}\frac1{m^4}=\sum\frac1{m^4}-\sum\frac1{(2m)^4}=\frac{15}{16}\cdot\frac{\pi^4}{90}=\frac{\pi^4}{96}$이므로 구하는 값은 $-\frac{\pi^4}{48}$이다.`}
     ]}
   ],
   answer:R`$K(a,b)=\frac1{ab}$, $\int_{-\pi}^\pi s(x)dx=-\frac{\pi^4}{48}$`,

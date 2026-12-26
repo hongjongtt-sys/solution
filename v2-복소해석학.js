@@ -118,8 +118,7 @@ window.V2['복소해석학'] = {
   kind:'서술형',
   title:R`$f=1+\sum c_nz^n$, $\frac{M(r)}{r^4}\to0$: $c_4$, 실계수 $f(4i)=0$일 때 $\oint_C\frac{f'}fdz$`,
   problem:R`정함수(전해석함수, entire function) $f(z)=1+\sum_{n=1}^\infty c_nz^n$이
-$$\lim_{r\to\infty}\frac1{r^4}\max\{|f(z)|:|z|=r\}=0$$
-을 만족시킨다. $c_4$의 값을 풀이 과정과 함께 쓰시오. 또한 모든 $n$에 대하여 $c_n$은 실수이고 $f(4i)=0$일 때, $\displaystyle\int_C\frac{f'(z)}{f(z)}dz$의 값을 풀이 과정과 함께 쓰시오. (단, $C$는 복소평면에서 중심이 $1-3i$이고 반지름의 길이가 2인 원을 시계반대방향으로 한 바퀴 도는 곡선이다.) [4점]`,
+$$\lim_{r\to\infty}\frac1{r^4}\max\{|f(z)|:|z|=r\}=0$$을 만족시킨다. $c_4$의 값을 풀이 과정과 함께 쓰시오. 또한 모든 $n$에 대하여 $c_n$은 실수이고 $f(4i)=0$일 때, $\displaystyle\int_C\frac{f'(z)}{f(z)}dz$의 값을 풀이 과정과 함께 쓰시오. (단, $C$는 복소평면에서 중심이 $1-3i$이고 반지름의 길이가 2인 원을 시계반대방향으로 한 바퀴 도는 곡선이다.) [4점]`,
   idea: R`코시 부등식 $|c_n|\le\frac{M(r)}{r^n}$ → $n\ge4$이면 0 → $c_4=0$, $f$는 3차 이하 다항식. 실계수라 $-4i$도 근. 셋째 근(있다면)은 실수인데, 원 $|z-(1-3i)|<2$에는 실수가 없어요(중심의 허수부 $-3$). 원 안의 근은 $-4i$ 하나 → $2\pi i$.`,
   flow:[
     {k:'thm',  t:'코시 부등식: |cₙ| ≤ M(r)/rⁿ', d:'n ≥ 4 → 0'},
@@ -132,12 +131,12 @@ $$\lim_{r\to\infty}\frac1{r^4}\max\{|f(z)|:|z|=r\}=0$$
   concepts:[C.cauchyest, C.liouville, C.conjrefl, C.argp],
   methods:[
     {name:'코시 부등식 + 편각 원리', steps:[
-      {t:R`$c_4$`, b:R`$|c_n|\le\frac{M(r)}{r^n}=\frac{M(r)}{r^4}\cdot\frac1{r^{n-4}}$. $n\ge4$이면 $r\to\infty$에서 $\to0$ → $c_n=0$. 특히 $c_4=0$.`,
+      {t:R`$c_4$`, b:R`$M(r)=\max\{|f(z)|:|z|=r\}$이라 하면 코시 부등식에 의하여
+$$|c_n|\le\frac{M(r)}{r^n}=\frac{M(r)}{r^4}\cdot\frac1{r^{n-4}}$$이다. $n\ge4$이면 $r\to\infty$일 때 우변이 0으로 수렴하므로 $c_n=0$이다. 특히 $c_4=0$이다.`,
        why:R`"최댓값이 $r^4$보다 느리게 자란다"는 건 4차 이상 항이 없다는 뜻이에요. 정함수가 다항식으로 줄어드는 순간이라 리우빌 정리의 확장판이에요.`},
-      {t:'근', b:R`$f$는 3차 이하 실계수 다항식, $f(0)=1\neq0$. $f(4i)=0$ → $f(-4i)=0$ → $(z^2+16)\mid f$. 차수 ≤ 3이므로 남은 근은 많아야 하나이고 실수.`},
-      {t:'원 안의 근', b:R`$C$: 중심 $1-3i$, 반지름 2.
-$|-4i-(1-3i)|=|-1-i|=\sqrt2<2$ → 안. $|4i-(1-3i)|=|-1+7i|>2$ → 밖. 실수 $x$: $|x-(1-3i)|\ge3>2$ → 밖.`},
-      {t:'적분', b:R`편각 원리(정함수라 극 없음): $\int_C\frac{f'}fdz=2\pi i\times1=2\pi i$.`}
+      {t:'근', b:R`따라서 $f$는 차수가 3 이하인 실계수 다항식이고 $f(0)=1\neq0$이다. 실계수이므로 $f(4i)=0$이면 $f(-4i)=0$이고 $(z^2+16)\mid f$이다. 차수가 3 이하이므로 나머지 근은 많아야 하나이고, 그 근은 실수이다.`},
+      {t:'원 안의 근', b:R`$C$는 중심이 $1-3i$, 반지름이 2인 원이다. $|-4i-(1-3i)|=|-1-i|=\sqrt2<2$이므로 $-4i$는 $C$의 내부에 있고, $|4i-(1-3i)|=|-1+7i|>2$이므로 $4i$는 외부에 있다. 실수 $x$에 대해서는 $|x-(1-3i)|\ge3>2$이므로 실근은 외부에 있다.`},
+      {t:'적분', b:R`$f$는 정함수이므로 극을 갖지 않는다. 편각원리에 의하여 $\int_C\frac{f'}fdz=2\pi i(Z-P)=2\pi i\times1=2\pi i$이다.`}
     ]}
   ],
   answer:R`$c_4=0$, $\displaystyle\int_C\frac{f'}fdz=2\pi i$`,
@@ -150,8 +149,7 @@ $|-4i-(1-3i)|=|-1-i|=\sqrt2<2$ → 안. $|4i-(1-3i)|=|-1+7i|>2$ → 밖. 실수 
   kind:'서술형',
   title:R`정함수 $f$: $\overline{f(\bar z)}$ 정함수, $|f'|^2>|f(\bar z)|^2$, $f'(i)=\pi$, $f(-i)=1$ → $\frac{f'(1-i)}{f(1+i)}$`,
   problem:R`실숫값을 갖는 두 함수 $u(x,y)$, $v(x,y)$와 복소수 $z=x+iy$ ($x,y$는 실수)에 대하여 복소함수 $f(z)=u(x,y)+iv(x,y)$는 정함수(전해석함수, entire function)이다. $\overline{f(\bar z)}$가 정함수임을 보이시오. 또한, $f'(i)=\pi$, $f(-i)=1$이고 모든 실수 $x,y$에 대하여
-$$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\partial y}\frac{\partial v}{\partial x}>(u(x,-y))^2+(v(x,-y))^2$$
-일 때, $\dfrac{f'(1-i)}{f(1+i)}$의 값을 풀이 과정과 함께 쓰시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [4점]`,
+$$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\partial y}\frac{\partial v}{\partial x}>(u(x,-y))^2+(v(x,-y))^2$$일 때, $\dfrac{f'(1-i)}{f(1+i)}$의 값을 풀이 과정과 함께 쓰시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [4점]`,
   idea: R`$g(z)=\overline{f(\bar z)}$는 계수가 켤레인 거듭제곱급수 → 정함수. 부등식의 좌변 $=|f'(z)|^2$, 우변 $=|f(\bar z)|^2=|g(z)|^2$ → $|g|<|f'|$. $f'$은 0이 안 되고 $\frac g{f'}$은 유계 정함수 → 상수 $c$. $g(i)=\overline{f(-i)}=1=cf'(i)=c\pi$ → $c=\frac1\pi$. 미분해서 $f=\frac1{\pi^2}f''$ → $f=Ae^{\pi z}+Be^{-\pi z}$, 조건으로 $f=-e^{\pi z}$. 비 $=\pi$.`,
   flow:[
     {k:'thm',  t:'f = Σaₙzⁿ → g = Σāₙzⁿ 정함수', d:''},
@@ -165,14 +163,15 @@ $$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\
   concepts:[C.conjrefl, C.cr, C.liouville],
   methods:[
     {name:'리우빌 + 미분방정식', steps:[
-      {t:R`$g$ 정함수`, b:R`$f(z)=\sum a_nz^n$ (모든 $z$에서 수렴) → $g(z)=\overline{f(\bar z)}=\sum\overline{a_n}z^n$도 모든 $z$에서 수렴하는 거듭제곱급수 → 정함수. (또는 $g=U+iV$, $U(x,y)=u(x,-y)$, $V=-v(x,-y)$가 코시–리만을 만족함을 확인.)`},
-      {t:'부등식 해석', b:R`코시–리만 $u_x=v_y$, $u_y=-v_x$ → 좌변 $=u_x^2+v_x^2=|f'(z)|^2$. 우변 $=|f(\bar z)|^2=|g(z)|^2$. 즉 $|g(z)|<|f'(z)|$.`},
-      {t:'상수', b:R`$|f'(z)|>|g(z)|\ge0$이라 $f'$은 영점이 없음 → $h=\frac g{f'}$ 정함수, $|h|<1$ → 리우빌로 상수 $c$. $g(i)=\overline{f(\bar i)}=\overline{f(-i)}=1$, $f'(i)=\pi$ → $c=\frac1\pi$.`,
+      {t:R`$g$ 정함수`, b:R`$f(z)=\sum a_nz^n$이 모든 $z$에서 수렴하므로 $g(z)=\overline{f(\bar z)}=\sum\overline{a_n}z^n$도 모든 $z$에서 수렴하는 거듭제곱급수이다. 따라서 $g$는 정함수이다. (또는 $g=U+iV$, $U(x,y)=u(x,-y)$, $V(x,y)=-v(x,-y)$가 코시–리만 방정식을 만족함을 확인해도 된다.)`},
+      {t:'부등식 해석', b:R`코시–리만 방정식 $u_x=v_y$, $u_y=-v_x$에 의하여 주어진 부등식의 좌변은 $u_x^2+v_x^2=|f'(z)|^2$이고, 우변은 $|f(\bar z)|^2=|g(z)|^2$이다. 즉 모든 $z$에서 $|g(z)|<|f'(z)|$이다.`},
+      {t:'상수', b:R`$|f'(z)|>|g(z)|\ge0$이므로 $f'$은 영점을 갖지 않고, $h=\frac g{f'}$은 정함수이며 $|h|<1$이다. 리우빌 정리에 의하여 $h$는 상수 $c$이다. $g(i)=\overline{f(\bar i)}=\overline{f(-i)}=1$, $f'(i)=\pi$이므로 $c=\frac1\pi$이다.`,
        why:R`"한 정함수가 다른 정함수보다 항상 작다"는 조건은 비율을 만들어 리우빌을 쓰라는 신호예요.`},
-      {t:'미분방정식', b:R`$g=cf'$을 미분: $g'(z)=\overline{f'(\bar z)}=cf''(z)$. 또 $f(z)=\overline{g(\bar z)}=\bar c\,\overline{f'(\bar z)}=\bar c\cdot cf''(z)=\frac1{\pi^2}f''(z)$.
-→ $f''=\pi^2f$ → $f=Ae^{\pi z}+Be^{-\pi z}$.`},
-      {t:'상수 결정', b:R`$f'(i)=\pi(Ae^{i\pi}-Be^{-i\pi})=\pi(-A+B)=\pi$ → $B-A=1$. $f(-i)=Ae^{-i\pi}+Be^{i\pi}=-(A+B)=1$ → $A+B=-1$. → $A=-1$, $B=0$. $f(z)=-e^{\pi z}$.`},
-      {t:'답', b:R`$\frac{f'(1-i)}{f(1+i)}=\frac{-\pi e^{\pi-\pi i}}{-e^{\pi+\pi i}}=\pi e^{-2\pi i}=\pi$.`}
+      {t:'미분방정식', b:R`$g=cf'$의 양변을 미분하면 $g'(z)=\overline{f'(\bar z)}=cf''(z)$이다. 또
+$$f(z)=\overline{g(\bar z)}=\bar c\,\overline{f'(\bar z)}=\bar c\cdot cf''(z)=\frac1{\pi^2}f''(z)$$이므로 $f''=\pi^2f$이고, 따라서 $f=Ae^{\pi z}+Be^{-\pi z}$이다.`},
+      {t:'상수 결정', b:R`$f'(i)=\pi(Ae^{i\pi}-Be^{-i\pi})=\pi(-A+B)=\pi$이므로 $B-A=1$이고, $f(-i)=Ae^{-i\pi}+Be^{i\pi}=-(A+B)=1$이므로 $A+B=-1$이다. 따라서 $A=-1$, $B=0$이고 $f(z)=-e^{\pi z}$이다.`},
+      {t:'답', b:R`따라서
+$$\frac{f'(1-i)}{f(1+i)}=\frac{-\pi e^{\pi-\pi i}}{-e^{\pi+\pi i}}=\pi e^{-2\pi i}=\pi$$이다.`}
     ]}
   ],
   answer:R`$\overline{f(\bar z)}=\sum\overline{a_n}z^n$은 정함수; $f(z)=-e^{\pi z}$, $\dfrac{f'(1-i)}{f(1+i)}=\pi$`,
@@ -194,8 +193,10 @@ $$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\
   concepts:[C.maxmod],
   methods:[
     {name:'극형식', steps:[
-      {t:'대입', b:R`$z=2(\cos\theta+i\sin\theta)$, $\frac1z=\frac12(\cos\theta-i\sin\theta)$ → $z+\frac1z=\frac52\cos\theta+\frac32i\sin\theta$.`},
-      {t:'크기', b:R`$|f|=\frac12\sqrt{\frac{25}4\cos^2\theta+\frac94\sin^2\theta}=\frac14\sqrt{9+16\cos^2\theta}$ → $\cos^2\theta=1$일 때 $\frac54$, $0$일 때 $\frac34$.`,
+      {t:'대입', b:R`$|z|=2$이므로 $z=2(\cos\theta+i\sin\theta)$라 하면 $\frac1z=\frac12(\cos\theta-i\sin\theta)$이고
+$$z+\frac1z=\frac52\cos\theta+\frac32i\sin\theta$$이다.`},
+      {t:'크기', b:R`따라서
+$$|f(z)|=\frac12\sqrt{\frac{25}4\cos^2\theta+\frac94\sin^2\theta}=\frac14\sqrt{9+16\cos^2\theta}$$이므로 $\cos^2\theta=1$일 때 최댓값 $\frac54$, $\cos^2\theta=0$일 때 최솟값 $\frac34$를 가진다.`,
        why:R`$z\mapsto z+\frac1z$는 원을 타원으로 보내요. 타원의 긴 반지름·짧은 반지름이 곧 최대·최소 거리예요.`}
     ]}
   ],
@@ -222,14 +223,14 @@ $$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\
   concepts:[C.liouville],
   methods:[
     {name:'리우빌 + 기하', steps:[
-      {t:'f의 모양', b:R`$g=f+z^2$은 정함수, $|g|\ge3$ → 영점 없음 → $\frac1g$ 정함수, $\left|\frac1g\right|\le\frac13$ → 상수. 따라서 $f(z)=c-z^2$, $|c|\ge3$.`},
-      {t:'조건 정리', b:R`$|f(2)|=|c-4|=3$, $|f(i)|=|c+1|$. $c$는 원 $|c-4|=3$ 위이면서 $|c|\ge3$.`},
-      {t:'허용 호', b:R`두 원 $|c-4|=3$, $|c|=3$의 교점: $x^2+y^2=9$, $(x-4)^2+y^2=9$ → $x=2$, $y=\pm\sqrt5$. $|c|\ge3$인 부분은 $\mathrm{Re}\,c\ge2$인 호(0 쪽 호 $c=1$ 근처는 $|c|<3$이라 제외).`},
-      {t:'최솟값', b:R`$|c+1|$은 $c$와 $-1$ 사이의 거리. 허용 호 위에서 $-1$에 가장 가까운 점은 호의 끝점 $c=2\pm\sqrt5i$ → $|3\pm\sqrt5i|=\sqrt{9+5}=\sqrt{14}$.`,
+      {t:'f의 모양', b:R`$g=f+z^2$이라 하면 $g$는 정함수이고 $|g|\ge3$이므로 영점이 없다. 따라서 $\frac1g$은 정함수이고 $\left|\frac1g\right|\le\frac13$이므로, 리우빌 정리에 의하여 상수이다. 그러므로 $f(z)=c-z^2$ ($|c|\ge3$)이다.`},
+      {t:'조건 정리', b:R`$|f(2)|=|c-4|=3$이고 $|f(i)|=|c+1|$이다. 따라서 $c$는 원 $|c-4|=3$ 위에 있으면서 $|c|\ge3$을 만족하는 점이다.`},
+      {t:'허용 호', b:R`두 원 $|c-4|=3$, $|c|=3$의 교점은 $x^2+y^2=9$, $(x-4)^2+y^2=9$에서 $x=2$, $y=\pm\sqrt5$이다. 원 $|c-4|=3$ 중 $|c|\ge3$인 부분은 $\mathrm{Re}\,c\ge2$인 호이다($c=1$ 근처의 호는 $|c|<3$이므로 제외된다).`},
+      {t:'최솟값', b:R`$|c+1|$은 $c$와 $-1$ 사이의 거리이다. 위의 호에서 $-1$에 가장 가까운 점은 호의 끝점 $c=2\pm\sqrt5i$이므로, 최솟값은 $|3\pm\sqrt5i|=\sqrt{9+5}=\sqrt{14}$이다.`,
        why:R`원 위에서 $-1$과의 거리는 $c=1$(가장 가까움)에서 $c=7$(가장 멂)으로 갈수록 커져요. $c=1$ 근처가 잘려 나갔으니 최소는 잘린 경계(끝점)에서 나와요.`}
     ]},
     {name:'수치 확인', steps:[
-      {t:'검산', b:R`$c=2+\sqrt5i$: $|c|=3$ ✓, $|c-4|=|-2+\sqrt5i|=3$ ✓, $|c+1|=\sqrt{14}\approx3.742$. 원 전체를 훑은 수치 계산에서도 허용 범위의 최솟값 $3.7417$ ✓.`}
+      {t:'검산', b:R`(검산) $c=2+\sqrt5i$이면 $|c|=3$, $|c-4|=|-2+\sqrt5i|=3$이고 $|c+1|=\sqrt{14}\approx3.742$이다.`}
     ]}
   ],
   answer:R`$\sqrt{14}$`,
@@ -254,10 +255,10 @@ $$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\
   concepts:[C.removable, C.liouville],
   methods:[
     {name:'비율 + 리우빌', steps:[
-      {t:'비율 함수', b:R`$e^z-1=0$ ⟺ $z=2k\pi i$. 그 외 점에서 $g(z)=\frac{f(z)}{e^z-1}$은 해석적이고 $|g|\le1$.`},
-      {t:'정함수로', b:R`각 $2k\pi i$의 구멍 난 근방에서 $g$는 유계 → 정리로 극한값으로 채우면 해석적 → $g$는 정함수, $|g|\le1$ → 리우빌로 상수 $c$.`,
+      {t:'비율 함수', b:R`$e^z-1=0$인 것은 $z=2k\pi i$ ($k\in\mathbb Z$)인 것과 동치이다. 그 밖의 점에서 $g(z)=\frac{f(z)}{e^z-1}$은 해석적이고 주어진 부등식에 의하여 $|g|\le1$이다.`},
+      {t:'정함수로', b:R`각 $2k\pi i$의 구멍 난 근방에서 $g$는 유계이므로, 주어진 정리에 의하여 극한값으로 채운 $g$는 그 점에서 해석적이다. 따라서 $g$는 정함수이고 $|g|\le1$이므로 리우빌 정리에 의하여 상수 $c$이다.`,
        why:R`$e^z-1$의 영점에서는 부등식 때문에 $f$도 0이에요. 그래서 나눠도 폭발하지 않고 "구멍"만 생기는데, 주어진 정리가 그 구멍을 메워 줘요.`},
-      {t:'답', b:R`$f=c(e^z-1)$, $f(1)=c(e-1)=1$ → $c=\frac1{e-1}$. $f'(z)=ce^z$ → $f'(0)=\frac1{e-1}$.`}
+      {t:'답', b:R`따라서 $f=c(e^z-1)$이고 $f(1)=c(e-1)=1$에서 $c=\frac1{e-1}$이다. $f'(z)=ce^z$이므로 $f'(0)=\frac1{e-1}$이다.`}
     ]}
   ],
   answer:R`$f'(0)=\dfrac1{e-1}$`,
@@ -270,8 +271,7 @@ $$\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\
   kind:'서술형',
   title:R`$0<|z|<1$에서 $|f|\le1+\ln\frac{1+|z|}{2|z|}$: $z=0$ 제거가능, $f(\frac12)=1$일 때 $f(\frac{1+i}3)$`,
   problem:R`복소평면 $\mathbb{C}$의 영역 $D=\{z\in\mathbb{C}\mid0<|z|<1\}$에 대하여 함수 $f:D\to\mathbb{C}$는 해석적(analytic)이다. 임의의 $z\in D$에 대하여 함수 $f(z)$가 부등식
-$$|f(z)|\le1+\ln\left(\frac{1+|z|}{2|z|}\right)$$
-를 만족시킨다. $z=0$은 함수 $f(z)$의 제거 가능 특이점(없앨 수 있는 특이점, removable singular point)임을 보이고, $f\left(\frac12\right)=1$일 때 $f\left(\frac{1+i}3\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$|f(z)|\le1+\ln\left(\frac{1+|z|}{2|z|}\right)$$를 만족시킨다. $z=0$은 함수 $f(z)$의 제거 가능 특이점(없앨 수 있는 특이점, removable singular point)임을 보이고, $f\left(\frac12\right)=1$일 때 $f\left(\frac{1+i}3\right)$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$|zf(z)|\le|z|+|z|\ln\frac{1+|z|}2+|z|\ln\frac1{|z|}\to0$ → 제거가능. 채운 $f$는 단위원판에서 해석. $|z|=r$에서 $|f|\le1+\ln\frac{1+r}{2r}\xrightarrow{r\to1}1$ → 최대 절댓값 원리로 $|f|\le1$. $f(\frac12)=1$은 내부 최대 → $f\equiv1$.`,
   flow:[
     {k:'calc', t:'|z f(z)| ≤ |z| + |z| ln((1+|z|)/2) + |z| ln(1/|z|) → 0', d:'r ln r → 0'},
@@ -283,10 +283,11 @@ $$|f(z)|\le1+\ln\left(\frac{1+|z|}{2|z|}\right)$$
   concepts:[C.removable, C.maxmod],
   methods:[
     {name:'리만 정리 + 최대 절댓값 원리', steps:[
-      {t:'제거가능', b:R`$|z|\,|f(z)|\le|z|+|z|\ln\frac{1+|z|}2+|z|\ln\frac1{|z|}$. $z\to0$이면 첫 두 항 $\to0$, $r\ln\frac1r\to0$ → $\lim zf(z)=0$ → $z=0$은 제거가능 특이점(극이나 진성 특이점이면 $zf(z)\to0$일 수 없음).`,
+      {t:'제거가능', b:R`주어진 부등식에서
+$$|z|\,|f(z)|\le|z|+|z|\ln\frac{1+|z|}2+|z|\ln\frac1{|z|}$$이다. $z\to0$이면 처음 두 항은 0으로 수렴하고 $r\ln\frac1r\to0$이므로 $\lim_{z\to0}zf(z)=0$이다. $z=0$이 극이나 진성 특이점이면 $zf(z)\to0$일 수 없으므로, $z=0$은 제거가능 특이점이다.`,
        why:R`$\ln\frac1{|z|}$은 0 근처에서 무한대로 가지만 아주 천천히 가요. $|z|$를 곱하면 0으로 눌려서, $f$가 $\frac1z$보다 느리게 커진다는 뜻이 돼요.`},
-      {t:R`$|f|\le1$`, b:R`$f(0)$을 채운 $f$는 $|z|<1$에서 해석. $|z|<r<1$이면 최대 절댓값 원리로 $|f(z)|\le\max_{|w|=r}|f(w)|\le1+\ln\frac{1+r}{2r}$. $r\to1^-$이면 우변 $\to1+\ln1=1$ → $|f(z)|\le1$.`},
-      {t:'상수', b:R`$|f(\frac12)|=1$은 내부 점에서 최댓값 → $f$ 상수 → $f\equiv f(\frac12)=1$. 따라서 $f\left(\frac{1+i}3\right)=1$.`}
+      {t:R`$|f|\le1$`, b:R`$f(0)$을 극한값으로 정하면 $f$는 $|z|<1$에서 해석적이다. $|z|<r<1$이면 최대 절댓값 원리에 의하여 $|f(z)|\le\max_{|w|=r}|f(w)|\le1+\ln\frac{1+r}{2r}$이다. $r\to1^-$이면 우변은 $1+\ln1=1$로 수렴하므로 $|f(z)|\le1$이다.`},
+      {t:'상수', b:R`$|f(\frac12)|=1$이므로 $|f|$는 내부의 점 $\frac12$에서 최댓값을 가진다. 최대 절댓값 원리에 의하여 $f$는 상수이고 $f\equiv f(\frac12)=1$이다. 따라서 $f\left(\frac{1+i}3\right)=1$이다.`}
     ]}
   ],
   answer:R`$\lim_{z\to0}zf(z)=0$이므로 제거가능; $f\equiv1$, $f\left(\frac{1+i}3\right)=1$`,
@@ -300,8 +301,7 @@ $$|f(z)|\le1+\ln\left(\frac{1+|z|}{2|z|}\right)$$
   kind:'서술형',
   title:R`$u=x^2-2xy+ay^2+4x-6y$: $a=-1$일 때 원둘레 적분, $a=2$일 때 최솟값`,
   problem:R`실수 $a$에 대하여 함수 $u:\mathbb R^2\to\mathbb R$를
-$$u(x,y)=x^2-2xy+ay^2+4x-6y$$
-라 하자. $a=-1$일 때 적분 $\displaystyle\int_0^{2\pi}u(1+2\cos\theta,\,2\sin\theta)\,d\theta$의 값을 풀이 과정과 함께 쓰시오. 또한 $a=2$일 때 $u(x,y)$의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$u(x,y)=x^2-2xy+ay^2+4x-6y$$라 하자. $a=-1$일 때 적분 $\displaystyle\int_0^{2\pi}u(1+2\cos\theta,\,2\sin\theta)\,d\theta$의 값을 풀이 과정과 함께 쓰시오. 또한 $a=2$일 때 $u(x,y)$의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$a=-1$이면 $\Delta u=2-2=0$ → 조화함수 → 평균값 성질: 적분 $=2\pi u(1,0)=2\pi\cdot5=10\pi$. $a=2$이면 $\nabla u=0$에서 $(-1,1)$, 이차항 $(x-y)^2+y^2$가 양의 정부호 → 최솟값 $u(-1,1)=-5$.`,
   flow:[
     {k:'calc', t:'a = −1: uₓₓ + u_yy = 2 + (−2) = 0', d:'조화함수'},
@@ -314,18 +314,19 @@ $$u(x,y)=x^2-2xy+ay^2+4x-6y$$
   concepts:[C.harmonic, C.meanval, C.quadmin],
   methods:[
     {name:'평균값 성질 + 임계점', steps:[
-      {t:'조화 확인', b:R`$a=-1$: $u_{xx}=2$, $u_{yy}=2a=-2$ → $\Delta u=0$. $u$는 $\mathbb R^2$ 전체에서 조화함수.`,
+      {t:'조화 확인', b:R`$a=-1$이면 $u_{xx}=2$, $u_{yy}=2a=-2$이므로 $\Delta u=0$이다. 따라서 $u$는 $\mathbb R^2$ 전체에서 조화함수이다.`,
        why:R`"원 위의 매개변수 적분"이 보이면 평균값 성질을 떠올리고, 그 전제인 "조화함수인가"를 먼저 확인해요. $a=-1$이 정확히 그 조건을 만드는 값이에요.`},
-      {t:'평균값 성질', b:R`$(1+2\cos\theta,2\sin\theta)$는 중심 $(1,0)$, 반지름 2인 원. $\int_0^{2\pi}u\,d\theta=2\pi\,u(1,0)=2\pi(1+4)=10\pi$.`},
-      {t:'임계점', b:R`$a=2$: $u_x=2x-2y+4=0$, $u_y=-2x+4y-6=0$ → 더하면 $2y-2=0$, $y=1$, $x=-1$.`},
-      {t:'최소 판정', b:R`헤시안 $\begin{pmatrix}2&-2\\-2&4\end{pmatrix}$: $2>0$, 행렬식 $8-4=4>0$ → 양의 정부호. 이차함수라 임계점이 전역 최솟점. $u(-1,1)=1+2+2-4-6=-5$.`,
+      {t:'평균값 성질', b:R`점 $(1+2\cos\theta,2\sin\theta)$는 중심이 $(1,0)$, 반지름이 2인 원 위를 움직인다. 조화함수의 평균값 성질에 의하여
+$$\int_0^{2\pi}u(1+2\cos\theta,2\sin\theta)\,d\theta=2\pi\,u(1,0)=2\pi(1+4)=10\pi$$이다.`},
+      {t:'임계점', b:R`$a=2$이면 $u_x=2x-2y+4=0$, $u_y=-2x+4y-6=0$이다. 두 식을 더하면 $2y-2=0$이므로 $y=1$, $x=-1$이 유일한 임계점이다.`},
+      {t:'최소 판정', b:R`헤시안 행렬 $\begin{pmatrix}2&-2\\-2&4\end{pmatrix}$는 $2>0$이고 행렬식이 $8-4=4>0$이므로 양의 정부호이다. $u$는 이차함수이므로 임계점에서 전역 최솟값을 가지고, 최솟값은 $u(-1,1)=1+2+2-4-6=-5$이다.`,
        why:R`이차함수는 헤시안이 상수 행렬이라 "국소 최소"가 곧 "전역 최소"예요. 일반 함수와 달리 경계·무한대 확인이 따로 필요 없어요.`}
     ]},
     {name:'직접 적분 (검산)', steps:[
-      {t:'전개', b:R`$x=1+2\cos\theta$, $y=2\sin\theta$: $x^2=1+4\cos\theta+4\cos^2\theta$, $-2xy=-4\sin\theta-8\sin\theta\cos\theta$, $-y^2=-4\sin^2\theta$, $4x=4+8\cos\theta$, $-6y=-12\sin\theta$. 한 주기 평균은 $\cos\theta,\sin\theta,\sin\theta\cos\theta\to0$, $\cos^2\theta,\sin^2\theta\to\frac12$ → 평균 $1+2-2+4=5$ → 적분 $10\pi$ ✓`}
+      {t:'전개', b:R`(검산) $x=1+2\cos\theta$, $y=2\sin\theta$를 대입하면 $x^2=1+4\cos\theta+4\cos^2\theta$, $-2xy=-4\sin\theta-8\sin\theta\cos\theta$, $-y^2=-4\sin^2\theta$, $4x=4+8\cos\theta$, $-6y=-12\sin\theta$이다. 한 주기에서 $\cos\theta,\sin\theta,\sin\theta\cos\theta$의 평균은 0이고 $\cos^2\theta,\sin^2\theta$의 평균은 $\frac12$이므로 $u$의 평균은 $1+2-2+4=5$이고, 적분값은 $10\pi$이다.`}
     ]},
     {name:'완전제곱 (최솟값)', steps:[
-      {t:'정리', b:R`$u=(x-y+2)^2+(y-1)^2-5$. 확인: $(x-y+2)^2=x^2-2xy+y^2+4x-4y+4$, $(y-1)^2=y^2-2y+1$, 합 $-5$ → $x^2-2xy+2y^2+4x-6y$ ✓. 최솟값 $-5$.`}
+      {t:'정리', b:R`$u=(x-y+2)^2+(y-1)^2-5$로 정리된다. 실제로 $(x-y+2)^2=x^2-2xy+y^2+4x-4y+4$, $(y-1)^2=y^2-2y+1$이므로 합에서 5를 빼면 $x^2-2xy+2y^2+4x-6y$이다. 따라서 최솟값은 $-5$이다.`}
     ]}
   ],
   answer:R`적분값 $10\pi$, 최솟값 $-5$`,
@@ -338,8 +339,7 @@ $$u(x,y)=x^2-2xy+ay^2+4x-6y$$
   kind:'서술형',
   title:R`$f=e^{-3y}\cos(ax)+bx^2-4y^2+iv$가 정함수 → $a,b$와 $f''(\frac\pi2)$`,
   problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
-$$f(z)=e^{-3y}\cos(ax)+bx^2-4y^2+iv(x,y)$$
-가 정함수(entire function)가 되도록 하는 양의 실수 $a$, $b$의 값과, 이때의 $f''\!\left(\frac\pi2\right)$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $v(x,y)$는 실숫값 함수이다.) [4점]`,
+$$f(z)=e^{-3y}\cos(ax)+bx^2-4y^2+iv(x,y)$$가 정함수(entire function)가 되도록 하는 양의 실수 $a$, $b$의 값과, 이때의 $f''\!\left(\frac\pi2\right)$의 값을 각각 풀이 과정과 함께 쓰시오. (단, $v(x,y)$는 실숫값 함수이다.) [4점]`,
   idea: R`실부 $u$가 조화: $(9-a^2)e^{-3y}\cos ax+(2b-8)=0$ 항등 → $a=3$, $b=4$. $f(x)=u(x,0)+iv(x,0)$ 꼴로 보면 $f(z)=e^{3iz}+4z^2$ ($+$ 허수 상수). $f''=-9e^{3iz}+8$ → $f''(\frac\pi2)=8+9i$.`,
   flow:[
     {k:'thm',  t:'정함수의 실부 u는 조화: uₓₓ + u_yy = 0', d:''},
@@ -351,16 +351,19 @@ $$f(z)=e^{-3y}\cos(ax)+bx^2-4y^2+iv(x,y)$$
   concepts:[C.harmonic, C.cr, C.harmconj],
   methods:[
     {name:'조화 조건 → 조화켤레', steps:[
-      {t:'조화 조건', b:R`$u_{xx}=-a^2e^{-3y}\cos ax+2b$, $u_{yy}=9e^{-3y}\cos ax-8$. 합 $=(9-a^2)e^{-3y}\cos ax+(2b-8)=0$이 모든 $(x,y)$에서 성립 → $a^2=9$, $b=4$. $a>0$ → $a=3$.`,
+      {t:'조화 조건', b:R`$u=e^{-3y}\cos(ax)+bx^2-4y^2$이라 하면 $f$가 정함수이기 위해서는 $u$가 조화함수이어야 한다. $u_{xx}=-a^2e^{-3y}\cos ax+2b$, $u_{yy}=9e^{-3y}\cos ax-8$이므로
+$$\Delta u=(9-a^2)e^{-3y}\cos ax+(2b-8)=0$$이 모든 $(x,y)$에서 성립해야 한다. 따라서 $a^2=9$, $b=4$이고, $a>0$이므로 $a=3$이다.`,
        why:R`$v$를 모르는데 "정함수가 되게"라는 조건만 있어요. 해석함수의 실부는 반드시 조화라는 사실로 $v$ 없이 $u$만으로 $a,b$를 잡을 수 있어요.`},
-      {t:R`$v$`, b:R`$v_y=u_x=-3e^{-3y}\sin3x+8x$ → $v=e^{-3y}\sin3x+8xy+g(x)$. $v_x=3e^{-3y}\cos3x+8y+g'(x)$와 $-u_y=3e^{-3y}\cos3x+8y$ 비교 → $g'=0$, $g=c$.`},
-      {t:'닫힌 꼴', b:R`$e^{-3y}(\cos3x+i\sin3x)=e^{3i(x+iy)}=e^{3iz}$, $4(x^2-y^2)+8ixy=4z^2$. $f(z)=e^{3iz}+4z^2+ic$.`,
+      {t:R`$v$`, b:R`코시–리만 방정식 $v_y=u_x=-3e^{-3y}\sin3x+8x$를 $y$에 대하여 적분하면 $v=e^{-3y}\sin3x+8xy+g(x)$이다. $v_x=3e^{-3y}\cos3x+8y+g'(x)$를 $-u_y=3e^{-3y}\cos3x+8y$와 비교하면 $g'=0$이므로 $g=c$ (상수)이다.`},
+      {t:'닫힌 꼴', b:R`$e^{-3y}(\cos3x+i\sin3x)=e^{3i(x+iy)}=e^{3iz}$이고 $4(x^2-y^2)+8ixy=4z^2$이므로
+$$f(z)=e^{3iz}+4z^2+ic$$이다.`,
        why:R`$f''$을 구하려면 $u,v$를 각각 편미분하는 것보다 $z$에 대한 식으로 묶어 바로 미분하는 게 훨씬 빠르고 실수가 적어요.`},
-      {t:R`$f''$`, b:R`$f''(z)=-9e^{3iz}+8$. $e^{3i\pi/2}=-i$ → $f''(\frac\pi2)=9i+8$.`}
+      {t:R`$f''$`, b:R`$f''(z)=-9e^{3iz}+8$이고 $e^{3i\pi/2}=-i$이므로 $f''(\frac\pi2)=8+9i$이다.`}
     ]},
     {name:R`$f'=u_x-iu_y$ 이용 (지름길)`, steps:[
-      {t:'공식', b:R`해석함수면 $f'=u_x+iv_x=u_x-iu_y$. $u_x=-3e^{-3y}\sin3x+8x$, $u_y=-3e^{-3y}\cos3x-8y$ → $f'=-3e^{-3y}\sin3x+8x+i(3e^{-3y}\cos3x+8y)$.`},
-      {t:R`$y=0$`, b:R`$f'(x)=-3\sin3x+8x+3i\cos3x=3ie^{3ix}+8x$ → $f'(z)=3ie^{3iz}+8z$, $f''=-9e^{3iz}+8$ ✓`}
+      {t:'공식', b:R`$f$가 해석적이면 $f'=u_x+iv_x=u_x-iu_y$이다. $u_x=-3e^{-3y}\sin3x+8x$, $u_y=-3e^{-3y}\cos3x-8y$이므로
+$$f'=-3e^{-3y}\sin3x+8x+i(3e^{-3y}\cos3x+8y)$$이다.`},
+      {t:R`$y=0$`, b:R`$y=0$을 대입하면 $f'(x)=-3\sin3x+8x+3i\cos3x=3ie^{3ix}+8x$이고, 항등정리에 의하여 $f'(z)=3ie^{3iz}+8z$이다. 따라서 $f''=-9e^{3iz}+8$이다.`}
     ]}
   ],
   answer:R`$a=3$, $b=4$, $f''\!\left(\dfrac\pi2\right)=8+9i$`,
@@ -373,8 +376,7 @@ $$f(z)=e^{-3y}\cos(ax)+bx^2-4y^2+iv(x,y)$$
   kind:'서술형',
   title:R`$v=e^{-y}(x\cos x-y\sin x)$, $\oint_C -yu\,dx+xu\,dy=6\pi$ → $f(0)$과 $u$`,
   problem:R`실숫값을 갖는 두 함수 $u(x,y)$, $v(x,y)=e^{-y}(x\cos x-y\sin x)$와 복소수 $z=x+iy$ ($x,y$는 실수)에 대하여, $f(z)=u(x,y)+iv(x,y)$가 정함수(entire function)이다. 곡선 $C$가 $x=\cos t$, $y=\sin t$ $(0\le t\le2\pi)$로 정의된 원일 때,
-$$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$
-이다. $f(0)$의 값과 함수 $u(x,y)$를 각각 풀이 과정과 함께 쓰시오. [4점]
+$$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$이다. $f(0)$의 값과 함수 $u(x,y)$를 각각 풀이 과정과 함께 쓰시오. [4점]
 ※ 다음 정리는 필요하면 증명 없이 사용할 수 있다.
 복소평면의 열린 집합 $D$에서 해석적인 함수 $f:D\to\mathbb C$에 대하여, $r>0$이고 $\{z\in\mathbb C\mid|z-z_0|\le r\}\subset D$이면 $f(z_0)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(z_0+re^{it})\,dt$이다.`,
   idea: R`$v(x,0)=x\cos x$. $ze^{iz}$의 허부가 $e^{-y}(x\sin x+y\cos x)$, 실부가 $e^{-y}(x\cos x-y\sin x)=v$ → $f=ize^{iz}+c$ ($c$ 실수). 단위원에서 $-y\,dx+x\,dy=dt$ → $\int_0^{2\pi}u\,dt=6\pi$ → 평균값 성질의 실부: $2\pi u(0,0)=6\pi$, $u(0,0)=3$. $v(0,0)=0$ → $f(0)=3$, $u=3-e^{-y}(x\sin x+y\cos x)$.`,
@@ -389,16 +391,17 @@ $$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$
   concepts:[C.meanval, C.cr, C.harmconj],
   methods:[
     {name:'평균값 성질 → 닫힌 꼴', steps:[
-      {t:'선적분 정리', b:R`$x=\cos t$, $y=\sin t$: $dx=-\sin t\,dt$, $dy=\cos t\,dt$ → $-y\,dx+x\,dy=(\sin^2t+\cos^2t)dt=dt$. 따라서 $\int_0^{2\pi}u(\cos t,\sin t)\,dt=6\pi$.`,
+      {t:'선적분 정리', b:R`$x=\cos t$, $y=\sin t$이면 $dx=-\sin t\,dt$, $dy=\cos t\,dt$이므로 $-y\,dx+x\,dy=(\sin^2t+\cos^2t)dt=dt$이다. 따라서 주어진 조건은 $\int_0^{2\pi}u(\cos t,\sin t)\,dt=6\pi$이다.`,
        why:R`주어진 정리는 원 위의 "$dt$ 적분"이에요. 선적분을 $dt$ 적분으로 바꿔야 정리를 쓸 수 있어서, 단위원에서 $x\,dy-y\,dx=dt$가 되는 것을 먼저 보여요.`},
-      {t:R`$f(0)$`, b:R`정리에서 $z_0=0$, $r=1$: $f(0)=\frac1{2\pi}\int_0^{2\pi}f(e^{it})dt$. 실부만 보면 $u(0,0)=\frac1{2\pi}\cdot6\pi=3$. $v(0,0)=e^0(0-0)=0$ → $f(0)=3$.`},
-      {t:R`$f$의 닫힌 꼴`, b:R`$ze^{iz}=(x+iy)e^{-y}(\cos x+i\sin x)=e^{-y}(x\cos x-y\sin x)+ie^{-y}(x\sin x+y\cos x)$. 실부가 바로 $v$예요. $i$를 곱하면 실부·허부가 자리를 바꿔요: $ize^{iz}=-e^{-y}(x\sin x+y\cos x)+i\,e^{-y}(x\cos x-y\sin x)$. 허부가 $v$와 같아요.`,
+      {t:R`$f(0)$`, b:R`주어진 정리에서 $z_0=0$, $r=1$이라 하면 $f(0)=\frac1{2\pi}\int_0^{2\pi}f(e^{it})dt$이다. 실수부를 비교하면 $u(0,0)=\frac1{2\pi}\cdot6\pi=3$이다. 또 $v(0,0)=e^0(0-0)=0$이므로 $f(0)=3$이다.`},
+      {t:R`$f$의 닫힌 꼴`, b:R`$$ze^{iz}=(x+iy)e^{-y}(\cos x+i\sin x)=e^{-y}(x\cos x-y\sin x)+ie^{-y}(x\sin x+y\cos x)$$이므로 $ze^{iz}$의 실수부가 $v$이다. 여기에 $i$를 곱하면
+$$ize^{iz}=-e^{-y}(x\sin x+y\cos x)+i\,e^{-y}(x\cos x-y\sin x)$$이므로 $ize^{iz}$의 허수부가 $v$와 같다. 따라서 $f(z)-ize^{iz}$는 허수부가 0인 정함수이므로 상수 $c$이다.`,
        why:R`정함수는 허부가 같으면 실수 상수 차이밖에 없어요($g=f-ize^{iz}$는 허부가 0인 정함수 → CR로 상수). 그래서 $f=ize^{iz}+c$, $c$는 실수.`},
-      {t:R`$u$`, b:R`$f(0)=c=3$ → $f=ize^{iz}+3$, $u=3-e^{-y}(x\sin x+y\cos x)$.`}
+      {t:R`$u$`, b:R`$f(0)=c=3$이므로 $f(z)=ize^{iz}+3$이고, $u(x,y)=3-e^{-y}(x\sin x+y\cos x)$이다.`}
     ]},
     {name:'CR 방정식으로 직접 $u$', steps:[
-      {t:R`$u_x=v_y$`, b:R`$v_y=e^{-y}(-x\cos x+y\sin x-\sin x)$. $u_y=-v_x=-e^{-y}(\cos x-x\sin x-y\cos x)$.`},
-      {t:'적분·검산', b:R`$u=-e^{-y}(x\sin x+y\cos x)+c$를 미분하면 두 식을 모두 만족 ✓. $c=u(0,0)=3$.`}
+      {t:R`$u_x=v_y$`, b:R`$v=e^{-y}(x\cos x-y\sin x)$에서 $v_y=e^{-y}(-x\cos x+y\sin x-\sin x)$이고, 코시–리만 방정식에 의하여 $u_x=v_y$, $u_y=-v_x=-e^{-y}(\cos x-x\sin x-y\cos x)$이다.`},
+      {t:'적분·검산', b:R`$u=-e^{-y}(x\sin x+y\cos x)+c$를 미분하면 위의 두 식을 모두 만족한다. $c=u(0,0)=3$이므로 같은 결과를 얻는다.`}
     ]}
   ],
   answer:R`$f(0)=3$, $u(x,y)=3-e^{-y}(x\sin x+y\cos x)$`,
@@ -413,8 +416,7 @@ $$\int_C -yu(x,y)\,dx+xu(x,y)\,dy=6\pi$$
   kind:'서술형',
   title:R`$f=\frac1{(z^2-(2-2i)z+1-2i)(z^2-2z+1)}$의 모든 유수, $\oint_{C(2)}f$, $\oint_{C(3)}f$`,
   problem:R`복소함수
-$$f(z)=\frac{1}{\left(z^2-(2-2i)z+1-2i\right)\left(z^2-2z+1\right)}$$
-에 대하여 모든 특이점(singular point)에 대한 유수(residue)를 풀이 과정과 함께 쓰시오. 또한 복소평면에서 중심이 원점이고 반지름의 길이가 $r$인 원을 시계반대방향으로 한 바퀴 도는 곡선을 $C(r)$이라 할 때, $\displaystyle\int_{C(2)}f(z)\,dz$와 $\displaystyle\int_{C(3)}f(z)\,dz$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
+$$f(z)=\frac{1}{\left(z^2-(2-2i)z+1-2i\right)\left(z^2-2z+1\right)}$$에 대하여 모든 특이점(singular point)에 대한 유수(residue)를 풀이 과정과 함께 쓰시오. 또한 복소평면에서 중심이 원점이고 반지름의 길이가 $r$인 원을 시계반대방향으로 한 바퀴 도는 곡선을 $C(r)$이라 할 때, $\displaystyle\int_{C(2)}f(z)\,dz$와 $\displaystyle\int_{C(3)}f(z)\,dz$의 값을 각각 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$z^2-(2-2i)z+1-2i=(z-1)(z-1+2i)$ → $f=\frac1{(z-1)^3(z-1+2i)}$. $z=1$: 3차 극, 유수 $\frac12\left(\frac1{z-1+2i}\right)''\Big|_{1}=\frac1{(2i)^3}=\frac i8$. $z=1-2i$: 단순극, 유수 $\frac1{(-2i)^3}=-\frac i8$. $|1-2i|=\sqrt5$ → $C(2)$ 안엔 $z=1$만: $2\pi i\cdot\frac i8=-\frac\pi4$. $C(3)$엔 둘 다: 합 0 → $0$.`,
   flow:[
     {k:'calc', t:'z² − (2−2i)z + 1 − 2i = (z − 1)(z − 1 + 2i)', d:'z = 1 대입 시 0'},
@@ -427,15 +429,18 @@ $$f(z)=\frac{1}{\left(z^2-(2-2i)z+1-2i\right)\left(z^2-2z+1\right)}$$
   concepts:[C.resthm, C.ressum],
   methods:[
     {name:'인수분해 → 극의 유수', steps:[
-      {t:'인수분해', b:R`$z=1$ 대입: $1-(2-2i)+1-2i=0$ → $(z-1)$이 인수. 두 근의 합 $2-2i$ → 다른 근 $1-2i$. $f=\frac1{(z-1)^3(z-(1-2i))}$.`,
+      {t:'인수분해', b:R`$p(z)=z^2-(2-2i)z+1-2i$라 하자. $p(1)=1-(2-2i)+1-2i=0$이므로 $z-1$은 $p(z)$의 인수이다. 두 근의 합이 $2-2i$이므로 나머지 근은 $1-2i$이고, $p(z)=(z-1)(z-1+2i)$이다. 또 $z^2-2z+1=(z-1)^2$이므로
+$$f(z)=\frac1{(z-1)^3(z-(1-2i))}$$이다. 따라서 $f$의 특이점은 3차 극 $z=1$과 단순극 $z=1-2i$이다.`,
        why:R`두 번째 이차식 $(z-1)^2$와 공통인 근이 있는지 먼저 대입해 보는 게 요령이에요. 공통근이 있으면 극의 차수가 올라가 유수 계산법이 바뀌어요.`},
-      {t:R`$z=1$ (3차 극)`, b:R`$g(z)=(z-1+2i)^{-1}$, $g''(z)=2(z-1+2i)^{-3}$. $\mathrm{Res}_{1}f=\frac{g''(1)}{2!}=\frac1{(2i)^3}=\frac1{-8i}=\frac i8$.`,
+      {t:R`$z=1$ (3차 극)`, b:R`$g(z)=(z-1+2i)^{-1}$이라 하면 $g$는 $z=1$ 근방에서 해석적이고 $f=\frac{g}{(z-1)^3}$이므로 $\mathrm{Res}_{z=1}f=\frac{g''(1)}{2!}$이다. $g''(z)=2(z-1+2i)^{-3}$이므로
+$$\mathrm{Res}_{z=1}f=\frac1{(2i)^3}=\frac1{-8i}=\frac i8$$이다.`,
        why:R`$m$차 극에서는 $(z-z_0)^mf$를 $m-1$번 미분해 $(m-1)!$로 나눠요. 여기선 $m=3$이라 2번 미분, $2!$로 나눠요.`},
-      {t:R`$z=1-2i$ (단순극)`, b:R`$\mathrm{Res}=\frac1{(z-1)^3}\Big|_{1-2i}=\frac1{(-2i)^3}=\frac1{8i}=-\frac i8$.`},
-      {t:'적분', b:R`$|1|=1$, $|1-2i|=\sqrt5\approx2.24$. $C(2)$: $z=1$만 내부 → $2\pi i\cdot\frac i8=-\frac\pi4$. $C(3)$: 둘 다 내부 → $2\pi i\left(\frac i8-\frac i8\right)=0$.`}
+      {t:R`$z=1-2i$ (단순극)`, b:R`$z=1-2i$는 단순극이므로
+$$\mathrm{Res}_{z=1-2i}f=\lim_{z\to1-2i}(z-1+2i)f(z)=\frac1{(-2i)^3}=\frac1{8i}=-\frac i8$$이다.`},
+      {t:'적분', b:R`$|1|=1$, $|1-2i|=\sqrt5\approx2.24$이다. $C(2)$의 내부에는 $z=1$만 있으므로 유수 정리에 의하여 $\int_{C(2)}f\,dz=2\pi i\cdot\frac i8=-\frac\pi4$이다. $C(3)$의 내부에는 두 극이 모두 있으므로 $\int_{C(3)}f\,dz=2\pi i\left(\frac i8-\frac i8\right)=0$이다.`}
     ]},
     {name:'유수 총합으로 검산', steps:[
-      {t:'차수', b:R`분모 4차, 분자 0차 → 모든 유수의 합 $=0$. 실제로 $\frac i8+\left(-\frac i8\right)=0$ ✓. 그래서 모든 극을 감싸는 $C(3)$ 적분은 계산 없이 0.`}
+      {t:'차수', b:R`(검산) 분모는 4차, 분자는 0차이므로 모든 유수의 합은 0이다. 실제로 $\frac i8+\left(-\frac i8\right)=0$이고, 따라서 모든 극을 감싸는 $C(3)$ 위의 적분은 0이다.`}
     ]}
   ],
   answer:R`$\mathrm{Res}_{z=1}f=\dfrac i8$, $\mathrm{Res}_{z=1-2i}f=-\dfrac i8$; $\displaystyle\int_{C(2)}f\,dz=-\frac\pi4$, $\displaystyle\int_{C(3)}f\,dz=0$`,
@@ -448,8 +453,7 @@ $$f(z)=\frac{1}{\left(z^2-(2-2i)z+1-2i\right)\left(z^2-2z+1\right)}$$
   kind:'서술형',
   title:R`$\oint_{|z-i|=2}\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$`,
   problem:R`복소평면에서 중심이 $i$이고 반지름의 길이가 $2$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분
-$$\int_C\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$$
-의 값을 풀이 과정과 함께 쓰시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [4점]`,
+$$\int_C\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$$의 값을 풀이 과정과 함께 쓰시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [4점]`,
   idea: R`해석적 부분은 유수 정리: 내부 극 $2i$ ($|2i-i|=1<2$), $-6i$는 외부 → $2\pi i\cdot\frac{4e^2}{8i}=\pi e^2$. $\bar z$ 부분은 해석적이 아니라 따로: $\oint\bar z\,dz=2i\times$넓이 $=8\pi i$. 합 $\pi e^2+8\pi i$.`,
   flow:[
     {k:'calc', t:'극 2i: |2i − i| = 1 < 2 (내부), −6i: 7 > 2 (외부)', d:''},
@@ -461,13 +465,13 @@ $$\int_C\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$$
   concepts:[C.resthm, C.zbarint],
   methods:[
     {name:'유수 정리 + 넓이 공식', steps:[
-      {t:'해석적 부분', b:R`극 $2i$(내부), $-6i$(외부). $\mathrm{Res}_{2i}=\frac{4e^{-i(2i)}}{2i+6i}=\frac{4e^2}{8i}$ → $2\pi i\cdot\frac{e^2}{2i}=\pi e^2$.`},
-      {t:R`$\bar z$ 부분`, b:R`$\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx)$. 앞은 완전미분이라 0, 뒤는 그린 정리로 $2\times$넓이 → $\oint\bar z\,dz=2i\cdot4\pi=8\pi i$.`,
+      {t:'해석적 부분', b:R`$\frac{4e^{-iz}}{(z+6i)(z-2i)}$의 극은 $2i$와 $-6i$이다. $|2i-i|=1<2$이므로 $2i$는 $C$의 내부에 있고, $|-6i-i|=7>2$이므로 $-6i$는 외부에 있다. $\mathrm{Res}_{2i}=\frac{4e^{-i(2i)}}{2i+6i}=\frac{4e^2}{8i}$이므로 유수 정리에 의하여 이 부분의 적분은 $2\pi i\cdot\frac{e^2}{2i}=\pi e^2$이다.`},
+      {t:R`$\bar z$ 부분`, b:R`$\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx)$이다. 앞부분은 완전미분이므로 닫힌곡선 위의 적분이 0이고, 뒷부분은 그린 정리에 의하여 $C$로 둘러싸인 넓이의 2배이다. 따라서 $\oint_C\bar z\,dz=2i\cdot4\pi=8\pi i$이다.`,
        why:R`$\bar z$는 코시–리만을 만족하지 않아(비해석) 유수 정리를 쓸 수 없어요. 두 항을 분리해 각자 맞는 도구로 처리하는 게 핵심이에요.`},
-      {t:'합', b:R`$\pi e^2+8\pi i$.`}
+      {t:'합', b:R`따라서 구하는 값은 $\pi e^2+8\pi i$이다.`}
     ]},
     {name:R`$\bar z$를 원 위에서 바꾸기`, steps:[
-      {t:'치환', b:R`$|z-i|=2$이면 $(z-i)\overline{(z-i)}=4$ → $\bar z+i=\frac4{z-i}$ → $\bar z=\frac4{z-i}-i$. $\oint\left(\frac4{z-i}-i\right)dz=4\cdot2\pi i-0=8\pi i$ ✓`,
+      {t:'치환', b:R`$|z-i|=2$이면 $(z-i)\overline{(z-i)}=4$이므로 $\bar z+i=\frac4{z-i}$, 즉 $\bar z=\frac4{z-i}-i$이다. 따라서 $\oint_C\bar z\,dz=\oint_C\left(\frac4{z-i}-i\right)dz=4\cdot2\pi i-0=8\pi i$이다.`,
        why:R`곡선 위에서만 성립하는 식으로 $\bar z$를 해석함수로 바꾸면 유수 정리를 쓸 수 있어요. 원 위의 $\bar z$ 적분에서 자주 쓰는 기술이에요.`}
     ]}
   ],
@@ -492,15 +496,18 @@ $$\int_C\left\{\frac{4e^{-iz}}{(z+6i)(z-2i)}+\bar z\right\}dz$$
   concepts:[C.jordan, C.resthm],
   methods:[
     {name:'반원 경로 + 조던 부등식', steps:[
-      {t:'크기 추정', b:R`$z=Re^{it}$, $dz=iRe^{it}dt$. $|e^{ibz}|=|e^{ibR\cos t}|e^{-bR\sin t}=e^{-bR\sin t}$. $R>a$에서 $|z^2+a^2|\ge R^2-a^2$.
-$$\left|\int_{C_R}\right|\le\frac{R\cdot R}{R^2-a^2}\int_0^\pi e^{-bR\sin t}dt$$`},
-      {t:'조던 부등식', b:R`$\int_0^\pi e^{-bR\sin t}dt=2\int_0^{\pi/2}e^{-bR\sin t}dt\le2\int_0^{\pi/2}e^{-2bRt/\pi}dt<\frac{\pi}{bR}$. 따라서 $\left|\int_{C_R}\right|<\frac{\pi R}{b(R^2-a^2)}\to0$.`,
+      {t:'크기 추정', b:R`$z=Re^{it}$이면 $dz=iRe^{it}dt$이고 $|e^{ibz}|=|e^{ibR\cos t}|e^{-bR\sin t}=e^{-bR\sin t}$이다. $R>a$이면 $|z^2+a^2|\ge R^2-a^2$이므로
+$$\left|\int_{C_R}\frac{ze^{ibz}}{z^2+a^2}dz\right|\le\frac{R\cdot R}{R^2-a^2}\int_0^\pi e^{-bR\sin t}dt$$이다.`},
+      {t:'조던 부등식', b:R`$0\le t\le\frac\pi2$에서 $\sin t\ge\frac{2t}\pi$(조던 부등식)이므로
+$$\int_0^\pi e^{-bR\sin t}dt=2\int_0^{\pi/2}e^{-bR\sin t}dt\le2\int_0^{\pi/2}e^{-2bRt/\pi}dt<\frac{\pi}{bR}$$이다. 따라서 $\left|\int_{C_R}\right|<\frac{\pi R}{b(R^2-a^2)}\to0$이다.`,
        why:R`ML 부등식만 쓰면 $\frac{R\cdot\pi R}{R^2-a^2}\to\pi$로 0이 안 나와요. 분자가 $z$(1차)라 분모와 차수 차이가 1뿐이기 때문이에요. 그래서 $e^{ibz}$의 감쇠를 조던 부등식으로 정밀하게 써야 해요.`},
-      {t:'유수', b:R`상반평면의 극은 $ia$ (단순). $\mathrm{Res}_{ia}=\frac{ze^{ibz}}{2z}\Big|_{ia}=\frac{e^{ib\cdot ia}}2=\frac{e^{-ab}}2$.`},
-      {t:'실적분', b:R`$\int_{-R}^R+\int_{C_R}=2\pi i\cdot\frac{e^{-ab}}2$, $R\to\infty$: $\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx=\pi i\,e^{-ab}$.`}
+      {t:'유수', b:R`상반평면에 있는 피적분함수의 극은 단순극 $ia$뿐이고
+$$\mathrm{Res}_{z=ia}=\frac{ze^{ibz}}{2z}\Big|_{z=ia}=\frac{e^{ib\cdot ia}}2=\frac{e^{-ab}}2$$이다.`},
+      {t:'실적분', b:R`선분 $[-R,R]$과 $C_R$로 이루어진 닫힌곡선에 유수 정리를 적용하면 $\int_{-R}^R+\int_{C_R}=2\pi i\cdot\frac{e^{-ab}}2$이다. $R\to\infty$로 보내면
+$$\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx=\pi i\,e^{-ab}$$이다.`}
     ]},
     {name:'실부·허부로 검산', steps:[
-      {t:'대칭', b:R`$\frac{x\cos bx}{x^2+a^2}$은 홀함수 → 실부 0 ✓. 허부 $\int\frac{x\sin bx}{x^2+a^2}dx=\pi e^{-ab}$ (잘 알려진 값) ✓`}
+      {t:'대칭', b:R`(검산) $\frac{x\cos bx}{x^2+a^2}$은 기함수이므로 실수부의 적분은 0이고, 허수부 $\int\frac{x\sin bx}{x^2+a^2}dx=\pi e^{-ab}$는 잘 알려진 값과 일치한다.`}
     ]}
   ],
   answer:R`$\displaystyle\int_{-\infty}^\infty\frac{xe^{ibx}}{x^2+a^2}dx=\pi i\,e^{-ab}$`,
@@ -513,8 +520,7 @@ $$\left|\int_{C_R}\right|\le\frac{R\cdot R}{R^2-a^2}\int_0^\pi e^{-bR\sin t}dt$$
   kind:'서술형',
   title:R`[서술형 2번] $T(f)=\oint_{|z|=1}f\,dz$의 선형성, $\ker T$의 기저, $T^{-1}(2)$`,
   problem:R`(2014학년도 전공B 서술형 2번) 다음 4개의 복소함수
-$$f_1(z)=z,\quad f_2(z)=\bar z,\quad f_3(z)=e^z,\quad f_4(z)=e^{\bar z}$$
-로 생성되는 복소 벡터 공간 $\{a_1f_1+a_2f_2+a_3f_3+a_4f_4\mid a_1,a_2,a_3,a_4\in\mathbb C\}$를 $V$라 하자. 여기서 $\bar z$는 $z$의 켤레복소수이다. 복소평면 $\mathbb C$ 상의 시계반대방향의 단위원 $C:|z|=1$에 대하여 사상(map) $T:V\to\mathbb C$를 $T(f)=\displaystyle\int_Cf(z)\,dz$로 정의하자.
+$$f_1(z)=z,\quad f_2(z)=\bar z,\quad f_3(z)=e^z,\quad f_4(z)=e^{\bar z}$$로 생성되는 복소 벡터 공간 $\{a_1f_1+a_2f_2+a_3f_3+a_4f_4\mid a_1,a_2,a_3,a_4\in\mathbb C\}$를 $V$라 하자. 여기서 $\bar z$는 $z$의 켤레복소수이다. 복소평면 $\mathbb C$ 상의 시계반대방향의 단위원 $C:|z|=1$에 대하여 사상(map) $T:V\to\mathbb C$를 $T(f)=\displaystyle\int_Cf(z)\,dz$로 정의하자.
 $T$가 선형사상임을 증명하시오. 선형사상 $T$의 핵(kernel) $\ker(T)$의 기저를 구하고, $\ker(T)$를 이용하여 $T^{-1}(2)=\{f\in V\mid T(f)=2\}$를 나타내시오. [10점]`,
   idea: R`적분의 선형성 → $T$ 선형. $|z|=1$에서 $\bar z=\frac1z$: $T(f_1)=T(f_3)=0$ (코시), $T(f_2)=\oint\frac{dz}z=2\pi i$, $T(f_4)=\oint e^{1/z}dz=2\pi i\cdot1$. $T(f)=2\pi i(a_2+a_4)$ → $\ker T=\mathrm{span}\{z,e^z,\bar z-e^{\bar z}\}$, $T^{-1}(2)=-\frac i\pi\bar z+\ker T$.`,
   flow:[
@@ -528,11 +534,14 @@ $T$가 선형사상임을 증명하시오. 선형사상 $T$의 핵(kernel) $\ker
   concepts:[C.resthm, C.laurentres],
   methods:[
     {name:'기저별 값 → 핵 → 해집합', steps:[
-      {t:'선형성', b:R`$f,g\in V$, $\alpha\in\mathbb C$: $T(\alpha f+g)=\int_C(\alpha f+g)dz=\alpha\int_Cf\,dz+\int_Cg\,dz=\alpha T(f)+T(g)$. $\blacksquare$`},
-      {t:'기저 값', b:R`$z$, $e^z$는 정함수 → 코시 정리로 $T(f_1)=T(f_3)=0$. $C$ 위에서 $\bar z=\frac1z$ → $T(f_2)=\oint\frac{dz}{z}=2\pi i$. $T(f_4)=\oint e^{1/z}dz$, $e^{1/z}=\sum\frac{1}{n!z^n}$의 $z^{-1}$ 계수 1 → $2\pi i$.`,
+      {t:'선형성', b:R`$f,g\in V$, $\alpha\in\mathbb C$이면 적분의 선형성에 의하여
+$$T(\alpha f+g)=\int_C(\alpha f+g)dz=\alpha\int_Cf\,dz+\int_Cg\,dz=\alpha T(f)+T(g)$$이므로 $T$는 선형사상이다. $\blacksquare$`},
+      {t:'기저 값', b:R`$z$와 $e^z$는 정함수이므로 코시 적분 정리에 의하여 $T(f_1)=T(f_3)=0$이다. $C$ 위에서 $\bar z=\frac1z$이므로 $T(f_2)=\oint\frac{dz}{z}=2\pi i$이다. 또 $T(f_4)=\oint e^{1/z}dz$이고 $e^{1/z}=\sum\frac{1}{n!z^n}$의 $z^{-1}$ 계수가 1이므로 $T(f_4)=2\pi i$이다.`,
        why:R`$\bar z$, $e^{\bar z}$는 해석적이 아니지만, 곡선 위에서는 $\bar z=\frac1z$라 해석함수(원점에서만 특이)로 바꿀 수 있어요. 적분은 곡선 위 값만 쓰니 이 치환이 정당해요.`},
-      {t:'핵', b:R`$T(f)=2\pi i(a_2+a_4)=0$ ⇔ $a_4=-a_2$. $\ker T=\{a_1z+a_3e^z+a_2(\bar z-e^{\bar z})\}$, 기저 $\{z,\ e^z,\ \bar z-e^{\bar z}\}$ (차원정리 $4-1=3$과 일치).`},
-      {t:R`$T^{-1}(2)$`, b:R`특수해: $T(c\bar z)=2\pi ic=2$ → $c=\frac1{\pi i}=-\frac i\pi$. $T^{-1}(2)=-\frac i\pi\bar z+\ker T=\left\{-\frac i\pi\bar z+b_1z+b_2e^z+b_3(\bar z-e^{\bar z})\mid b_j\in\mathbb C\right\}$.`,
+      {t:'핵', b:R`$f=a_1f_1+a_2f_2+a_3f_3+a_4f_4$이면 $T(f)=2\pi i(a_2+a_4)$이므로 $T(f)=0$인 것은 $a_4=-a_2$인 것과 동치이다. 따라서
+$$\ker T=\{a_1z+a_3e^z+a_2(\bar z-e^{\bar z})\}$$이고 기저는 $\{z,\ e^z,\ \bar z-e^{\bar z}\}$이다. 이는 차원정리 $4-1=3$과 일치한다.`},
+      {t:R`$T^{-1}(2)$`, b:R`$T(c\bar z)=2\pi ic=2$에서 $c=\frac1{\pi i}=-\frac i\pi$이므로 $-\frac i\pi\bar z$는 $T(f)=2$의 한 해이다. 따라서
+$$T^{-1}(2)=-\frac i\pi\bar z+\ker T=\left\{-\frac i\pi\bar z+b_1z+b_2e^z+b_3(\bar z-e^{\bar z})\mid b_j\in\mathbb C\right\}$$이다.`,
        why:R`선형사상의 역상은 "특수해 하나 + 핵" 꼴이에요(연립방정식 해집합과 같은 구조). 문제가 "$\ker T$를 이용하여"라고 한 이유예요.`}
     ]}
   ],
@@ -547,8 +556,7 @@ $T$가 선형사상임을 증명하시오. 선형사상 $T$의 핵(kernel) $\ker
   kind:'기입형',
   title:R`$f=(x^ny+xy^n+x+y)+iv$가 $z=1$에서 해석적인 $n$과 $f'(1)$`,
   problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
-$$f(z)=(x^ny+xy^n+x+y)+iv(x,y)$$
-가 $z=1$에서 해석적(analytic)이 되도록 하는 자연수 $n$의 값과 이때의 $f'(1)$의 값을 각각 구하시오. (단, $v(x,y)$는 실숫값 함수이다.) [2점]`,
+$$f(z)=(x^ny+xy^n+x+y)+iv(x,y)$$가 $z=1$에서 해석적(analytic)이 되도록 하는 자연수 $n$의 값과 이때의 $f'(1)$의 값을 각각 구하시오. (단, $v(x,y)$는 실숫값 함수이다.) [2점]`,
   idea: R`$z=1$ 근방에서 $u$가 조화: $\Delta u=n(n-1)(x^{n-2}y+xy^{n-2})\equiv0$ → $n=1$. $u=2xy+x+y$, $f'=u_x-iu_y=(2y+1)-i(2x+1)$ → $f'(1)=1-3i$.`,
   flow:[
     {k:'thm',  t:'z = 1에서 해석적 → 그 근방에서 u는 조화', d:''},
@@ -560,13 +568,13 @@ $$f(z)=(x^ny+xy^n+x+y)+iv(x,y)$$
   concepts:[C.analpt, C.harmonic, C.cr],
   methods:[
     {name:R`조화 조건 → $f'=u_x-iu_y$`, steps:[
-      {t:R`$n$`, b:R`$u_{xx}=n(n-1)x^{n-2}y$, $u_{yy}=n(n-1)xy^{n-2}$. $z=1$ 근방(열린 원판)에서 $\Delta u=0$이어야 하는데, $n\ge2$면 $x^{n-2}y+xy^{n-2}$는 그 근방에서 항등적으로 0이 아님 (예: $n=2$이면 $2(x+y)$, $z=1$에서 2) → $n=1$.`,
+      {t:R`$n$`, b:R`$u=x^ny+xy^n+x+y$라 하면 $u_{xx}=n(n-1)x^{n-2}y$, $u_{yy}=n(n-1)xy^{n-2}$이다. $f$가 $z=1$에서 해석적이면 $z=1$의 어떤 근방에서 $\Delta u=0$이어야 한다. $n\ge2$이면 $x^{n-2}y+xy^{n-2}$는 그 근방에서 항등적으로 0이 아니므로(예를 들어 $n=2$이면 $2(x+y)$로 $z=1$에서 2) 조건을 만족하지 않는다. 따라서 $n=1$이다.`,
        why:R`"한 점에서 해석적"은 근방 전체에서 미분가능이라는 뜻이라 조화 조건을 근방 전체에 요구할 수 있어요. 한 점에서만 CR을 만족하는 것("미분가능")과 구분하는 게 핵심이에요.`},
-      {t:R`$f'(1)$`, b:R`$n=1$: $u=2xy+x+y$. $f'=u_x+iv_x=u_x-iu_y=(2y+1)-i(2x+1)$. $(1,0)$: $1-3i$.`,
+      {t:R`$f'(1)$`, b:R`$n=1$이면 $u=2xy+x+y$이다. $f$가 해석적이므로 $f'=u_x+iv_x=u_x-iu_y=(2y+1)-i(2x+1)$이고, $(x,y)=(1,0)$을 대입하면 $f'(1)=1-3i$이다.`,
        why:R`$v$를 구하지 않아도 CR($v_x=-u_y$)로 $f'$을 $u$만으로 쓸 수 있어요. 기입형에서는 이 지름길이 시간을 많이 아껴줘요.`}
     ]},
     {name:'닫힌 꼴로 검산', steps:[
-      {t:R`$f(z)$`, b:R`$2xy=\mathrm{Im}(z^2)$ → $u=\mathrm{Re}(-iz^2)+\mathrm{Re}((1-i)z)$. $f=-iz^2+(1-i)z+ic$, $f'(1)=-2i+1-i=1-3i$ ✓`}
+      {t:R`$f(z)$`, b:R`(검산) $2xy=\mathrm{Im}(z^2)=\mathrm{Re}(-iz^2)$이므로 $u=\mathrm{Re}(-iz^2)+\mathrm{Re}((1-i)z)$이다. 따라서 $f=-iz^2+(1-i)z+ic$이고 $f'(1)=-2i+1-i=1-3i$이다.`}
     ]}
   ],
   answer:R`$n=1$, $f'(1)=1-3i$`,
@@ -579,8 +587,7 @@ $$f(z)=(x^ny+xy^n+x+y)+iv(x,y)$$
   kind:'기입형',
   title:R`$\oint_{|z|=1}\bar z\,dz-\frac1{\bar z}\,d\bar z$`,
   problem:R`복소평면에서 중심이 원점이고 반지름의 길이가 $1$인 원을 시계 반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 적분
-$$\int_C\bar z\,dz-\frac1{\bar z}\,d\bar z$$
-의 값을 구하시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [2점]`,
+$$\int_C\bar z\,dz-\frac1{\bar z}\,d\bar z$$의 값을 구하시오. (단, $\bar z$는 $z$의 켤레복소수이다.) [2점]`,
   idea: R`$z=e^{i\theta}$: $\bar z\,dz=i\,d\theta$ → $2\pi i$. $\frac{d\bar z}{\bar z}=-i\,d\theta$ → $-2\pi i$. 차 $4\pi i$.`,
   flow:[
     {k:'calc', t:'z = e^(iθ), z̄ = e^(−iθ)', d:'0 ≤ θ ≤ 2π'},
@@ -591,13 +598,13 @@ $$\int_C\bar z\,dz-\frac1{\bar z}\,d\bar z$$
   concepts:[C.zbarint],
   methods:[
     {name:'매개변수화', steps:[
-      {t:'첫째 항', b:R`$\int_0^{2\pi}e^{-i\theta}\cdot ie^{i\theta}d\theta=2\pi i$.`},
-      {t:'둘째 항', b:R`$d\bar z=-ie^{-i\theta}d\theta$ → $\int_0^{2\pi}\frac{-ie^{-i\theta}}{e^{-i\theta}}d\theta=-2\pi i$.`,
+      {t:'첫째 항', b:R`$z=e^{i\theta}$ ($0\le\theta\le2\pi$)로 매개화하면 $\bar z=e^{-i\theta}$, $dz=ie^{i\theta}d\theta$이므로 $\int_C\bar z\,dz=\int_0^{2\pi}e^{-i\theta}\cdot ie^{i\theta}d\theta=2\pi i$이다.`},
+      {t:'둘째 항', b:R`$d\bar z=-ie^{-i\theta}d\theta$이므로 $\int_C\frac1{\bar z}d\bar z=\int_0^{2\pi}\frac{-ie^{-i\theta}}{e^{-i\theta}}d\theta=-2\pi i$이다.`,
        why:R`$d\bar z$는 $dz$가 아니에요. $\bar z(\theta)=e^{-i\theta}$를 $\theta$로 미분해 $-ie^{-i\theta}d\theta$로 써야 해요. $\bar z$는 반대 방향으로 도는 원이라 $\oint\frac{d\bar z}{\bar z}=-2\pi i$.`},
-      {t:'답', b:R`$2\pi i-(-2\pi i)=4\pi i$.`}
+      {t:'답', b:R`따라서 구하는 값은 $2\pi i-(-2\pi i)=4\pi i$이다.`}
     ]},
     {name:R`$\bar z=\frac1z$ 치환`, steps:[
-      {t:'변환', b:R`$|z|=1$에서 $\bar z=\frac1z$, $d\bar z=-\frac{dz}{z^2}$. 첫째 $\oint\frac{dz}z=2\pi i$, 둘째 $\oint z\cdot\left(-\frac{dz}{z^2}\right)=-2\pi i$ → $4\pi i$ ✓`}
+      {t:'변환', b:R`$|z|=1$에서 $\bar z=\frac1z$이고 $d\bar z=-\frac{dz}{z^2}$이다. 따라서 첫째 적분은 $\oint\frac{dz}z=2\pi i$, 둘째 적분은 $\oint z\cdot\left(-\frac{dz}{z^2}\right)=-2\pi i$이고, 구하는 값은 $4\pi i$이다.`}
     ]}
   ],
   answer:R`$4\pi i$`,
@@ -610,10 +617,8 @@ $$\int_C\bar z\,dz-\frac1{\bar z}\,d\bar z$$
   kind:'기입형',
   title:R`위쪽 반원 + 실선분 $C$ 위 $\int_C(x^2-y^2-y)+i(2xy-x)\,dz$`,
   problem:R`복소평면에서 곡선 $C$가
-$$C:z(t)=\begin{cases}e^{i\pi t}, & 0\le t\le1\\ t-2, & 1<t\le3\end{cases}$$
-일 때, 복소적분
-$$\int_C(x^2-y^2-y)+i(2xy-x)\,dz$$
-의 값을 구하시오. (단, $x,y$는 실수이고 $z=x+iy$는 복소수이다.) [2점]`,
+$$C:z(t)=\begin{cases}e^{i\pi t}, & 0\le t\le1\\ t-2, & 1<t\le3\end{cases}$$일 때, 복소적분
+$$\int_C(x^2-y^2-y)+i(2xy-x)\,dz$$의 값을 구하시오. (단, $x,y$는 실수이고 $z=x+iy$는 복소수이다.) [2점]`,
   idea: R`피적분함수 $=z^2-i\bar z$. $C$는 위쪽 반원판의 경계(반시계, 닫힘). $\oint z^2=0$, $\oint\bar z\,dz=2i\cdot\frac\pi2=\pi i$ → $0-i\cdot\pi i=\pi$.`,
   flow:[
     {k:'calc', t:'(x² − y²) + i·2xy = z², −y − ix = −i(x − iy) = −iz̄', d:''},
@@ -625,13 +630,13 @@ $$\int_C(x^2-y^2-y)+i(2xy-x)\,dz$$
   concepts:[C.cauchy, C.zbarint],
   methods:[
     {name:R`$z^2-i\bar z$로 분해`, steps:[
-      {t:'변형', b:R`$z^2=(x^2-y^2)+2ixy$, $i\bar z=i(x-iy)=y+ix$ → 피적분함수 $=z^2-i\bar z$.`,
+      {t:'변형', b:R`$z^2=(x^2-y^2)+2ixy$이고 $i\bar z=i(x-iy)=y+ix$이므로 피적분함수는 $z^2-i\bar z$이다.`,
        why:R`$x,y$로 주어진 식은 먼저 $z$와 $\bar z$로 다시 써 봐요. 해석적인 부분($z^2$)과 아닌 부분($\bar z$)이 갈라져서 각각 맞는 도구를 쓸 수 있어요.`},
-      {t:'곡선', b:R`$t:0\to1$ 위쪽 반원 $1\to-1$, $t:1\to3$ 실축 $-1\to1$. 시작=끝 → 반원판을 반시계로 도는 닫힌 곡선.`},
-      {t:'계산', b:R`$\oint z^2dz=0$. $\oint\bar z\,dz$: 반원 $\int_0^1e^{-i\pi t}\cdot i\pi e^{i\pi t}dt=i\pi$, 실축 $\int_{-1}^1x\,dx=0$ → $i\pi$. 결과 $0-i(i\pi)=\pi$.`}
+      {t:'곡선', b:R`$t$가 $0$에서 $1$까지 변할 때 $z$는 위쪽 반원을 따라 $1$에서 $-1$로 가고, $t$가 $1$에서 $3$까지 변할 때 실축을 따라 $-1$에서 $1$로 간다. 따라서 $C$는 반원판의 경계를 시계반대방향으로 한 바퀴 도는 닫힌곡선이다.`},
+      {t:'계산', b:R`$z^2$은 정함수이므로 $\oint z^2dz=0$이다. $\oint\bar z\,dz$는 반원 부분이 $\int_0^1e^{-i\pi t}\cdot i\pi e^{i\pi t}dt=i\pi$, 실축 부분이 $\int_{-1}^1x\,dx=0$이므로 $i\pi$이다. 따라서 구하는 값은 $0-i(i\pi)=\pi$이다.`}
     ]},
     {name:'넓이 공식', steps:[
-      {t:'검산', b:R`$\oint\bar z\,dz=2i\times\frac\pi2=\pi i$ ✓`}
+      {t:'검산', b:R`(검산) 넓이 공식에 의하여 $\oint\bar z\,dz=2i\times\frac\pi2=\pi i$이다.`}
     ]}
   ],
   answer:R`$\pi$`,
@@ -645,8 +650,7 @@ $$\int_C(x^2-y^2-y)+i(2xy-x)\,dz$$
   kind:'기입형',
   title:R`편각원리: $\oint_{C(2)}\frac{f'}{f}$와 $\oint_{C(r)}\frac{f'}{f}=0$인 양의 정수 $r$의 개수`,
   problem:R`복소함수
-$$f(z)=\frac{(z-i+1)^5(z+1+i)^4}{z^6(z-1+4i)^3(z-9+2i)^5}e^z$$
-과 복소평면에 중심이 원점이고 반지름의 길이가 $r$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C(r)$이 있다. 선적분 $\displaystyle\int_{C(2)}\frac{f'(z)}{f(z)}dz$의 값을 구하시오. 또한 $\displaystyle\int_{C(r)}\frac{f'(z)}{f(z)}dz=0$을 만족시키는 양의 정수 $r$의 개수를 구하시오. [2점]`,
+$$f(z)=\frac{(z-i+1)^5(z+1+i)^4}{z^6(z-1+4i)^3(z-9+2i)^5}e^z$$과 복소평면에 중심이 원점이고 반지름의 길이가 $r$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C(r)$이 있다. 선적분 $\displaystyle\int_{C(2)}\frac{f'(z)}{f(z)}dz$의 값을 구하시오. 또한 $\displaystyle\int_{C(r)}\frac{f'(z)}{f(z)}dz=0$을 만족시키는 양의 정수 $r$의 개수를 구하시오. [2점]`,
   idea: R`영점 $-1+i$(5차), $-1-i$(4차), 모두 $|\cdot|=\sqrt2$. 극점 $0$(6차), $1-4i$(3차, $\sqrt{17}$), $9-2i$(5차, $\sqrt{85}$). $C(2)$: $Z-P=9-6=3$ → $6\pi i$. $Z-P=0$은 $\sqrt{17}<r<\sqrt{85}$, 즉 $r=5,\dots,9$ → 5개.`,
   flow:[
     {k:'calc', t:'영점 −1 ± i: 5 + 4 = 9 (|z| = √2)', d:'eᶻ는 영점·극점 없음'},
@@ -659,10 +663,10 @@ $$f(z)=\frac{(z-i+1)^5(z+1+i)^4}{z^6(z-1+4i)^3(z-9+2i)^5}e^z$$
   concepts:[C.argprin],
   methods:[
     {name:'편각원리 + 반지름 표', steps:[
-      {t:'위치', b:R`$z-i+1=0$ → $z=-1+i$, $z+1+i=0$ → $z=-1-i$ (모두 $|z|=\sqrt2\approx1.41$). 극점 $0$, $1-4i$ ($\sqrt{17}\approx4.12$), $9-2i$ ($\sqrt{85}\approx9.22$). 모두 정수 반지름 원 위에 있지 않음.`,
+      {t:'위치', b:R`$f$의 영점은 $z=-1+i$ (5위)와 $z=-1-i$ (4위)이고, 둘 다 $|z|=\sqrt2\approx1.41$이다. 극은 $z=0$ (6위), $z=1-4i$ (3위, $|z|=\sqrt{17}\approx4.12$), $z=9-2i$ (5위, $|z|=\sqrt{85}\approx9.22$)이다. $e^z$는 영점이 없고, 이 점들은 모두 정수 반지름의 원 위에 있지 않다.`,
        why:R`편각원리는 곡선 위에 영점·극점이 없어야 써요. 정수 $r$ 원 위에 걸리는 점이 없는지 먼저 확인해 두면 안심이에요.`},
-      {t:R`$C(2)$`, b:R`내부: 영점 $5+4=9$, 극점 $0$의 $6$ → $2\pi i(9-6)=6\pi i$.`},
-      {t:'반지름별', b:R`$r=1$: $0-6$; $r=2,3,4$: $9-6=3$; $r=5,\dots,9$: $9-9=0$; $r\ge10$: $9-14=-5$. 0이 되는 정수 $r$은 $5,6,7,8,9$ → 5개.`}
+      {t:R`$C(2)$`, b:R`편각원리에 의하여 $\int_{C(r)}\frac{f'}fdz=2\pi i(Z-P)$이다. $C(2)$의 내부에는 영점이 $5+4=9$개, 극이 $z=0$의 6개 있으므로 $\int_{C(2)}\frac{f'}fdz=2\pi i(9-6)=6\pi i$이다.`},
+      {t:'반지름별', b:R`반지름별로 $Z-P$를 구하면 $r=1$이면 $0-6$, $r=2,3,4$이면 $9-6=3$, $r=5,\dots,9$이면 $9-9=0$, $r\ge10$이면 $9-14=-5$이다. 따라서 적분값이 0이 되는 양의 정수 $r$은 $5,6,7,8,9$의 5개이다.`}
     ]}
   ],
   answer:R`$6\pi i$, $5$개`,
@@ -689,15 +693,16 @@ $$f(z)=\frac{(z-i+1)^5(z+1+i)^4}{z^6(z-1+4i)^3(z-9+2i)^5}e^z$$
   concepts:[C.rouche, C.ressum, C.resthm],
   methods:[
     {name:'루셰 + 외부 유수', steps:[
-      {t:'루셰', b:R`$f(z)=z^3$, $g(z)=-z-4$는 정함수. $|z|=2$에서 $|g(z)|\le|z|+4=6<8=|f(z)|$. 주어진 정리로 $z^3-z-4$는 $|z|<2$에서 $z^3$과 같은 개수, 즉 3개의 근(중복 포함)을 가져요.`,
+      {t:'루셰', b:R`$f(z)=z^3$, $g(z)=-z-4$라 하면 둘 다 정함수이고, $|z|=2$ 위에서
+$$|g(z)|\le|z|+4=6<8=|f(z)|$$이다. 주어진 정리(루셰 정리)에 의하여 $f+g=z^3-z-4$는 $|z|<2$에서 $z^3$과 같은 개수, 즉 3개의 근(중복 포함)을 가진다.`,
        why:R`$|z|=2$에서 가장 큰 항은 $z^3$(크기 8)이에요. 나머지 항을 삼각부등식으로 크게 잡아도 6이라 확실히 작으니, 큰 항을 $f$로 잡으면 돼요.`},
-      {t:'내부 특이점', b:R`3차식의 근은 정확히 3개 → $h(z)=z^3-z-4$의 근 $z_1,z_2,z_3$은 모두 $C$ 내부. $z=3$은 외부.`},
-      {t:'유수 총합', b:R`$F=\frac1{(z-3)h(z)}$는 분모 4차 → 모든 유수의 합 0. $\mathrm{Res}_3F=\frac1{h(3)}=\frac1{20}$ → $\sum\mathrm{Res}_{z_k}F=-\frac1{20}$.`,
+      {t:'내부 특이점', b:R`삼차방정식의 근은 정확히 3개이므로 $h(z)=z^3-z-4$의 근 $z_1,z_2,z_3$은 모두 $C$의 내부에 있다. 한편 $z=3$은 $C$의 외부에 있다.`},
+      {t:'유수 총합', b:R`$F=\frac1{(z-3)h(z)}$의 분모는 4차, 분자는 0차이므로 모든 유수의 합은 0이다. $\mathrm{Res}_{z=3}F=\frac1{h(3)}=\frac1{20}$이므로 $\sum_k\mathrm{Res}_{z_k}F=-\frac1{20}$이다.`,
        why:R`$h$의 근은 깔끔하게 구해지지 않아요. 안의 유수를 직접 구하는 대신, 밖에 있는 하나($z=3$)만 구해 "총합 0"으로 넘기는 게 이 문제의 의도예요.`},
-      {t:'적분', b:R`$\int_CF\,dz=2\pi i\cdot\left(-\frac1{20}\right)=-\frac{\pi i}{10}$.`}
+      {t:'적분', b:R`유수 정리에 의하여 $\int_CF\,dz=2\pi i\cdot\left(-\frac1{20}\right)=-\frac{\pi i}{10}$이다.`}
     ]},
     {name:'큰 원으로 변형 (같은 원리)', steps:[
-      {t:'논리', b:R`$|z|=R$ ($R>3$)에서 $\oint F=0$ ($|F|\sim R^{-4}$). $\oint_{|z|=R}=\oint_C+2\pi i\,\mathrm{Res}_3$ → $\oint_C=-2\pi i\cdot\frac1{20}$ ✓`}
+      {t:'논리', b:R`$R>3$이면 $|z|=R$에서 $|F|$는 $R^{-4}$ 정도이므로 $\oint_{|z|=R}F=0$이다. 한편 $\oint_{|z|=R}F=\oint_CF+2\pi i\,\mathrm{Res}_{z=3}F$이므로 $\oint_CF=-2\pi i\cdot\frac1{20}$이다.`}
     ]}
   ],
   answer:R`근의 개수 $3$, $\displaystyle\int_C\frac{dz}{(z-3)(z^3-z-4)}=-\frac{\pi i}{10}$`,
@@ -710,8 +715,7 @@ $$f(z)=\frac{(z-i+1)^5(z+1+i)^4}{z^6(z-1+4i)^3(z-9+2i)^5}e^z$$
   kind:'서술형',
   title:R`$f=z^6-1$, $\oint_{|z-\frac12|=1}\frac{z^3f'(z)}{f(z)}dz$`,
   problem:R`복소함수 $f(z)=z^6-1$에 대하여
-$$\int_C\frac{z^3f'(z)}{f(z)}dz$$
-의 값을 풀이 과정과 함께 쓰시오. 여기서 $C$는 복소평면에서 점 $\left(\frac12,0\right)$을 중심으로 하고 반지름의 길이가 1인 원을 시계반대방향으로 한 바퀴 도는 곡선이다. [4점]`,
+$$\int_C\frac{z^3f'(z)}{f(z)}dz$$의 값을 풀이 과정과 함께 쓰시오. 여기서 $C$는 복소평면에서 점 $\left(\frac12,0\right)$을 중심으로 하고 반지름의 길이가 1인 원을 시계반대방향으로 한 바퀴 도는 곡선이다. [4점]`,
   idea: R`$f$의 영점 = 6제곱근 $e^{ik\pi/3}$. $|z-\frac12|<1$ 안: $1$, $e^{\pm i\pi/3}$ (거리 $\frac12$, $\frac{\sqrt3}2$). $\frac{f'}{f}$의 단순극 유수 1 → $z^3\frac{f'}f$ 유수 $z_k^3$: $1,-1,-1$. 적분 $2\pi i(-1)=-2\pi i$.`,
   flow:[
     {k:'calc', t:'영점 zₖ = e^(ikπ/3), k = 0, …, 5', d:''},
@@ -723,13 +727,13 @@ $$\int_C\frac{z^3f'(z)}{f(z)}dz$$
   concepts:[C.argprin, C.resthm],
   methods:[
     {name:'일반화 편각원리', steps:[
-      {t:'내부 영점', b:R`$z_k=e^{ik\pi/3}$. 중심 $\frac12$까지 거리: $k=0$: $\frac12$; $k=1,5$: $\left|\pm\frac{\sqrt3}2i\right|=\frac{\sqrt3}2$; $k=2,4$: $\sqrt{1+\frac34}=\frac{\sqrt7}2$; $k=3$: $\frac32$. 내부는 $k=0,1,5$.`},
-      {t:'유수', b:R`$z_k$가 단순 영점 → $\frac{f'}f=\frac1{z-z_k}+(\text{해석})$ → $\mathrm{Res}_{z_k}\frac{z^3f'}{f}=z_k^3$.`,
+      {t:'내부 영점', b:R`$f(z)=z^6-1$의 영점은 $z_k=e^{ik\pi/3}$ ($k=0,\dots,5$)이다. 중심 $\frac12$까지의 거리는 $k=0$이면 $\frac12$, $k=1,5$이면 $\left|\pm\frac{\sqrt3}2i\right|=\frac{\sqrt3}2$, $k=2,4$이면 $\sqrt{1+\frac34}=\frac{\sqrt7}2$, $k=3$이면 $\frac32$이다. 따라서 $C$의 내부에 있는 영점은 $k=0,1,5$의 세 개이다.`},
+      {t:'유수', b:R`각 $z_k$는 단순 영점이므로 그 근방에서 $\frac{f'}f=\frac1{z-z_k}+(\text{해석함수})$이고, 따라서 $\mathrm{Res}_{z_k}\frac{z^3f'}{f}=z_k^3$이다.`,
        why:R`$\frac{f'}f$는 영점에서 "유수 = 차수"인 단순극이에요. 앞에 해석함수 $g$를 곱하면 유수가 $g(z_k)$배가 돼요. 그래서 $f'$을 직접 계산할 필요가 없어요.`},
-      {t:'합', b:R`$1^3+(e^{i\pi/3})^3+(e^{-i\pi/3})^3=1-1-1=-1$ → $-2\pi i$.`}
+      {t:'합', b:R`유수 정리에 의하여 구하는 값은 $2\pi i\{1^3+(e^{i\pi/3})^3+(e^{-i\pi/3})^3\}=2\pi i(1-1-1)=-2\pi i$이다.`}
     ]},
     {name:'직접 유수', steps:[
-      {t:'계산', b:R`$\frac{z^3\cdot6z^5}{z^6-1}$, 단순극 $z_k$: $\frac{6z_k^8}{6z_k^5}=z_k^3$ ✓ (같은 결과)`}
+      {t:'계산', b:R`(검산) $\frac{z^3f'}{f}=\frac{z^3\cdot6z^5}{z^6-1}$이고 단순극 $z_k$에서 유수는 $\frac{6z_k^8}{6z_k^5}=z_k^3$이므로 같은 결과를 얻는다.`}
     ]}
   ],
   answer:R`$-2\pi i$`,
@@ -743,8 +747,7 @@ $$\int_C\frac{z^3f'(z)}{f(z)}dz$$
   kind:'서술형',
   title:R`$\mathbb C-\{0\}$에서 해석적이 되는 $a,b,c,d$와 $e^{1/z}f(z)$의 로랑 계수 $a_{-1}$`,
   problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
-$$f(z)=\frac{x+ay}{x^2+y^2}+x^2+by^2+i\left(\frac{cy}{x^2+y^2}+dxy\right)$$
-가 영역 $\mathbb C-\{0\}$에서 해석적(analytic)이 되도록 하는 실수 $a,b,c,d$의 값을 풀이 과정과 함께 쓰시오.
+$$f(z)=\frac{x+ay}{x^2+y^2}+x^2+by^2+i\left(\frac{cy}{x^2+y^2}+dxy\right)$$가 영역 $\mathbb C-\{0\}$에서 해석적(analytic)이 되도록 하는 실수 $a,b,c,d$의 값을 풀이 과정과 함께 쓰시오.
 또한 $e^{\frac1z}f(z)$의 $z=0$을 중심으로 하는 로랑 급수(Laurent series)를 $\displaystyle\sum_{n=-\infty}^\infty a_nz^n$이라 할 때, $a_{-1}$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`CR 방정식을 비교하면 $a=0$, $c=-1$ (분수 부분이 $\frac{x-iy}{x^2+y^2}=\frac1z$), $b=-1$, $d=2$ (다항 부분이 $z^2$). $f=\frac1z+z^2$. $e^{1/z}f$의 $z^{-1}$ 계수: $\frac1z\cdot1+z^2\cdot\frac1{3!z^3}$ → $1+\frac16=\frac76$.`,
   flow:[
@@ -758,17 +761,17 @@ $$f(z)=\frac{x+ay}{x^2+y^2}+x^2+by^2+i\left(\frac{cy}{x^2+y^2}+dxy\right)$$
   concepts:[C.cr, C.essential],
   methods:[
     {name:'CR 계수 비교 → 급수 곱', steps:[
-      {t:'CR 정리', b:R`$r^2=x^2+y^2$. $u=\frac{x+ay}{r^2}+x^2+by^2$, $v=\frac{cy}{r^2}+dxy$.
-$u_x=\frac{y^2-x^2-2axy}{r^4}+2x$, $v_y=\frac{c(x^2-y^2)}{r^4}+dx$.
-$u_y=\frac{a(x^2-y^2)-2xy}{r^4}+2by$, $-v_x=\frac{2cxy}{r^4}-dy$.`},
-      {t:'계수 비교', b:R`$u_x=v_y$: $(y^2-x^2)$항에서 $c=-1$, $xy$항에서 $a=0$, 다항에서 $d=2$. $u_y=-v_x$: $-2xy=2cxy$ ✓, $2b=-d$ → $b=-1$.`,
+      {t:'CR 정리', b:R`$r^2=x^2+y^2$이라 하고 $u=\frac{x+ay}{r^2}+x^2+by^2$, $v=\frac{cy}{r^2}+dxy$라 하자. 편미분하면
+$$u_x=\frac{y^2-x^2-2axy}{r^4}+2x,\qquad v_y=\frac{c(x^2-y^2)}{r^4}+dx$$
+$$u_y=\frac{a(x^2-y^2)-2xy}{r^4}+2by,\qquad -v_x=\frac{2cxy}{r^4}-dy$$이다.`},
+      {t:'계수 비교', b:R`코시–리만 방정식 $u_x=v_y$에서 $(y^2-x^2)$항을 비교하면 $c=-1$, $xy$항을 비교하면 $a=0$, 다항식 부분을 비교하면 $d=2$이다. $u_y=-v_x$에서 $-2xy=2cxy$는 성립하고, $2b=-d$이므로 $b=-1$이다.`,
        why:R`$\frac1{r^4}$이 붙은 부분과 다항식 부분은 서로 다른 함수라 각각 따로 같아야 해요. 이렇게 "종류별로" 비교하면 미지수 4개가 한 번에 정해져요.`},
-      {t:'닫힌 꼴', b:R`$\frac{x-iy}{x^2+y^2}=\frac{\bar z}{|z|^2}=\frac1z$, $x^2-y^2+2ixy=z^2$ → $f(z)=\frac1z+z^2$.`},
-      {t:R`$a_{-1}$`, b:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\frac1{3!z^3}+\cdots$. $\left(\frac1z+z^2\right)e^{1/z}$에서 $z^{-1}$: $\frac1z\cdot1$과 $z^2\cdot\frac1{6z^3}$ → $a_{-1}=1+\frac16=\frac76$.`,
+      {t:'닫힌 꼴', b:R`$\frac{x-iy}{x^2+y^2}=\frac{\bar z}{|z|^2}=\frac1z$이고 $x^2-y^2+2ixy=z^2$이므로 $f(z)=\frac1z+z^2$이다.`},
+      {t:R`$a_{-1}$`, b:R`$e^{1/z}=1+\frac1z+\frac1{2!z^2}+\frac1{3!z^3}+\cdots$이므로 $\left(\frac1z+z^2\right)e^{1/z}$에서 $z^{-1}$항은 $\frac1z\cdot1$과 $z^2\cdot\frac1{6z^3}$에서 나온다. 따라서 $a_{-1}=1+\frac16=\frac76$이다.`,
        why:R`곱에서 $z^{-1}$이 되는 짝은 "$f$의 항 차수 + $e^{1/z}$의 항 차수 $=-1$"이에요. $z^2$ 쪽 짝($n=3$)을 빠뜨리기 쉬워요.`}
     ]},
     {name:R`$\frac1z$·$z^2$을 바로 알아보기`, steps:[
-      {t:'관찰', b:R`$\frac1z=\frac{x-iy}{x^2+y^2}$이니 분수 부분이 $\frac{k}{z}$ 꼴이어야 해요: 실부 $\frac{x+ay}{r^2}$, 허부 $\frac{cy}{r^2}$ → $k=1$, $a=0$, $c=-1$. 다항 부분은 $z^2$ 꼴 → $b=-1$, $d=2$ ✓`}
+      {t:'관찰', b:R`$\frac1z=\frac{x-iy}{x^2+y^2}$이므로 분수 부분은 $\frac{k}{z}$ 꼴이어야 하고, 실수부 $\frac{x+ay}{r^2}$와 허수부 $\frac{cy}{r^2}$를 비교하면 $k=1$, $a=0$, $c=-1$이다. 다항식 부분은 $z^2$ 꼴이어야 하므로 $b=-1$, $d=2$이다.`}
     ]}
   ],
   answer:R`$a=0,\ b=-1,\ c=-1,\ d=2$ $\left(f(z)=\dfrac1z+z^2\right)$, $a_{-1}=\dfrac76$`,
@@ -781,8 +784,7 @@ $u_y=\frac{a(x^2-y^2)-2xy}{r^4}+2by$, $-v_x=\frac{2cxy}{r^4}-dy$.`},
   kind:'서술형',
   title:R`$u=e^{-x}\cos y$, $f(0)=1$인 정함수 $f$와 $\oint_{|z|=1}f(1/z)\,dz$`,
   problem:R`복소수 $z=x+iy$ ($x,y$는 실수)에 대한 함수
-$$f(z)=e^{-x}\cos y+iv(x,y)\quad(\text{단, }v(x,y)\text{는 실숫값 함수})$$
-가 정함수(전해석함수, entire function)이고 $f(0)=1$을 만족시킬 때, $f(z)$를 풀이 과정과 함께 쓰시오.
+$$f(z)=e^{-x}\cos y+iv(x,y)\quad(\text{단, }v(x,y)\text{는 실숫값 함수})$$가 정함수(전해석함수, entire function)이고 $f(0)=1$을 만족시킬 때, $f(z)$를 풀이 과정과 함께 쓰시오.
 또한 복소평면에서 중심이 원점이고 반지름의 길이가 1인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분 $\displaystyle\int_Cf\!\left(\frac1z\right)dz$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`CR로 $v=-e^{-x}\sin y+k$ → $f=e^{-z}+ik$, $f(0)=1$ → $k=0$, $f=e^{-z}$. $f(1/z)=e^{-1/z}=\sum\frac{(-1)^n}{n!z^n}$, 유수 $-1$ → $-2\pi i$.`,
   flow:[
@@ -795,13 +797,13 @@ $$f(z)=e^{-x}\cos y+iv(x,y)\quad(\text{단, }v(x,y)\text{는 실숫값 함수})$
   concepts:[C.harmconj, C.essential],
   methods:[
     {name:'조화켤레 → 로랑 급수', steps:[
-      {t:R`$v$`, b:R`$v_y=u_x=-e^{-x}\cos y$ → $v=-e^{-x}\sin y+g(x)$. $v_x=e^{-x}\sin y+g'(x)=-u_y=e^{-x}\sin y$ → $g=k$ (상수).`},
-      {t:R`$f$`, b:R`$f=e^{-x}(\cos y-i\sin y)+ik=e^{-(x+iy)}+ik=e^{-z}+ik$. $f(0)=1+ik=1$ → $k=0$. $f(z)=e^{-z}$.`},
-      {t:'적분', b:R`$f(1/z)=e^{-1/z}=\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-n}$, $z=0$은 진성 특이점, $z^{-1}$ 계수 $-1$. $\oint_C=2\pi i\cdot(-1)=-2\pi i$.`,
+      {t:R`$v$`, b:R`$u=e^{-x}\cos y$라 하면 코시–리만 방정식에 의하여 $v_y=u_x=-e^{-x}\cos y$이므로 $v=-e^{-x}\sin y+g(x)$이다. $v_x=e^{-x}\sin y+g'(x)=-u_y=e^{-x}\sin y$이므로 $g'=0$이고 $g=k$ (상수)이다.`},
+      {t:R`$f$`, b:R`따라서 $f=e^{-x}(\cos y-i\sin y)+ik=e^{-(x+iy)}+ik=e^{-z}+ik$이다. $f(0)=1+ik=1$이므로 $k=0$이고 $f(z)=e^{-z}$이다.`},
+      {t:'적분', b:R`$f(1/z)=e^{-1/z}=\sum_{n\ge0}\frac{(-1)^n}{n!}z^{-n}$이므로 $z=0$은 진성 특이점이고 $z^{-1}$의 계수는 $-1$이다. 유수 정리에 의하여 $\oint_Cf\!\left(\frac1z\right)dz=2\pi i\cdot(-1)=-2\pi i$이다.`,
        why:R`$e^{-1/z}$는 $z=0$에서 극점이 아니라 진성 특이점이라 $g/h'$ 같은 공식을 쓸 수 없어요. 로랑 급수를 펼쳐 $c_{-1}$을 읽는 것이 유일한 정석이에요.`}
     ]},
     {name:'치환 $w=1/z$ (검산)', steps:[
-      {t:'변환', b:R`$z=\frac1w$, $dz=-\frac{dw}{w^2}$, 방향 반대 → $\oint_{|z|=1}e^{-1/z}dz=\oint_{|w|=1}\frac{e^{-w}}{w^2}dw=2\pi i\cdot(e^{-w})'|_0=-2\pi i$ ✓`}
+      {t:'변환', b:R`(검산) $z=\frac1w$로 치환하면 $dz=-\frac{dw}{w^2}$이고 방향이 바뀌므로 $\oint_{|z|=1}e^{-1/z}dz=\oint_{|w|=1}\frac{e^{-w}}{w^2}dw=2\pi i\cdot(e^{-w})'|_{w=0}=-2\pi i$이다.`}
     ]}
   ],
   answer:R`$f(z)=e^{-z}$, $\displaystyle\int_Cf\!\left(\frac1z\right)dz=-2\pi i$`,
@@ -814,8 +816,7 @@ $$f(z)=e^{-x}\cos y+iv(x,y)\quad(\text{단, }v(x,y)\text{는 실숫값 함수})$
   kind:'서술형',
   title:R`$\frac{e^x-1}{1-x}$의 3차 테일러 다항식과 $\oint_{|z|=\frac12}\frac{e^z-1}{z^4(1-z)}dz$`,
   problem:R`정의역이 $\{x\in\mathbb R\mid-1<x<1\}$인 함수 $f(x)=\dfrac{e^x-1}{1-x}$의 $x=0$에서의 3차 테일러 다항식을 구하시오. 또한 복소평면에서 원점을 중심으로 하고 반지름의 길이가 $\frac12$인 원을 시계반대방향으로 한 바퀴 도는 곡선 $C$에 대하여 선적분
-$$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
-의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$\int_C\frac{e^z-1}{z^4(1-z)}dz$$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$(x+\frac{x^2}2+\frac{x^3}6)(1+x+x^2)$ → $x+\frac32x^2+\frac53x^3$. 피적분함수 $=\frac{g(z)}{z^4}$, $g$는 $|z|<1$에서 해석적이고 같은 급수 → 유수 $=[z^3]g=\frac53$ → $\frac{10\pi i}3$.`,
   flow:[
     {k:'calc', t:'e^x − 1 = x + x²/2 + x³/6 + …', d:''},
@@ -827,13 +828,14 @@ $$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
   concepts:[C.seriesmul, C.laurentres],
   methods:[
     {name:'급수 곱 → 유수', steps:[
-      {t:'곱', b:R`$x^1$: $1$. $x^2$: $\frac12+1=\frac32$. $x^3$: $\frac16+\frac12+1=\frac53$. $P_3(x)=x+\frac32x^2+\frac53x^3$.`,
+      {t:'곱', b:R`$e^x-1=x+\frac{x^2}2+\frac{x^3}6+\cdots$와 $\frac1{1-x}=1+x+x^2+\cdots$를 곱하면 $x$의 계수는 $1$, $x^2$의 계수는 $\frac12+1=\frac32$, $x^3$의 계수는 $\frac16+\frac12+1=\frac53$이다. 따라서
+$$P_3(x)=x+\frac32x^2+\frac53x^3$$이다.`,
        why:R`3차까지 미분해 $f'''(0)$을 구하는 것보다 아는 급수 두 개를 곱하는 게 훨씬 빠르고 실수가 적어요.`},
-      {t:'적분', b:R`$g(z)=\frac{e^z-1}{1-z}$는 $|z|<1$에서 해석적, 테일러 급수는 실수 때와 같은 계수. $C$ 안 특이점은 $z=0$뿐($z=1$은 밖). $\mathrm{Res}_0\frac{g}{z^4}=[z^3]g=\frac53$ → $\frac{10\pi i}3$.`,
+      {t:'적분', b:R`$g(z)=\frac{e^z-1}{1-z}$는 $|z|<1$에서 해석적이고 그 테일러 급수는 실수의 경우와 같은 계수를 가진다. $C$ 안의 특이점은 $z=0$뿐이고($z=1$은 밖) $\mathrm{Res}_{z=0}\frac{g}{z^4}=[z^3]g=\frac53$이므로, 유수 정리에 의하여 적분값은 $2\pi i\cdot\frac53=\frac{10\pi i}3$이다.`,
        why:R`문제의 첫 질문(테일러 다항식)이 둘째 질문의 유수를 그대로 주도록 설계돼 있어요. $z^4$로 나누면 $z^3$ 계수가 $z^{-1}$ 계수가 돼요.`}
     ]},
     {name:'코시 적분 공식 (검산)', steps:[
-      {t:'공식', b:R`$\oint\frac{g(z)}{z^4}dz=\frac{2\pi i}{3!}g'''(0)$, $g'''(0)=3!\cdot\frac53=10$ → $\frac{2\pi i\cdot10}{6}=\frac{10\pi i}3$ ✓`}
+      {t:'공식', b:R`(검산) 코시 적분 공식에 의하여 $\oint\frac{g(z)}{z^4}dz=\frac{2\pi i}{3!}g'''(0)$이고 $g'''(0)=3!\cdot\frac53=10$이므로 적분값은 $\frac{2\pi i\cdot10}{6}=\frac{10\pi i}3$이다.`}
     ]}
   ],
   answer:R`$P_3(x)=x+\dfrac32x^2+\dfrac53x^3$, 적분값 $\dfrac{10\pi i}{3}$`,
@@ -857,15 +859,16 @@ $$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
   concepts:[C.parity, C.seriesmul],
   methods:[
     {name:'우함수 + 급수 나눗셈', steps:[
-      {t:'변형', b:R`분자·분모를 $e^z$로 나누면 $f(z)=\frac1{e^z+e^{-z}}$. $f(-z)=\frac1{e^{-z}+e^z}=f(z)$.`},
-      {t:'증명', b:R`$f(-z)=\sum a_n(-1)^nz^n=\sum a_nz^n$. 테일러 급수의 유일성으로 계수 비교: $a_n(-1)^n=a_n$. $n=2k+1$이면 $-a_n=a_n$ → $a_{2k+1}=0$. $\blacksquare$`,
+      {t:'변형', b:R`분자와 분모를 $e^z$로 나누면 $f(z)=\frac1{e^z+e^{-z}}$이므로 $f(-z)=\frac1{e^{-z}+e^z}=f(z)$이다.`},
+      {t:'증명', b:R`$f(-z)=\sum a_n(-1)^nz^n$이고 $f(-z)=f(z)=\sum a_nz^n$이므로, 테일러 급수의 유일성에 의하여 $a_n(-1)^n=a_n$이다. $n=2k+1$이면 $-a_n=a_n$이므로 $a_{2k+1}=0$이다. $\blacksquare$`,
        why:R`"모든 홀수 계수가 0"을 하나씩 계산할 수는 없어요. 함수 전체의 대칭(우함수)을 보이고 급수의 유일성으로 한 번에 끝내는 게 핵심이에요.`},
-      {t:R`$a_2$`, b:R`$e^z+e^{-z}=2+z^2+\frac{z^4}{12}+\cdots$ → $f=\frac12\left(1+\frac{z^2}2+\cdots\right)^{-1}=\frac12-\frac{z^2}4+\cdots$, $a_2=-\frac14$.`},
-      {t:'적분', b:R`$e^{2z}+1=0$ ⇔ $z=\frac{(2k+1)\pi i}2$; 가장 가까운 $\pm\frac{\pi i}2$는 $|z|=\frac\pi2>1$ → 단위원 안에서 $f$ 해석적. $\mathrm{Res}_0\frac f{z^3}=a_2$ → $2\pi i\cdot\left(-\frac14\right)=-\frac{\pi i}2$.`,
+      {t:R`$a_2$`, b:R`$e^z+e^{-z}=2+z^2+\frac{z^4}{12}+\cdots$이므로
+$$f=\frac12\left(1+\frac{z^2}2+\cdots\right)^{-1}=\frac12-\frac{z^2}4+\cdots$$이고 $a_2=-\frac14$이다.`},
+      {t:'적분', b:R`$e^{2z}+1=0$인 것은 $z=\frac{(2k+1)\pi i}2$인 것과 동치이고, 가장 가까운 $\pm\frac{\pi i}2$도 $|z|=\frac\pi2>1$이므로 $f$는 단위원과 그 내부에서 해석적이다. 따라서 $\frac f{z^3}$의 $C$ 안의 특이점은 $z=0$뿐이고 $\mathrm{Res}_0\frac f{z^3}=a_2$이므로, 적분값은 $2\pi i\cdot\left(-\frac14\right)=-\frac{\pi i}2$이다.`,
        why:R`단위원 안에 $f$의 다른 극이 없음을 꼭 확인해야 "원점 유수 하나"로 끝낼 수 있어요. $\frac\pi2\approx1.57>1$이 그 근거예요.`}
     ]},
     {name:R`$a_2=\frac{f''(0)}2$ 직접`, steps:[
-      {t:'미분', b:R`$f=\frac12\mathrm{sech}\,z$, $(\mathrm{sech}\,z)''|_0=-1$ → $f''(0)=-\frac12$, $a_2=-\frac14$ ✓`}
+      {t:'미분', b:R`$f=\frac12\mathrm{sech}\,z$이고 $(\mathrm{sech}\,z)''|_{z=0}=-1$이므로 $f''(0)=-\frac12$이고 $a_2=\frac{f''(0)}2=-\frac14$이다.`}
     ]}
   ],
   answer:R`$f(-z)=f(z)$이므로 $a_{2n+1}=0$; $\displaystyle\int_C\frac{f(z)}{z^3}dz=-\frac{\pi i}{2}$`,
@@ -879,8 +882,7 @@ $$\int_C\frac{e^z-1}{z^4(1-z)}dz$$
   kind:'서술형',
   title:R`$T(0)=-1,T(i)=-i,T(2)=3$인 $T$와 단위원의 상 $W$에서 $1+i$까지 최소 거리`,
   problem:R`확장 복소평면(extended complex plane) $\mathbb C\cup\{\infty\}$에서 정의된 일차분수변환(선형분수변환, linear fractional transformation, bilinear transformation) $T$가
-$$T(0)=-1,\quad T(i)=-i,\quad T(2)=3$$
-을 만족시킬 때, $T(z)$를 풀이 과정과 함께 쓰시오. 또한 $W=\{T(z)\mid|z|=1,\ z\in\mathbb C\}$라고 할 때, $W$의 원소와 복소수 $1+i$ 사이의 거리의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$T(0)=-1,\quad T(i)=-i,\quad T(2)=3$$을 만족시킬 때, $T(z)$를 풀이 과정과 함께 쓰시오. 또한 $W=\{T(z)\mid|z|=1,\ z\in\mathbb C\}$라고 할 때, $W$의 원소와 복소수 $1+i$ 사이의 거리의 최솟값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$T=\frac{az+b}{cz+1}$로 놓고 대입 → $T(z)=\frac{z+1}{z-1}$. 극 $z=1$이 단위원 위 → 상은 직선. $T(-1)=0$, $T(\pm i)=\mp i$ → $W$ = 허수축. $1+i$에서 허수축까지 거리 1 ($w=i=T(-i)$에서 달성).`,
   flow:[
     {k:'calc', t:'T = (az + b)/(cz + 1), T(0) = b = −1', d:'d ≠ 0이라 d = 1로'},
@@ -893,13 +895,14 @@ $$T(0)=-1,\quad T(i)=-i,\quad T(2)=3$$
   concepts:[C.mobius],
   methods:[
     {name:'계수 결정 → 상의 모양', steps:[
-      {t:R`$T$`, b:R`$T(0)=-1$이 유한이라 $d\ne0$, $d=1$로 두면 $b=-1$. $T(i)=\frac{ai-1}{ci+1}=-i$ → $ai-1=c-i$ → $c=-1$, $a=-1$. $T(z)=\frac{-z-1}{-z+1}=\frac{z+1}{z-1}$. 검산 $T(2)=3$ ✓, $ad-bc=-1-1\ne0$ ✓.`},
-      {t:'상의 모양', b:R`$T(1)=\infty$이고 $1$은 단위원 위 → 단위원의 상은 $\infty$를 지나는 "원" = 직선. 세 점: $T(-1)=0$, $T(i)=-i$, $T(-i)=\frac{1-i}{-1-i}=i$ → 허수축.`,
+      {t:R`$T$`, b:R`$T(z)=\frac{az+b}{cz+d}$라 하자. $T(0)=-1$이 유한이므로 $d\ne0$이고, $d=1$로 놓으면 $b=-1$이다. $T(i)=\frac{ai-1}{ci+1}=-i$에서 $ai-1=c-i$이므로 $c=-1$, $a=-1$이다. 따라서
+$$T(z)=\frac{-z-1}{-z+1}=\frac{z+1}{z-1}$$이다. $T(2)=3$이고 $ad-bc=-1-1\ne0$이므로 조건을 만족한다.`},
+      {t:'상의 모양', b:R`$T(1)=\infty$이고 $1$은 단위원 위의 점이므로, 일차분수변환이 원·직선을 원·직선으로 보낸다는 성질에 의하여 단위원의 상은 직선이다. $T(-1)=0$, $T(i)=-i$, $T(-i)=\frac{1-i}{-1-i}=i$이므로 이 직선은 허수축이다.`,
        why:R`일차분수변환은 원을 원 또는 직선으로 보내요. 어느 쪽인지는 "극이 원 위에 있는가"로 바로 판별돼요. 직선이면 세 점 중 두 점만으로도 직선이 정해지고 셋째로 검산해요.`},
-      {t:'최소 거리', b:R`$W=\{iy\mid y\in\mathbb R\}$ ($z=1$은 $T(1)=\infty$라 빠지지만 $W$는 허수축 전체). $1+i$에서 허수축까지 거리 $=|\mathrm{Re}(1+i)|=1$, $w=i$에서 달성.`}
+      {t:'최소 거리', b:R`따라서 $W$는 허수축 $\{iy\mid y\in\mathbb R\}$이다. $1+i$에서 허수축까지의 거리는 $|\mathrm{Re}(1+i)|=1$이고, $w=i$에서 달성된다. 따라서 최솟값은 1이다.`}
     ]},
     {name:R`$|z|=1$을 직접 변환`, steps:[
-      {t:'역변환', b:R`$w=\frac{z+1}{z-1}$ ⇔ $z=\frac{w+1}{w-1}$. $|z|=1$ ⇔ $|w+1|=|w-1|$ ⇔ $w$는 $-1$과 $1$의 수직이등분선 = 허수축 ✓`}
+      {t:'역변환', b:R`$w=\frac{z+1}{z-1}$을 $z$에 대하여 풀면 $z=\frac{w+1}{w-1}$이다. $|z|=1$인 것은 $|w+1|=|w-1|$인 것과 동치이고, 이는 $w$가 $-1$과 $1$의 수직이등분선, 즉 허수축 위에 있는 것과 같다.`}
     ]}
   ],
   answer:R`$T(z)=\dfrac{z+1}{z-1}$, 최솟값 $1$`,
@@ -912,8 +915,7 @@ $$T(0)=-1,\quad T(i)=-i,\quad T(2)=3$$
   kind:'기입형',
   title:R`$T(0)=2,\ T(1)=2i,\ T(\infty)=-2$인 일차분수변환의 $T(2i)$`,
   problem:R`확장 복소평면(extended complex plane) $\mathbb C\cup\{\infty\}$에서 정의된 일차분수변환(선형분수변환, linear fractional transformation, bilinear transformation) $T$가
-$$T(0)=2,\quad T(1)=2i,\quad T(\infty)=-2$$
-를 만족시킬 때, $T(2i)$의 값을 구하시오. [2점]`,
+$$T(0)=2,\quad T(1)=2i,\quad T(\infty)=-2$$를 만족시킬 때, $T(2i)$의 값을 구하시오. [2점]`,
   idea: R`$T(\infty)=\frac ac=-2$, $T(0)=\frac bd=2$. $c=1$: $T=\frac{-2z+2d}{z+d}$, $T(1)=2i$ → $d=i$. $T(z)=\frac{-2z+2i}{z+i}$, $T(2i)=\frac{-2i}{3i}=-\frac23$.`,
   flow:[
     {k:'calc', t:'T(∞) = a/c = −2, T(0) = b/d = 2', d:''},
@@ -924,13 +926,13 @@ $$T(0)=2,\quad T(1)=2i,\quad T(\infty)=-2$$
   concepts:[C.mobius],
   methods:[
     {name:'계수 결정', steps:[
-      {t:'조건', b:R`$T(\infty)=\frac ac=-2$ → $c=1$, $a=-2$. $T(0)=\frac bd=2$ → $b=2d$.`,
+      {t:'조건', b:R`$T(z)=\frac{az+b}{cz+d}$라 하자. $T(\infty)=\frac ac=-2$이므로 $c=1$, $a=-2$로 놓을 수 있고, $T(0)=\frac bd=2$이므로 $b=2d$이다.`,
        why:R`$T(\infty)$는 최고차 계수의 비, $T(0)$은 상수항의 비예요. 이 둘로 미지수가 하나($d$)로 줄어요.`},
-      {t:R`$d$`, b:R`$\frac{-2+2d}{1+d}=2i$ → $-2+2d=2i+2id$ → $d(1-i)=1+i$ → $d=\frac{1+i}{1-i}=i$.`},
-      {t:'값', b:R`$T(z)=\frac{-2z+2i}{z+i}$, $T(2i)=\frac{-4i+2i}{3i}=-\frac23$.`}
+      {t:R`$d$`, b:R`$T(1)=\frac{-2+2d}{1+d}=2i$에서 $-2+2d=2i+2id$, 즉 $d(1-i)=1+i$이므로 $d=\frac{1+i}{1-i}=i$이다.`},
+      {t:'값', b:R`따라서 $T(z)=\frac{-2z+2i}{z+i}$이고 $T(2i)=\frac{-4i+2i}{3i}=-\frac23$이다.`}
     ]},
     {name:'복비 불변', steps:[
-      {t:'복비', b:R`$z_3=\infty$: $(z,0,1,\infty)=z$. $(w,2,2i,-2)=\frac{(w-2)(2i+2)}{(w+2)(2i-2)}=-i\frac{w-2}{w+2}$. $z=2i$: $-i\frac{w-2}{w+2}=2i$ → $\frac{w-2}{w+2}=-2$ → $w=-\frac23$ ✓`}
+      {t:'복비', b:R`일차분수변환은 복비를 보존한다. $z_3=\infty$이면 $(z,0,1,\infty)=z$이고, $(w,2,2i,-2)=\frac{(w-2)(2i+2)}{(w+2)(2i-2)}=-i\frac{w-2}{w+2}$이다. $z=2i$를 대입하면 $-i\frac{w-2}{w+2}=2i$이므로 $\frac{w-2}{w+2}=-2$이고 $w=-\frac23$이다.`}
     ]}
   ],
   answer:R`$-\dfrac23$`,
@@ -944,8 +946,7 @@ $$T(0)=2,\quad T(1)=2i,\quad T(\infty)=-2$$
   isNew:true, year:2012, type:'1차', cat:'residue', pts:2, kind:'객관식',
   title:R`[1차 28번] $\frac1{2\pi i}\oint_{|z|=5}\frac{\cos z}{\sin z}dz$`,
   problem:R`(2012학년도 1차 28번) 복소평면에서 $C=\{z\in\mathbb C\mid|z|=5\}$가 반시계방향으로 한 바퀴 도는 곡선일 때,
-$$\frac1{2\pi i}\int_C\frac{\cos z}{\sin z}dz$$
-의 값은?
+$$\frac1{2\pi i}\int_C\frac{\cos z}{\sin z}dz$$의 값은?
 ① $-1$　② $0$　③ $1$　④ $2$　⑤ $3$`,
   idea: R`$\frac{\cos z}{\sin z}=\frac{(\sin z)'}{\sin z}$ → 편각원리: $|z|<5$ 안 $\sin z$의 영점 $0,\pm\pi$ ($2\pi>5$) → 3. 정답 ⑤.`,
   flow:[
@@ -956,12 +957,12 @@ $$\frac1{2\pi i}\int_C\frac{\cos z}{\sin z}dz$$
   concepts:[C.argprin, C.resthm],
   methods:[
     {name:'편각원리', steps:[
-      {t:'영점', b:R`$\sin z=0$ ⇔ $z=k\pi$ (복소수 범위에서도 이것뿐). $|k\pi|<5$: $k=0,\pm1$, 모두 단순 영점.`,
+      {t:'영점', b:R`$\sin z=0$인 것은 복소수 범위에서도 $z=k\pi$ ($k\in\mathbb Z$)인 것과 동치이다. $|k\pi|<5$인 것은 $k=0,\pm1$이고 이들은 모두 단순 영점이다.`,
        why:R`$\cot z$는 $\sin z$의 로그미분이에요. 그래서 "극점 유수를 하나씩 구하기"보다 "$\sin z$의 영점 개수 세기"로 바로 끝나요.`},
-      {t:'값', b:R`$\frac1{2\pi i}\oint\frac{f'}f=Z-P=3-0=3$. ⑤`}
+      {t:'값', b:R`$\frac{\cos z}{\sin z}=\frac{f'}{f}$ ($f=\sin z$)이므로 편각원리에 의하여 $\frac1{2\pi i}\oint\frac{f'}f=Z-P=3-0=3$이다. 따라서 답은 ⑤이다.`}
     ]},
     {name:'유수 직접', steps:[
-      {t:'유수', b:R`$z=k\pi$에서 $\frac{\cos z}{(\sin z)'}=\frac{\cos k\pi}{\cos k\pi}=1$. 세 개 → 3 ✓`}
+      {t:'유수', b:R`$z=k\pi$에서 $\frac{\cos z}{\sin z}$의 유수는 $\frac{\cos k\pi}{(\sin z)'|_{k\pi}}=\frac{\cos k\pi}{\cos k\pi}=1$이고, $C$ 안에 이러한 극이 3개 있으므로 값은 3이다.`}
     ]}
   ],
   answer:R`⑤ $3$`,
@@ -989,10 +990,10 @@ $$\frac1{2\pi i}\int_C\frac{\cos z}{\sin z}dz$$
   concepts:[C.morera, C.cauchy],
   methods:[
     {name:'양방향 확인', steps:[
-      {t:'ㄱ', b:R`⇒: $f$가 $|z|<1$에서 해석이면 $0$ 중심 테일러 급수의 수렴반경 $\ge1$. ⇐: 멱급수는 수렴원 안에서 해석. ✓`},
-      {t:'ㄴ', b:R`⇒: 원판은 단순연결 → 코시–구르사. ⇐: $f$ 연속 + 모든 닫힌 곡선 적분 0 → 모레라 정리. ✓`,
+      {t:'ㄱ', b:R`ㄱ: $f$가 $|z|<1$에서 해석적이면 0을 중심으로 하는 테일러 급수의 수렴반경은 1 이상이므로 $D$에서 $f$로 수렴한다. 역으로 거듭제곱급수는 수렴원 안에서 해석적이다. 따라서 ㄱ은 필요충분조건이다.`},
+      {t:'ㄴ', b:R`ㄴ: 원판은 단순연결이므로 $f$가 해석적이면 코시–구르사 정리에 의하여 적분은 0이다. 역으로 $f$가 연속이고 모든 닫힌곡선 위의 적분이 0이면 모레라 정리에 의하여 $f$는 해석적이다. 따라서 ㄴ도 필요충분조건이다.`,
        why:R`문제에서 $f$가 "연속"이라고 준 이유가 모레라 정리의 가정이기 때문이에요.`},
-      {t:'ㄷ', b:R`⇒: ㄴ에서 적분이 경로 무관 → $F(z)=\int_0^zf$가 원시함수. ⇐: 해석함수는 무한 번 미분가능 → $f=F'$ 해석. ✓ → ⑤`}
+      {t:'ㄷ', b:R`ㄷ: $f$가 해석적이면 ㄴ에 의하여 적분이 경로에 무관하므로 $F(z)=\int_0^zf$가 원시함수이다. 역으로 $F$가 해석적이면 해석함수는 무한 번 미분가능하므로 $f=F'$도 해석적이다. 따라서 ㄱ, ㄴ, ㄷ 모두 필요충분조건이고 답은 ⑤이다.`}
     ]}
   ],
   answer:R`⑤ ㄱ, ㄴ, ㄷ`,
@@ -1005,8 +1006,7 @@ $$\frac1{2\pi i}\int_C\frac{\cos z}{\sin z}dz$$
   isNew:true, year:2013, type:'1차', cat:'entire', pts:1.5, kind:'객관식',
   title:R`[1차 27번] $f=(x^3-2axy-bxy^2)+i(2x^2-ay^2+bx^2y-y^3)$ 정함수 → $a^2+b^2$`,
   problem:R`(2013학년도 1차 27번) 두 실수 $a$와 $b$에 대하여 복소함수
-$$f(x+iy)=(x^3-2axy-bxy^2)+i(2x^2-ay^2+bx^2y-y^3)\quad(x,y\text{는 실수})$$
-가 정함수(entire function)일 때, $a^2+b^2$의 값은? [1.5점]
+$$f(x+iy)=(x^3-2axy-bxy^2)+i(2x^2-ay^2+bx^2y-y^3)\quad(x,y\text{는 실수})$$가 정함수(entire function)일 때, $a^2+b^2$의 값은? [1.5점]
 ① 10　② 13　③ 17　④ 18　⑤ 20`,
   idea: R`$u_x=3x^2-2ay-by^2$, $v_y=-2ay+bx^2-3y^2$ → $b=3$. $u_y=-2ax-2bxy$, $-v_x=-4x-2bxy$ → $a=2$. $a^2+b^2=13$ ②. ($f=z^3+2iz^2$)`,
   flow:[
@@ -1018,12 +1018,12 @@ $$f(x+iy)=(x^3-2axy-bxy^2)+i(2x^2-ay^2+bx^2y-y^3)\quad(x,y\text{는 실수})$$
   concepts:[C.cr],
   methods:[
     {name:'CR 계수 비교', steps:[
-      {t:R`$u_x=v_y$`, b:R`$3x^2-2ay-by^2=bx^2-2ay-3y^2$ → $x^2$: $b=3$, $y^2$: $b=3$ ✓.`},
-      {t:R`$u_y=-v_x$`, b:R`$-2ax-2bxy=-(4x+2bxy)$ → $a=2$. $a^2+b^2=4+9=13$ ②`,
+      {t:R`$u_x=v_y$`, b:R`코시–리만 방정식 $u_x=v_y$에서 $3x^2-2ay-by^2=bx^2-2ay-3y^2$이다. $x^2$의 계수를 비교하면 $b=3$이고, $y^2$의 계수도 $b=3$으로 일치한다.`},
+      {t:R`$u_y=-v_x$`, b:R`$u_y=-v_x$에서 $-2ax-2bxy=-(4x+2bxy)$이므로 $a=2$이다. 따라서 $a^2+b^2=4+9=13$이고 답은 ②이다.`,
        why:R`CR 두 식을 같은 단항식끼리 비교하면 미지수가 바로 나와요. 두 식 모두 확인해야 모순이 없는지 알 수 있어요.`}
     ]},
     {name:'닫힌 꼴 검산', steps:[
-      {t:R`$f(z)$`, b:R`$y=0$: $f(x)=x^3+2ix^2$ → $f=z^3+2iz^2$. 실부 $x^3-3xy^2-4xy$ → $2a=4$, $b=3$ ✓`}
+      {t:R`$f(z)$`, b:R`(검산) $y=0$을 대입하면 $f(x)=x^3+2ix^2$이므로 항등정리에 의하여 $f=z^3+2iz^2$이다. 이 함수의 실수부는 $x^3-3xy^2-4xy$이므로 $2a=4$, $b=3$이다.`}
     ]}
   ],
   answer:R`② $13$`,
@@ -1051,10 +1051,10 @@ $$f(x+iy)=(x^3-2axy-bxy^2)+i(2x^2-ay^2+bx^2y-y^3)\quad(x,y\text{는 실수})$$
   concepts:[C.singtype],
   methods:[
     {name:'특이점 분류', steps:[
-      {t:'조건의 의미', b:R`제거가능이면 $f(z_n)\to L$ (한 값), 극이면 $|f(z_n)|\to\infty$ → 모든 $w$는 불가. 진성이면 카소라티–바이어슈트라스로 근방의 상이 조밀 → $|f(z_n)-w|<\frac1n$인 $z_n$ ($|z_n|<\frac1n$) 선택 가능.`,
+      {t:'조건의 의미', b:R`고립특이점이 제거가능이면 $f(z_n)$은 한 값으로 수렴하고, 극이면 $|f(z_n)|\to\infty$이므로 모든 $w$에 대하여 조건을 만족할 수 없다. 진성 특이점이면 카소라티–바이어슈트라스 정리에 의하여 0의 구멍 난 근방의 상이 조밀하므로, $|z_n|<\frac1n$이고 $|f(z_n)-w|<\frac1n$인 $z_n$을 택할 수 있다. 따라서 조건은 $z=0$이 진성 특이점인 것과 동치이다.`,
        why:R`조건 문장을 "어떤 특이점인가"로 번역하는 게 핵심이에요. 세 종류 중 진성만 남아요.`},
-      {t:'ㄱ', b:R`$z\sin\frac1z=z\left(\frac1z-\frac1{3!z^3}+\cdots\right)=1-\frac1{6z^2}+\cdots$ → 음의 차수 무한 → 진성 ✓`},
-      {t:'ㄴ, ㄷ', b:R`ㄴ $\frac{\sin z}{e^z-1}=\frac{z-\cdots}{z+\cdots}\to1$ 제거가능 ✗. ㄷ $\sin z$의 단순 영점 → 단순극 ✗. 답 ①`}
+      {t:'ㄱ', b:R`ㄱ: $z\sin\frac1z=z\left(\frac1z-\frac1{3!z^3}+\cdots\right)=1-\frac1{6z^2}+\cdots$이므로 음의 차수 항이 무한히 많다. 따라서 $z=0$은 진성 특이점이고 조건을 만족한다.`},
+      {t:'ㄴ, ㄷ', b:R`ㄴ: $\frac{\sin z}{e^z-1}=\frac{z-\cdots}{z+\cdots}\to1$이므로 $z=0$은 제거가능 특이점이다. ㄷ: $z=0$은 $\sin z$의 단순 영점이므로 $\frac1{\sin z}$의 단순극이다. 따라서 답은 ①이다.`}
     ]}
   ],
   answer:R`① ㄱ`,

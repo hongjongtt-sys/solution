@@ -14,11 +14,11 @@ window.YQ['복소해석학'] = [
  concepts:[C.liouville, C.removable, C.cauchyest],
  methods:[
   {name:'리우빌', steps:[
-   {t:R`$g=f/z^2$`, b:R`$|f(z)|\le2|z|^2$ → $f(0)=0$이고 $f'(0)=\lim\frac{f(z)}{z}=0$. 그래서 $g(z)=\frac{f(z)}{z^2}$는 0에서 제거가능, 전해석, $|g|\le2$.`},
-   {t:'결론', b:R`리우빌 정리로 $g\equiv a$ → $f(z)=az^2$. $f(1)=a=1+i$ → $f(2)=4(1+i)$.`}
+   {t:R`$g=f/z^2$`, b:R`$|f(z)|\le2|z|^2$이므로 $f(0)=0$이고 $f'(0)=\lim_{z\to0}\frac{f(z)}{z}=0$이다. 따라서 $g(z)=\frac{f(z)}{z^2}$의 $z=0$은 제거가능 특이점이고, $g$는 정함수이며 $|g|\le2$이다.`},
+   {t:'결론', b:R`리우빌 정리에 의하여 $g\equiv a$ (상수)이고 $f(z)=az^2$이다. $f(1)=a=1+i$이므로 $f(2)=4(1+i)$이다.`}
   ]},
   {name:'코시 부등식', steps:[
-   {t:'계수', b:R`$|a_n|\le\frac{\max_{|z|=r}|f|}{r^n}\le\frac{2r^2}{r^n}\to0$ ($n\ge3$, $r\to\infty$). $a_0=a_1=0$ → $f=a_2z^2$.`}
+   {t:'계수', b:R`$f(z)=\sum a_nz^n$이라 하면 코시 부등식에 의하여 $|a_n|\le\frac{\max_{|z|=r}|f|}{r^n}\le\frac{2r^2}{r^n}$이고, $n\ge3$이면 $r\to\infty$일 때 0으로 수렴하므로 $a_n=0$이다. 또 $f(0)=f'(0)=0$이므로 $a_0=a_1=0$이고 $f=a_2z^2$이다.`}
   ]}
  ],
  answer:R`$4+4i$`,
@@ -36,9 +36,9 @@ window.YQ['복소해석학'] = [
  concepts:[C.maxmod, C.removable],
  methods:[
   {name:'최대 절댓값 원리', steps:[
-   {t:'보조함수', b:R`$g(z)=\frac{f(z)}{z}$ ($z\ne0$), $g(0)=f'(0)$ → $D$에서 해석. $0<r<1$, $|z|\le r$에서 최대 절댓값 원리: $|g(z)|\le\max_{|w|=r}\frac{|f(w)|}{r}\le\frac1r$. $r\to1$ → $|g|\le1$.`, why:R`경계 $|z|=1$에서 직접 볼 수 없으니 반지름 $r<1$에서 보고 극한을 취해요.`},
-   {t:'(1)', b:R`$|f(\frac12)|=\frac12|g(\frac12)|\le\frac12$. 등호이면 $|g(\frac12)|=1$, 내부에서 최댓값 → $g\equiv c$, $|c|=1$, $g(\frac12)=1$ → $c=1$ → $f(z)=z$.`},
-   {t:'(2)', b:R`$f(0)=f'(0)=0$ → $h(z)=\frac{f(z)}{z^2}$이 해석(0에서 $\frac{f''(0)}2$). 같은 논증으로 $|h|\le1$ → $|f(z)|\le|z|^2$.`}
+   {t:'보조함수', b:R`$g(z)=\frac{f(z)}{z}$ ($z\ne0$), $g(0)=f'(0)$이라 하면 $f(0)=0$이므로 $g$는 $D$에서 해석적이다. $0<r<1$이고 $|z|\le r$이면 최대 절댓값 원리에 의하여 $|g(z)|\le\max_{|w|=r}\frac{|f(w)|}{r}\le\frac1r$이다. $r\to1$로 보내면 $D$에서 $|g|\le1$이다.`, why:R`경계 $|z|=1$에서 직접 볼 수 없으니 반지름 $r<1$에서 보고 극한을 취해요.`},
+   {t:'(1)', b:R`(1) $|f(\frac12)|=\frac12|g(\frac12)|\le\frac12$이다. 등호가 성립하면 $|g(\frac12)|=1$이므로 $|g|$는 내부의 점에서 최댓값을 가지고, 최대 절댓값 원리에 의하여 $g\equiv c$, $|c|=1$이다. $g(\frac12)=1$이므로 $c=1$이고 $f(z)=z$이다.`},
+   {t:'(2)', b:R`(2) $f(0)=f'(0)=0$이면 $h(z)=\frac{f(z)}{z^2}$ ($h(0)=\frac{f''(0)}2$)는 $D$에서 해석적이다. 같은 논증에 의하여 $|h|\le1$이므로 $|f(z)|\le|z|^2$이다.`}
   ]}
  ],
  answer:R`(1) $|f(\frac12)|\le\frac12$, 등호이면 $f(z)=z$ (2) $|f(z)|\le|z|^2$`,
@@ -54,10 +54,10 @@ window.YQ['복소해석학'] = [
  concepts:[C.harmconj, C.cr],
  methods:[
   {name:'함수 알아보기', steps:[
-   {t:'식별', b:R`$z^3=(x^3-3xy^2)+i(3x^2y-y^3)$ → $u=\mathrm{Re}(z^3+2z)$, $v=3x^2y-y^3+2y$, $v(1,1)=3-1+2=4$.`}
+   {t:'식별', b:R`$z^3=(x^3-3xy^2)+i(3x^2y-y^3)$이므로 $u=\mathrm{Re}(z^3+2z)$이다. 따라서 $v=\mathrm{Im}(z^3+2z)=3x^2y-y^3+2y$이고 ($v(0,0)=0$을 만족), $v(1,1)=3-1+2=4$이다.`}
   ]},
   {name:'코시–리만 적분', steps:[
-   {t:'적분', b:R`$v_y=u_x=3x^2-3y^2+2$ → $v=3x^2y-y^3+2y+\phi(x)$. $v_x=6xy+\phi'=-u_y=6xy$ → $\phi$ 상수 $=0$.`}
+   {t:'적분', b:R`코시–리만 방정식 $v_y=u_x=3x^2-3y^2+2$를 적분하면 $v=3x^2y-y^3+2y+\phi(x)$이다. $v_x=6xy+\phi'(x)=-u_y=6xy$이므로 $\phi$는 상수이고, $v(0,0)=0$에서 $\phi=0$이다.`}
   ]}
  ],
  answer:R`$4$`,
@@ -75,11 +75,11 @@ window.YQ['복소해석학'] = [
  concepts:[C.meanval, C.harmonic],
  methods:[
   {name:'평균값 성질', steps:[
-   {t:'(1)', b:R`$|z|<1$에서 $1+z\ne0$이고 $\mathrm{Re}(1+z)>0$ → $\mathrm{Log}(1+z)$ 해석 → $u(z)=\ln|1+z|$ 조화. 원 $|z|=\frac12$ 위 평균: $\frac1{2\pi}\int_0^{2\pi}u(\tfrac12e^{i\theta})d\theta=u(0)=0$ → 적분 $0$.`, why:R`로그의 실수부 $\ln|\cdot|$는 0이 아닌 해석함수에 대해 늘 조화예요.`},
-   {t:'(2)', b:R`$e^{e^{i\theta}}=e^{\cos\theta}e^{i\sin\theta}$의 실수부 $=e^{\cos\theta}\cos(\sin\theta)$. $\mathrm{Re}\,e^z$는 조화 → 평균 $=\mathrm{Re}\,e^0=1$ → 적분 $2\pi$.`}
+   {t:'(1)', b:R`(1) $|z|<1$에서 $\mathrm{Re}(1+z)>0$이므로 $\mathrm{Log}(1+z)$는 해석적이고, 그 실수부 $u(z)=\ln|1+z|$는 조화함수이다. 평균값 성질에 의하여 원 $|z|=\frac12$ 위의 평균은 $\frac1{2\pi}\int_0^{2\pi}u(\tfrac12e^{i\theta})d\theta=u(0)=0$이므로 적분값은 $0$이다.`, why:R`로그의 실수부 $\ln|\cdot|$는 0이 아닌 해석함수에 대해 늘 조화예요.`},
+   {t:'(2)', b:R`(2) $e^{e^{i\theta}}=e^{\cos\theta}e^{i\sin\theta}$의 실수부는 $e^{\cos\theta}\cos(\sin\theta)$이다. $\mathrm{Re}\,e^z$는 조화함수이므로 평균값 성질에 의하여 단위원 위의 평균은 $\mathrm{Re}\,e^0=1$이고, 적분값은 $2\pi$이다.`}
   ]},
   {name:'코시 적분 공식 (2)', steps:[
-   {t:'선적분', b:R`$\oint_{|z|=1}\frac{e^z}{z}dz=2\pi i$, $z=e^{i\theta}$ → $i\int_0^{2\pi}e^{e^{i\theta}}d\theta=2\pi i$ → 실수부 비교로 $2\pi$ ✓`}
+   {t:'선적분', b:R`코시 적분 공식에 의하여 $\oint_{|z|=1}\frac{e^z}{z}dz=2\pi i$이다. $z=e^{i\theta}$로 매개화하면 $i\int_0^{2\pi}e^{e^{i\theta}}d\theta=2\pi i$이므로, 실수부를 비교하면 적분값은 $2\pi$이다.`}
   ]}
  ],
  answer:R`(1) $0$ (2) $2\pi$`,
@@ -95,10 +95,11 @@ window.YQ['복소해석학'] = [
  concepts:[C.cauchy, C.resthm],
  methods:[
   {name:'코시 적분 공식', steps:[
-   {t:'계산', b:R`$a=1$은 원 안, $f=e^z$ 해석 → $\frac{2\pi i}{2!}e^1=\pi ie$.`}
+   {t:'계산', b:R`$a=1$은 원 $|z|=2$의 내부에 있고 $f(z)=e^z$는 해석적이므로, 도함수에 대한 코시 적분 공식에 의하여
+$$\oint_C\frac{e^z}{(z-1)^3}dz=\frac{2\pi i}{2!}f''(1)=\pi ie$$이다.`}
   ]},
   {name:'유수', steps:[
-   {t:'로랑', b:R`$e^z=e\cdot e^{z-1}=e\sum\frac{(z-1)^k}{k!}$ → $(z-1)^{-1}$ 계수 $\frac e2$ → $2\pi i\cdot\frac e2$ ✓`}
+   {t:'로랑', b:R`$e^z=e\cdot e^{z-1}=e\sum\frac{(z-1)^k}{k!}$이므로 $\frac{e^z}{(z-1)^3}$에서 $(z-1)^{-1}$의 계수는 $\frac e2$이다. 따라서 적분값은 $2\pi i\cdot\frac e2=\pi ie$이다.`}
   ]}
  ],
  answer:R`$\pi ie$`,
@@ -116,8 +117,9 @@ window.YQ['복소해석학'] = [
  concepts:[],
  methods:[
   {name:'다가함수의 가지', steps:[
-   {t:'(1)', b:R`$-1-i$는 제3사분면, $\mathrm{Arg}=-\frac{3\pi}4$ (구간 $(-\pi,\pi]$) → $\mathrm{Log}(-1-i)=\ln\sqrt2-\frac{3\pi}{4}i=\frac12\ln2-\frac{3\pi}4i$.`, why:R`$\frac{5\pi}{4}$는 주치 구간 밖이라 쓰면 안 돼요.`},
-   {t:'(2)', b:R`$\log i=\ln1+i\left(\frac\pi2+2k\pi\right)$ → $i\log i=-\frac\pi2-2k\pi$ → $i^i=e^{-\pi/2-2k\pi}$ ($k\in\mathbb Z$). 주치($k=0$) $e^{-\pi/2}$. $|i|=1$이라 로그의 실수부가 0이고, $i$를 곱하면 순허수가 실수가 되므로 모든 값이 실수.`}
+   {t:'(1)', b:R`(1) $-1-i$는 제3사분면의 점이므로 $(-\pi,\pi]$에서 편각은 $\mathrm{Arg}(-1-i)=-\frac{3\pi}4$이다. 따라서
+$$\mathrm{Log}(-1-i)=\ln\sqrt2-\frac{3\pi}{4}i=\frac12\ln2-\frac{3\pi}4i$$이다.`, why:R`$\frac{5\pi}{4}$는 주치 구간 밖이라 쓰면 안 돼요.`},
+   {t:'(2)', b:R`(2) $\log i=\ln1+i\left(\frac\pi2+2k\pi\right)$이므로 $i\log i=-\frac\pi2-2k\pi$이고, $i^i=e^{-\pi/2-2k\pi}$ ($k\in\mathbb Z$)이다. 주치는 $k=0$일 때의 $e^{-\pi/2}$이다. $|i|=1$이므로 로그의 실수부가 0이어서 $\log i$는 순허수이고, 여기에 $i$를 곱하면 실수가 되므로 $i^i$의 모든 값은 실수이다.`}
   ]}
  ],
  answer:R`(1) $\frac12\ln2-\frac{3\pi}4i$ (2) $e^{-\pi/2-2k\pi}\ (k\in\mathbb Z)$, 주치 $e^{-\pi/2}$`,
@@ -133,11 +135,12 @@ window.YQ['복소해석학'] = [
  concepts:[C.resthm],
  methods:[
   {name:'유수', steps:[
-   {t:'유수', b:R`$\frac{1}{(z-i)^2(z+i)^2}$, $\mathrm{Res}_{z=i}=\frac{d}{dz}(z+i)^{-2}\big|_i=-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i}$.`},
-   {t:'적분', b:R`$2\pi i\cdot\frac{1}{4i}=\frac\pi2$.`}
+   {t:'유수', b:R`$\frac{1}{(z^2+1)^2}=\frac{1}{(z-i)^2(z+i)^2}$이므로 상반평면의 극은 2위 극 $z=i$뿐이고
+$$\mathrm{Res}_{z=i}=\frac{d}{dz}(z+i)^{-2}\Big|_{z=i}=-2(2i)^{-3}=\frac{-2}{-8i}=\frac1{4i}$$이다.`},
+   {t:'적분', b:R`분모의 차수가 분자보다 4만큼 크므로 큰 반원 위의 적분은 0으로 수렴한다. 따라서 유수 정리에 의하여 $\int_{-\infty}^{\infty}\frac{dx}{(x^2+1)^2}=2\pi i\cdot\frac{1}{4i}=\frac\pi2$이다.`}
   ]},
   {name:'치환 (검산)', steps:[
-   {t:R`$x=\tan t$`, b:R`$\int_{-\pi/2}^{\pi/2}\cos^2t\,dt=\frac\pi2$ ✓`}
+   {t:R`$x=\tan t$`, b:R`(검산) $x=\tan t$로 치환하면 $\int_{-\pi/2}^{\pi/2}\cos^2t\,dt=\frac\pi2$이다.`}
   ]}
  ],
  answer:R`$\dfrac\pi2$`,
@@ -155,9 +158,10 @@ window.YQ['복소해석학'] = [
  concepts:[C.resthm, C.jordan],
  methods:[
   {name:'단위원 치환 / 조던', steps:[
-   {t:'(1) 변환', b:R`$5+4\cos\theta=5+2\left(z+\frac1z\right)=\frac{2z^2+5z+2}{z}$, $d\theta=\frac{dz}{iz}$ → $\oint_{|z|=1}\frac{dz}{i(2z+1)(z+2)}$.`},
-   {t:'(1) 유수', b:R`$|z|<1$의 극점은 $-\frac12$. $\mathrm{Res}=\frac{1}{i\cdot2\cdot(-\frac12+2)}=\frac{1}{3i}$ → $2\pi i\cdot\frac1{3i}=\frac{2\pi}3$.`},
-   {t:'(2)', b:R`$f(z)=\frac{e^{iz}}{z^2+4}$, 위 반평면 극점 $2i$: $\mathrm{Res}=\frac{e^{-2}}{4i}$. 조던 보조정리로 큰 반원 적분 → 0 → $\int_{-\infty}^\infty\frac{e^{ix}}{x^2+4}dx=\frac{\pi}{2e^2}$. 실수부·우함수 → $\int_0^\infty=\frac{\pi}{4e^2}$.`, why:R`$\cos z$는 위 반평면에서 커지므로 $\cos$ 대신 $e^{iz}$를 쓰고 실수부를 취해요.`}
+   {t:'(1) 변환', b:R`(1) $z=e^{i\theta}$라 하면 $5+4\cos\theta=5+2\left(z+\frac1z\right)=\frac{2z^2+5z+2}{z}$이고 $d\theta=\frac{dz}{iz}$이므로
+$$\int_0^{2\pi}\frac{d\theta}{5+4\cos\theta}=\oint_{|z|=1}\frac{dz}{i(2z+1)(z+2)}$$이다.`},
+   {t:'(1) 유수', b:R`단위원 안의 극은 $z=-\frac12$뿐이고 $\mathrm{Res}=\frac{1}{i\cdot2\cdot(-\frac12+2)}=\frac{1}{3i}$이다. 따라서 적분값은 $2\pi i\cdot\frac1{3i}=\frac{2\pi}3$이다.`},
+   {t:'(2)', b:R`(2) $f(z)=\frac{e^{iz}}{z^2+4}$라 하면 상반평면의 극은 $2i$이고 $\mathrm{Res}_{2i}f=\frac{e^{-2}}{4i}$이다. 조던 보조정리에 의하여 큰 반원 위의 적분은 0으로 수렴하므로 $\int_{-\infty}^\infty\frac{e^{ix}}{x^2+4}dx=2\pi i\cdot\frac{e^{-2}}{4i}=\frac{\pi}{2e^2}$이다. 실수부를 비교하고 피적분함수가 우함수임을 이용하면 $\int_0^\infty\frac{\cos x}{x^2+4}dx=\frac{\pi}{4e^2}$이다.`, why:R`$\cos z$는 위 반평면에서 커지므로 $\cos$ 대신 $e^{iz}$를 쓰고 실수부를 취해요.`}
   ]}
  ],
  answer:R`(1) $\dfrac{2\pi}3$ (2) $\dfrac{\pi}{4e^2}$`,
@@ -173,10 +177,10 @@ window.YQ['복소해석학'] = [
  concepts:[C.zbarint],
  methods:[
   {name:'켤레를 1/z로', steps:[
-   {t:'계산', b:R`$\oint\frac4z\,dz=4\cdot2\pi i=8\pi i$.`, why:R`$\bar z$는 해석함수가 아니라 코시 정리를 바로 못 써요. 원 위에서만 $\bar z=\frac{r^2}z$로 바꿀 수 있어요.`}
+   {t:'계산', b:R`$|z|=2$ 위에서 $z\bar z=4$이므로 $\bar z=\frac4z$이다. 따라서 $\oint_C\bar z\,dz=\oint_C\frac4z\,dz=4\cdot2\pi i=8\pi i$이다.`, why:R`$\bar z$는 해석함수가 아니라 코시 정리를 바로 못 써요. 원 위에서만 $\bar z=\frac{r^2}z$로 바꿀 수 있어요.`}
   ]},
   {name:'매개화', steps:[
-   {t:R`$z=2e^{i\theta}$`, b:R`$\int_0^{2\pi}2e^{-i\theta}\cdot2ie^{i\theta}d\theta=4i\cdot2\pi$ ✓`}
+   {t:R`$z=2e^{i\theta}$`, b:R`$z=2e^{i\theta}$로 매개화하면 $\int_0^{2\pi}2e^{-i\theta}\cdot2ie^{i\theta}d\theta=4i\cdot2\pi=8\pi i$이다.`}
   ]}
  ],
  answer:R`$8\pi i$`,
@@ -194,10 +198,10 @@ window.YQ['복소해석학'] = [
  concepts:[C.zbarint, C.cr, C.cauchy],
  methods:[
   {name:'매개화', steps:[
-   {t:'(1)', b:R`단위원 위 $\bar z^2=\frac1{z^2}$ → $\oint\frac{e^z}{z^2}dz=2\pi i\cdot\frac{d}{dz}e^z\big|_0=2\pi i$.`},
-   {t:'(2) 선분', b:R`$z=(1+i)t$: $\int_0^1(1-i)t\cdot(1+i)dt=2\int_0^1t\,dt=1$.`},
-   {t:'(2) 꺾은선', b:R`$0\to1$: $z=t$, $\int_0^1t\,dt=\frac12$. $1\to1+i$: $z=1+it$, $\int_0^1(1-it)\,i\,dt=i+\frac12$. 합 $1+i$.`},
-   {t:'이유', b:R`$\bar z=x-iy$는 $u_x=1\ne-1=v_y$로 코시–리만을 만족하지 않아 해석적이 아님 → 원시함수가 없어 경로에 따라 값이 달라요.`, why:R`해석함수는 단순연결 영역에서 원시함수가 있어 적분이 끝점에만 의존해요.`}
+   {t:'(1)', b:R`(1) 단위원 위에서 $\bar z=\frac1z$이므로 $\bar z^2=\frac1{z^2}$이다. 도함수에 대한 코시 적분 공식에 의하여 $\oint_C\frac{e^z}{z^2}dz=2\pi i\cdot\frac{d}{dz}e^z\Big|_{z=0}=2\pi i$이다.`},
+   {t:'(2) 선분', b:R`(2) $\gamma_1$을 $z=(1+i)t$ ($0\le t\le1$)로 매개화하면 $\int_{\gamma_1}\bar z\,dz=\int_0^1(1-i)t\cdot(1+i)dt=2\int_0^1t\,dt=1$이다.`},
+   {t:'(2) 꺾은선', b:R`$\gamma_2$에서 $0\to1$ 구간은 $z=t$이므로 $\int_0^1t\,dt=\frac12$이고, $1\to1+i$ 구간은 $z=1+it$이므로 $\int_0^1(1-it)\,i\,dt=i+\frac12$이다. 따라서 $\int_{\gamma_2}\bar z\,dz=1+i$이다.`},
+   {t:'이유', b:R`$\bar z=x-iy$는 $u_x=1\ne-1=v_y$이므로 코시–리만 방정식을 만족하지 않아 해석적이 아니다. 따라서 원시함수가 없고, 적분값이 경로에 따라 달라진다.`, why:R`해석함수는 단순연결 영역에서 원시함수가 있어 적분이 끝점에만 의존해요.`}
   ]}
  ],
  answer:R`(1) $2\pi i$ (2) $\int_{\gamma_1}=1$, $\int_{\gamma_2}=1+i$, $\bar z$가 해석적이 아니므로`,
@@ -213,9 +217,9 @@ window.YQ['복소해석학'] = [
  concepts:[C.rouche],
  methods:[
   {name:'루셰 두 번', steps:[
-   {t:'|z|=1', b:R`$|z^5+1|\le2<3=|3z^2|$ → $|z|<1$에 $3z^2$와 같은 2개. 이 부등식은 원 위 근이 없음도 보장.`},
-   {t:'|z|=2', b:R`$|3z^2+1|\le13<32$ → $|z|<2$에 5개.`},
-   {t:'답', b:R`$5-2=3$.`}
+   {t:'|z|=1', b:R`$|z|=1$ 위에서 $|z^5+1|\le2<3=|3z^2|$이므로 루셰 정리에 의하여 $p$는 $|z|<1$에서 $3z^2$과 같은 개수, 즉 2개의 영점을 가진다. 이 부등식은 $|z|=1$ 위에 영점이 없음도 보장한다.`},
+   {t:'|z|=2', b:R`$|z|=2$ 위에서 $|3z^2+1|\le13<32=|z^5|$이므로 $p$는 $|z|<2$에서 $z^5$과 같은 5개의 영점을 가진다.`},
+   {t:'답', b:R`따라서 $1<|z|<2$인 영점은 $5-2=3$개이다.`}
   ]}
  ],
  answer:R`$3$`,
@@ -233,9 +237,10 @@ window.YQ['복소해석학'] = [
  concepts:[C.argprin, C.argp],
  methods:[
   {name:'로그 미분', steps:[
-   {t:'분해', b:R`$\ln f=2\ln(z-1)+\ln(z+3)-\ln(z-i)-\ln(z+i)$ → $\frac{f'}f=\frac2{z-1}+\frac1{z+3}-\frac1{z-i}-\frac1{z+i}$.`},
-   {t:'(1)', b:R`$|z|<2$ 안의 항만 유수: $2-1-1=0$ (영점 2개 − 극점 2개).`},
-   {t:'(2)', b:R`$z\frac{f'}f$의 유수: $z=1$에서 $2\cdot1$, $z=i$에서 $-i$, $z=-i$에서 $-(-i)=i$ → 합 $2$ → $4\pi i$.`, why:R`일반적으로 $\frac1{2\pi i}\oint g\frac{f'}{f}=\sum g(\text{영점})-\sum g(\text{극점})$ (중복도 포함).`}
+   {t:'분해', b:R`$f$의 로그미분을 구하면
+$$\frac{f'}f=\frac2{z-1}+\frac1{z+3}-\frac1{z-i}-\frac1{z+i}$$이다.`},
+   {t:'(1)', b:R`(1) $|z|<2$ 안에 있는 극은 $z=1,i,-i$이고 그 유수는 각각 $2,-1,-1$이다($z=-3$은 밖에 있다). 따라서 구하는 값은 $2-1-1=0$이고, 이는 (영점 2개) − (극 2개)와 같다.`},
+   {t:'(2)', b:R`(2) $z\frac{f'}f$의 $C$ 안의 유수는 $z=1$에서 $2\cdot1=2$, $z=i$에서 $-i$, $z=-i$에서 $-(-i)=i$이고, 그 합은 $2$이다. 따라서 $\oint_C z\frac{f'}{f}dz=2\pi i\cdot2=4\pi i$이다.`, why:R`일반적으로 $\frac1{2\pi i}\oint g\frac{f'}{f}=\sum g(\text{영점})-\sum g(\text{극점})$ (중복도 포함).`}
   ]}
  ],
  answer:R`(1) $0$ (2) $4\pi i$`,
@@ -251,8 +256,8 @@ window.YQ['복소해석학'] = [
  concepts:[C.seriesmul, C.laurentres],
  methods:[
   {name:'영역별 등비급수', steps:[
-   {t:'전개', b:R`$1<|z|$이므로 $\frac1{z-1}=\frac1z\cdot\frac1{1-1/z}=\sum_{n\ge0}z^{-n-1}$. $|z|<2$이므로 $\frac1{z-2}=-\frac12\cdot\frac1{1-z/2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}$.`, why:R`$|w|<1$이 되도록 비율을 고르는 게 핵심이에요. 영역에 따라 $z/2$ 또는 $1/z$를 써요.`},
-   {t:'계수', b:R`$f=-\sum\frac{z^n}{2^{n+1}}-\sum z^{-n-1}$ → $z^{-2}$ 계수 $-1$.`}
+   {t:'전개', b:R`$1<|z|$이므로 $\frac1{z-1}=\frac1z\cdot\frac1{1-1/z}=\sum_{n\ge0}z^{-n-1}$이고, $|z|<2$이므로 $\frac1{z-2}=-\frac12\cdot\frac1{1-z/2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}$이다.`, why:R`$|w|<1$이 되도록 비율을 고르는 게 핵심이에요. 영역에 따라 $z/2$ 또는 $1/z$를 써요.`},
+   {t:'계수', b:R`$f=\frac1{z-2}-\frac1{z-1}$이므로 $f=-\sum\frac{z^n}{2^{n+1}}-\sum z^{-n-1}$이고, $z^{-2}$의 계수는 $-1$이다.`}
   ]}
  ],
  answer:R`$-1$`,
@@ -270,8 +275,8 @@ window.YQ['복소해석학'] = [
  concepts:[C.singtype, C.essential, C.laurentres],
  methods:[
   {name:'로랑 급수로 판정', steps:[
-   {t:'(1)', b:R`$\frac{1-\cos z}{z^4}=\frac{1}{z^4}\left(\frac{z^2}{2!}-\frac{z^4}{4!}+\frac{z^6}{6!}-\cdots\right)=\frac{1}{2z^2}-\frac1{24}+\frac{z^2}{720}-\cdots$ → 주요부의 최고차 $z^{-2}$ → 2위 극점. $z^{-1}$ 항 없음 → 유수 0.`, why:R`우함수라서 홀수 거듭제곱이 없어요. 그래서 유수가 자동으로 0이에요.`},
-   {t:'(2)', b:R`$\sin\frac1z=\frac1z-\frac{1}{3!z^3}+\frac1{5!z^5}-\cdots$ → $g=z-\frac{1}{6z}+\frac{1}{120z^3}-\cdots$. 음의 거듭제곱이 무한히 많음 → 진성 특이점. $z^{-1}$ 계수 $-\frac16$.`}
+   {t:'(1)', b:R`(1) $$\frac{1-\cos z}{z^4}=\frac{1}{z^4}\left(\frac{z^2}{2!}-\frac{z^4}{4!}+\frac{z^6}{6!}-\cdots\right)=\frac{1}{2z^2}-\frac1{24}+\frac{z^2}{720}-\cdots$$이므로 주요부의 최고차는 $z^{-2}$이고 $z=0$은 2위 극이다. $z^{-1}$항이 없으므로 유수는 0이다.`, why:R`우함수라서 홀수 거듭제곱이 없어요. 그래서 유수가 자동으로 0이에요.`},
+   {t:'(2)', b:R`(2) $\sin\frac1z=\frac1z-\frac{1}{3!z^3}+\frac1{5!z^5}-\cdots$이므로 $g=z-\frac{1}{6z}+\frac{1}{120z^3}-\cdots$이다. 음의 거듭제곱 항이 무한히 많으므로 $z=0$은 진성 특이점이고, $z^{-1}$의 계수인 유수는 $-\frac16$이다.`}
   ]}
  ],
  answer:R`(1) 2위 극점, 유수 $0$ (2) 진성 특이점, 유수 $-\dfrac16$`,
@@ -287,7 +292,7 @@ window.YQ['복소해석학'] = [
  concepts:[C.mobius],
  methods:[
   {name:'계산', steps:[
-   {t:'유리화', b:R`$\frac{1-i}{1+i}\cdot\frac{1-i}{1-i}=\frac{1-2i-1}{2}=-i$.`, why:R`실수 $x$는 $i$와 $-i$에서 같은 거리라 $|T(x)|=1$, 곧 실축이 단위원으로 가요.`}
+   {t:'유리화', b:R`$T(1)=\frac{1-i}{1+i}=\frac{(1-i)^2}{(1+i)(1-i)}=\frac{1-2i-1}{2}=-i$이다.`, why:R`실수 $x$는 $i$와 $-i$에서 같은 거리라 $|T(x)|=1$, 곧 실축이 단위원으로 가요.`}
   ]}
  ],
  answer:R`$-i$`,
@@ -305,8 +310,8 @@ window.YQ['복소해석학'] = [
  concepts:[C.mobius],
  methods:[
   {name:'지수사상 + 케일리 변환', steps:[
-   {t:'(1)', b:R`$w=e^xe^{iy}$에서 $y$는 $(0,\pi)$의 편각, $e^x$는 모든 양수 → $S$의 상은 $\{w\mid\mathrm{Im}\,w>0\}$ (상반평면). 지수함수는 이 띠에서 단사.`, why:R`수평선 $y=c$는 편각 $c$인 반직선으로, 수직선 $x=c$는 반지름 $e^c$인 반원으로 가요.`},
-   {t:'(2)', b:R`상반평면 → 단위원판: $T(w)=\frac{w-i}{w+i}$. 합성 $\zeta=\frac{e^z-i}{e^z+i}$. 두 사상 모두 도함수가 0이 아닌 해석적 전단사 → 등각사상.`}
+   {t:'(1)', b:R`(1) $z=x+iy$이면 $w=e^xe^{iy}$이다. $y$가 $(0,\pi)$를 지나므로 편각은 $(0,\pi)$의 모든 값을 갖고, $e^x$는 모든 양수를 가진다. 따라서 $S$의 상은 상반평면 $\{w\mid\mathrm{Im}\,w>0\}$이고, 지수함수는 이 띠에서 단사이다.`, why:R`수평선 $y=c$는 편각 $c$인 반직선으로, 수직선 $x=c$는 반지름 $e^c$인 반원으로 가요.`},
+   {t:'(2)', b:R`(2) 상반평면을 단위원판으로 보내는 일차분수변환 $T(w)=\frac{w-i}{w+i}$와 합성하면 $\zeta=\frac{e^z-i}{e^z+i}$이다. 두 사상은 모두 도함수가 0이 아닌 해석적 전단사이므로 합성도 등각사상이다.`}
   ]}
  ],
  answer:R`(1) 상반평면 $\mathrm{Im}\,w>0$ (2) $\zeta=\dfrac{e^z-i}{e^z+i}$`,
