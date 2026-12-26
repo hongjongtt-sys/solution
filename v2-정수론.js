@@ -74,14 +74,14 @@ window.V2['정수론'] = {
   concepts:[C.crt, C.fermat, C.kroot],
   methods:[
     {name:'CRT + 지수의 역원', steps:[
-      {t:'mod 5', b:R`페르마: $x^5\equiv x\pmod5$. $23\equiv3$ → $x\equiv3\pmod5$.`},
-      {t:'mod 7', b:R`$23\equiv2$. $x^6\equiv1$이므로 지수는 mod 6. $5\cdot5=25\equiv1\pmod6$ → 양변을 5제곱: $x^{25}=x\equiv2^5=32\equiv4\pmod7$.`,
+      {t:'mod 5', b:R`먼저 법 5에서 생각한다. 페르마의 소정리에 의하여 모든 정수 $x$에 대하여 $x^5\equiv x\pmod5$이고 $23\equiv3\pmod5$이므로 $x\equiv3\pmod5$이다.`},
+      {t:'mod 7', b:R`법 7에서는 $23\equiv2$이다. $x$는 7과 서로소이므로 페르마의 소정리에 의하여 $x^6\equiv1$이고, 지수는 법 6으로 계산하면 된다. $5\cdot5=25\equiv1\pmod6$이므로 $x^5\equiv2$의 양변을 5제곱하면 $x^{25}=x\cdot(x^6)^4\equiv x$이고 $2^5=32\equiv4$이다. 따라서 $x\equiv4\pmod7$이다.`,
        why:R`$x^5$를 "풀려면" 5제곱을 되돌리는 지수가 필요해요. 지수는 $\varphi(7)=6$을 법으로 움직이니 $5^{-1}\bmod6$을 찾으면 돼요. $\gcd(5,6)=1$이라 해가 유일한 것도 같이 보장돼요.`},
-      {t:'합치기', b:R`$x=5k+3$, $5k+3\equiv4\pmod7$ → $5k\equiv1$ → $k\equiv3$ ($5\cdot3=15\equiv1$). $x=18$.`},
-      {t:'검산', b:R`$18^2=324\equiv9$, $18^4\equiv81\equiv11$, $18^5\equiv11\cdot18=198\equiv23\pmod{35}$ ✓`}
+      {t:'합치기', b:R`중국인의 나머지 정리를 이용하여 두 조건을 합친다. $x=5k+3$이라 하면 $5k+3\equiv4\pmod7$에서 $5k\equiv1\pmod7$이고, $5\cdot3=15\equiv1$이므로 $k\equiv3\pmod7$이다. 따라서 $x=5\cdot3+3=18$이다.`},
+      {t:'검산', b:R`(검산) $18^2=324\equiv9$, $18^4\equiv81\equiv11$이므로 $18^5\equiv11\cdot18=198\equiv23\pmod{35}$이다.`}
     ]},
     {name:R`$\varphi(35)$로 한 번에`, steps:[
-      {t:'역원', b:R`$\varphi(35)=24$, $\gcd(5,24)=1$, $5\cdot5=25\equiv1\pmod{24}$ → $x\equiv23^5\pmod{35}$. $23^2=529\equiv4$, $23^4\equiv16$, $23^5\equiv16\cdot23=368\equiv18$ ✓`}
+      {t:'역원', b:R`$\varphi(35)=24$이고 $\gcd(5,24)=1$이며 $5\cdot5=25\equiv1\pmod{24}$이다. 오일러 정리에 의하여 $x^{24}\equiv1$이므로 $x^5\equiv23$의 양변을 5제곱하면 $x\equiv23^5\pmod{35}$이다. $23^2=529\equiv4$, $23^4\equiv16$이므로 $23^5\equiv16\cdot23=368\equiv18$이고, 따라서 $x=18$이다.`}
     ]}
   ],
   answer:R`$x=18$`,
@@ -94,8 +94,7 @@ window.V2['정수론'] = {
   kind:'서술형',
   title:R`$x\equiv25^{99}\pmod{19\cdot13}$ ⇔ $x\equiv a\ (19)$, $x\equiv b\ (13)$: $a,b,x$`,
   problem:R`합동방정식 $x\equiv25^{99}\pmod{19\cdot13}$과 연립합동방정식
-$$\begin{cases}x\equiv a\pmod{19}\\x\equiv b\pmod{13}\end{cases}$$
-이 동치가 되도록 하는 정수 $a$, $b$의 값을 각각 구하시오. 또한 합동방정식의 정수해 $x$의 값을 풀이 과정과 함께 쓰시오. (단, $0\le a<19$, $0\le b<13$, $0\le x<247$) [4점]`,
+$$\begin{cases}x\equiv a\pmod{19}\\x\equiv b\pmod{13}\end{cases}$$이 동치가 되도록 하는 정수 $a$, $b$의 값을 각각 구하시오. 또한 합동방정식의 정수해 $x$의 값을 풀이 과정과 함께 쓰시오. (단, $0\le a<19$, $0\le b<13$, $0\le x<247$) [4점]`,
   idea: R`mod 19: $25\equiv6$, $99\equiv9\pmod{18}$, $6^9\equiv1$ → $a=1$. mod 13: $25\equiv-1$ → $b=-1\equiv12$. $x=19k+1\equiv12\pmod{13}$ → $k\equiv4$ → $x=77$.`,
   flow:[
     {k:'calc', t:'mod 19: 25 ≡ 6, 6^18 ≡ 1, 99 = 5·18 + 9', d:''},
@@ -107,13 +106,13 @@ $$\begin{cases}x\equiv a\pmod{19}\\x\equiv b\pmod{13}\end{cases}$$
   concepts:[C.fermat, C.crt],
   methods:[
     {name:'페르마로 지수 줄이기 + CRT', steps:[
-      {t:R`$a$`, b:R`$25\equiv6\pmod{19}$, $6^{18}\equiv1$ → $6^{99}\equiv6^9$. $6^2=36\equiv-2$, $6^4\equiv4$, $6^8\equiv16$, $6^9\equiv96=5\cdot19+1\equiv1$. $a=1$.`},
-      {t:R`$b$`, b:R`$25\equiv-1\pmod{13}$ → $(-1)^{99}=-1\equiv12$. $b=12$.`,
+      {t:R`$a$`, b:R`$25\equiv6\pmod{19}$이고 페르마의 소정리에 의하여 $6^{18}\equiv1$이므로 $6^{99}=6^{5\cdot18+9}\equiv6^9$이다. $6^2=36\equiv-2$, $6^4\equiv4$, $6^8\equiv16$이므로 $6^9\equiv96=5\cdot19+1\equiv1$이다. 따라서 $a=1$이다.`},
+      {t:R`$b$`, b:R`$25\equiv-1\pmod{13}$이므로 $25^{99}\equiv(-1)^{99}=-1\equiv12$이고, $b=12$이다.`,
        why:R`밑을 $\pm1$이나 작은 수로 바꾸는 게 첫 번째 요령이에요. mod 13에서는 $25\equiv-1$이라 계산이 사라져요.`},
-      {t:R`$x$`, b:R`$x=19k+1$, $19\equiv6\pmod{13}$: $6k\equiv11$. $6\cdot11=66\equiv1$ → $k\equiv121\equiv4$. $x=77$. 검산: $77=4\cdot19+1$, $77=5\cdot13+12$ ✓`}
+      {t:R`$x$`, b:R`$x=19k+1$이라 하자. $19\equiv6\pmod{13}$이므로 $6k+1\equiv12$, 즉 $6k\equiv11\pmod{13}$이다. $6\cdot11=66\equiv1$이므로 $6^{-1}\equiv11$이고 $k\equiv121\equiv4\pmod{13}$이다. 따라서 $x=77$이다. 실제로 $77=4\cdot19+1=5\cdot13+12$이다.`}
     ]},
     {name:'위수로 검산', steps:[
-      {t:'관찰', b:R`$6^9\equiv1\pmod{19}$이므로 6의 위수는 9의 약수. $6^3=216=11\cdot19+7\equiv7\ne1$ → 위수 9. $99=11\cdot9$ → $6^{99}\equiv1$ ✓`}
+      {t:'관찰', b:R`(검산) $6^9\equiv1\pmod{19}$이므로 6의 위수는 9의 약수이다. $6^3=216=11\cdot19+7\equiv7\ne1$이므로 위수는 9이고, $99=11\cdot9$이므로 $6^{99}\equiv1$이다.`}
     ]}
   ],
   answer:R`$a=1$, $b=12$, $x=77$`,
@@ -139,15 +138,15 @@ $$x^3-8\equiv0\pmod{2015}$$
   concepts:[C.crt, C.kroot],
   methods:[
     {name:'CRT + 순환군 구조', steps:[
-      {t:'분해', b:R`$2015=5\cdot13\cdot31$ (서로소) → $\mathbb Z_{2015}\cong\mathbb Z_5\times\mathbb Z_{13}\times\mathbb Z_{31}$. 해의 개수는 각 성분 해 개수의 곱.`,
+      {t:'분해', b:R`$2015=5\cdot13\cdot31$이고 세 수는 쌍마다 서로소이므로 중국인의 나머지 정리에 의하여 $\mathbb Z_{2015}\cong\mathbb Z_5\times\mathbb Z_{13}\times\mathbb Z_{31}$이다. 따라서 해의 개수는 각 법에서의 해의 개수의 곱이다.`,
        why:R`큰 법에서 해를 직접 찾기는 어렵지만, 소수 법에서는 $\mathbb Z_p^\times$가 순환군이라 "$k$제곱 사상의 핵 크기 $=\gcd(k,p-1)$"로 개수를 바로 셀 수 있어요.`},
-      {t:'mod 5', b:R`$\gcd(3,4)=1$ → $x\mapsto x^3$ 전단사 → 해 1개 ($x\equiv2$).`},
-      {t:'mod 13', b:R`$\gcd(3,12)=3$, $x=2$가 해 → 해는 $2\omega$ ($\omega^3\equiv1$) 3개. $\omega\in\{1,3,9\}$ → $2,6,18\equiv5$. ($5^3=125\equiv8$, $6^3=216\equiv8$ ✓)`},
-      {t:'mod 31', b:R`$\gcd(3,30)=3$, $\omega^2+\omega+1\equiv0$ → $\omega=5,25$ ($25+5+1=31$). 해 $2,10,50\equiv19$ → 3개.`},
-      {t:'답', b:R`$1\times3\times3=9$.`}
+      {t:'mod 5', b:R`법 5에서는 $\mathbb Z_5^\times$가 위수 4인 순환군이고 $\gcd(3,4)=1$이므로 $x\mapsto x^3$은 전단사이다($0$은 $0$으로 간다). 따라서 해는 $x\equiv2$ 하나뿐이다.`},
+      {t:'mod 13', b:R`법 13에서는 $\mathbb Z_{13}^\times$가 위수 12인 순환군이고 $\gcd(3,12)=3$이다. $x=2$가 해이므로 해는 $\omega^3\equiv1$인 $\omega$에 대하여 $2\omega$ 꼴의 3개이다. $\omega\in\{1,3,9\}$이므로 해는 $2,6,18\equiv5$이다. 실제로 $5^3=125\equiv8$, $6^3=216\equiv8$이다.`},
+      {t:'mod 31', b:R`법 31에서도 $\gcd(3,30)=3$이므로 해는 3개이다. $\omega\ne1$인 세제곱근은 $\omega^2+\omega+1\equiv0$을 만족하고, $25+5+1=31$이므로 $\omega=5,25$이다. 따라서 해는 $2,10,50\equiv19$이다.`},
+      {t:'답', b:R`따라서 $\mathbb Z_{2015}$에서 해의 개수는 $1\times3\times3=9$이다.`}
     ]},
     {name:'인수분해', steps:[
-      {t:R`$x^3-8=(x-2)(x^2+2x+4)$`, b:R`판별식 $-12$: mod 5에서 $-12\equiv3$은 비잉여 → 근 1개. mod 13: $-12\equiv1$ 잉여 → 2근 추가. mod 31: $-12\equiv19$, $9^2=81\equiv19$ 잉여 → 2근 추가 ✓`}
+      {t:R`$x^3-8=(x-2)(x^2+2x+4)$`, b:R`$x^3-8=(x-2)(x^2+2x+4)$이고 이차식의 판별식은 $-12$이다. 법 5에서 $-12\equiv3$은 이차비잉여이므로 근은 $x=2$의 1개이다. 법 13에서 $-12\equiv1$은 이차잉여이므로 근 2개가 추가되고, 법 31에서 $-12\equiv19\equiv9^2$은 이차잉여이므로 역시 근 2개가 추가된다. 따라서 $1\times3\times3=9$와 일치한다.`}
     ]}
   ],
   answer:R`$9$`,
@@ -163,8 +162,7 @@ $$x^3-8\equiv0\pmod{2015}$$
   problem:R`집합 $A$, $B$, $C$가
 $$A=\{x\in\mathbb Z\mid21x\equiv45\ (\mathrm{mod}\,66),\,0\le x\le65\},$$
 $$B=\{x\in\mathbb Z\mid x^3-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\},$$
-$$C=\{x\in\mathbb Z\mid x^n-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\}$$
-이다. $A$와 $B$의 원소의 개수를 순서대로 구하시오. 또한 $|A|=|B\cup C|$를 만족시키는 정수 $n$ $(0\le n\le150)$의 개수를 풀이 과정과 함께 쓰시오. (단, 151은 소수이고 $|X|$는 집합 $X$의 원소의 개수이다.) [4점]`,
+$$C=\{x\in\mathbb Z\mid x^n-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\}$$이다. $A$와 $B$의 원소의 개수를 순서대로 구하시오. 또한 $|A|=|B\cup C|$를 만족시키는 정수 $n$ $(0\le n\le150)$의 개수를 풀이 과정과 함께 쓰시오. (단, 151은 소수이고 $|X|$는 집합 $X$의 원소의 개수이다.) [4점]`,
   idea: R`$|A|=\gcd(21,66)=3$ ($3\mid45$). $|B|=\gcd(3,150)=3$. $C=H_d$, $d=\gcd(n,150)$. $|H_3\cup H_d|=3+d-\gcd(3,d)=3$ ⇔ $d\mid3$ ⇔ $d\in\{1,3\}$. 개수 $\varphi(150)+\varphi(50)=40+20=60$.`,
   flow:[
     {k:'calc', t:'|A| = gcd(21, 66) = 3 (3 | 45)', d:'선형합동식'},
@@ -177,11 +175,11 @@ $$C=\{x\in\mathbb Z\mid x^n-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\}$$
   concepts:[C.linear, C.cycsub, C.phifn],
   methods:[
     {name:'순환군의 부분군', steps:[
-      {t:R`$|A|$`, b:R`$\gcd(21,66)=3\mid45$ → 해 3개. ($7x\equiv15\pmod{22}$ → $x\equiv21$ → $A=\{21,43,65\}$)`},
-      {t:R`$|B|$, $|C|$`, b:R`$\mathbb Z_{151}^\times$는 위수 150인 순환군. ($x=0$은 $x^3\equiv1$, $x^n\equiv1$ ($n\ge1$)의 해가 아님.) $B=H_3$, $C=H_d$ ($d=\gcd(n,150)$, $n=0$이면 $x^0=1$로 모든 $x$ → $|C|=151$로 제외).`,
+      {t:R`$|A|$`, b:R`$\gcd(21,66)=3$이고 $3\mid45$이므로 일차합동식 $21x\equiv45\pmod{66}$은 법 66에서 해를 정확히 3개 가진다. 실제로 양변과 법을 3으로 나누면 $7x\equiv15\pmod{22}$이고 $x\equiv21\pmod{22}$이므로 $A=\{21,43,65\}$이다. 따라서 $|A|=3$이다.`},
+      {t:R`$|B|$, $|C|$`, b:R`151은 소수이므로 $\mathbb Z_{151}^\times$는 위수 150인 순환군이다. $x=0$은 $x^3\equiv1$이나 $n\ge1$일 때의 $x^n\equiv1$의 해가 아니다. 위수 $m$인 순환군에서 $x^n=1$의 해는 위수 $\gcd(n,m)$인 유일한 부분군을 이루므로, $B=H_3$이고 $C=H_d$ ($d=\gcd(n,150)$)이다. 따라서 $|B|=3$이다. ($n=0$이면 모든 $x$가 해이므로 $|C|=151$이 되어 제외된다.)`,
        why:R`"$x^n\equiv1$의 해 집합"은 순환군에서 위수 $\gcd(n,p-1)$인 부분군 하나로 정해져요. 그래서 합집합 크기도 부분군의 교집합 $H_{\gcd(3,d)}$로 계산돼요.`},
-      {t:'조건', b:R`$|H_3\cup H_d|=3+d-\gcd(3,d)$. $3\mid d$: $=d$ → $d=3$. $3\nmid d$: $=d+2$ → $d=1$. 즉 $d\in\{1,3\}$.`},
-      {t:'개수', b:R`$1\le n\le150$에서 $\gcd(n,150)=1$: $\varphi(150)=40$. $\gcd(n,150)=3$: $\varphi(50)=20$. 합 $60$.`}
+      {t:'조건', b:R`$H_3\cap H_d=H_{\gcd(3,d)}$이므로 $|H_3\cup H_d|=3+d-\gcd(3,d)$이다. $3\mid d$이면 이 값은 $d$이므로 $d=3$이어야 하고, $3\nmid d$이면 $d+2$이므로 $d=1$이어야 한다. 따라서 조건은 $d\in\{1,3\}$이다.`},
+      {t:'개수', b:R`$1\le n\le150$에서 $\gcd(n,150)=1$인 $n$은 $\varphi(150)=40$개이고, $\gcd(n,150)=3$인 $n=3m$은 $\gcd(m,50)=1$, $1\le m\le50$이므로 $\varphi(50)=20$개이다. 따라서 구하는 개수는 $60$이다.`}
     ]}
   ],
   answer:R`$|A|=3$, $|B|=3$, $n$의 개수 $60$`,
@@ -194,8 +192,7 @@ $$C=\{x\in\mathbb Z\mid x^n-1\equiv0\ (\mathrm{mod}\,151),\,0\le x\le150\}$$
   kind:'서술형',
   title:R`$|T_m|=4\varphi(m)$ ($T_m=\{a: a^{\varphi(8m)}\equiv1\ (8m)\}$)인 $m\le100$의 개수`,
   problem:R`자연수 $m$에 대하여 집합 $T_m$을
-$$T_m=\{a\in\mathbb N\mid a^{\varphi(8m)}\equiv1\pmod{8m},\ 1\le a\le8m\}$$
-으로 정의할 때, 집합 $T_m$의 원소의 개수가 $4\varphi(m)$이 되도록 하는 100 이하의 자연수 $m$의 개수를 풀이 과정과 함께 쓰시오. (단, $\mathbb N$은 자연수 전체의 집합이고, $\varphi(n)$ $(n\in\mathbb N)$은 $n$ 이하의 자연수 중에서 $n$과 서로소인 수의 개수로 정의되는 오일러 $\varphi$-함수이다.) [4점]`,
+$$T_m=\{a\in\mathbb N\mid a^{\varphi(8m)}\equiv1\pmod{8m},\ 1\le a\le8m\}$$으로 정의할 때, 집합 $T_m$의 원소의 개수가 $4\varphi(m)$이 되도록 하는 100 이하의 자연수 $m$의 개수를 풀이 과정과 함께 쓰시오. (단, $\mathbb N$은 자연수 전체의 집합이고, $\varphi(n)$ $(n\in\mathbb N)$은 $n$ 이하의 자연수 중에서 $n$과 서로소인 수의 개수로 정의되는 오일러 $\varphi$-함수이다.) [4점]`,
   idea: R`$T_m=\{a:\gcd(a,8m)=1\}$ (오일러 정리 + 역) → $|T_m|=\varphi(8m)$. $m$ 홀수: $\varphi(8m)=4\varphi(m)$ ✓. $m=2^em'$ ($e\ge1$): $\varphi(8m)=8\varphi(m)$ ✗. 홀수 50개.`,
   flow:[
     {k:'thm',  t:'gcd(a, 8m) = 1 ⇒ a^φ(8m) ≡ 1 (오일러)', d:''},
@@ -207,10 +204,10 @@ $$T_m=\{a\in\mathbb N\mid a^{\varphi(8m)}\equiv1\pmod{8m},\ 1\le a\le8m\}$$
   concepts:[C.fermat, C.phifn],
   methods:[
     {name:R`$|T_m|=\varphi(8m)$로 바꾸기`, steps:[
-      {t:R`$T_m$`, b:R`$\gcd(a,8m)=1$이면 오일러 정리로 $a^{\varphi(8m)}\equiv1$. $\gcd(a,8m)=g>1$이면 $a^k\equiv1$이면 $g\mid a^k-1$과 $g\mid a^k$에서 $g\mid1$ 모순. 따라서 $T_m$은 $8m$과 서로소인 수 전체, $|T_m|=\varphi(8m)$.`,
+      {t:R`$T_m$`, b:R`$\gcd(a,8m)=1$이면 오일러 정리에 의하여 $a^{\varphi(8m)}\equiv1\pmod{8m}$이다. 반대로 $\gcd(a,8m)=g>1$인데 $a^k\equiv1\pmod{8m}$이라면 $g\mid a^k-1$이고 $g\mid a^k$이므로 $g\mid1$이 되어 모순이다. 따라서 $T_m$은 $8m$과 서로소인 수 전체이고 $|T_m|=\varphi(8m)$이다.`,
        why:R`정의가 복잡해 보여도 "오일러 정리가 성립하는 수 = 서로소인 수"라서 개수는 그냥 $\varphi(8m)$이에요. 역방향(서로소 아니면 불가)까지 써야 감점이 없어요.`},
-      {t:'비교', b:R`$m=2^em'$ ($m'$ 홀수). $e=0$: $\varphi(8m)=\varphi(8)\varphi(m)=4\varphi(m)$ ✓. $e\ge1$: $\varphi(8m)=2^{e+2}\varphi(m')$, $\varphi(m)=2^{e-1}\varphi(m')$ → $\varphi(8m)=8\varphi(m)\ne4\varphi(m)$ ✗.`},
-      {t:'개수', b:R`$1\le m\le100$의 홀수 → $50$개.`}
+      {t:'비교', b:R`$m=2^em'$ ($m'$은 홀수)이라 하자. $e=0$이면 $\gcd(8,m)=1$이므로 $\varphi$의 곱셈성에 의하여 $\varphi(8m)=\varphi(8)\varphi(m)=4\varphi(m)$이다. $e\ge1$이면 $\varphi(8m)=2^{e+2}\varphi(m')$, $\varphi(m)=2^{e-1}\varphi(m')$이므로 $\varphi(8m)=8\varphi(m)\ne4\varphi(m)$이다. 따라서 조건은 $m$이 홀수인 것과 동치이다.`},
+      {t:'개수', b:R`따라서 구하는 개수는 $1\le m\le100$인 홀수의 개수인 $50$이다.`}
     ]}
   ],
   answer:R`$50$`,
@@ -239,13 +236,13 @@ $$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
   concepts:[C.crt, C.kroot, C.primroot],
   methods:[
     {name:'CRT + 세제곱잉여 세기', steps:[
-      {t:'분해', b:R`$\gcd(5,7)=1$ → $x^3\equiv k\ (35)$ 해 존재 ⇔ $x^3\equiv k\ (5)$와 $x^3\equiv k\ (7)$ 모두 해 존재.`},
-      {t:R`$f(r)$`, b:R`mod 7에서 $r$이 원시근이면 $r^{(7-1)/3}=r^2\not\equiv1$ → $r$은 세제곱잉여가 아님(오일러 판정). 따라서 $f(r)=0$.`,
+      {t:'분해', b:R`$\gcd(5,7)=1$이므로 중국인의 나머지 정리에 의하여 $x^3\equiv k\pmod{35}$가 해를 갖는 것은 $x^3\equiv k\pmod5$와 $x^3\equiv k\pmod7$이 모두 해를 갖는 것과 동치이다.`},
+      {t:R`$f(r)$`, b:R`법 7에서 $\gcd(3,6)=3$이므로 오일러 판정법에 의하여 7과 서로소인 $k$가 세제곱잉여인 것은 $k^{6/3}=k^2\equiv1$인 것과 동치이다. $r$이 법 7의 원시근이면 위수가 6이므로 $r^2\not\equiv1$이고, $r$은 법 7의 세제곱잉여가 아니다. 따라서 $f(r)=0$이다.`,
        why:R`원시근 $r$이 세제곱이라면 $r=y^3$이고 $r^2=y^6\equiv1$이 되어 위수가 2 이하가 돼요. 위수가 6이어야 하는 원시근과 모순이니 원시근은 절대 세제곱잉여가 될 수 없어요.`},
-      {t:'개수', b:R`mod 5: $x\mapsto x^3$이 $\mathbb Z_5$에서 전단사 → 5개 모두. mod 7: $x^3\in\{0,1,6\}$ → 3개. CRT로 $5\times3=15$.`}
+      {t:'개수', b:R`법 5에서는 $\gcd(3,4)=1$이므로 $x\mapsto x^3$이 $\mathbb Z_5$에서 전단사이고 5개의 잉여류가 모두 가능하다. 법 7에서는 $x^3\in\{0,1,6\}$이므로 3개가 가능하다. 중국인의 나머지 정리에 의하여 $\sum_{k=0}^{34}f(k)=5\times3=15$이다.`}
     ]},
     {name:'직접 표 (검산)', steps:[
-      {t:'mod 7', b:R`$0^3=0$, $1^3=1$, $2^3=8\equiv1$, $3^3=27\equiv6$, $4^3=64\equiv1$, $5^3=125\equiv6$, $6^3\equiv6$ → $\{0,1,6\}$ ✓. 원시근 3, 5는 없음 ✓`}
+      {t:'mod 7', b:R`(검산) 법 7에서 $0^3=0$, $1^3=1$, $2^3=8\equiv1$, $3^3=27\equiv6$, $4^3=64\equiv1$, $5^3=125\equiv6$, $6^3\equiv6$이므로 세제곱수는 $\{0,1,6\}$이고, 원시근 3, 5는 여기에 없다.`}
     ]}
   ],
   answer:R`$f(r)=0$, $\displaystyle\sum_{k=0}^{34}f(k)=15$`,
@@ -271,14 +268,14 @@ $$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
   concepts:[C.primroot, C.order, C.phifn],
   methods:[
     {name:'지수(이산로그)로 바꾸기', steps:[
-      {t:'증명', b:R`$\mathrm{ord}(r^{ab})=\frac{p-1}{\gcd(ab,p-1)}$. 소수 $q\mid p-1$이 $ab$를 나누면 $q\mid a$ 또는 $q\mid b$ → 모순. 따라서 $\gcd(ab,p-1)=1$, 위수 $p-1$ → 원시근. $\blacksquare$`},
-      {t:'조건', b:R`$r^{ab}\equiv r^a$ ⇔ $ab\equiv a\pmod{p-1}$ ⇔ $a(b-1)\equiv0$; $a$가 법 $p-1$에서 가역 → $b\equiv1$ → $b=1$ ($1\le b<p-1$). 마찬가지로 $r^{ab}\equiv r^b$ ⇔ $a=1$.`,
+      {t:'증명', b:R`$r$의 위수가 $p-1$이므로 $\mathrm{ord}(r^{ab})=\frac{p-1}{\gcd(ab,p-1)}$이다. 어떤 소수 $q\mid p-1$이 $ab$를 나눈다면 $q\mid a$ 또는 $q\mid b$이므로 $\gcd(a,p-1)=\gcd(b,p-1)=1$에 모순이다. 따라서 $\gcd(ab,p-1)=1$이고 $r^{ab}$의 위수는 $p-1$이므로, $r^{ab}$는 $p$의 원시근이다. $\blacksquare$`},
+      {t:'조건', b:R`$r$의 위수가 $p-1$이므로 $r^{ab}\equiv r^a$인 것은 $ab\equiv a\pmod{p-1}$, 즉 $a(b-1)\equiv0\pmod{p-1}$인 것과 동치이다. $a$는 법 $p-1$에서 가역이므로 $b\equiv1$이고, $1\le b<p-1$이므로 $b=1$이다. 같은 방법으로 $r^{ab}\equiv r^b$인 것은 $a=1$인 것과 동치이다.`,
        why:R`원시근의 거듭제곱끼리 비교는 지수를 법 $p-1$로 비교하는 것과 같아요. 그러면 곱셈 합동식이 선형 합동식으로 바뀌어 소거가 가능해져요.`},
-      {t:'개수', b:R`"$a=1$ 또는 $b=1$": $|X|+|X|-1=2|X|-1$.`},
-      {t:R`$p$`, b:R`$2|X|-1=15$ → $|X|=8$. $1\le k<p-1$이지만 $k=p-1$은 $\gcd\ne1$ ($p\ge5$)이라 $|X|=\varphi(p-1)=8$. $\varphi(n)=8$ ⇔ $n\in\{15,16,20,24,30\}$ → $p\in\{16,17,21,25,31\}$ 중 소수 $17$, $31$.`}
+      {t:'개수', b:R`따라서 조건은 "$a=1$ 또는 $b=1$"이고, 포함배제의 원리에 의하여 순서쌍의 개수는 $|X|+|X|-1=2|X|-1$이다.`},
+      {t:R`$p$`, b:R`$2|X|-1=15$이면 $|X|=8$이다. $X$의 범위는 $1\le k<p-1$이지만 $p\ge5$이면 $\gcd(p-1,p-1)\ne1$이므로 $|X|=\varphi(p-1)$이다. $\varphi(n)=8$인 $n$은 $15,16,20,24,30$이므로 $p\in\{16,17,21,25,31\}$이고, 이 중 소수는 $p=17$, $31$이다.`}
     ]},
     {name:R`$\varphi(n)=8$ 찾기`, steps:[
-      {t:'후보', b:R`$\varphi(n)=8$이면 $n$의 소인수 $q$는 $q-1\mid8$ → $q\in\{2,3,5\}$. $2^a3^b5^c$ 조합 중 $\varphi=8$: $15,16,20,24,30$ ✓`}
+      {t:'후보', b:R`$\varphi(n)=8$이면 $n$의 소인수 $q$에 대하여 $q-1\mid8$이므로 $q\in\{2,3,5\}$이다. $2^a3^b5^c$ 꼴 중 $\varphi$ 값이 8인 것을 조사하면 $15,16,20,24,30$이다.`}
     ]}
   ],
   answer:R`$r^{ab}$은 원시근 ($\gcd(ab,p-1)=1$); 개수 $2|X|-1$; $p=17,\ 31$`,
@@ -302,10 +299,10 @@ $$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
   concepts:[C.primroot],
   methods:[
     {name:'지수 비교 + 역원', steps:[
-      {t:'변환', b:R`$a^n=23^{41n}\equiv23^1$. 23의 위수 88 → $41n\equiv1\pmod{88}$.`,
+      {t:'변환', b:R`$a^n=23^{41n}$이므로 조건은 $23^{41n}\equiv23^1\pmod{89}$이다. 23은 원시근이므로 위수가 88이고, 이는 $41n\equiv1\pmod{88}$과 동치이다.`,
        why:R`밑이 원시근이면 "같은 값 ⇔ 지수가 법 $p-1$로 같음"이라, 지수 방정식이 일차 합동식으로 바뀌어요.`},
-      {t:'역원', b:R`$88=2\cdot41+6$, $41=6\cdot6+5$, $6=1\cdot5+1$. $1=6-5=6-(41-6\cdot6)=7\cdot6-41=7(88-2\cdot41)-41=7\cdot88-15\cdot41$. $41^{-1}\equiv-15\equiv73$.`},
-      {t:'답', b:R`$n=73$. 검산 $41\cdot73=2993=34\cdot88+1$ ✓`}
+      {t:'역원', b:R`유클리드 호제법으로 41의 역원을 구한다. $88=2\cdot41+6$, $41=6\cdot6+5$, $6=1\cdot5+1$이므로 거꾸로 대입하면 $1=6-5=6-(41-6\cdot6)=7\cdot6-41=7(88-2\cdot41)-41=7\cdot88-15\cdot41$이다. 따라서 $41^{-1}\equiv-15\equiv73\pmod{88}$이다.`},
+      {t:'답', b:R`따라서 가장 작은 양의 정수는 $n=73$이다. 실제로 $41\cdot73=2993=34\cdot88+1$이다.`}
     ]}
   ],
   answer:R`$73$`,
@@ -329,10 +326,10 @@ $$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
   concepts:[C.fermat, C.order],
   methods:[
     {name:R`$m^2$ 복원`, steps:[
-      {t:R`$m^2$`, b:R`$9\cdot18-4\cdot40=2$ → $m^2=(m^{18})^9(m^{40})^{-4}\equiv21^9$. $21^2\equiv41$, $21^4\equiv81$, $21^8\equiv61$, $21^9\equiv61\cdot21=1281\equiv81$.`,
+      {t:R`$m^2$`, b:R`$m$은 100과 서로소이므로 오일러 정리에 의하여 $m^{40}\equiv1\pmod{100}$이다. $9\cdot18-4\cdot40=2$이므로 $m^2=(m^{18})^9(m^{40})^{-4}\equiv21^9\pmod{100}$이다. $21^2\equiv41$, $21^4\equiv81$, $21^8\equiv61$이므로 $21^9\equiv61\cdot21=1281\equiv81$이고, $m^2\equiv81$이다.`,
        why:R`$m$ 자체는 몰라도 $m^{18}$과 $m^{40}(\equiv1)$을 조합하면 지수 $\gcd(18,40)=2$를 만들 수 있어요(베주 항등식). 그래서 $m^2$가 확정돼요.`},
-      {t:'위수', b:R`$81^2\equiv61$, $81^4\equiv21$, $81^5\equiv21\cdot81=1701\equiv1$ → $m^{10}\equiv1$.`},
-      {t:'답', b:R`$m^{294}=m^{290}m^4\equiv m^4=(m^2)^2\equiv81^2\equiv61$.`}
+      {t:'위수', b:R`$81^2\equiv61$, $81^4\equiv21$이므로 $81^5\equiv21\cdot81=1701\equiv1$이다. 따라서 $m^{10}=(m^2)^5\equiv1\pmod{100}$이다.`},
+      {t:'답', b:R`따라서 $m^{294}=(m^{10})^{29}m^4\equiv m^4=(m^2)^2\equiv81^2\equiv61$이고, 마지막 두 자리 수는 $61$이다.`}
     ]}
   ],
   answer:R`$61$`,
@@ -346,8 +343,7 @@ $$f(k)=\begin{cases}1 & (\text{가})\\0 & (\text{나})\end{cases}$$
   kind:'서술형',
   title:R`$(x^{10}-1)(x^{10}+x^5+1)(x^{36}-1)\equiv0\pmod{61}$의 해의 개수`,
   problem:R`합동방정식
-$$(x^{10}-1)(x^{10}+x^5+1)(x^{36}-1)\equiv0\pmod{61}$$
-의 법 61에 대한 해의 개수를 풀이 과정과 함께 쓰시오. [4점]`,
+$$(x^{10}-1)(x^{10}+x^5+1)(x^{36}-1)\equiv0\pmod{61}$$의 법 61에 대한 해의 개수를 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$\mathbb Z_{61}^\times$는 위수 60 순환군. $x^{10}=1$: $H_{10}$. $x^{10}+x^5+1=0$ ⇔ $x^{15}=1$, $x^5\ne1$: $H_{15}\setminus H_5$ (10개). $x^{36}=1$: $H_{12}$. $|H_{10}\cup H_{12}|=20$, $H_{15}\setminus H_5$ 중 새 것 $10-|H_3\setminus H_1|=8$. 합 28.`,
   flow:[
     {k:'thm',  t:'소수 법 → 곱이 0 ⇔ 한 인수가 0', d:'x = 0은 해 아님'},
@@ -360,10 +356,10 @@ $$(x^{10}-1)(x^{10}+x^5+1)(x^{36}-1)\equiv0\pmod{61}$$
   concepts:[C.cycsub],
   methods:[
     {name:'부분군으로 세기', steps:[
-      {t:'인수별', b:R`$x=0$: 값 $(-1)(1)(-1)=1\ne0$ → 해 아님. 나머지는 위수 60 순환군 원소. $x^{10}\equiv1$: $H_{10}$ (10개). $x^{36}\equiv1$: $H_{\gcd(36,60)}=H_{12}$ (12개).`},
-      {t:'가운데 인수', b:R`$x^{15}-1=(x^5-1)(x^{10}+x^5+1)$. $x^{10}+x^5+1\equiv0$이면 $x^{15}\equiv1$; 이때 $x^5\equiv1$이면 $1+1+1=3\not\equiv0$이므로 $x^5\ne1$. 역도 성립 → 해 $=H_{15}\setminus H_5$, $15-5=10$개.`,
+      {t:'인수별', b:R`$x=0$이면 좌변의 값이 $(-1)(1)(-1)=1\ne0$이므로 해가 아니다. 나머지 원소는 위수 60인 순환군 $\mathbb Z_{61}^\times$의 원소이고, 위수 $m$인 순환군에서 $x^n=1$의 해는 위수 $\gcd(n,m)$인 부분군을 이룬다. 따라서 $x^{10}\equiv1$의 해는 $H_{10}$ (10개)이고, $x^{36}\equiv1$의 해는 $H_{\gcd(36,60)}=H_{12}$ (12개)이다.`},
+      {t:'가운데 인수', b:R`$x^{15}-1=(x^5-1)(x^{10}+x^5+1)$이다. $x^{10}+x^5+1\equiv0$이면 $x^{15}\equiv1$이고, 이때 $x^5\equiv1$이라면 $1+1+1=3\not\equiv0$이 되므로 $x^5\not\equiv1$이다. 역으로 $x^{15}\equiv1$, $x^5\not\equiv1$이면 $x^{10}+x^5+1\equiv0$이다. 따라서 가운데 인수의 해는 $H_{15}\setminus H_5$로 $15-5=10$개이다.`,
        why:R`$x^{10}+x^5+1$은 직접 풀기 어려운 꼴이에요. $x^5-1$을 곱해 $x^{15}-1$로 만들면 "부분군" 언어로 바뀌어 개수를 셀 수 있어요.`},
-      {t:'합집합', b:R`$|H_{10}\cup H_{12}|=10+12-|H_2|=20$. $(H_{15}\setminus H_5)\cap H_{10}=H_5\setminus H_5=\varnothing$, $\cap H_{12}=H_3\setminus H_1$ (2개). 새로 추가 $10-2=8$. 합 $28$.`}
+      {t:'합집합', b:R`$|H_{10}\cup H_{12}|=10+12-|H_2|=20$이다. 또 $(H_{15}\setminus H_5)\cap H_{10}=H_5\setminus H_5=\varnothing$이고 $(H_{15}\setminus H_5)\cap H_{12}=H_3\setminus H_1$은 2개이다. 따라서 가운데 인수에서 새로 추가되는 해는 $10-2=8$개이고, 해의 개수는 $20+8=28$이다.`}
     ]}
   ],
   answer:R`$28$`,
@@ -376,8 +372,7 @@ $$(x^{10}-1)(x^{10}+x^5+1)(x^{36}-1)\equiv0\pmod{61}$$
   kind:'서술형',
   title:R`$x^{n+5}-x^n-x^5+1\equiv0\ (131)$의 해가 5개인 $n\le130$의 개수`,
   problem:R`합동식
-$$x^{n+5}-x^n-x^5+1\equiv0\pmod{131}$$
-의 법 131에 대한 해의 개수가 5가 되도록 하는 130 이하의 자연수 $n$의 개수를 풀이 과정과 함께 쓰시오. [4점]`,
+$$x^{n+5}-x^n-x^5+1\equiv0\pmod{131}$$의 법 131에 대한 해의 개수가 5가 되도록 하는 130 이하의 자연수 $n$의 개수를 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$(x^n-1)(x^5-1)$. 해 $=H_d\cup H_5$ ($d=\gcd(n,130)$), 크기 $d+5-\gcd(d,5)=5$ ⇔ $d\in\{1,5\}$. 개수 $\varphi(130)+\varphi(26)=48+12=60$.`,
   flow:[
     {k:'calc', t:'x^(n+5) − xⁿ − x⁵ + 1 = (xⁿ − 1)(x⁵ − 1)', d:'인수분해'},
@@ -388,10 +383,10 @@ $$x^{n+5}-x^n-x^5+1\equiv0\pmod{131}$$
   concepts:[C.cycsub, C.phifn],
   methods:[
     {name:'인수분해 + 부분군', steps:[
-      {t:'인수분해', b:R`$x^n(x^5-1)-(x^5-1)=(x^n-1)(x^5-1)$. $x=0$은 값 1 → 해 아님.`,
+      {t:'인수분해', b:R`좌변은 $x^n(x^5-1)-(x^5-1)=(x^n-1)(x^5-1)$로 인수분해된다. $x=0$이면 값이 1이므로 해가 아니고, 나머지 해는 위수 130인 순환군 $\mathbb Z_{131}^\times$ 안에서 $H_d\cup H_5$ ($d=\gcd(n,130)$)이다.`,
        why:R`네 항을 두 개씩 묶으면 공통인수 $x^5-1$이 보여요. 소수 법은 정역이라 곱이 0이면 한쪽이 0이에요.`},
-      {t:'조건', b:R`$5\mid d$: 합집합 $=H_d$ → $d=5$. $5\nmid d$: $d+5-1=d+4=5$ → $d=1$. 즉 $\gcd(n,130)\in\{1,5\}$.`},
-      {t:'개수', b:R`$\gcd(n,130)=1$: $\varphi(130)=1\cdot4\cdot12=48$. $\gcd=5$: $n=5m$, $\gcd(m,26)=1$, $m\le26$ → $\varphi(26)=12$. 합 60.`}
+      {t:'조건', b:R`$5\mid d$이면 $H_5\subseteq H_d$이므로 해의 개수는 $d$이고, $d=5$이어야 한다. $5\nmid d$이면 $H_d\cap H_5=H_1$이므로 해의 개수는 $d+5-1=d+4$이고, $d+4=5$에서 $d=1$이다. 따라서 조건은 $\gcd(n,130)\in\{1,5\}$이다.`},
+      {t:'개수', b:R`$\gcd(n,130)=1$인 $n$은 $\varphi(130)=1\cdot4\cdot12=48$개이다. $\gcd(n,130)=5$인 $n=5m$은 $\gcd(m,26)=1$, $1\le m\le26$이므로 $\varphi(26)=12$개이다. 따라서 구하는 개수는 $60$이다.`}
     ]}
   ],
   answer:R`$60$`,
@@ -406,8 +401,7 @@ $$x^{n+5}-x^n-x^5+1\equiv0\pmod{131}$$
   kind:'서술형',
   title:R`$A=\{5^i\}_{i\le100}$ 중 $x^6\equiv-1\ (157)$의 해 개수, 르장드르 기호 합`,
   problem:R`소수 157의 원시근(primitive root) 5에 대하여 집합 $A$를
-$$A=\{5^i\mid i\text{는 100 이하의 양의 정수}\}$$
-라고 할 때, 합동식 $x^6+1\equiv0\pmod{157}$의 해가 되는 $A$의 원소의 개수를 풀이 과정과 함께 쓰시오. 또한 다음 식의 값을 풀이 과정과 함께 쓰시오.
+$$A=\{5^i\mid i\text{는 100 이하의 양의 정수}\}$$라고 할 때, 합동식 $x^6+1\equiv0\pmod{157}$의 해가 되는 $A$의 원소의 개수를 풀이 과정과 함께 쓰시오. 또한 다음 식의 값을 풀이 과정과 함께 쓰시오.
 $$\sum_{i=1}^{155}\left\{\left(\tfrac{5^i}{157}\right)\left(\tfrac{i^3}{157}\right)\left(\tfrac{157-i}{157}\right)+\left(\tfrac{5^i-1}{157}\right)\right\}$$
 (단, $\left(\frac{\cdot}{157}\right)$는 정수 $a$에 대한 르장드르 기호(Legendre symbol)이다.) [4점]`,
   idea: R`$5^{6i}\equiv-1=5^{78}$ ⇔ $6i\equiv78\ (156)$ ⇔ $i\equiv13\ (26)$ → $13,39,65,91$: 4개. 합: 첫 항 $(-1)^i\left(\frac i{157}\right)^2=(-1)^i$ ($157\equiv1\bmod4$), 합 $-1$. 둘째 항 $5^i$가 1 이외 모든 잉여 → $\sum_{b=1}^{155}\left(\frac b{157}\right)=-\left(\frac{156}{157}\right)=-1$. 총 $-2$.`,
@@ -423,12 +417,12 @@ $$\sum_{i=1}^{155}\left\{\left(\tfrac{5^i}{157}\right)\left(\tfrac{i^3}{157}\rig
   concepts:[C.primroot, C.legendre],
   methods:[
     {name:'이산로그 + 르장드르 성질', steps:[
-      {t:'해의 개수', b:R`$x=5^i$: $x^6\equiv-1=5^{78}$ ⇔ $6i\equiv78\pmod{156}$ ⇔ $i\equiv13\pmod{26}$. $1\le i\le100$: $13,39,65,91$ → 4개.`,
+      {t:'해의 개수', b:R`$x=5^i$라 하자. 원시근 5의 위수는 156이고 $5^{78}\equiv-1$이므로 $x^6\equiv-1$은 $6i\equiv78\pmod{156}$, 즉 $i\equiv13\pmod{26}$과 동치이다. $1\le i\le100$에서 이를 만족하는 $i$는 $13,39,65,91$이므로 4개이다.`,
        why:R`원시근으로 쓰면 곱셈이 지수의 덧셈(법 156)이 되고, $-1$은 지수 $78$이에요. 그래서 거듭제곱 방정식이 일차 합동식이 돼요.`},
-      {t:'첫 항', b:R`5는 원시근 → 비잉여 → $\left(\frac{5^i}{157}\right)=(-1)^i$. $\left(\frac{i^3}{157}\right)=\left(\frac i{157}\right)$, $\left(\frac{157-i}{157}\right)=\left(\frac{-1}{157}\right)\left(\frac i{157}\right)=\left(\frac i{157}\right)$. 곱 $=(-1)^i$. $\sum_{i=1}^{155}(-1)^i=-1$.`},
-      {t:'둘째 항', b:R`$i=1..155$에서 $5^i$는 1($=5^{156}$)을 뺀 $2,\dots,156$을 한 번씩. $\sum_{a=2}^{156}\left(\frac{a-1}{157}\right)=\sum_{b=1}^{155}\left(\frac b{157}\right)=0-\left(\frac{156}{157}\right)=-\left(\frac{-1}{157}\right)=-1$.`,
+      {t:'첫 항', b:R`원시근은 이차비잉여이므로 $\left(\frac{5^i}{157}\right)=(-1)^i$이다. 또 $\left(\frac{i^3}{157}\right)=\left(\frac i{157}\right)$이고, $157\equiv1\pmod4$이므로 $\left(\frac{157-i}{157}\right)=\left(\frac{-1}{157}\right)\left(\frac i{157}\right)=\left(\frac i{157}\right)$이다. 따라서 첫 항의 곱은 $(-1)^i\left(\frac i{157}\right)^2=(-1)^i$이고, $\sum_{i=1}^{155}(-1)^i=-1$이다.`},
+      {t:'둘째 항', b:R`$i=1,\dots,155$일 때 $5^i$는 $1=5^{156}$을 제외한 $2,\dots,156$을 한 번씩 지난다. 따라서 둘째 항의 합은 $\sum_{a=2}^{156}\left(\frac{a-1}{157}\right)=\sum_{b=1}^{155}\left(\frac b{157}\right)$이다. 르장드르 기호의 전체합은 $0$이므로 이 값은 $0-\left(\frac{156}{157}\right)=-\left(\frac{-1}{157}\right)=-1$이다.`,
        why:R`르장드르 기호의 전체 합이 0이라, 빠진 항 하나만 빼면 돼요. "전체에서 빼기"가 이 유형의 핵심 기술이에요.`},
-      {t:'합', b:R`$-1+(-1)=-2$.`}
+      {t:'합', b:R`따라서 구하는 값은 $-1+(-1)=-2$이다.`}
     ]}
   ],
   answer:R`해의 개수 $4$, 합 $-2$`,
@@ -441,8 +435,7 @@ $$\sum_{i=1}^{155}\left\{\left(\tfrac{5^i}{157}\right)\left(\tfrac{i^3}{157}\rig
   kind:'서술형',
   title:R`$x^2+23x-k\equiv0\ (75)$가 해를 갖지 않는 $k\in[11,20]$`,
   problem:R`$11\le k\le20$인 정수 $k$에 대하여 합동식
-$$x^2+23x-k\equiv0\pmod{75}$$
-의 정수해가 존재하지 않도록 하는 모든 $k$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
+$$x^2+23x-k\equiv0\pmod{75}$$의 정수해가 존재하지 않도록 하는 모든 $k$의 값을 풀이 과정과 함께 쓰시오. [4점]`,
   idea: R`$4$배: $(2x+23)^2\equiv529+4k$. mod 3: $y^2\equiv1+k$ → $k\equiv1$이면 불가(13,16,19). mod 25: $y^2\equiv4(k+1)$ → $k+1$이 법 25 제곱수여야: $k+1\in\{14,16,19,21\}$ 가능 → 불가 $11,12,14,16,17,19$. 합집합 $\{11,12,13,14,16,17,19\}$.`,
   flow:[
     {k:'calc', t:'×4: (2x + 23)² ≡ 529 + 4k (mod 75)', d:'2는 가역, y = 2x + 23 전단사'},
@@ -454,11 +447,11 @@ $$x^2+23x-k\equiv0\pmod{75}$$
   concepts:[C.quadcong, C.crt, C.legendre],
   methods:[
     {name:'완전제곱 + CRT', steps:[
-      {t:'변형', b:R`$\gcd(4,75)=1$이라 4배는 가역: $4x^2+92x-4k=(2x+23)^2-529-4k$. $y=2x+23$도 $x\mapsto y$가 전단사 → 해 존재 ⇔ $y^2\equiv529+4k\pmod{75}$ 해 존재.`,
+      {t:'변형', b:R`$\gcd(4,75)=1$이므로 양변에 4를 곱해도 해집합은 변하지 않고, $4x^2+92x-4k=(2x+23)^2-529-4k$이다. $y=2x+23$이라 하면 $2$가 법 75에서 가역이므로 $x\mapsto y$는 전단사이다. 따라서 해가 존재하는 것은 $y^2\equiv529+4k\pmod{75}$가 해를 갖는 것과 동치이고, 중국인의 나머지 정리에 의하여 법 3과 법 25에서 각각 해를 갖는 것과 동치이다.`,
        why:R`이차식은 "제곱근이 있는가"로 바꾸면 르장드르 기호로 판정할 수 있어요. 법이 홀수라 2로 나눌 수 있는 게 열쇠예요.`},
-      {t:'mod 3', b:R`$529\equiv1$, $4k\equiv k$: $y^2\equiv1+k$. 제곱은 $0,1$뿐 → $1+k\equiv2$, 즉 $k\equiv1\pmod3$이면 해 없음: $k=13,16,19$.`},
-      {t:'mod 25', b:R`$529\equiv4$: $y^2\equiv4(k+1)$ ⇔ $(y/2)^2\equiv k+1$. 법 25에서 제곱수: $0$ 또는 $\pm1\pmod5$인 단원. ($5\mid k+1$이지만 $25\nmid k+1$이면 불가.) $k+1=12,\dots,21$: 가능 $14,16,19,21$ → 불가 $k=11,12,14,16,17,19$.`},
-      {t:'결론', b:R`둘 중 하나라도 불가면 해 없음: $k=11,12,13,14,16,17,19$.`}
+      {t:'mod 3', b:R`법 3에서는 $529\equiv1$, $4k\equiv k$이므로 $y^2\equiv1+k$이다. 법 3의 제곱수는 $0,1$뿐이므로 $1+k\equiv2$, 즉 $k\equiv1\pmod3$이면 해가 없다. 범위 안에서 이는 $k=13,16,19$이다.`},
+      {t:'mod 25', b:R`법 25에서는 $529\equiv4$이므로 $y^2\equiv4(k+1)$이고, 2가 가역이므로 이는 $(y/2)^2\equiv k+1$과 같다. 법 25의 제곱수는 $0$이거나, 5와 서로소이고 법 5로 $\pm1$인 수이다($5\mid k+1$이지만 $25\nmid k+1$이면 불가능하다). $k+1=12,\dots,21$ 중 가능한 것은 $14,16,19,21$이므로 불가능한 것은 $k=11,12,14,16,17,19$이다.`},
+      {t:'결론', b:R`둘 중 하나라도 불가능하면 해가 없으므로 구하는 $k$는 $11,12,13,14,16,17,19$이다.`}
     ]}
   ],
   answer:R`$k=11,\ 12,\ 13,\ 14,\ 16,\ 17,\ 19$`,
@@ -471,8 +464,7 @@ $$x^2+23x-k\equiv0\pmod{75}$$
   kind:'서술형',
   title:R`$a_k=k!(2017-k)!$, $\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$`,
   problem:R`$1\le k\le2016$인 자연수 $k$에 대하여 $a_k=k!\times(2017-k)!$일 때, 르장드르 기호(Legendre symbol)의 합
-$$\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$$
-의 값을 풀이 과정과 함께 쓰시오. (참고: 2017은 소수이다.) [4점]`,
+$$\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$$의 값을 풀이 과정과 함께 쓰시오. (참고: 2017은 소수이다.) [4점]`,
   idea: R`윌슨: $k!(p-1-k)!\equiv(-1)^{k+1}$ → $a_k=(p-k)\cdot k!(p-1-k)!\equiv(-1)^kk$. $p\equiv1\ (4)$ → $\left(\frac{a_k}p\right)=\left(\frac kp\right)$. 전체합 0에서 $k=1,2,2015,2016$ 빼기: 모두 1 ($p\equiv1\bmod8$) → $-4$.`,
   flow:[
     {k:'thm',  t:'윌슨: (p − 1)! ≡ −1 → k!(p−1−k)! ≡ (−1)^(k+1)', d:''},
@@ -485,10 +477,10 @@ $$\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$$
   concepts:[C.wilson, C.legendre],
   methods:[
     {name:'윌슨 + 전체합 0', steps:[
-      {t:R`$a_k$ 정리`, b:R`$(p-1)!=(p-1-k)!\cdot(p-1)(p-2)\cdots(p-k)\equiv(p-1-k)!(-1)^kk!$ → $k!(p-1-k)!\equiv(-1)^{k+1}$. $a_k=(p-k)\cdot(p-1-k)!\,k!\equiv-k(-1)^{k+1}=(-1)^kk$.`,
+      {t:R`$a_k$ 정리`, b:R`$p=2017$이라 하자. $(p-1)!=(p-1-k)!\cdot(p-1)(p-2)\cdots(p-k)\equiv(p-1-k)!(-1)^kk!$이고, 윌슨 정리에 의하여 $(p-1)!\equiv-1$이므로 $k!(p-1-k)!\equiv(-1)^{k+1}$이다. 따라서 $a_k=(p-k)\cdot(p-1-k)!\,k!\equiv-k(-1)^{k+1}=(-1)^kk$이다.`,
        why:R`계승의 르장드르 기호는 직접 못 구해요. 윌슨 정리로 계승을 $\pm1$로 없애고 $k$만 남기는 게 핵심이에요.`},
-      {t:'기호', b:R`$\left(\frac{-1}{2017}\right)=1$ ($2017\equiv1\bmod4$) → $\left(\frac{a_k}{2017}\right)=\left(\frac k{2017}\right)$.`},
-      {t:'합', b:R`$\sum_{k=1}^{2016}\left(\frac kp\right)=0$. 빠진 항: $\left(\frac1p\right)=1$, $\left(\frac2p\right)=1$ ($2017\equiv1\bmod8$), $\left(\frac{2015}p\right)=\left(\frac{-2}p\right)=1$, $\left(\frac{2016}p\right)=\left(\frac{-1}p\right)=1$. 답 $0-4=-4$.`}
+      {t:'기호', b:R`$2017\equiv1\pmod4$이므로 $\left(\frac{-1}{2017}\right)=1$이고, 따라서 $\left(\frac{a_k}{2017}\right)=\left(\frac{(-1)^kk}{2017}\right)=\left(\frac k{2017}\right)$이다.`},
+      {t:'합', b:R`르장드르 기호의 전체합은 $\sum_{k=1}^{2016}\left(\frac kp\right)=0$이다. 빠진 항은 $\left(\frac1p\right)=1$, $\left(\frac2p\right)=1$ ($2017\equiv1\pmod8$), $\left(\frac{2015}p\right)=\left(\frac{-2}p\right)=1$, $\left(\frac{2016}p\right)=\left(\frac{-1}p\right)=1$이다. 따라서 구하는 합은 $0-4=-4$이다.`}
     ]}
   ],
   answer:R`$-4$`,
@@ -502,8 +494,7 @@ $$\sum_{k=3}^{2014}\left(\frac{a_k}{2017}\right)$$
   isNew:true, year:2012, type:'1차', cat:'primroot', pts:2, kind:'객관식',
   title:R`[1차 16번] $x_n\equiv16x_{n-1}\ (27)$, $x_n\equiv x_0$이 되는 최소 $n$`,
   problem:R`(2012학년도 1차 16번) 정수 $x_0$과 27은 서로소이고, 모든 자연수 $n$에 대하여
-$$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$
-이 성립할 때, $x_n\equiv x_0\pmod{27}$이 되는 최소의 자연수 $n$의 값은? (단, 2는 법 27에 관한 원시근(primitive root)이다.)
+$$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$이 성립할 때, $x_n\equiv x_0\pmod{27}$이 되는 최소의 자연수 $n$의 값은? (단, 2는 법 27에 관한 원시근(primitive root)이다.)
 ① 4　② 9　③ 13　④ 18　⑤ 26`,
   idea: R`$x_n\equiv16^nx_0$ → $16^n\equiv1$ → $n=\mathrm{ord}_{27}(16)$. $16=2^4$, $\mathrm{ord}(2)=\varphi(27)=18$ → $\mathrm{ord}(2^4)=\frac{18}{\gcd(4,18)}=9$. ②`,
   flow:[
@@ -515,7 +506,7 @@ $$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$
   concepts:[C.order, C.primroot],
   methods:[
     {name:'위수 공식', steps:[
-      {t:'풀이', b:R`$x_n\equiv16^nx_0$, $\gcd(x_0,27)=1$ → $16^n\equiv1$. $16=2^4$, 2의 위수 18 → $16$의 위수 $\frac{18}{\gcd(4,18)}=9$. ②`,
+      {t:'풀이', b:R`귀납적으로 $x_n\equiv16^nx_0$이고 $\gcd(x_0,27)=1$이므로 조건은 $16^n\equiv1\pmod{27}$이다. $16=2^4$이고 원시근 2의 위수는 $\varphi(27)=18$이므로 $16$의 위수는 $\frac{18}{\gcd(4,18)}=9$이다. 따라서 답은 ②이다.`,
        why:R`원시근의 거듭제곱은 위수가 $\frac{p-1}{\gcd(k,p-1)}$로 바로 나와요. 법이 27처럼 소수 거듭제곱이어도 원시근이 있으면 같은 공식이에요.`}
     ]}
   ],
@@ -544,10 +535,10 @@ $$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$
   concepts:[C.crt, C.order, C.legendre],
   methods:[
     {name:'하나씩', steps:[
-      {t:'ㄱ', b:R`$x\equiv4\ (28)$ → $x\equiv0\ (4)$, $x\equiv6\ (36)$ → $x\equiv2\ (4)$. 모순 → 해 없음 ✗.`,
+      {t:'ㄱ', b:R`ㄱ: $x\equiv4\pmod{28}$이면 $x\equiv0\pmod4$이고, $x\equiv6\pmod{36}$이면 $x\equiv2\pmod4$이므로 모순이다. 따라서 해가 없고 ㄱ은 거짓이다.`,
        why:R`법이 서로소가 아니면 공통 약수(여기선 4)에서의 나머지가 일치해야 해요. CRT를 쓰기 전 이 확인이 먼저예요.`},
-      {t:'ㄴ', b:R`$x^4\equiv-1$이면 $x^8\equiv1$, $x^4\not\equiv1$ ($p$ 홀수) → $x$의 위수는 8의 약수 중 4의 약수가 아닌 것 = 8. 위수 $\mid p-1$ → $p\equiv1\ (8)$ ✓.`},
-      {t:'ㄷ', b:R`$(x+1)^2+4-65y^2=2011$ → $(x+1)^2=2007+65y^2\equiv2\pmod5$. 법 5의 제곱수는 $0,1,4$ → 해 없음 ✗. 답 ②`}
+      {t:'ㄴ', b:R`ㄴ: $x^4\equiv-1$이면 $x^8\equiv1$이고, $p$가 홀수이므로 $x^4\not\equiv1$이다. 따라서 $x$의 위수는 8의 약수 중 4의 약수가 아닌 것, 즉 8이다. 위수는 $p-1$을 나누므로 $p\equiv1\pmod8$이고 ㄴ은 참이다.`},
+      {t:'ㄷ', b:R`ㄷ: 주어진 식은 $(x+1)^2+4-65y^2=2011$, 즉 $(x+1)^2=2007+65y^2\equiv2\pmod5$이다. 법 5의 제곱수는 $0,1,4$뿐이므로 해가 없고 ㄷ은 거짓이다. 따라서 답은 ②이다.`}
     ]}
   ],
   answer:R`② ㄴ`,
@@ -560,8 +551,7 @@ $$x_n\equiv16x_{n-1}\pmod{27},\quad0<x_n<27$$
   isNew:true, year:2013, type:'1차', cat:'primroot', pts:2, kind:'객관식',
   title:R`[1차 15번] 3이 법 50의 원시근, $x^{12}\equiv-9\ (50)$의 $1\le x\le25$ 해의 합`,
   problem:R`(2013학년도 1차 15번) 정수 3은 법 50에 대한 원시근(primitive root)이다. 1보다 크거나 같고 25보다 작거나 같은 정수 중 합동식
-$$x^{12}\equiv-9\pmod{50}$$
-의 해를 모두 더한 값은?
+$$x^{12}\equiv-9\pmod{50}$$의 해를 모두 더한 값은?
 ① 22　② 24　③ 26　④ 28　⑤ 30`,
   idea: R`$\varphi(50)=20$, $-1=3^{10}$ → $-9=3^{12}$. $x=3^k$: $12k\equiv12\ (20)$ → $k\equiv1\ (5)$ → $3,3^6,3^{11},3^{16}\equiv3,29,47,21$. 25 이하: $3+21=24$. ②`,
   flow:[
@@ -573,10 +563,10 @@ $$x^{12}\equiv-9\pmod{50}$$
   concepts:[C.primroot, C.linear],
   methods:[
     {name:'이산로그', steps:[
-      {t:'지수화', b:R`원시근 3의 위수 20 → $3^{10}\equiv-1$ (위수 2인 원소는 $-1$뿐). $-9=-1\cdot3^2=3^{12}$. 해는 50과 서로소이므로 $x=3^k$.`},
-      {t:'선형합동', b:R`$3^{12k}\equiv3^{12}$ ⇔ $12k\equiv12\pmod{20}$ ⇔ $3k\equiv3\pmod5$ ⇔ $k\equiv1\pmod5$ → 법 50에서 해 4개.`,
+      {t:'지수화', b:R`원시근 3의 위수는 $\varphi(50)=20$이고, 위수가 2인 원소는 $-1$뿐이므로 $3^{10}\equiv-1$이다. 따라서 $-9=-1\cdot3^2\equiv3^{12}$이다. 해 $x$는 50과 서로소이어야 하므로 $x=3^k$로 쓸 수 있다.`},
+      {t:'선형합동', b:R`$3^{12k}\equiv3^{12}$인 것은 $12k\equiv12\pmod{20}$, 즉 $3k\equiv3\pmod5$, $k\equiv1\pmod5$인 것과 동치이다. 따라서 $k\in\{1,6,11,16\}$이고 법 50에서 해는 4개이다.`,
        why:R`$\gcd(12,20)=4$라 해가 4개예요. 지수 방정식이 선형 합동식으로 바뀌면 해의 개수까지 한 번에 보여요.`},
-      {t:'값', b:R`$3^1=3$, $3^6=729\equiv29$, $3^{11}=3^{10}\cdot3\equiv-3\equiv47$, $3^{16}=3^{10}\cdot3^6\equiv-29\equiv21$. 1~25: $3,21$ → 24. ②`}
+      {t:'값', b:R`각각 계산하면 $3^1=3$, $3^6=729\equiv29$, $3^{11}=3^{10}\cdot3\equiv-3\equiv47$, $3^{16}=3^{10}\cdot3^6\equiv-29\equiv21$이다. 이 중 1 이상 25 이하인 것은 $3,21$이므로 합은 24이고, 답은 ②이다.`}
     ]}
   ],
   answer:R`② $24$`,
@@ -603,10 +593,10 @@ $$x^{12}\equiv-9\pmod{50}$$
   concepts:[C.qrecip, C.legendre, C.crt],
   methods:[
     {name:'상호법칙', steps:[
-      {t:'조건', b:R`법 935의 이차잉여 ⇔ 법 5, 11, 17 각각에서 이차잉여. $\left(\frac{-2}5\right)=\left(\frac35\right)=-1$, $\left(\frac{-2}{11}\right)=\left(\frac{-1}{11}\right)\left(\frac2{11}\right)=(-1)(-1)=1$, $\left(\frac{-2}{17}\right)=1\cdot1=1$. 따라서 $\left(\frac p5\right)=-1$, $\left(\frac p{11}\right)=\left(\frac p{17}\right)=1$.`},
-      {t:'ㄱ', b:R`$\left(\frac{-11}p\right)=\left(\frac{-1}p\right)\left(\frac{11}p\right)$, 상호법칙 $\left(\frac{11}p\right)=(-1)^{\frac{p-1}2}\left(\frac p{11}\right)=\left(\frac{-1}p\right)$ → $\left(\frac{-11}p\right)=\left(\frac{-1}p\right)^2=1$ ✓.`,
+      {t:'조건', b:R`중국인의 나머지 정리에 의하여 법 935의 이차잉여인 것은 법 5, 11, 17 각각에서 이차잉여인 것과 동치이다. $\left(\frac{-2}5\right)=\left(\frac35\right)=-1$, $\left(\frac{-2}{11}\right)=\left(\frac{-1}{11}\right)\left(\frac2{11}\right)=(-1)(-1)=1$, $\left(\frac{-2}{17}\right)=1\cdot1=1$이다. 따라서 $\left(\frac p5\right)=-1$이고 $\left(\frac p{11}\right)=\left(\frac p{17}\right)=1$이다.`},
+      {t:'ㄱ', b:R`ㄱ: $\left(\frac{-11}p\right)=\left(\frac{-1}p\right)\left(\frac{11}p\right)$이다. 이차 상호법칙에 의하여 $\left(\frac{11}p\right)=(-1)^{\frac{p-1}2}\left(\frac p{11}\right)=\left(\frac{-1}p\right)$이므로 $\left(\frac{-11}p\right)=\left(\frac{-1}p\right)^2=1$이다. 따라서 $-11$은 $p$의 이차잉여이다.`,
        why:R`$11\equiv3\pmod4$이라 부호가 $p$에 따라 바뀌는데, 마침 $-1$이 붙어 있어서 그 부호가 정확히 상쇄돼요. $-11\equiv1\pmod4$인 수는 상호법칙이 깔끔해요.`},
-      {t:'ㄴ, ㄷ', b:R`$5,17\equiv1\pmod4$ → $\left(\frac5p\right)=\left(\frac p5\right)=-1$ ✗, $\left(\frac{17}p\right)=\left(\frac p{17}\right)=1$ ✓. ⑤`}
+      {t:'ㄴ, ㄷ', b:R`ㄴ, ㄷ: $5,17\equiv1\pmod4$이므로 상호법칙에 의하여 $\left(\frac5p\right)=\left(\frac p5\right)=-1$이고 $\left(\frac{17}p\right)=\left(\frac p{17}\right)=1$이다. 따라서 $p$의 이차잉여는 ㄱ, ㄷ이고 답은 ⑤이다.`}
     ]}
   ],
   answer:R`⑤ ㄱ, ㄷ`,
