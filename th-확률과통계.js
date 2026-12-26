@@ -31,8 +31,8 @@ more:{
     {n:'합', f:R`평균 $\theta$인 지수 $n$개 독립의 합 $\sim\Gamma(n,\theta)$`, w:''}
   ]},
   ci:{ways:[
-    {n:'모평균 ($\sigma$ 앎)', f:R`$\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$`, w:''},
-    {n:'모평균 ($\sigma$ 모름, 대표본)', f:R`$\sigma$ 대신 표본표준편차 $s$`, w:R`소표본·정규모집단이면 $t_{\alpha/2}(n-1)$.`},
+    {n:R`모평균 ($\sigma$ 앎)`, f:R`$\bar x\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$`, w:''},
+    {n:R`모평균 ($\sigma$ 모름, 대표본)`, f:R`$\sigma$ 대신 표본표준편차 $s$`, w:R`소표본·정규모집단이면 $t_{\alpha/2}(n-1)$.`},
     {n:'모비율', f:R`$\hat p\pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}n}$`, w:''},
     {n:'길이와 표본 크기', f:R`길이 $L=2z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$ ⇒ $n=\left(\dfrac{2z_{\alpha/2}\sigma}{L}\right)^2$`, w:R`길이를 절반으로 → $n$은 $4$배.`},
     {n:'두 모평균의 차', f:R`$(\bar x-\bar y)\pm z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n}+\dfrac{\sigma_2^2}{m}}$`, w:''}

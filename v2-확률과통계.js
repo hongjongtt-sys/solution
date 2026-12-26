@@ -744,7 +744,7 @@ $G(z)=P(S\ge2-z)$에 넣으면 같은 결과.`,
   methods:[
     {name:'합성곱', steps:[
       {t:'식 세우기',
-       b:R`$f_X=f_Y=\frac12$ on $(0,2)$. $f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac14\times(\text{$0<x<2$와 $0<z-x<2$를 동시에 만족하는 }x\text{ 구간 길이})$.`},
+       b:R`$f_X=f_Y=\frac12$ on $(0,2)$. $f_Z(z)=\int f_X(x)f_Y(z-x)dx=\frac14\times L(z)$ ($L(z)$: $0<x<2$와 $0<z-x<2$를 동시에 만족하는 $x$ 구간의 길이).`},
       {t:'경우 나누기',
        b:R`• $0<z\le2$: $0<x<z$ → 길이 $z$ → $f_Z=\frac z4$
 • $2<z<4$: $z-2<x<2$ → 길이 $4-z$ → $f_Z=\frac{4-z}4$

@@ -164,7 +164,7 @@ const C = {
     ex:R`$\mathbb{Z}_{12}$: 생성원 $1,5,7,11$ ($\varphi(12)=4$개), 위수 6인 원소 $2,10$ ($\varphi(6)=2$개).`},
   zmzn:{name:R`$\mathbb{Z}_m\times\mathbb{Z}_n$이 순환군일 조건`,
     easy:R`두 시계를 동시에 돌린다고 생각해요. 둘이 처음으로 동시에 0으로 돌아오는 때가 $\mathrm{lcm}(m,n)$인데, 이게 전체 개수 $mn$과 같아야 한 바퀴에 모든 상태를 다 지나요. 그 조건이 $\gcd(m,n)=1$이에요.`,
-    formal:R`$\mathbb{Z}_m\times\mathbb{Z}_n\cong\mathbb{Z}_{mn}\iff\gcd(m,n)=1$. 원소의 위수 최대값은 $\mathrm{lcm}(m,n)$.`,
+    formal:R`$\mathbb{Z}_m\times\mathbb{Z}_n\cong\mathbb{Z}_{mn}\iff\gcd(m,n)=1$. 원소의 위수 최댓값은 $\mathrm{lcm}(m,n)$.`,
     ex:R`$\mathbb{Z}_2\times\mathbb{Z}_3\cong\mathbb{Z}_6$, $\mathbb{Z}_2\times\mathbb{Z}_2$는 순환군 아님.`},
   unitgrp:{name:R`단원군 $\mathbb{Z}_n^{*}$`,
     easy:R`$\mathbb{Z}_n$에서 곱셈의 역원이 있는 원소들(=$n$과 서로소인 수)의 모임이에요. 곱셈에 대해 군이 되고 크기는 $\varphi(n)$이에요. $n$이 소수 $p$면 $\{1,\dots,p-1\}$ 전부이고 순환군이에요.`,
