@@ -14,13 +14,13 @@ window.YQ['현대대수학'] = [
  concepts:[C.minpoly, C.splitting, C.galois],
  methods:[
   {name:'판별식으로 갈루아군 판정', steps:[
-   {t:'기약 확인', b:R`유리근 후보는 $\pm1$. $f(1)=-1$, $f(-1)=3$ → 근이 없으므로 3차식 $f$는 $\mathbb Q$ 위에서 기약.`, why:R`3차·2차식은 '근이 없다 = 기약'이에요. 4차 이상에서는 이 판정이 통하지 않아요.`},
-   {t:'판별식', b:R`$x^3+px+q$의 판별식 $D=-4p^3-27q^2$에 $p=-3,\ q=1$ 대입: $D=108-27=81=9^2$.`},
-   {t:'갈루아군', b:R`$\sqrt D\in\mathbb Q$이면 갈루아군은 짝치환만 → $A_3\cong\mathbb Z_3$. 따라서 $[K:\mathbb Q]=|\mathrm{Gal}(K/\mathbb Q)|=3$.`, why:R`$\sqrt D=\prod_{i<j}(\alpha_i-\alpha_j)$는 홀치환이 부호를 바꾸는 수예요. $\sqrt D$가 유리수라 모든 자기동형사상이 고정하니 홀치환은 갈루아군에 없어요.`}
+   {t:'기약 확인', b:R`유리근 정리에 의하여 $f$의 유리근 후보는 $\pm1$이다. $f(1)=-1$, $f(-1)=3$이므로 $f$는 유리근을 갖지 않고, 삼차식이므로 $\mathbb Q$ 위에서 기약이다.`, why:R`3차·2차식은 '근이 없다 = 기약'이에요. 4차 이상에서는 이 판정이 통하지 않아요.`},
+   {t:'판별식', b:R`$x^3+px+q$의 판별식은 $D=-4p^3-27q^2$이다. $p=-3,\ q=1$을 대입하면 $D=108-27=81=9^2$이다.`},
+   {t:'갈루아군', b:R`기약 삼차식의 판별식이 유리수의 제곱이면 갈루아군은 짝치환만으로 이루어진 $A_3\cong\mathbb Z_3$이다. 따라서 $[K:\mathbb Q]=|\mathrm{Gal}(K/\mathbb Q)|=3$이다.`, why:R`$\sqrt D=\prod_{i<j}(\alpha_i-\alpha_j)$는 홀치환이 부호를 바꾸는 수예요. $\sqrt D$가 유리수라 모든 자기동형사상이 고정하니 홀치환은 갈루아군에 없어요.`}
   ]},
   {name:'근을 직접 보기', steps:[
-   {t:'근', b:R`$x=2\cos\theta$를 넣으면 $8\cos^3\theta-6\cos\theta+1=2\cos3\theta+1=0$ → $\cos3\theta=-\tfrac12$ → 근은 $2\cos\frac{2\pi}9,\ 2\cos\frac{8\pi}9,\ 2\cos\frac{14\pi}9$.`},
-   {t:'한 근이 나머지를 만든다', b:R`$\alpha=2\cos\frac{2\pi}9$이면 $\alpha^2-2=2\cos\frac{4\pi}9=2\cos\frac{14\pi}9$. 이처럼 다른 근이 $\mathbb Q(\alpha)$ 안에 있으므로 $K=\mathbb Q(\alpha)$, 차수 3.`}
+   {t:'근', b:R`$x=2\cos\theta$를 대입하면 $8\cos^3\theta-6\cos\theta+1=2\cos3\theta+1$이므로 $f(x)=0$은 $\cos3\theta=-\tfrac12$와 같다. 따라서 근은 $2\cos\frac{2\pi}9,\ 2\cos\frac{8\pi}9,\ 2\cos\frac{14\pi}9$이다.`},
+   {t:'한 근이 나머지를 만든다', b:R`$\alpha=2\cos\frac{2\pi}9$라 하면 배각공식에 의하여 $\alpha^2-2=2\cos\frac{4\pi}9=2\cos\frac{14\pi}9$이므로 다른 근도 $\mathbb Q(\alpha)$에 속하고, 나머지 한 근은 세 근의 합이 0임을 이용하면 역시 $\mathbb Q(\alpha)$에 속한다. 따라서 $K=\mathbb Q(\alpha)$이고 $[K:\mathbb Q]=3$이다.`}
   ]}
  ],
  answer:R`$3$`,
@@ -38,10 +38,12 @@ window.YQ['현대대수학'] = [
  concepts:[C.cyclo, C.minpoly, C.degree],
  methods:[
   {name:'원분다항식에서 대칭식 만들기', steps:[
-   {t:'원분다항식', b:R`$\zeta\ne1$, $\zeta^7=1$ → $\zeta^6+\zeta^5+\cdots+\zeta+1=0$. 양변을 $\zeta^3$으로 나누면 $(\zeta^3+\zeta^{-3})+(\zeta^2+\zeta^{-2})+(\zeta+\zeta^{-1})+1=0$.`},
-   {t:R`$\alpha$로 바꾸기`, b:R`$\zeta^2+\zeta^{-2}=\alpha^2-2$, $\zeta^3+\zeta^{-3}=\alpha^3-3\alpha$. 대입하면 $\alpha^3-3\alpha+\alpha^2-2+\alpha+1=0$, 곧 $\alpha^3+\alpha^2-2\alpha-1=0$.`, why:R`$(\zeta+\zeta^{-1})^2=\zeta^2+2+\zeta^{-2}$, $(\zeta+\zeta^{-1})^3=\zeta^3+3(\zeta+\zeta^{-1})+\zeta^{-3}$에서 나와요.`},
-   {t:'기약', b:R`$g(x)=x^3+x^2-2x-1$의 유리근 후보 $\pm1$: $g(1)=-1$, $g(-1)=1$ → 근 없음 → 기약. 최소다항식은 $g(x)$.`},
-   {t:'(2) 차수와 작도', b:R`$[\mathbb Q(\alpha):\mathbb Q]=3$. 작도 가능한 수 $\beta$는 $\mathbb Q=F_0\subset F_1\subset\cdots\subset F_n\ni\beta$, $[F_{i+1}:F_i]=2$인 탑 위에 있어 $[\mathbb Q(\beta):\mathbb Q]$가 $2^k$꼴이에요. 정칠각형이 작도되면 $\cos\frac{2\pi}7$, 곧 $\alpha$도 작도 가능해야 하는데 $3$은 2의 거듭제곱이 아니므로 작도 불가능.`, why:R`탑 법칙으로 $[\mathbb Q(\beta):\mathbb Q]$는 $[F_n:\mathbb Q]=2^n$의 약수 → $2^k$.`}
+   {t:'원분다항식', b:R`$\zeta\ne1$이고 $\zeta^7=1$이므로 $\zeta^6+\zeta^5+\cdots+\zeta+1=0$이다. 양변을 $\zeta^3$으로 나누면
+$$(\zeta^3+\zeta^{-3})+(\zeta^2+\zeta^{-2})+(\zeta+\zeta^{-1})+1=0$$이다.`},
+   {t:R`$\alpha$로 바꾸기`, b:R`$\alpha=\zeta+\zeta^{-1}$이므로 $\zeta^2+\zeta^{-2}=\alpha^2-2$, $\zeta^3+\zeta^{-3}=\alpha^3-3\alpha$이다. 이를 대입하면 $\alpha^3-3\alpha+\alpha^2-2+\alpha+1=0$, 즉
+$$\alpha^3+\alpha^2-2\alpha-1=0$$이다.`, why:R`$(\zeta+\zeta^{-1})^2=\zeta^2+2+\zeta^{-2}$, $(\zeta+\zeta^{-1})^3=\zeta^3+3(\zeta+\zeta^{-1})+\zeta^{-3}$에서 나와요.`},
+   {t:'기약', b:R`$g(x)=x^3+x^2-2x-1$의 유리근 후보는 $\pm1$인데 $g(1)=-1$, $g(-1)=1$이므로 유리근이 없다. $g$는 삼차식이므로 $\mathbb Q$ 위에서 기약이고, 따라서 $\alpha$의 최소다항식은 $g(x)$이다.`},
+   {t:'(2) 차수와 작도', b:R`(2) $\deg g=3$이므로 $[\mathbb Q(\alpha):\mathbb Q]=3$이다. 작도 가능한 수 $\beta$는 각 단계의 차수가 2인 체의 탑 $\mathbb Q=F_0\subset F_1\subset\cdots\subset F_n\ni\beta$ 위에 있으므로 $[\mathbb Q(\beta):\mathbb Q]$는 $2^k$ 꼴이다. 정칠각형이 작도 가능하면 $\cos\frac{2\pi}7$, 따라서 $\alpha$도 작도 가능해야 한다. 그러나 $3$은 2의 거듭제곱이 아니므로 모순이고, 정칠각형은 작도할 수 없다.`, why:R`탑 법칙으로 $[\mathbb Q(\beta):\mathbb Q]$는 $[F_n:\mathbb Q]=2^n$의 약수 → $2^k$.`}
   ]}
  ],
  answer:R`(1) $x^3+x^2-2x-1$ (2) $3$, 2의 거듭제곱이 아니므로 작도 불가능`,
@@ -57,9 +59,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.galcyc, C.unitgrp, C.ftgt],
  methods:[
   {name:'부분군 세기', steps:[
-   {t:'갈루아군', b:R`$\mathbb Z_{15}^*=\{1,2,4,7,8,11,13,14\}$, 위수 8. $2$의 위수 4, 위수 2인 원소는 $4,11,14$ 세 개 → $\mathbb Z_2\times\mathbb Z_4$ (순환군 $\mathbb Z_8$이면 위수 2 원소가 1개뿐).`, why:R`$\mathbb Z_{15}^*\cong\mathbb Z_3^*\times\mathbb Z_5^*\cong\mathbb Z_2\times\mathbb Z_4$ (중국인의 나머지 정리)로 바로 봐도 돼요.`},
-   {t:'부분군', b:R`위수 1: 1개 / 위수 2: 3개 / 위수 4: 순환 $\langle(0,1)\rangle,\langle(1,1)\rangle$ 2개 + $\{0,(1,0),(0,2),(1,2)\}$ 1개 = 3개 / 위수 8: 1개 → 합 8.`},
-   {t:'갈루아 대응', b:R`중간체($\mathbb Q$와 $\mathbb Q(\zeta)$ 포함)와 부분군은 일대일 대응 → $8$.`}
+   {t:'갈루아군', b:R`$\mathrm{Gal}(\mathbb Q(\zeta)/\mathbb Q)\cong\mathbb Z_{15}^*=\{1,2,4,7,8,11,13,14\}$이고 위수는 8이다. $2$의 위수는 4이고, 위수 2인 원소는 $4,11,14$의 세 개이다. 순환군 $\mathbb Z_8$이라면 위수 2인 원소가 하나뿐이므로, 이 군은 $\mathbb Z_2\times\mathbb Z_4$와 동형이다.`, why:R`$\mathbb Z_{15}^*\cong\mathbb Z_3^*\times\mathbb Z_5^*\cong\mathbb Z_2\times\mathbb Z_4$ (중국인의 나머지 정리)로 바로 봐도 돼요.`},
+   {t:'부분군', b:R`$\mathbb Z_2\times\mathbb Z_4$의 부분군은 위수 1인 것 1개, 위수 2인 것 3개, 위수 4인 것으로 순환군 $\langle(0,1)\rangle,\langle(1,1)\rangle$ 2개와 $\{0,(1,0),(0,2),(1,2)\}$ 1개를 합한 3개, 위수 8인 것 1개이므로 모두 8개이다.`},
+   {t:'갈루아 대응', b:R`갈루아 기본정리에 의하여 중간체($\mathbb Q$와 $\mathbb Q(\zeta)$ 포함)는 갈루아군의 부분군과 일대일로 대응하므로 구하는 체 $E$의 개수는 $8$이다.`}
   ]}
  ],
  answer:R`$8$`,
@@ -77,10 +79,10 @@ window.YQ['현대대수학'] = [
  concepts:[C.splitting, C.ftgt, C.galnormal, C.eisen],
  methods:[
   {name:'갈루아 대응', steps:[
-   {t:'분해체와 차수', b:R`근은 $\pm\sqrt[4]3,\ \pm i\sqrt[4]3$ → $K=\mathbb Q(\sqrt[4]3,i)$. $x^4-3$은 아이젠슈타인($p=3$)으로 기약이라 $[\mathbb Q(\sqrt[4]3):\mathbb Q]=4$, $\mathbb Q(\sqrt[4]3)\subset\mathbb R$이므로 $i\notin$ → $[K:\mathbb Q]=8$.`},
-   {t:'갈루아군', b:R`$r:\sqrt[4]3\mapsto i\sqrt[4]3,\ i\mapsto i$ (위수 4), $s:\sqrt[4]3\mapsto\sqrt[4]3,\ i\mapsto -i$ (위수 2), $srs=r^{-1}$ → $D_4$.`},
-   {t:'이차 부분체', b:R`$D_4$의 지수 2 부분군은 $\langle r\rangle,\ \langle r^2,s\rangle,\ \langle r^2,rs\rangle$ 3개. 고정체: $\langle r\rangle\to\mathbb Q(i)$, $\langle r^2,s\rangle\to\mathbb Q(\sqrt3)$, $\langle r^2,rs\rangle\to\mathbb Q(\sqrt{-3})$.`, why:R`$(\sqrt[4]3)^2=\sqrt3$은 $r^2$, $s$가 고정해요. $i\sqrt3=\sqrt{-3}$은 $r^2$, $rs$가 고정해요. 세 체는 모두 $K$ 안에 있고 서로 달라요.`},
-   {t:'(2) 정규부분군', b:R`갈루아인 중간체 ↔ 정규부분군. $D_4$의 정규부분군: $\{e\},\ \{e,r^2\}$(중심), 지수 2 부분군 3개, $D_4$ → 6개. 따라서 6개 ($\mathbb Q,\ K,\ $이차체 3개, $\mathbb Q(\sqrt3,i)$).`, why:R`지수 2 부분군은 항상 정규라 이차체는 전부 갈루아. 위수 2 부분군 중 정규인 것은 중심 $\{e,r^2\}$뿐이에요.`}
+   {t:'분해체와 차수', b:R`$x^4-3$의 근은 $\pm\sqrt[4]3,\ \pm i\sqrt[4]3$이므로 $K=\mathbb Q(\sqrt[4]3,i)$이다. $x^4-3$은 $p=3$에 대한 아이젠슈타인 판정법으로 기약이므로 $[\mathbb Q(\sqrt[4]3):\mathbb Q]=4$이다. $\mathbb Q(\sqrt[4]3)\subset\mathbb R$이므로 $i\notin\mathbb Q(\sqrt[4]3)$이고 $[K:\mathbb Q(\sqrt[4]3)]=2$이다. 따라서 $[K:\mathbb Q]=8$이다.`},
+   {t:'갈루아군', b:R`$r:\sqrt[4]3\mapsto i\sqrt[4]3,\ i\mapsto i$ (위수 4)와 $s:\sqrt[4]3\mapsto\sqrt[4]3,\ i\mapsto -i$ (위수 2)는 갈루아군의 원소이고 $srs=r^{-1}$을 만족한다. 갈루아군의 위수가 8이므로 $\mathrm{Gal}(K/\mathbb Q)=\langle r,s\rangle\cong D_4$이다.`},
+   {t:'이차 부분체', b:R`$\mathbb Q$ 위 차수 2인 부분체는 지수 2인 부분군에 대응한다. $D_4$의 지수 2인 부분군은 $\langle r\rangle,\ \langle r^2,s\rangle,\ \langle r^2,rs\rangle$의 3개이고, 각각의 고정체는 $\mathbb Q(i)$, $\mathbb Q(\sqrt3)$, $\mathbb Q(\sqrt{-3})$이다. 따라서 차수 2인 부분체는 이 세 개이다.`, why:R`$(\sqrt[4]3)^2=\sqrt3$은 $r^2$, $s$가 고정해요. $i\sqrt3=\sqrt{-3}$은 $r^2$, $rs$가 고정해요. 세 체는 모두 $K$ 안에 있고 서로 달라요.`},
+   {t:'(2) 정규부분군', b:R`(2) 갈루아 기본정리에 의하여 $E/\mathbb Q$가 갈루아 확대인 것은 대응 부분군이 정규부분군인 것과 동치이다. $D_4$의 정규부분군은 $\{e\}$, 중심 $\{e,r^2\}$, 지수 2인 부분군 3개, $D_4$로 모두 6개이다. 따라서 구하는 체는 $\mathbb Q$, $K$, 이차체 3개, $\mathbb Q(\sqrt3,i)$의 **6개**이다.`, why:R`지수 2 부분군은 항상 정규라 이차체는 전부 갈루아. 위수 2 부분군 중 정규인 것은 중심 $\{e,r^2\}$뿐이에요.`}
   ]}
  ],
  answer:R`(1) $8$; $\mathbb Q(\sqrt3),\ \mathbb Q(i),\ \mathbb Q(\sqrt{-3})$ (2) $6$`,
@@ -96,9 +98,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.galois, C.normalroots],
  methods:[
   {name:'생성원의 상 세기', steps:[
-   {t:R`$\sqrt[3]2$의 상`, b:R`$\sigma(\sqrt[3]2)^3=2$이므로 $\sigma(\sqrt[3]2)\in\{\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^2\sqrt[3]2\}\cap K$. $K\subset\mathbb R$이라 $\sqrt[3]2$만 가능.`},
-   {t:R`$\sqrt3$의 상`, b:R`$\sigma(\sqrt3)=\pm\sqrt3$, 둘 다 $K$ 안에 있어요. 두 경우 모두 실제로 자기동형사상이 돼요($\mathbb Q(\sqrt[3]2)$ 위에서 $x^2-3$이 기약).`},
-   {t:'답', b:R`$|\mathrm{Aut}(K/\mathbb Q)|=1\times2=2$. ($[K:\mathbb Q]=6$보다 작으므로 $K/\mathbb Q$는 갈루아가 아님.)`}
+   {t:R`$\sqrt[3]2$의 상`, b:R`$\sigma\in\mathrm{Aut}(K/\mathbb Q)$이면 $\sigma(\sqrt[3]2)^3=2$이므로 $\sigma(\sqrt[3]2)\in\{\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^2\sqrt[3]2\}\cap K$이다. $K\subset\mathbb R$이므로 $\sigma(\sqrt[3]2)=\sqrt[3]2$뿐이다.`},
+   {t:R`$\sqrt3$의 상`, b:R`또 $\sigma(\sqrt3)=\pm\sqrt3$이고 두 값 모두 $K$에 속한다. $x^2-3$은 $\mathbb Q(\sqrt[3]2)$ 위에서 기약이므로 두 경우 모두 실제로 자기동형사상이 존재한다.`},
+   {t:'답', b:R`따라서 $|\mathrm{Aut}(K/\mathbb Q)|=1\times2=2$이다. (이는 $[K:\mathbb Q]=6$보다 작으므로 $K/\mathbb Q$는 갈루아 확대가 아니다.)`}
   ]}
  ],
  answer:R`$2$`,
@@ -113,12 +115,13 @@ window.YQ['현대대수학'] = [
  concepts:[C.fixed, C.ftgt, C.minpoly],
  methods:[
   {name:'갈루아 기본정리', steps:[
-   {t:'고정체의 차수', b:R`$[K:\mathbb Q]=4$, $|H|=2$ → $[K:K^H]=|H|=2$이므로 $[K^H:\mathbb Q]=2$.`},
-   {t:'고정체 찾기', b:R`$\sigma(\sqrt{10})=\sigma(\sqrt2)\sigma(\sqrt5)=(-\sqrt2)(-\sqrt5)=\sqrt{10}$ → $\mathbb Q(\sqrt{10})\subseteq K^H$, 차수가 같으므로 $K^H=\mathbb Q(\sqrt{10})$.`},
-   {t:'최소다항식', b:R`$\alpha$의 $K^H$ 위 켤레는 $H$에 의한 상 $\{\alpha,\sigma(\alpha)\}=\{\alpha,-\alpha\}$. 따라서 $m(x)=(x-\alpha)(x+\alpha)=x^2-\alpha^2=x^2-(7+2\sqrt{10})$.`, why:R`$\alpha\notin K^H$이므로 차수는 1이 아니고, $[K:K^H]=2$이므로 최소다항식은 2차예요. 계수 $7+2\sqrt{10}\in K^H$ ✓.`}
+   {t:'고정체의 차수', b:R`$[K:\mathbb Q]=4$이고 $|H|=2$이므로 갈루아 기본정리에 의하여 $[K:K^H]=|H|=2$이고 $[K^H:\mathbb Q]=2$이다.`},
+   {t:'고정체 찾기', b:R`$\sigma(\sqrt{10})=\sigma(\sqrt2)\sigma(\sqrt5)=(-\sqrt2)(-\sqrt5)=\sqrt{10}$이므로 $\mathbb Q(\sqrt{10})\subseteq K^H$이다. 두 체의 $\mathbb Q$ 위 차수가 모두 2이므로 $K^H=\mathbb Q(\sqrt{10})$이다.`},
+   {t:'최소다항식', b:R`$K/K^H$는 갈루아 확대이므로 $\alpha$의 $K^H$ 위 켤레는 $H$에 의한 상 $\{\alpha,\sigma(\alpha)\}=\{\alpha,-\alpha\}$이다. 따라서 최소다항식은
+$$m(x)=(x-\alpha)(x+\alpha)=x^2-\alpha^2=x^2-(7+2\sqrt{10})$$이다.`, why:R`$\alpha\notin K^H$이므로 차수는 1이 아니고, $[K:K^H]=2$이므로 최소다항식은 2차예요. 계수 $7+2\sqrt{10}\in K^H$ ✓.`}
   ]},
   {name:'직접 계산', steps:[
-   {t:'제곱', b:R`$\alpha^2=2+5+2\sqrt{10}=7+2\sqrt{10}\in\mathbb Q(\sqrt{10})$ → $\alpha$는 $x^2-(7+2\sqrt{10})$의 근. $\alpha\notin\mathbb Q(\sqrt{10})$ (그렇다면 $\sqrt2\in\mathbb Q(\sqrt{10})$이 되어 모순)이므로 이 2차식이 최소다항식.`}
+   {t:'제곱', b:R`$\alpha^2=2+5+2\sqrt{10}=7+2\sqrt{10}\in\mathbb Q(\sqrt{10})$이므로 $\alpha$는 $x^2-(7+2\sqrt{10})$의 근이다. 만약 $\alpha\in\mathbb Q(\sqrt{10})$이면 $\sigma(\alpha)=\alpha$인데 $\sigma(\alpha)=-\alpha\ne\alpha$이므로 모순이다. 따라서 이 이차식이 $\alpha$의 $K^H$ 위 최소다항식이다.`}
   ]}
  ],
  answer:R`$K^H=\mathbb Q(\sqrt{10})$, 최소다항식 $x^2-(7+2\sqrt{10})$`,
@@ -134,11 +137,12 @@ window.YQ['현대대수학'] = [
  concepts:[C.finite, C.finsub],
  methods:[
   {name:'원소 세기', steps:[
-   {t:'차수 6 원소', b:R`$\alpha\in\mathbb F_{64}$의 $\mathbb F_2$ 위 차수는 $[\mathbb F_2(\alpha):\mathbb F_2]\in\{1,2,3,6\}$. 차수 6 아닌 원소는 $\mathbb F_8\cup\mathbb F_4$에 있고 개수는 $8+4-2=10$.`},
-   {t:'묶기', b:R`차수 6인 원소 $54$개는 기약다항식 하나당 근 6개씩 → $54/6=9$.`}
+   {t:'차수 6 원소', b:R`$\alpha\in\mathbb F_{64}$의 $\mathbb F_2$ 위 차수 $[\mathbb F_2(\alpha):\mathbb F_2]$는 6의 약수 $1,2,3,6$ 중 하나이다. 차수가 6이 아닌 원소는 $\mathbb F_8\cup\mathbb F_4$에 속하고, $\mathbb F_8\cap\mathbb F_4=\mathbb F_2$이므로 그 개수는 $8+4-2=10$이다. 따라서 차수가 6인 원소는 $64-10=54$개이다.`},
+   {t:'묶기', b:R`차수 6인 모닉 기약다항식은 각각 서로 다른 근 6개를 가지며 그 근은 모두 차수 6인 원소이고, 차수 6인 원소는 정확히 하나의 기약다항식의 근이다. 따라서 구하는 개수는 $54/6=9$이다.`}
   ]},
   {name:'뫼비우스 공식', steps:[
-   {t:'공식', b:R`$N_q(n)=\dfrac1n\sum_{d\mid n}\mu(d)q^{n/d}$ → $\dfrac16(2^6-2^3-2^2+2^1)=\dfrac{54}6=9$.`}
+   {t:'공식', b:R`유한체 $\mathbb F_q$ 위 차수 $n$인 모닉 기약다항식의 개수는 $N_q(n)=\dfrac1n\sum_{d\mid n}\mu(d)q^{n/d}$이므로
+$$N_2(6)=\dfrac16(2^6-2^3-2^2+2^1)=\dfrac{54}6=9$$이다.`}
   ]}
  ],
  answer:R`$9$`,
@@ -156,9 +160,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.finite, C.finsub, C.frob],
  methods:[
   {name:'부분체 격자와 포함·배제', steps:[
-   {t:'(1) 부분체', b:R`$\mathbb F_{p^n}$의 부분체는 $n$의 약수 $d$마다 정확히 하나($\mathbb F_{p^d}$). $6$의 약수 $1,2,3,6$ → $\mathbb F_3$(3개), $\mathbb F_9$(9개), $\mathbb F_{27}$(27개), $F$(729개).`, why:R`$\mathbb F_{p^d}=\{x\mid x^{p^d}=x\}$로 유일하게 정해져요. $d\nmid n$이면 차수 조건(탑 법칙) 때문에 부분체가 될 수 없어요.`},
-   {t:'(2) 생성 원소', b:R`$\mathbb Z_3(\alpha)\ne F$ ⟺ $\alpha$가 진부분체에 속함 ⟺ $\alpha\in\mathbb F_{27}\cup\mathbb F_9$ (나머지 진부분체 $\mathbb F_3$은 둘 다에 포함). $|\mathbb F_{27}\cup\mathbb F_9|=27+9-3=33$ → $729-33=696$.`},
-   {t:'기약다항식', b:R`$\mathbb Z_3(\alpha)=F$인 $\alpha$는 차수 6 기약다항식의 근이고, 기약다항식 하나는 서로 다른 근 6개를 가지며(유한체는 완전체) 모두 이 집합에 속해요 → $696/6=116$.`}
+   {t:'(1) 부분체', b:R`(1) $\mathbb F_{p^n}$의 부분체는 $n$의 약수 $d$마다 정확히 하나씩 있고 그것은 $\mathbb F_{p^d}$이다. $6$의 약수는 $1,2,3,6$이므로 $F$의 부분체는 $\mathbb F_3$(3개), $\mathbb F_9$(9개), $\mathbb F_{27}$(27개), $F$(729개)이다.`, why:R`$\mathbb F_{p^d}=\{x\mid x^{p^d}=x\}$로 유일하게 정해져요. $d\nmid n$이면 차수 조건(탑 법칙) 때문에 부분체가 될 수 없어요.`},
+   {t:'(2) 생성 원소', b:R`(2) $\mathbb Z_3(\alpha)\ne F$인 것은 $\alpha$가 $F$의 진부분체에 속하는 것, 즉 $\alpha\in\mathbb F_{27}\cup\mathbb F_9$인 것과 동치이다($\mathbb F_3$은 두 체에 모두 포함된다). $\mathbb F_{27}\cap\mathbb F_9=\mathbb F_3$이므로 $|\mathbb F_{27}\cup\mathbb F_9|=27+9-3=33$이고, 구하는 $\alpha$의 개수는 $729-33=696$이다.`},
+   {t:'기약다항식', b:R`$\mathbb Z_3(\alpha)=F$인 $\alpha$는 차수 6인 모닉 기약다항식의 근이다. 유한체는 완전체이므로 그러한 기약다항식은 서로 다른 근 6개를 가지며, 그 근은 모두 위 696개 중에 있다. 따라서 차수 6인 모닉 기약다항식의 개수는 $696/6=116$이다.`}
   ]}
  ],
  answer:R`(1) $\mathbb F_3,\ \mathbb F_9,\ \mathbb F_{27},\ F$ (원소 3, 9, 27, 729개) (2) $696$개, $116$개`,
@@ -174,11 +178,11 @@ window.YQ['현대대수학'] = [
  concepts:[C.unitgrp, C.cycgen],
  methods:[
   {name:'직접 계산', steps:[
-   {t:'동형', b:R`자기동형사상 $\phi$는 생성원 1의 상 $a=\phi(1)$로 정해지고 $a$는 생성원이어야 함 → $\phi_a(x)=ax$, $\gcd(a,20)=1$. $\phi_a\circ\phi_b=\phi_{ab}$이므로 $\mathrm{Aut}(\mathbb Z_{20})\cong\mathbb Z_{20}^*$.`},
-   {t:'위수', b:R`$3^2=9,\ 3^4=81\equiv1$ → 3의 위수 4. 마찬가지로 $7,13,17$도 위수 4. $9,11,19$는 위수 2, $1$은 위수 1.`}
+   {t:'동형', b:R`$\mathbb Z_{20}$의 자기동형사상 $\phi$는 생성원 1의 상 $a=\phi(1)$로 결정되고, $a$는 생성원이어야 하므로 $\phi_a(x)=ax$, $\gcd(a,20)=1$이다. $\phi_a\circ\phi_b=\phi_{ab}$이므로 $\mathrm{Aut}(\mathbb Z_{20})\cong\mathbb Z_{20}^*$이다.`},
+   {t:'위수', b:R`$\mathbb Z_{20}^*=\{1,3,7,9,11,13,17,19\}$에서 $3^2=9$, $3^4=81\equiv1$이므로 3의 위수는 4이고, 같은 방법으로 $7,13,17$의 위수도 4이다. $9,11,19$의 위수는 2, $1$의 위수는 1이다. 따라서 위수가 4인 원소는 **4개**이다.`}
   ]},
   {name:'구조 이용', steps:[
-   {t:'분해', b:R`$\mathbb Z_{20}^*\cong\mathbb Z_4^*\times\mathbb Z_5^*\cong\mathbb Z_2\times\mathbb Z_4$. 위수 4 ⟺ 둘째 성분이 위수 4: $2\times2=4$개.`}
+   {t:'분해', b:R`중국인의 나머지 정리에 의하여 $\mathbb Z_{20}^*\cong\mathbb Z_4^*\times\mathbb Z_5^*\cong\mathbb Z_2\times\mathbb Z_4$이다. 원소의 위수가 4인 것은 둘째 성분의 위수가 4인 것과 동치이므로 그 개수는 $2\times2=4$이다.`}
   ]}
  ],
  answer:R`$4$`,
@@ -196,10 +200,10 @@ window.YQ['현대대수학'] = [
  concepts:[C.cycgen, C.cyclicsub, C.cyclcm],
  methods:[
   {name:'약수 대응', steps:[
-   {t:'(1)', b:R`$\gcd(18,60)=6$ → $H=\langle6\rangle$, $|H|=60/6=10$. $\gcd(45,60)=15$ → $K=\langle15\rangle$, $|K|=4$.`, why:R`순환군 $\mathbb Z_n$의 부분군은 $n$의 약수 $d$마다 $\langle d\rangle$ 하나뿐이고 위수는 $n/d$예요.`},
-   {t:'교집합', b:R`$x\in H\cap K$ ⟺ $6\mid x$이고 $15\mid x$ ⟺ $30\mid x$ → $H\cap K=\langle30\rangle=\{0,30\}$, 위수 2.`},
-   {t:'합', b:R`$H+K=\{6s+15t\}=\langle\gcd(6,15)\rangle=\langle3\rangle$, 위수 20.`, why:R`베주 항등식: $6s+15t$꼴의 수는 정확히 $3$의 배수.`},
-   {t:'검산', b:R`$|H+K|=\dfrac{|H||K|}{|H\cap K|}=\dfrac{10\cdot4}{2}=20$ ✓`}
+   {t:'(1)', b:R`(1) $\gcd(18,60)=6$이므로 $H=\langle6\rangle$이고 $|H|=60/6=10$이다. $\gcd(45,60)=15$이므로 $K=\langle15\rangle$이고 $|K|=60/15=4$이다.`, why:R`순환군 $\mathbb Z_n$의 부분군은 $n$의 약수 $d$마다 $\langle d\rangle$ 하나뿐이고 위수는 $n/d$예요.`},
+   {t:'교집합', b:R`(2) $x\in H\cap K$인 것은 $6\mid x$이고 $15\mid x$인 것, 즉 $30\mid x$인 것과 동치이다. 따라서 $H\cap K=\langle30\rangle=\{0,30\}$이고 위수는 2이다.`},
+   {t:'합', b:R`$H+K=\{6s+15t\}$이고 베주 항등식에 의하여 이는 $\langle\gcd(6,15)\rangle=\langle3\rangle$이다. 따라서 $H+K=\langle3\rangle$이고 위수는 $60/3=20$이다.`, why:R`베주 항등식: $6s+15t$꼴의 수는 정확히 $3$의 배수.`},
+   {t:'검산', b:R`(검산) $|H+K|=\dfrac{|H||K|}{|H\cap K|}=\dfrac{10\cdot4}{2}=20$으로 일치한다.`}
   ]}
  ],
  answer:R`(1) $|H|=10$, $|K|=4$ (2) $H\cap K=\langle30\rangle$ (위수 2), $H+K=\langle3\rangle$ (위수 20)`,
@@ -215,7 +219,7 @@ window.YQ['현대대수학'] = [
  concepts:[C.cycdec],
  methods:[
   {name:'분할 비교', steps:[
-   {t:'후보', b:R`$\{8\}:8$, $\{7,1\}:7$, $\{6,2\}:6$, $\{5,3\}:15$, $\{4,3,1\}:12$, $\{5,2,1\}:10$, $\{4,4\}:4$, $\{3,3,2\}:6$, $\{6,1,1\}:6$ … → 최대 $15$.`, why:R`서로소인 길이를 고를수록 lcm이 커져요. $2+3+... $보다 $3+5$처럼 큰 서로소 두 개가 유리해요.`}
+   {t:'후보', b:R`$S_8$의 원소는 서로소인 순환치환의 곱으로 나타나고, 그 위수는 순환 길이들의 최소공배수이다. 따라서 8의 분할에 대하여 길이들의 최소공배수를 비교하면 $\{8\}:8$, $\{7,1\}:7$, $\{6,2\}:6$, $\{5,3\}:15$, $\{4,3,1\}:12$, $\{5,2,1\}:10$, $\{4,4\}:4$, $\{3,3,2\}:6$, $\{6,1,1\}:6$ 등이고, 그 최댓값은 $15$이다.`, why:R`서로소인 길이를 고를수록 lcm이 커져요. $2+3+... $보다 $3+5$처럼 큰 서로소 두 개가 유리해요.`}
   ]}
  ],
  answer:R`$15$`,
@@ -233,9 +237,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.dirprod, C.zmzn, C.cycgen],
  methods:[
   {name:'성분별 위수', steps:[
-   {t:'(1)', b:R`$\mathbb Z_6$의 원소 위수는 $1,2,3,6$, $\mathbb Z_{10}$은 $1,2,5,10$. lcm이 15이려면 짝수 위수가 없어야 하고 3과 5를 모두 가져야 함 → $|a|=3,\ |b|=5$. $\mathbb Z_6$의 위수 3 원소 $\varphi(3)=2$개($2,4$), $\mathbb Z_{10}$의 위수 5 원소 $\varphi(5)=4$개 → $8$.`},
-   {t:'(2) 부분군', b:R`위수 15 군은 $15=3\cdot5$ ($3\nmid5-1$)라 순환군 → 위수 15 부분군은 위수 15 원소로 생성. 부분군 하나에 생성원이 $\varphi(15)=8$개이고, 위수 15 원소가 8개뿐 → 부분군 $1$개.`, why:R`사실 $G$의 위수 15 원소는 모두 $\{0,2,4\}\times\{0,2,4,6,8\}$ 안에 있고, 이 집합이 바로 그 부분군이에요.`},
-   {t:'순환 판정', b:R`$\mathbb Z_m\times\mathbb Z_n$이 순환 ⟺ $\gcd(m,n)=1$. $\gcd(6,10)=2$ → 순환군 아님. (원소 위수의 최댓값이 $\mathrm{lcm}(6,10)=30<60$.)`}
+   {t:'(1)', b:R`(1) $\mathbb Z_6$의 원소의 위수는 $1,2,3,6$, $\mathbb Z_{10}$의 원소의 위수는 $1,2,5,10$이다. $(a,b)$의 위수 $\mathrm{lcm}(|a|,|b|)$가 15이려면 짝수 위수가 없고 3과 5를 모두 포함해야 하므로 $|a|=3,\ |b|=5$이다. $\mathbb Z_6$에서 위수 3인 원소는 $\varphi(3)=2$개($2,4$), $\mathbb Z_{10}$에서 위수 5인 원소는 $\varphi(5)=4$개이므로 구하는 개수는 $2\times4=8$이다.`},
+   {t:'(2) 부분군', b:R`(2) $15=3\cdot5$이고 $3\nmid5-1$이므로 위수 15인 군은 순환군이다. 따라서 위수 15인 부분군은 위수 15인 원소로 생성되고, 하나의 부분군에는 생성원이 $\varphi(15)=8$개 있다. 위수 15인 원소가 8개뿐이므로 위수 15인 부분군은 **1개**이다.`, why:R`사실 $G$의 위수 15 원소는 모두 $\{0,2,4\}\times\{0,2,4,6,8\}$ 안에 있고, 이 집합이 바로 그 부분군이에요.`},
+   {t:'순환 판정', b:R`$\mathbb Z_m\times\mathbb Z_n$이 순환군일 필요충분조건은 $\gcd(m,n)=1$이다. $\gcd(6,10)=2$이므로 $G$는 순환군이 아니다. (실제로 원소의 위수의 최댓값은 $\mathrm{lcm}(6,10)=30<60$이다.)`}
   ]}
  ],
  answer:R`(1) $8$ (2) $1$개, 순환군이 아니다`,
@@ -251,8 +255,8 @@ window.YQ['현대대수학'] = [
  concepts:[C.hom, C.cycgen],
  methods:[
   {name:'생성원의 상', steps:[
-   {t:'조건', b:R`$\phi(1)=a$이면 $\phi(k)=ka$. 잘 정의되려면 $\phi(20)=\phi(0)$, 곧 $20a\equiv0\pmod{30}$ ⟺ $30\mid20a$ ⟺ $3\mid2a$ ⟺ $3\mid a$.`},
-   {t:'개수', b:R`$a\in\{0,3,6,\dots,27\}$ → $10$개 $=\gcd(20,30)$.`, why:R`일반적으로 $\mathbb Z_m\to\mathbb Z_n$ 준동형사상은 $\gcd(m,n)$개예요.`}
+   {t:'조건', b:R`$\phi(1)=a$라 하면 $\phi(k)=ka$이다. $\phi$가 잘 정의되려면 $\phi(20)=\phi(0)$, 즉 $20a\equiv0\pmod{30}$이어야 하고, 이는 $30\mid20a$, 즉 $3\mid2a$, 즉 $3\mid a$와 동치이다. 역으로 $3\mid a$이면 $\phi(k)=ka$는 준동형사상이다.`},
+   {t:'개수', b:R`따라서 $a\in\{0,3,6,\dots,27\}$이고 준동형사상의 개수는 $10=\gcd(20,30)$이다.`, why:R`일반적으로 $\mathbb Z_m\to\mathbb Z_n$ 준동형사상은 $\gcd(m,n)$개예요.`}
   ]}
  ],
  answer:R`$10$`,
@@ -270,9 +274,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.hom, C.iso1, C.s3, C.normal],
  methods:[
   {name:'핵 후보와 생성원', steps:[
-   {t:'(1) 핵', b:R`$\phi(S_3)\le\mathbb Z_6$는 아벨군이고 $S_3/\ker\phi\cong\phi(S_3)$. $S_3$의 정규부분군은 $\{e\},A_3,S_3$. $\ker\phi=\{e\}$이면 $S_3$가 아벨군과 동형 → 모순. 따라서 $\ker\phi\in\{A_3,S_3\}$.`},
-   {t:'(1) 개수', b:R`$\ker=S_3$: 영사상 1개. $\ker=A_3$: 상의 위수 2 → 호환(transposition) 전부를 $\mathbb Z_6$의 위수 2 원소 $3$으로 보내는 사상 1개. 합 $2$.`, why:R`호환은 모두 같은 잉여류 $S_3\setminus A_3$에 있어서 같은 값으로 가야 해요.`},
-   {t:'(2)', b:R`$\psi$는 $g=\psi(1)$로 결정, 조건 $g^6=e$ ⟺ $|g|\mid6$. $S_3$ 원소의 위수는 $1,2,2,2,3,3$ 모두 6의 약수 → $6$개.`}
+   {t:'(1) 핵', b:R`(1) $\phi(S_3)\le\mathbb Z_6$는 아벨군이고 제1 동형정리에 의하여 $S_3/\ker\phi\cong\phi(S_3)$이다. $S_3$의 정규부분군은 $\{e\},A_3,S_3$이다. $\ker\phi=\{e\}$이면 $S_3$가 아벨군과 동형이 되어 모순이므로 $\ker\phi\in\{A_3,S_3\}$이다.`},
+   {t:'(1) 개수', b:R`$\ker\phi=S_3$인 것은 영사상 1개이다. $\ker\phi=A_3$이면 상의 위수가 2이므로 상은 $\{0,3\}$이고, $\phi$는 호환을 모두 $3$으로, $A_3$의 원소를 $0$으로 보내는 사상 1개이다. 따라서 준동형사상은 **2개**이다.`, why:R`호환은 모두 같은 잉여류 $S_3\setminus A_3$에 있어서 같은 값으로 가야 해요.`},
+   {t:'(2)', b:R`(2) $\psi$는 $g=\psi(1)$로 결정되고, $\psi$가 잘 정의될 조건은 $g^6=e$, 즉 $|g|\mid6$이다. $S_3$의 원소의 위수는 $1,2,2,2,3,3$으로 모두 6의 약수이므로 준동형사상은 **6개**이다.`}
   ]}
  ],
  answer:R`(1) $2$ (2) $6$`,
@@ -288,9 +292,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.abcls],
  methods:[
   {name:'분할 수', steps:[
-   {t:'2-부분', b:R`$2^3$: $\mathbb Z_8,\ \mathbb Z_4\times\mathbb Z_2,\ \mathbb Z_2^3$ (3의 분할 3개).`},
-   {t:'3-부분', b:R`$3^2$: $\mathbb Z_9,\ \mathbb Z_3\times\mathbb Z_3$ (2개).`},
-   {t:'곱', b:R`$3\times2=6$.`}
+   {t:'2-부분', b:R`$72=2^3\cdot3^2$이다. 유한 아벨군의 기본정리에 의하여 위수 $2^3$인 아벨군은 3의 분할에 대응하는 $\mathbb Z_8,\ \mathbb Z_4\times\mathbb Z_2,\ \mathbb Z_2^3$의 3가지이다.`},
+   {t:'3-부분', b:R`위수 $3^2$인 아벨군은 2의 분할에 대응하는 $\mathbb Z_9,\ \mathbb Z_3\times\mathbb Z_3$의 2가지이다.`},
+   {t:'곱', b:R`위수 72인 아벨군은 두 부분의 직적이므로 서로 다른 아벨군은 $3\times2=6$개이다.`}
   ]}
  ],
  answer:R`$6$`,
@@ -305,9 +309,10 @@ window.YQ['현대대수학'] = [
  concepts:[],
  methods:[
   {name:'번사이드 보조정리', steps:[
-   {t:'작용', b:R`$G=\{r^0,r,r^2,r^3\}$ ($r$: $90°$ 회전)가 칠하기 집합 $X$($|X|=81$)에 작용. 같은 칠하기 ⟺ 같은 궤도 → 구하는 수 = 궤도 수.`},
-   {t:'고정점', b:R`$r^0$: 81. $r,r^3$: 꼭짓점이 하나의 4-순환으로 움직여 네 꼭짓점 같은 색 → 3. $r^2$: 순환 $(1\,3)(2\,4)$ → 마주보는 쌍끼리 같은 색 → $3^2=9$.`, why:R`$g$로 고정되는 칠하기는 '$g$의 순환마다 한 색'이라 $3^{(\text{순환 개수})}$개예요.`},
-   {t:'평균', b:R`$\dfrac{81+3+9+3}{4}=\dfrac{96}{4}=24$.`}
+   {t:'작용', b:R`$r$을 $90^\circ$ 회전이라 하면 $G=\{r^0,r,r^2,r^3\}$이 칠하기 전체의 집합 $X$ ($|X|=3^4=81$)에 작용한다. 두 칠하기가 같은 것으로 간주되는 것은 같은 궤도에 속하는 것과 동치이므로, 구하는 수는 궤도의 개수이다.`},
+   {t:'고정점', b:R`각 원소가 고정하는 칠하기의 수를 구한다. $r^0$은 81개를 모두 고정한다. $r$과 $r^3$은 네 꼭짓점을 하나의 4-순환으로 옮기므로 네 꼭짓점이 모두 같은 색인 3개만 고정한다. $r^2$는 꼭짓점을 $(1\,3)(2\,4)$로 옮기므로 마주 보는 꼭짓점끼리 같은 색인 $3^2=9$개를 고정한다.`, why:R`$g$로 고정되는 칠하기는 '$g$의 순환마다 한 색'이라 $3^{(\text{순환 개수})}$개예요.`},
+   {t:'평균', b:R`번사이드 보조정리에 의하여 궤도의 개수는
+$$\dfrac{81+3+9+3}{4}=\dfrac{96}{4}=24$$이다.`}
   ]}
  ],
  answer:R`$24$`,
@@ -323,7 +328,7 @@ window.YQ['현대대수학'] = [
  concepts:[C.sylow],
  methods:[
   {name:'실로우 제3정리', steps:[
-   {t:'조건', b:R`$n_7\mid 9$ → $n_7\in\{1,3,9\}$. $n_7\equiv1\pmod7$ → $1$만 가능.`}
+   {t:'조건', b:R`$63=7\cdot9$이므로 실로우 정리에 의하여 실로우 7-부분군의 개수 $n_7$은 $n_7\mid 9$, $n_7\equiv1\pmod7$을 만족한다. $9$의 약수 $1,3,9$ 중 $7$로 나눈 나머지가 1인 것은 $1$뿐이므로 $n_7=1$이다.`}
   ]}
  ],
  answer:R`$1$`,
@@ -338,10 +343,10 @@ window.YQ['현대대수학'] = [
  concepts:[C.sylow, C.uniqnormal, C.lagrange],
  methods:[
   {name:'원소 세기', steps:[
-   {t:R`$n_7$의 후보`, b:R`$n_7\mid8$, $n_7\equiv1\pmod7$ → $n_7\in\{1,8\}$. $n_7=1$이면 유일한 실로우 7-부분군이 정규 → 끝.`},
-   {t:R`$n_7=8$인 경우`, b:R`위수 7 부분군은 소수 위수라 서로 다른 둘은 $\{e\}$만 공유. 각자 위수 7 원소가 6개 → 위수 7 원소 $8\times6=48$개.`},
-   {t:'실로우 2-부분군', b:R`위수 7이 아닌 원소는 $56-48=8$개. 실로우 2-부분군(위수 8)은 위수 7 원소를 포함할 수 없으므로 이 8개 안에 들어가야 하고, 크기가 8이라 정확히 이 8개 → $n_2=1$ → 정규.`, why:R`실로우 2-부분군의 원소 위수는 1, 2, 4, 8이라 7일 수 없어요.`},
-   {t:'결론', b:R`어느 경우든 위수 7 또는 8인 정규부분군이 존재 → $G$는 단순군이 아님.`}
+   {t:R`$n_7$의 후보`, b:R`$56=2^3\cdot7$이므로 실로우 정리에 의하여 $n_7\mid8$, $n_7\equiv1\pmod7$이고 $n_7\in\{1,8\}$이다. $n_7=1$이면 유일한 실로우 7-부분군이 정규부분군이므로 증명이 끝난다.`},
+   {t:R`$n_7=8$인 경우`, b:R`$n_7=8$이라 하자. 위수 7인 부분군은 위수가 소수이므로 서로 다른 두 부분군의 교집합은 $\{e\}$이고, 각 부분군에는 위수 7인 원소가 6개씩 있다. 따라서 위수 7인 원소는 $8\times6=48$개이다.`},
+   {t:'실로우 2-부분군', b:R`위수가 7이 아닌 원소는 $56-48=8$개이다. 실로우 2-부분군(위수 8)은 위수 7인 원소를 포함할 수 없으므로 이 8개의 원소 안에 들어가야 하고, 크기가 8이므로 정확히 이 8개로 이루어진다. 따라서 실로우 2-부분군은 하나뿐이고($n_2=1$) 정규부분군이다.`, why:R`실로우 2-부분군의 원소 위수는 1, 2, 4, 8이라 7일 수 없어요.`},
+   {t:'결론', b:R`어느 경우에나 위수 7 또는 8인 정규부분군이 존재하므로, $G$는 $\{e\}$와 $G$가 아닌 정규부분군을 가진다. $\blacksquare$`}
   ]}
  ],
  answer:R`$n_7=1$이면 실로우 7-부분군이, $n_7=8$이면 실로우 2-부분군이 정규부분군`,
@@ -357,12 +362,13 @@ window.YQ['현대대수학'] = [
  concepts:[C.quotient, C.polyinv],
  methods:[
   {name:'미정계수', steps:[
-   {t:'전개', b:R`$(1+x)(a+bx)=a+(a+b)x+bx^2\equiv(a-b)+(a+b)x$.`},
-   {t:'연립', b:R`$a-b=1,\ a+b=0$ → $2a=1$ → $a=2$ ($2\cdot2=4\equiv1$), $b=-2\equiv1$.`},
-   {t:'검산', b:R`$(1+x)(2+x)=2+3x+x^2\equiv2+0-1=1$ ✓`}
+   {t:'전개', b:R`$\langle x^2+1\rangle$을 법으로 $x^2\equiv-1$이므로
+$$(1+x)(a+bx)=a+(a+b)x+bx^2\equiv(a-b)+(a+b)x$$이다.`},
+   {t:'연립', b:R`이것이 1이 되려면 $a-b=1,\ a+b=0$이어야 한다. 두 식을 더하면 $2a=1$이고, $\mathbb Z_3$에서 $2\cdot2=4\equiv1$이므로 $a=2$, $b=-2\equiv1$이다. 따라서 역원은 $2+x+\langle x^2+1\rangle$이다.`},
+   {t:'검산', b:R`(검산) $(1+x)(2+x)=2+3x+x^2\equiv2+0-1=1$이다.`}
   ]},
   {name:'켤레 이용', steps:[
-   {t:'노름', b:R`$x$를 $i$처럼 보면 $(1+x)(1-x)=1-x^2=1+1=2$ → $(1+x)^{-1}=2^{-1}(1-x)=2(1-x)=2-2x=2+x$.`}
+   {t:'노름', b:R`$x^2\equiv-1$이므로 $(1+x)(1-x)=1-x^2\equiv1+1=2$이다. 따라서 $(1+x)^{-1}=2^{-1}(1-x)=2(1-x)=2-2x=2+x$이다.`}
   ]}
  ],
  answer:R`$2+x+\langle x^2+1\rangle$`,
@@ -380,12 +386,12 @@ window.YQ['현대대수학'] = [
  concepts:[C.quotient, C.maximal, C.quotsize, C.finmult],
  methods:[
   {name:'기약 판정과 순환성', steps:[
-   {t:'(1) 기약', b:R`$f(x)=x^2+x+1$: $f(0)=1, f(1)=3, f(2)=7\equiv2, f(3)=13\equiv3, f(4)=21\equiv1$ → 근 없음 → 2차라 기약. $\mathbb Z_5[x]$는 PID라 $\langle f\rangle$이 극대 → $R$는 체. 원소는 $a+b\bar x$ → $5^2=25$개.`},
-   {t:R`(2) $\bar x$의 위수`, b:R`$x^3-1=(x-1)(x^2+x+1)$ → $\bar x^3=1$. $\bar x\ne1$ ($x-1\notin\langle f\rangle$) → 위수 3.`, why:R`위수는 $24$의 약수 중 $\bar x^k=1$인 최소 $k$예요. $k=1$이 아니고 $k=3$에서 1이 되므로 3.`},
-   {t:'생성원', b:R`유한체의 곱셈군은 순환군 → $R^\times\cong\mathbb Z_{24}$, 생성원 $\varphi(24)=8$개.`}
+   {t:'(1) 기약', b:R`(1) $f(x)=x^2+x+1$에 $\mathbb Z_5$의 원소를 대입하면 $f(0)=1$, $f(1)=3$, $f(2)=7\equiv2$, $f(3)=13\equiv3$, $f(4)=21\equiv1$이므로 근이 없다. $f$는 이차식이므로 $\mathbb Z_5$ 위에서 기약이고, $\mathbb Z_5[x]$는 PID이므로 $\langle f\rangle$은 극대 아이디얼이다. 따라서 $R$는 체이다. $R$의 원소는 $a+b\bar x$ ($a,b\in\mathbb Z_5$)로 유일하게 나타나므로 $5^2=25$개이다.`},
+   {t:R`(2) $\bar x$의 위수`, b:R`(2) $x^3-1=(x-1)(x^2+x+1)$이므로 $R$에서 $\bar x^3=1$이다. $x-1\notin\langle f\rangle$이므로 $\bar x\ne1$이고, 따라서 $\bar x$의 위수는 3이다.`, why:R`위수는 $24$의 약수 중 $\bar x^k=1$인 최소 $k$예요. $k=1$이 아니고 $k=3$에서 1이 되므로 3.`},
+   {t:'생성원', b:R`유한체의 곱셈군은 순환군이므로 $R^\times\cong\mathbb Z_{24}$이고, 생성원의 개수는 $\varphi(24)=8$이다.`}
   ]},
   {name:'판별식으로 기약 판정', steps:[
-   {t:'판별식', b:R`$D=1-4=-3\equiv2\pmod5$. $\mathbb Z_5$의 제곱수는 $0,1,4$ → $2$는 제곱수 아님 → 근 없음.`}
+   {t:'판별식', b:R`$f$의 판별식은 $D=1-4=-3\equiv2\pmod5$이다. $\mathbb Z_5$의 제곱수는 $0,1,4$이므로 $2$는 제곱수가 아니고, 따라서 $f$는 $\mathbb Z_5$에서 근을 갖지 않는다.`}
   ]}
  ],
  answer:R`(1) 체, $25$개 (2) 위수 $3$, 생성원 $8$개`,
@@ -401,8 +407,8 @@ window.YQ['현대대수학'] = [
  concepts:[C.ring, C.maximal],
  methods:[
   {name:'약수 대응', steps:[
-   {t:'아이디얼', b:R`$\mathbb Z_n$의 덧셈 부분군은 $\langle d\rangle$ ($d\mid n$)이고 모두 아이디얼 → $a=d(360)=(3+1)(2+1)(1+1)=24$.`},
-   {t:'극대', b:R`$\mathbb Z_{360}/\langle d\rangle\cong\mathbb Z_d$가 체 ⟺ $d$ 소수 → $d=2,3,5$ → $b=3$.`}
+   {t:'아이디얼', b:R`$\mathbb Z_n$의 덧셈 부분군은 $d\mid n$에 대한 $\langle d\rangle$이고 이들은 모두 아이디얼이다. $360=2^3\cdot3^2\cdot5$이므로 $a=d(360)=(3+1)(2+1)(1+1)=24$이다.`},
+   {t:'극대', b:R`$\mathbb Z_{360}/\langle d\rangle\cong\mathbb Z_d$가 체인 것은 $d$가 소수인 것과 동치이므로 $d=2,3,5$이고 $b=3$이다. 따라서 $a+b=27$이다.`}
   ]}
  ],
  answer:R`$27$`,
@@ -420,12 +426,12 @@ window.YQ['현대대수학'] = [
  concepts:[C.ringhom, C.evalhom, C.maximal, C.pidprime],
  methods:[
   {name:'잉여환으로 판정', steps:[
-   {t:'(1) 사상', b:R`$\phi:\mathbb Z[x]\to\mathbb Z$, $\phi(f)=f(0)$은 전사 환 준동형. $\ker\phi=\{f\mid f(0)=0\}=\langle x\rangle$ (상수항 0 ⟺ $x$로 나누어떨어짐) → $\mathbb Z[x]/I\cong\mathbb Z$.`},
-   {t:'(1) 판정', b:R`$\mathbb Z$는 정역 → $I$는 소 아이디얼. $\mathbb Z$는 체가 아님 → $I$는 극대가 아님. (실제로 $I\subsetneq J\subsetneq\mathbb Z[x]$.)`},
-   {t:'(2)', b:R`$\psi(f)=f(0)\bmod 2$, $\psi:\mathbb Z[x]\to\mathbb Z_2$ 전사. $\ker\psi=\{f\mid f(0)\text{ 짝수}\}=\langle2,x\rangle$ → $\mathbb Z[x]/J\cong\mathbb Z_2$는 체 → $J$ 극대.`, why:R`$f(0)$이 짝수면 $f=f(0)+xg(x)=2k+xg(x)\in\langle2,x\rangle$, 반대도 성립.`}
+   {t:'(1) 사상', b:R`(1) $\phi:\mathbb Z[x]\to\mathbb Z$, $\phi(f)=f(0)$은 전사 환 준동형사상이다. 상수항이 0인 것은 $x$로 나누어떨어지는 것과 동치이므로 $\ker\phi=\{f\mid f(0)=0\}=\langle x\rangle$이고, 제1 동형정리에 의하여 $\mathbb Z[x]/I\cong\mathbb Z$이다.`},
+   {t:'(1) 판정', b:R`$\mathbb Z$는 정역이므로 $I$는 소 아이디얼이다. 그러나 $\mathbb Z$는 체가 아니므로 $I$는 극대 아이디얼이 아니다. (실제로 $I\subsetneq J\subsetneq\mathbb Z[x]$이다.)`},
+   {t:'(2)', b:R`(2) $\psi:\mathbb Z[x]\to\mathbb Z_2$, $\psi(f)=f(0)\bmod 2$는 전사 환 준동형사상이고 $\ker\psi=\{f\mid f(0)\text{은 짝수}\}=\langle2,x\rangle$이다. 따라서 $\mathbb Z[x]/J\cong\mathbb Z_2$이고, 이는 체이므로 $J$는 극대 아이디얼이다.`, why:R`$f(0)$이 짝수면 $f=f(0)+xg(x)=2k+xg(x)\in\langle2,x\rangle$, 반대도 성립.`}
   ]},
   {name:'직접 논증 (2)', steps:[
-   {t:'극대성', b:R`$J\subsetneq K$인 아이디얼 $K$에 $f\notin J$가 있으면 $f(0)$이 홀수 → $f=(2k+1)+xg$ → $1=f-2k-xg\in K$ → $K=\mathbb Z[x]$.`}
+   {t:'극대성', b:R`$J\subsetneq K$인 아이디얼 $K$가 있다고 하자. $f\in K\setminus J$를 택하면 $f(0)$은 홀수이므로 $f=(2k+1)+xg$로 쓸 수 있다. 그러면 $1=f-2k-xg\in K$이므로 $K=\mathbb Z[x]$이다. 따라서 $J$는 극대 아이디얼이다.`}
   ]}
  ],
  answer:R`$\mathbb Z[x]/\langle x\rangle\cong\mathbb Z$ (정역, 체 아님), $\mathbb Z[x]/\langle2,x\rangle\cong\mathbb Z_2$ (체)`,
@@ -441,8 +447,8 @@ window.YQ['현대대수학'] = [
  concepts:[C.zerodiv],
  methods:[
   {name:'노름', steps:[
-   {t:'기약', b:R`$2=\alpha\beta$ (둘 다 단원 아님)이면 $N(\alpha)N(\beta)=4$, $N(\alpha)=2$. 그런데 $a^2+5b^2=2$는 정수해가 없음 → 기약원.`},
-   {t:'소원 아님', b:R`$(1+\sqrt{-5})(1-\sqrt{-5})=6=2\cdot3$이므로 $2$가 곱을 나눔. 그러나 $\frac{1\pm\sqrt{-5}}2\notin\mathbb Z[\sqrt{-5}]$ → 어느 인수도 나누지 못함 → 소원 아님.`}
+   {t:'기약', b:R`$N(a+b\sqrt{-5})=a^2+5b^2$이라 하자. $2=\alpha\beta$이고 $\alpha,\beta$가 모두 단원이 아니라면 $N(\alpha)N(\beta)=4$에서 $N(\alpha)=2$이어야 한다. 그런데 $a^2+5b^2=2$는 정수해가 없으므로 모순이다. 따라서 $2$는 기약원이다.`},
+   {t:'소원 아님', b:R`$(1+\sqrt{-5})(1-\sqrt{-5})=6=2\cdot3$이므로 $2$는 이 곱을 나눈다. 그러나 $\frac{1\pm\sqrt{-5}}2\notin\mathbb Z[\sqrt{-5}]$이므로 $2$는 어느 인수도 나누지 못한다. 따라서 $2$는 소원이 아니다.`}
   ]}
  ],
  answer:R`기약원이지만 소원은 아니다`,
@@ -460,9 +466,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.pidprime],
  methods:[
   {name:'약수 논증', steps:[
-   {t:'(1) 가정', b:R`$\langle2,x\rangle=\langle f\rangle$이면 $2=fg$ → 차수 비교로 $f$는 상수, $f\in\{\pm1,\pm2\}$.`},
-   {t:'(1) 모순', b:R`$f=\pm1$: $1\in\langle2,x\rangle$인데 이 아이디얼의 원소는 상수항이 짝수 → 모순. $f=\pm2$: $x\in\langle2\rangle$이면 $x=2h(x)$, 계수 비교로 $1=2h_1$ → 모순.`},
-   {t:'(2)', b:R`가우스 보조정리에 의해 $R$이 UFD이면 $R[x]$도 UFD. $\mathbb Z$는 UFD → $\mathbb Z[x]$ UFD. 그러나 (1)에서 PID가 아님 → 유클리드 정역도 아님. 따라서 $\mathbb Z[x]$는 'UFD이지만 PID가 아닌' 정역.`, why:R`$F[x]$($F$ 체)는 유클리드 정역이지만, 계수환 $\mathbb Z$가 체가 아니라서 $\mathbb Z[x]$는 나눗셈 정리가 통하지 않아요.`}
+   {t:'(1) 가정', b:R`(1) $\langle2,x\rangle=\langle f\rangle$이라 가정하자. $2\in\langle f\rangle$이므로 $2=fg$이고, 차수를 비교하면 $f$는 상수이며 $f\in\{\pm1,\pm2\}$이다.`},
+   {t:'(1) 모순', b:R`$f=\pm1$이면 $1\in\langle2,x\rangle$이어야 하는데, 이 아이디얼의 원소는 상수항이 짝수이므로 모순이다. $f=\pm2$이면 $x\in\langle2\rangle$이므로 $x=2h(x)$인데, 일차항 계수를 비교하면 $1=2h_1$이 되어 모순이다. 따라서 $\langle2,x\rangle$는 주 아이디얼이 아니다.`},
+   {t:'(2)', b:R`(2) 가우스 보조정리에 의하여 $R$이 UFD이면 $R[x]$도 UFD이다. $\mathbb Z$는 UFD이므로 $\mathbb Z[x]$는 UFD이다. 그러나 (1)에 의하여 $\mathbb Z[x]$는 PID가 아니고, 따라서 유클리드 정역도 아니다. 즉 $\mathbb Z[x]$는 'UFD이지만 PID가 아닌' 정역이다.`, why:R`$F[x]$($F$ 체)는 유클리드 정역이지만, 계수환 $\mathbb Z$가 체가 아니라서 $\mathbb Z[x]$는 나눗셈 정리가 통하지 않아요.`}
   ]}
  ],
  answer:R`(1) 생성원 후보 $\pm1,\pm2$가 모두 모순 (2) 가우스 보조정리로 UFD, 그러나 PID·유클리드 정역은 아님`,
@@ -478,8 +484,9 @@ window.YQ['현대대수학'] = [
  concepts:[C.charac],
  methods:[
   {name:'프로베니우스 두 번', steps:[
-   {t:'전개', b:R`$(x+2)^{49}=((x+2)^7)^7=(x^7+2^7)^7=x^{49}+2^{49}$.`, why:R`$\binom7k$ ($1\le k\le6$)는 7의 배수라 표수 7에서 0이에요.`},
-   {t:'상수', b:R`$2^3=8\equiv1\pmod7$, $49=3\cdot16+1$ → $2^{49}\equiv2$.`}
+   {t:'전개', b:R`표수 7에서 $(a+b)^7=a^7+b^7$이므로
+$$(x+2)^{49}=((x+2)^7)^7=(x^7+2^7)^7=x^{49}+2^{49}$$이다.`, why:R`$\binom7k$ ($1\le k\le6$)는 7의 배수라 표수 7에서 0이에요.`},
+   {t:'상수', b:R`$2^3=8\equiv1\pmod7$이고 $49=3\cdot16+1$이므로 $2^{49}\equiv2$이다. 따라서 $(x+2)^{49}=x^{49}+2$이다.`}
   ]}
  ],
  answer:R`$x^{49}+2$`,
@@ -497,12 +504,13 @@ window.YQ['현대대수학'] = [
  concepts:[C.gauss, C.charac, C.zerodiv, C.quotient],
  methods:[
   {name:'다항식 잉여환으로 바꾸기', steps:[
-   {t:'동형', b:R`$\mathbb Z[x]\to\mathbb Z[i]$, $x\mapsto i$의 핵이 $\langle x^2+1\rangle$ → $\mathbb Z[i]/\langle n\rangle\cong\mathbb Z[x]/\langle n,x^2+1\rangle\cong\mathbb Z_n[x]/\langle x^2+1\rangle$.`},
-   {t:'(1)', b:R`$\mathbb Z_3$에서 $x^2+1$: $0\to1,\ 1\to2,\ 2\to5\equiv2$ → 근 없음 → 기약 → 체. 원소 $a+bi$ ($a,b\in\mathbb Z_3$) 9개, $1+1+1=0$이므로 표수 3.`},
-   {t:'(2)', b:R`$(1+i)^2=1+2i-1=2i\in\langle2\rangle$ → $\overline{1+i}^2=0$. $1+i\notin\langle2\rangle$이므로 $\overline{1+i}\ne0$ → 영인자 → 정역 아님.`, why:R`$2=-i(1+i)^2$라서 $2$는 $\mathbb Z[i]$에서 소원이 아니에요. 그래서 $\langle2\rangle$이 소 아이디얼이 아니에요.`}
+   {t:'동형', b:R`$x\mapsto i$로 정의되는 $\mathbb Z[x]\to\mathbb Z[i]$는 전사 환 준동형사상이고 그 핵은 $\langle x^2+1\rangle$이다. 따라서
+$$\mathbb Z[i]/\langle n\rangle\cong\mathbb Z[x]/\langle n,x^2+1\rangle\cong\mathbb Z_n[x]/\langle x^2+1\rangle$$이다.`},
+   {t:'(1)', b:R`(1) $\mathbb Z_3$에서 $x^2+1$에 $0,1,2$를 대입하면 $1,2,5\equiv2$로 근이 없으므로 $x^2+1$은 기약이고, $\mathbb Z[i]/\langle3\rangle\cong\mathbb Z_3[x]/\langle x^2+1\rangle$은 체이다. 원소는 $a+bi$ ($a,b\in\mathbb Z_3$)로 9개이고, $1+1+1=0$이므로 표수는 3이다.`},
+   {t:'(2)', b:R`(2) $(1+i)^2=1+2i-1=2i\in\langle2\rangle$이므로 $\overline{1+i}^2=0$이다. 한편 $1+i\notin\langle2\rangle$이므로 $\overline{1+i}\ne0$이다. 따라서 $\overline{1+i}$는 영인자이고 $\mathbb Z[i]/\langle2\rangle$는 정역이 아니다.`, why:R`$2=-i(1+i)^2$라서 $2$는 $\mathbb Z[i]$에서 소원이 아니에요. 그래서 $\langle2\rangle$이 소 아이디얼이 아니에요.`}
   ]},
   {name:'노름과 가우스 소수 (1)', steps:[
-   {t:'가우스 소수', b:R`$3=\alpha\beta$이면 $N(\alpha)N(\beta)=9$, $N(\alpha)=3$ ⟹ $a^2+b^2=3$ 해 없음 → $3$은 기약 → $\mathbb Z[i]$가 PID이므로 소원 → $\langle3\rangle$ 극대 → 체.`}
+   {t:'가우스 소수', b:R`$3=\alpha\beta$이고 $\alpha,\beta$가 단원이 아니라면 $N(\alpha)N(\beta)=9$에서 $N(\alpha)=3$, 즉 $a^2+b^2=3$이어야 하는데 정수해가 없다. 따라서 $3$은 기약원이고, $\mathbb Z[i]$가 PID이므로 소원이다. 그러므로 $\langle3\rangle$은 극대 아이디얼이고 $\mathbb Z[i]/\langle3\rangle$은 체이다.`}
   ]}
  ],
  answer:R`(1) 체, $9$개, 표수 $3$ (2) $\overline{1+i}\ne0$이지만 $\overline{1+i}^{\,2}=0$`,
