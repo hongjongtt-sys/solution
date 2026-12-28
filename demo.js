@@ -115,7 +115,7 @@ function jdBox(q) {
 }
 // 판서 그림: "F: v x0 x1 y0 y1; axes; fn x*x-1 -2 2; seg …" (수학 좌표, 명령은 ;로 구분, 끝에 !y !p !b 로 색)
 function boardFig(spec) {
-  const C = {w:'#f4f1e6', y:'#ffd966', p:'#ff9ec7', b:'#8fd3ff', g:'#9be59b'};
+  const C = window.__dpPrint ? {w:'#222', y:'#b06d00', p:'#c2185b', b:'#1565c0', g:'#2e7d32'} : {w:'#f4f1e6', y:'#ffd966', p:'#ff9ec7', b:'#8fd3ff', g:'#9be59b'};
   const cmds = spec.split(';').map(s => s.trim()).filter(Boolean);
   let x0=-5,x1=5,y0=-5,y1=5, out='';
   const v0 = cmds[0] && cmds[0].split(/\s+/);
@@ -145,7 +145,7 @@ function boardFig(spec) {
   return `<svg class="dp-fig" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="${C.w}" opacity=".75"/></marker></defs>${out}</svg>`;
 }
 window.demoBoardFig = boardFig;
-function planHtml(q) {
+function planHtml(q, bare) {
   const src = (window.DEMO_PLAN||{})[q.id]; if (!src) return '';
   let h = '', open = false, head = '', bd = null;
   const flush = () => { if (bd) { h += `<div class="dp-bd"><div class="dp-bdl">🧾 판서</div><div class="dp-bdb"><div class="dp-bdt">${bd.t.join('')}</div>${bd.f.length?`<div class="dp-bdf">${bd.f.join('')}</div>`:''}</div></div>`; bd = null; } };
@@ -168,6 +168,7 @@ function planHtml(q) {
     h += `<div class="dp-k">${esc(L)}</div>`;
   });
   close();
+  if (bare) return (head?`<div class="dp-curs">${head}</div>`:'') + h;
   return `<details class="fold iv-fold dp-fold"><summary><span class="fold-h">📄 실연 구상</span><span class="fold-hint">단계별 자료·발문·판서 · 바로 보기</span></summary><div class="fold-body">${head?`<div class="dp-curs">${head}</div>`:''}${h}<div class="iv-note">🗣 꼬리표는 발문의 근거(폴리아 단계·개념·반례 등), 👦는 학생 예상 답, 🧾는 그 단계까지 칠판에 쓰는 내용이에요. 실연에서는 학생 답을 되받아 말하며 이어 가세요. 성취기준·유의점은 2022 개정 수학과 교육과정 원문이에요.</div></div></details>`;
 }
 window.demoPlanHtml = q => planHtml(q);
@@ -197,7 +198,7 @@ function qCard(q, open) {
     <div class="prob-box"><div class="box-lbl">[${q.kind==='지도안'?'지도안 조건 및 유의사항':'실연 조건 및 유의사항'}]</div>${condList(q, ph)}</div>
     <div class="prob-box"><div class="box-lbl">[교수·학습 조건]</div>${envTable(q)}</div>
     ${q.mats.map(m => `<div class="prob-box dm-mat"><div class="box-lbl">[${esc(m.h)}]</div><div class="prob-text">${m.html}</div></div>`).join('')}
-    <div class="iv-acts"><button class="pbtn pri" onclick="demoStart('${q.id}')">⏱ 이 문제 연습 (${phases(q).map(p=>PH[p]+' '+phMin(q,p)+'분').join(' → ')})</button> <button class="pbtn" onclick="demoPrint('${q.id}')">🖨 문제지·구상지</button></div>
+    <div class="iv-acts"><button class="pbtn pri" onclick="demoStart('${q.id}')">⏱ 이 문제 연습 (${phases(q).map(p=>PH[p]+' '+phMin(q,p)+'분').join(' → ')})</button> <button class="pbtn" onclick="demoPrint('${q.id}','q')">🖨 문제지·구상지</button> <button class="pbtn" onclick="demoPrint('${q.id}','s')">🖨 실연 구상</button></div>
     ${jdBox(q)}
     <details class="iv-memo"${lsGet(memoK,'')?' open':''} onclick="event.stopPropagation()"><summary>🗒 구상 메모 (이 기기에만 저장)</summary><textarea class="pin" rows="5" placeholder="흐름·발문·판서를 키워드로" oninput="try{localStorage.setItem('${memoK}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet(memoK,''))}</textarea></details>
     ${ph !== 'jd' && ph !== 'prep' && window.ivwVoiceBox ? ivwVoiceBox(vq) : ''}
@@ -226,9 +227,9 @@ function listHtml(qs) { return qs.map(q => qCard(q, TIMER && TIMER.ref === q.id)
 function contentHtml() {
   const o = OPT();
   if (VT === 'year') { const qs = L().filter(q => q.src==='기출' && pass(q)).sort((a,b)=>(b.year-a.year)||(a.kind>b.kind?1:-1));
-    return `<div class="th-intro">📅 평가원 공동 출제 수업실연 기출(2015~2025)을 조건·자료는 살려 새로 정리했어요. 지금 설정: <b>${o.mode==='jd'?'지도안 작성 + 수업실연':'수업실연만'}</b> (⚙ 설정에서 변경). 카드를 펼쳐 <b>⏱ 연습</b> → 실연 → <b>조건별 채점</b> → <b>○△× 기록</b>. 2025는 지도안형 문제지도 따로 있어요.</div><div class="iv-cnt">${qs.length}문제</div>` + listHtml(qs); }
+    return `<div class="th-intro">📅 평가원 공동 출제 수업실연 기출(2015~2025)을 조건·자료는 살려 새로 정리했어요. 지금 설정: <b>${o.mode==='jd'?'지도안 작성 + 수업실연':'수업실연만'}</b> (⚙ 설정에서 변경). 카드를 펼쳐 <b>⏱ 연습</b> → 실연 → <b>조건별 채점</b> → <b>○△× 기록</b>. 2025는 지도안형 문제지도 따로 있어요.</div><div class="iv-cnt">${qs.length}문제</div><div class="print-btns"><button onclick="demoPrintList('q')">🖨 문제지</button><button onclick="demoPrintList('s')">🖨 실연 구상</button></div>` + listHtml(qs); }
   if (VT === 'yq') { const qs = L().filter(q => q.src==='예상' && pass(q));
-    return `<div class="th-intro">🎯 2022 개정 교육과정에서 새로 들어오거나 옮겨진 단원(행렬, 고1 경우의 수, 중2 피타고라스 등)과 최근 조건 경향(오류 수정, 공학도구, 정당화, 두 풀이)으로 <b>새로 출제</b>한 문제예요. 펼치면 📌 출제 이유가 보여요.</div><div class="iv-cnt">${qs.length}문제</div>` + listHtml(qs); }
+    return `<div class="th-intro">🎯 2022 개정 교육과정에서 새로 들어오거나 옮겨진 단원(행렬, 고1 경우의 수, 중2 피타고라스 등)과 최근 조건 경향(오류 수정, 공학도구, 정당화, 두 풀이)으로 <b>새로 출제</b>한 문제예요. 펼치면 📌 출제 이유가 보여요.</div><div class="iv-cnt">${qs.length}문제</div><div class="print-btns"><button onclick="demoPrintList('q')">🖨 문제지</button><button onclick="demoPrintList('s')">🖨 실연 구상</button></div>` + listHtml(qs); }
   if (VT === 'run') return runHtml();
   if (VT === 'jd') return jdHtml();
   if (VT === 'unit') return unitHtml();
@@ -326,21 +327,46 @@ window.demoRender = function() {
 };
 
 // ── 인쇄: 문제지 + 구상지 ──
-window.demoPrint = function(id) {
-  const q = byId(id); if (!q) return;
-  let root = document.getElementById('print-root'); if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
-  const jd = useJd(q);
-  root.innerHTML = `<section class="pp-page"><div class="dm-pt">${q.year==='예상'?'예상 문제':q.year+'학년도 기출 (재구성)'}<br><b>수학 교수·학습 수업실연 문제지${q.kind==='지도안'?'(지도안)':''}</b></div>
+function sheetPage(q, first) {
+  return `<section class="pp-page${first?' pp-first':''}"><div class="dm-pt">${q.year==='예상'?'예상 문제':q.year+'학년도 기출 (재구성)'}<br><b>수학 교수·학습 수업실연 문제지${q.kind==='지도안'?'(지도안)':''}</b></div>
     <div class="pp-box"><b>[${q.kind==='지도안'?'지도안':'실연'} 조건 및 유의사항]</b>${condList(q)}</div>
     <div class="pp-box"><b>[교수·학습 조건]</b>${envTable(q)}</div>
-    ${q.mats.map(m => `<div class="pp-box"><b>[${esc(m.h)}]</b><div>${m.html}</div></div>`).join('')}</section>
-    ${jd ? `<section class="pp-page"><div class="dm-pt"><b>지도안 작성 (초안)</b></div><table class="dm-jdt"><tr><th style="width:12%">단계</th><th>교수·학습 활동 (교사 / 학생)</th><th style="width:9%">시간</th><th style="width:20%">자료 및 유의점</th></tr>${q.conds.filter(c=>c.t==='지도안').map(c => `<tr><td></td><td><div class="mut" style="font-size:9pt">${esc(c.tx)}</div><div style="height:38mm"></div></td><td></td><td></td></tr>`).join('')}</table></section>` : ''}
+    ${q.mats.map(m => `<div class="pp-box"><b>[${esc(m.h)}]</b><div>${m.html}</div></div>`).join('')}</section>`;
+}
+function blankPages(q) {
+  return `${useJd(q) ? `<section class="pp-page"><div class="dm-pt"><b>지도안 작성 (초안)</b></div><table class="dm-jdt"><tr><th style="width:12%">단계</th><th>교수·학습 활동 (교사 / 학생)</th><th style="width:9%">시간</th><th style="width:20%">자료 및 유의점</th></tr>${q.conds.filter(c=>c.t==='지도안').map(c => `<tr><td></td><td><div class="mut" style="font-size:9pt">${esc(c.tx)}</div><div style="height:38mm"></div></td><td></td><td></td></tr>`).join('')}</table></section>` : ''}
     <section class="pp-page"><div class="dm-pt"><b>수업실연 구상지</b> — ${esc(q.topic)}</div><table class="dm-jdt"><tr><th style="width:14%">단계</th><th>흐름·발문</th><th style="width:26%">판서</th></tr>${['도입','전개','전개','정리'].map(s => `<tr><td>${s}</td><td style="height:44mm"></td><td></td></tr>`).join('')}</table><div class="mut" style="margin-top:4mm;font-size:9pt">조건 체크: ${q.conds.map((c,i)=>`□${i+1}`).join(' ')}</div></section>`;
+}
+function planPage(q) {
+  const tot = q.flow.reduce((a,f) => a + (f[1]||0), 0);
+  const flow = `<div class="pp-dflow"><b>🧭 수업 흐름${tot?` (${tot}분)`:''}</b> ${q.flow.map(f => `<span>${esc(f[0])}${f[1]?` ${f[1]}분`:''}</span>`).join(' → ')}</div>`;
+  const body = window.DEMO_PLAN && DEMO_PLAN[q.id] ? planHtml(q, true) : `<ol>${q.flow.map(f => `<li><b>${esc(f[0])}</b> ${esc(f[2])}</li>`).join('')}</ol>`;
+  const traps = q.traps && q.traps.length ? `<div class="pp-box pp-dtrap"><b>⚠ 오류·오개념 분석</b><ul>${q.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
+  return `<section class="pp-page pp-dplan"><div class="dm-pt"><b>실연 구상</b> — ${esc(label(q))}</div>${flow}${body}${traps}</section>`;
+}
+function doPrint(html, title) {
+  let root = document.getElementById('print-root'); if (!root) { root = document.createElement('div'); root.id = 'print-root'; document.body.appendChild(root); }
+  root.innerHTML = html;
   renderMath(root);
   document.body.classList.add('printing');
-  const old = document.title; document.title = `수업실연 ${label(q)}`;
-  setTimeout(() => window.print(), 400);
+  const old = document.title; document.title = title;
+  setTimeout(() => window.print(), 500);
   window.addEventListener('afterprint', function done(){ document.body.classList.remove('printing'); document.title = old; window.removeEventListener('afterprint', done); });
+}
+function buildPrint(qs, mode) {
+  window.__dpPrint = true;
+  const html = qs.map((q, i) => sheetPage(q, i === 0) + (mode === 's' ? planPage(q) : blankPages(q))).join('');
+  window.__dpPrint = false;
+  return html;
+}
+window.demoPrint = function(id, mode) {
+  const q = byId(id); if (!q) return;
+  doPrint(buildPrint([q], mode || 'q'), `수업실연 ${label(q)}${mode==='s'?' 실연 구상':''}`);
+};
+window.demoPrintList = function(mode) {
+  const qs = VT === 'yq' ? L().filter(q => q.src==='예상' && pass(q)) : L().filter(q => q.src==='기출' && pass(q)).sort((a,b)=>(b.year-a.year)||(a.kind>b.kind?1:-1));
+  if (!qs.length) return;
+  doPrint(buildPrint(qs, mode), `수업실연 ${VT==='yq'?'예상':'기출'} ${mode==='s'?'실연 구상':'문제지'} (${qs.length}문제)`);
 };
 
 // ── 기존 화면과 연결 ──
