@@ -142,6 +142,7 @@ function qCard(q, opt) {
     <details class="iv-memo"${lsGet(memoK,'')?' open':''}><summary>📝 구상 메모 (이 기기에만 저장)</summary><textarea class="pin" rows="4" placeholder="키워드로 적어 두세요" oninput="try{localStorage.setItem('${memoK}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet(memoK,''))}</textarea></details>
     ${!hideSubs && ph !== 'prep' && window.ivwVoiceBox ? ivwVoiceBox(q) : ''}
     ${showGrade && !hideSubs && ph !== 'prep' ? gradeBox(q) : ''}
+    ${(window.IVW_MODEL||{})[q.id] ? `<details class="fold iv-fold iv-model"><summary><span class="fold-h">📄 모범 답변</span><span class="fold-hint">완성 답변 · 바로 보기</span></summary><div class="fold-body">${IVW_MODEL[q.id].split('\n').map(p=>`<p class="iv-mp">${esc(p)}</p>`).join('')}<div class="iv-note">예시 답변이에요. 같은 흐름으로 자기 경험과 교육관을 넣어 말해 보세요.</div></div></details>` : ''}
     ${hideHelp ? `<div class="iv-hide">🧭 답변 틀·예시 답변은 연습이 끝나면 보여요</div>` : !hideSubs ? `<details class="fold iv-fold"><summary><span class="fold-h">🧭 답변 틀 — ${esc(f.name||'')}</span><span class="fold-hint">패턴</span></summary><div class="fold-body"><ol class="iv-flow">${(f.flow||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="iv-tip">💬 ${esc(f.tip||'')}</div></div></details>
     <details class="fold iv-fold"><summary><span class="fold-h">💡 예시 답변 뼈대</span><span class="fold-hint">항목별</span></summary><div class="fold-body">${q.items.map((it,i)=>`<div class="iv-ex"><b>${i+1}. ${esc(it.n)}</b> — ${esc(it.ex)}</div>`).join('')}<div class="iv-note">예시일 뿐이에요. 같은 틀 안에서 자기 경험과 교육관으로 바꿔 말하세요.</div></div></details>
     ${(q.tips||[]).length?`<div class="list-box lb-trap"><div class="v2-lbl">⚠ 주의</div><ul>${q.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}` : ''}
@@ -253,7 +254,7 @@ window.ivwPrint = function(mode) {
   const title = `2차 면접 기출 ${FY||'전체'}${FK?' '+KN[FK]:''}${FL?' '+FL:''}${FW.length?' '+FW.join('·'):''} ${mode==='q'?'문제지':'문제+답변 뼈대'}`;
   root.innerHTML = `<div class="pp-cover">${esc(title)}</div>` + qs.map(q => `<section class="pp-page${mode==='q'?' pp-q':''}"><div class="pp-head"><b>${esc(label(q))}</b><span>${esc(q.topic)}</span><span>요구 ${q.items.length}</span></div>
     <div class="pp-prob">${esc(q.text)}</div><div class="pp-box pp-chk"><b>질문</b> ${q.subs ? q.subs.map((s,i)=>`<div>1-${i+1}. ${esc(s)}</div>`).join('') : esc(q.ask)}</div>
-    ${mode==='q' ? `<div class="pp-space">구상 메모</div>` : `<div class="pp-box pp-half"><b>요소별 채점 기준과 답변 뼈대</b><ul>${q.items.map(it=>`<li><b>${esc(it.n)}</b> (✔ ${esc(it.ck)}) — ${esc(it.ex)}</li>`).join('')}</ul></div>${(q.tips||[]).length?`<div class="pp-box pp-trap"><b>⚠ 주의</b><ul>${q.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}`}</section>`).join('');
+    ${mode==='q' ? `<div class="pp-space">구상 메모</div>` : `<div class="pp-box pp-half"><b>요소별 채점 기준과 답변 뼈대</b><ul>${q.items.map(it=>`<li><b>${esc(it.n)}</b> (✔ ${esc(it.ck)}) — ${esc(it.ex)}</li>`).join('')}</ul></div>${(window.IVW_MODEL||{})[q.id]?`<div class="pp-box"><b>모범 답변</b>${IVW_MODEL[q.id].split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}${(q.tips||[]).length?`<div class="pp-box pp-trap"><b>⚠ 주의</b><ul>${q.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}`}</section>`).join('');
   document.body.classList.add('printing');
   const old = document.title; document.title = title;
   setTimeout(() => window.print(), 300);
@@ -303,6 +304,7 @@ css.textContent = `
 .ivg-f{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}.pbtn.sm0{padding:6px 10px;font-size:11.5px}
 .ivh{margin-top:6px;font-size:11px;color:var(--t2)}.ivg-n{margin-top:6px;font-size:10.5px;color:var(--t3);line-height:1.6}
 .iv-fold{margin-top:8px}.iv-flow{margin:4px 0 6px;padding-left:20px;font-size:12.5px;line-height:1.8}.iv-tip{font-size:12px;color:#1a4a9f;line-height:1.7;background:#f1f5fb;border-radius:8px;padding:6px 9px}
+.iv-model summary .fold-h{color:#1a4a9f}.iv-mp{font-size:13px;line-height:1.85;margin:0 0 8px;word-break:keep-all}
 .iv-ex{font-size:12.5px;line-height:1.75;padding:4px 0;border-bottom:1px dashed var(--b1)}.iv-note{font-size:11px;color:var(--t3);margin-top:6px}
 .iv-row{font-size:12px;padding:6px 0;border-top:1px dashed var(--b1);cursor:pointer;line-height:1.5}.iv-row b{color:#1a4a9f;margin-right:4px}
 .iv-kwh{font-size:11.5px;font-weight:700;color:var(--t2);align-self:center;margin-right:2px}.iv-kwh small{font-weight:400;color:var(--t3)}
