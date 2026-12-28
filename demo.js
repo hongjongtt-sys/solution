@@ -113,32 +113,73 @@ function jdBox(q) {
   const L2 = q.conds.map((c,i) => ({c,i})).filter(x => x.c.t === '지도안'); if (!L2.length || !useJd(q)) return '';
   return `<details class="dm-jd"${L2.some(x=>lsGet('dm_jd_'+q.id+'_'+x.i,''))?' open':''} onclick="event.stopPropagation()"><summary>📝 지도안 작성 칸 (이 기기에만 저장 · 출력해서 손으로 써도 돼요)</summary>${L2.map(({c,i}) => `<div class="dm-jdi"><div class="dm-jdh"><b>조건 ${i+1}</b> ${esc(c.tx)}</div><textarea class="pin" rows="5" placeholder="단계 / 교사 활동 / 학생 활동 / 시간 / 자료·유의점" oninput="try{localStorage.setItem('dm_jd_${q.id}_${i}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet('dm_jd_'+q.id+'_'+i,''))}</textarea></div>`).join('')}</details>`;
 }
+// 판서 그림: "F: v x0 x1 y0 y1; axes; fn x*x-1 -2 2; seg …" (수학 좌표, 명령은 ;로 구분, 끝에 !y !p !b 로 색)
+function boardFig(spec) {
+  const C = {w:'#f4f1e6', y:'#ffd966', p:'#ff9ec7', b:'#8fd3ff', g:'#9be59b'};
+  const cmds = spec.split(';').map(s => s.trim()).filter(Boolean);
+  let x0=-5,x1=5,y0=-5,y1=5, out='';
+  const v0 = cmds[0] && cmds[0].split(/\s+/);
+  if (v0 && v0[0]==='v') { [x0,x1,y0,y1] = v0.slice(1,5).map(Number); cmds.shift(); }
+  const W = 240, k = W/(x1-x0), H = Math.round((y1-y0)*k);
+  const X = x => ((x-x0)*k).toFixed(1), Y = y => ((y1-y)*k).toFixed(1);
+  const col = t => { const m = t.match(/!(\w)$/); return m ? [C[m[1]]||C.w, t.slice(0,-2).trim()] : [C.w, t]; };
+  const T = (x,y,s,c,anc) => `<text x="${X(x)}" y="${Y(y)}" fill="${c}" font-size="12" text-anchor="${anc||'start'}" font-style="italic">${esc(s)}</text>`;
+  cmds.forEach(raw => {
+    const [c, t] = col(raw); const w = t.split(/\s+/), op = w[0], n = w.slice(1).map(Number);
+    const dash = / d$/.test(t) ? ' stroke-dasharray="4 3"' : '';
+    if (op==='axes') { out += `<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="${C.w}" stroke-width="1" opacity=".75" marker-end="url(#ah)"/><line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="${C.w}" stroke-width="1" opacity=".75" marker-end="url(#ah)"/>`
+        + `<text x="${W-9}" y="${(+Y(0)-6).toFixed(1)}" fill="${C.w}" font-size="12" font-style="italic" text-anchor="end">x</text><text x="${(+X(0)+6).toFixed(1)}" y="11" fill="${C.w}" font-size="12" font-style="italic">y</text><text x="${(+X(0)-4).toFixed(1)}" y="${(+Y(0)+13).toFixed(1)}" fill="${C.w}" font-size="11" font-style="italic" text-anchor="end">O</text>`; }
+    else if (op==='fn') { const ex = w[1]; const a = isNaN(n[1])?x0:n[1], b = isNaN(n[2])?x1:n[2];
+      let f; try { f = new Function('x', 'with(Math){return '+ex+'}'); } catch(e) { return; }
+      let d='', pen=false; for (let i=0;i<=160;i++){ const x=a+(b-a)*i/160, y=f(x); if(!isFinite(y)||y<y0-2||y>y1+2){pen=false;continue;} d+=(pen?'L':'M')+X(x)+' '+Y(y)+' '; pen=true; }
+      out += `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8"${dash}/>`; }
+    else if (op==='seg') out += `<line x1="${X(n[0])}" y1="${Y(n[1])}" x2="${X(n[2])}" y2="${Y(n[3])}" stroke="${c}" stroke-width="1.6"${dash}/>`;
+    else if (op==='ln') { const [ax,ay,bx,by]=n, dx=bx-ax, dy=by-ay, L=4*(x1-x0+y1-y0); out += `<line x1="${X(ax-dx*L)}" y1="${Y(ay-dy*L)}" x2="${X(ax+dx*L)}" y2="${Y(ay+dy*L)}" stroke="${c}" stroke-width="1.6"${dash}/>`; }
+    else if (op==='poly') { const pts=[]; for(let i=0;i+1<n.length;i+=2) if(!isNaN(n[i+1])) pts.push(X(n[i])+','+Y(n[i+1])); out += `<polygon points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="1.6"${dash}/>`; }
+    else if (op==='circ') out += `<circle cx="${X(n[0])}" cy="${Y(n[1])}" r="${(n[2]*k).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.6"${dash}/>`;
+    else if (op==='arc') { const [cx,cy,r,a0,a1]=n, R=r*k, p=a=>[ (cx-x0)*k+R*Math.cos(a*Math.PI/180), (y1-cy)*k-R*Math.sin(a*Math.PI/180)];
+      const [sx,sy]=p(a0), [ex,ey]=p(a1); out += `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${R.toFixed(1)} ${R.toFixed(1)} 0 ${Math.abs(a1-a0)>180?1:0} 0 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.3"/>`; }
+    else if (op==='pt') { const lb = w.slice(3).join(' '); out += `<circle cx="${X(n[0])}" cy="${Y(n[1])}" r="2.8" fill="${c}"/>` + (lb ? `<text x="${(+X(n[0])+5).toFixed(1)}" y="${(+Y(n[1])-5).toFixed(1)}" fill="${c}" font-size="12">${esc(lb)}</text>` : ''); }
+    else if (op==='tx') { const s2 = w.slice(3).join(' '); out += `<text x="${X(n[0])}" y="${Y(n[1])}" fill="${c}" font-size="12">${esc(s2)}</text>`; }
+  });
+  return `<svg class="dp-fig" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="${C.w}" opacity=".75"/></marker></defs>${out}</svg>`;
+}
+window.demoBoardFig = boardFig;
 function planHtml(q) {
   const src = (window.DEMO_PLAN||{})[q.id]; if (!src) return '';
-  let h = '', open = false;
-  const close = () => { if (open) { h += '</div>'; open = false; } };
+  let h = '', open = false, head = '', bd = null;
+  const flush = () => { if (bd) { h += `<div class="dp-bd"><div class="dp-bdl">🧾 판서</div><div class="dp-bdb"><div class="dp-bdt">${bd.t.join('')}</div>${bd.f.length?`<div class="dp-bdf">${bd.f.join('')}</div>`:''}</div></div>`; bd = null; } };
+  const close = () => { flush(); if (open) { h += '</div>'; open = false; } };
   src.split('\n').forEach(line => {
     const L = line.trim(); if (!L) return;
+    let m;
+    if ((m = L.match(/^(성취|유의)[:：]\s*(.*)$/))) { head += `<div class="dp-cur"><b>${m[1]==='성취'?'성취기준':'유의점'}</b> ${esc(m[2])}</div>`; return; }
+    if ((m = L.match(/^([BF])[:：]\s*(.*)$/))) { bd = bd || {t:[], f:[]};
+      if (m[1]==='F') { bd.f.push(boardFig(m[2])); return; }
+      const t2 = m[2]; if (/^\|.*\|$/.test(t2)) { const cells = t2.slice(1,-1).split('|').map(c => `<td>${esc(c.trim())}</td>`).join(''), last = bd.t[bd.t.length-1];
+        if (last && last.startsWith('<table')) bd.t[bd.t.length-1] = last.replace('</table>', `<tr>${cells}</tr></table>`); else bd.t.push(`<table class="dp-bt"><tr>${cells}</tr></table>`); return; }
+      bd.t.push(`<div>${esc(t2)}</div>`); return; }
+    flush();
     if (L.startsWith('## ')) { close(); const [nm, mn, cd] = L.slice(3).split('|').map(s => s.trim());
       h += `<div class="dp-st"><div class="dp-h"><b>${esc(nm)}</b>${mn && mn !== '0' ? `<span class="dp-min">${esc(mn)}분</span>` : ''}${cd ? `<span class="dp-cd">${esc(cd)}</span>` : ''}</div>`; open = true; return; }
-    let m;
     if ((m = L.match(/^Q \[([^\]]+)\]\s*(.*)$/))) { h += `<div class="dp-q"><span class="dp-tag">${esc(m[1])}</span>🗣 ${esc(m[2])}</div>`; return; }
     if ((m = L.match(/^A(!?)\s+(.*)$/))) { const ix = m[2].indexOf(' → '), st = ix < 0 ? m[2] : m[2].slice(0, ix), rp = ix < 0 ? '' : m[2].slice(ix + 3); h += `<div class="dp-a${m[1]?' dp-wrong':''}">${m[1]?'👦 (오답) ':'👦 '}${esc(st)}${rp?`<div class="dp-r">→ 교사: ${esc(rp.replace(/^"|"$/g,''))}</div>`:''}</div>`; return; }
     if ((m = L.match(/^([^:：]{1,8})[:：]\s*(.*)$/))) { h += `<div class="dp-k"><b>${esc(m[1])}</b> ${esc(m[2])}</div>`; return; }
     h += `<div class="dp-k">${esc(L)}</div>`;
   });
   close();
-  return `<details class="fold iv-fold dp-fold"><summary><span class="fold-h">📄 실연 구상</span><span class="fold-hint">단계별 자료·키워드·발문 · 바로 보기</span></summary><div class="fold-body">${h}<div class="iv-note">🗣 꼬리표는 발문의 근거(폴리아 단계·개념·반례 등), 👦는 학생 예상 답이에요. 실연에서는 학생 답을 되받아 말하며 이어 가세요.</div></div></details>`;
+  return `<details class="fold iv-fold dp-fold"><summary><span class="fold-h">📄 실연 구상</span><span class="fold-hint">단계별 자료·발문·판서 · 바로 보기</span></summary><div class="fold-body">${head?`<div class="dp-curs">${head}</div>`:''}${h}<div class="iv-note">🗣 꼬리표는 발문의 근거(폴리아 단계·개념·반례 등), 👦는 학생 예상 답, 🧾는 그 단계까지 칠판에 쓰는 내용이에요. 실연에서는 학생 답을 되받아 말하며 이어 가세요. 성취기준·유의점은 2022 개정 수학과 교육과정 원문이에요.</div></div></details>`;
 }
 window.demoPlanHtml = q => planHtml(q);
 function helpHtml(q) {
   const tot = q.flow.reduce((a,f) => a + (f[1]||0), 0);
   return `<details class="fold iv-fold"><summary><span class="fold-h">🧭 수업 흐름${tot?` (${tot}분 배분)`:''}</span><span class="fold-hint">예시</span></summary><div class="fold-body">
       ${tot ? `<div class="dm-tl">${q.flow.map(f => `<i style="flex:${f[1]||1}"><b>${esc(f[0])}</b>${f[1]?f[1]+'분':''}</i>`).join('')}</div>` : ''}
-      <ol class="iv-flow">${q.flow.map(f => `<li><b>${esc(f[0])}${f[1]?` (${f[1]}분)`:''}</b> ${esc(f[2])}</li>`).join('')}</ol></div></details>
-    <details class="fold iv-fold"><summary><span class="fold-h">💬 핵심 발문</span><span class="fold-hint">${q.asks.length}개</span></summary><div class="fold-body"><ul class="dm-ul">${q.asks.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></details>
+      <ol class="iv-flow">${q.flow.map(f => `<li><b>${esc(f[0])}${f[1]?` (${f[1]}분)`:''}</b> ${esc(f[2])}</li>`).join('')}</ol></div></details>`;
+}
+function helpRest(q) {
+  return `<details class="fold iv-fold"><summary><span class="fold-h">💬 핵심 발문</span><span class="fold-hint">${q.asks.length}개</span></summary><div class="fold-body"><ul class="dm-ul">${q.asks.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></details>
     <div class="list-box lb-trap"><div class="v2-lbl">⚠ 오류·오개념 분석</div><ul>${q.traps.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-    <details class="fold iv-fold"><summary><span class="fold-h">🧾 판서 계획</span><span class="fold-hint">3등분</span></summary><div class="fold-body">${esc(q.board)}</div></details>
     <div class="iv-note">흐름·발문은 이 앱에서 만든 예시예요. 지도서와 교육과정의 유의점으로 바꿔 자기 수업으로 만드세요.</div>`;
 }
 function qCard(q, open) {
@@ -161,8 +202,9 @@ function qCard(q, open) {
     <details class="iv-memo"${lsGet(memoK,'')?' open':''} onclick="event.stopPropagation()"><summary>🗒 구상 메모 (이 기기에만 저장)</summary><textarea class="pin" rows="5" placeholder="흐름·발문·판서를 키워드로" oninput="try{localStorage.setItem('${memoK}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet(memoK,''))}</textarea></details>
     ${ph !== 'jd' && ph !== 'prep' && window.ivwVoiceBox ? ivwVoiceBox(vq) : ''}
     ${ph === 'jd' || ph === 'prep' || ph === 'demo' ? '' : gradeBox(q)}
-    ${planHtml(q)}
     ${hideHelp ? `<div class="iv-hide">🧭 흐름·발문·오류 분석은 연습이 끝나면 보여요</div>` : helpHtml(q)}
+    ${planHtml(q)}
+    ${hideHelp ? '' : helpRest(q)}
   </div></div>`;
 }
 
@@ -332,7 +374,7 @@ css.textContent = `
 .dm-jd{margin-top:10px;padding:8px 10px;border:1px solid #e0d4f0;border-radius:12px;background:#faf7fe}.dm-jd summary{cursor:pointer;font-size:13px;font-weight:700}
 .dm-jdi{margin-top:8px}.dm-jdh{font-size:12px;line-height:1.6;margin-bottom:3px}.dm-jdi textarea{width:100%;box-sizing:border-box;font-size:13px;line-height:1.6}
 .dm-tl{display:flex;gap:2px;margin:2px 0 8px}.dm-tl i{font-style:normal;background:#e6f1ea;color:#1a6b40;border-radius:5px;padding:4px 3px;font-size:10.5px;text-align:center;line-height:1.3;min-width:0;overflow:hidden}.dm-tl i b{display:block;font-size:11px}
-.dp-st{border-left:3px solid #1a6b40;padding:6px 0 6px 10px;margin:0 0 12px}.dp-h{font-size:14px;margin-bottom:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dp-min{font-size:11px;background:#e6f1ea;color:#1a6b40;border-radius:4px;padding:1px 6px}.dp-cd{font-size:11px;background:#eef0f6;color:#3a4a7a;border-radius:4px;padding:1px 6px}.dp-k{font-size:12.5px;line-height:1.7;color:var(--t2)}.dp-k b{color:#1a6b40;margin-right:2px}.dp-q{font-size:13px;line-height:1.75;margin-top:6px}.dp-tag{display:inline-block;font-size:10.5px;background:#fff3d6;color:#8a5a00;border-radius:4px;padding:0 5px;margin-right:5px}.dp-a{font-size:12.5px;line-height:1.7;margin:2px 0 0 18px;color:var(--t2)}.dp-wrong{color:#a33}.dp-r{color:#1a4a9f;margin-left:4px}
+.dp-curs{background:#f6f7fb;border-radius:8px;padding:8px 10px;margin:0 0 12px}.dp-cur{font-size:11px;line-height:1.6;color:var(--t3,#667);margin:2px 0}.dp-cur b{color:#3a4a7a;margin-right:4px}.dp-bd{margin:8px 0 4px}.dp-bdl{font-size:11px;color:#1a6b40;font-weight:700;margin-bottom:3px}.dp-bdb{background:#21402f;border:6px solid #8a6a45;border-radius:6px;padding:10px 12px;color:#f4f1e6;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;font-size:12.5px;line-height:1.75}.dp-bdt{flex:1 1 150px;min-width:0}.dp-bdt>div{margin:1px 0}.dp-bdf{flex:0 1 240px;max-width:100%}.dp-fig{max-width:100%;height:auto;display:block}.dp-bdb .katex{color:#f4f1e6}.dp-bt{border-collapse:collapse;margin:4px 0;font-size:12px}.dp-bt td{border:1px solid rgba(244,241,230,.45);padding:2px 7px;text-align:center}.dp-bt tr:first-child td{color:#ffd966}.dp-st{border-left:3px solid #1a6b40;padding:6px 0 6px 10px;margin:0 0 12px}.dp-h{font-size:14px;margin-bottom:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dp-min{font-size:11px;background:#e6f1ea;color:#1a6b40;border-radius:4px;padding:1px 6px}.dp-cd{font-size:11px;background:#eef0f6;color:#3a4a7a;border-radius:4px;padding:1px 6px}.dp-k{font-size:12.5px;line-height:1.7;color:var(--t2)}.dp-k b{color:#1a6b40;margin-right:2px}.dp-q{font-size:13px;line-height:1.75;margin-top:6px}.dp-tag{display:inline-block;font-size:10.5px;background:#fff3d6;color:#8a5a00;border-radius:4px;padding:0 5px;margin-right:5px}.dp-a{font-size:12.5px;line-height:1.7;margin:2px 0 0 18px;color:var(--t2)}.dp-wrong{color:#a33}.dp-r{color:#1a4a9f;margin-left:4px}
 .dm-ul{margin:0;padding-left:18px;line-height:1.8;font-size:13px}
 .dm-att{margin-top:8px;padding-top:6px;border-top:1px dashed var(--b1)}.dm-ar{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:3px 0}.dm-ar .ivm{padding:3px 7px;font-size:11px}
 .dm-run{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dm-run .pri{grid-column:1/-1}
