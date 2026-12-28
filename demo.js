@@ -113,6 +113,24 @@ function jdBox(q) {
   const L2 = q.conds.map((c,i) => ({c,i})).filter(x => x.c.t === '지도안'); if (!L2.length || !useJd(q)) return '';
   return `<details class="dm-jd"${L2.some(x=>lsGet('dm_jd_'+q.id+'_'+x.i,''))?' open':''} onclick="event.stopPropagation()"><summary>📝 지도안 작성 칸 (이 기기에만 저장 · 출력해서 손으로 써도 돼요)</summary>${L2.map(({c,i}) => `<div class="dm-jdi"><div class="dm-jdh"><b>조건 ${i+1}</b> ${esc(c.tx)}</div><textarea class="pin" rows="5" placeholder="단계 / 교사 활동 / 학생 활동 / 시간 / 자료·유의점" oninput="try{localStorage.setItem('dm_jd_${q.id}_${i}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet('dm_jd_'+q.id+'_'+i,''))}</textarea></div>`).join('')}</details>`;
 }
+function planHtml(q) {
+  const src = (window.DEMO_PLAN||{})[q.id]; if (!src) return '';
+  let h = '', open = false;
+  const close = () => { if (open) { h += '</div>'; open = false; } };
+  src.split('\n').forEach(line => {
+    const L = line.trim(); if (!L) return;
+    if (L.startsWith('## ')) { close(); const [nm, mn, cd] = L.slice(3).split('|').map(s => s.trim());
+      h += `<div class="dp-st"><div class="dp-h"><b>${esc(nm)}</b>${mn && mn !== '0' ? `<span class="dp-min">${esc(mn)}분</span>` : ''}${cd ? `<span class="dp-cd">${esc(cd)}</span>` : ''}</div>`; open = true; return; }
+    let m;
+    if ((m = L.match(/^Q \[([^\]]+)\]\s*(.*)$/))) { h += `<div class="dp-q"><span class="dp-tag">${esc(m[1])}</span>🗣 ${esc(m[2])}</div>`; return; }
+    if ((m = L.match(/^A(!?)\s+(.*)$/))) { const ix = m[2].indexOf(' → '), st = ix < 0 ? m[2] : m[2].slice(0, ix), rp = ix < 0 ? '' : m[2].slice(ix + 3); h += `<div class="dp-a${m[1]?' dp-wrong':''}">${m[1]?'👦 (오답) ':'👦 '}${esc(st)}${rp?`<div class="dp-r">→ 교사: ${esc(rp.replace(/^"|"$/g,''))}</div>`:''}</div>`; return; }
+    if ((m = L.match(/^([^:：]{1,8})[:：]\s*(.*)$/))) { h += `<div class="dp-k"><b>${esc(m[1])}</b> ${esc(m[2])}</div>`; return; }
+    h += `<div class="dp-k">${esc(L)}</div>`;
+  });
+  close();
+  return `<details class="fold iv-fold dp-fold"><summary><span class="fold-h">📄 실연 구상</span><span class="fold-hint">단계별 자료·키워드·발문 · 바로 보기</span></summary><div class="fold-body">${h}<div class="iv-note">🗣 꼬리표는 발문의 근거(폴리아 단계·개념·반례 등), 👦는 학생 예상 답이에요. 실연에서는 학생 답을 되받아 말하며 이어 가세요.</div></div></details>`;
+}
+window.demoPlanHtml = q => planHtml(q);
 function helpHtml(q) {
   const tot = q.flow.reduce((a,f) => a + (f[1]||0), 0);
   return `<details class="fold iv-fold"><summary><span class="fold-h">🧭 수업 흐름${tot?` (${tot}분 배분)`:''}</span><span class="fold-hint">예시</span></summary><div class="fold-body">
@@ -143,6 +161,7 @@ function qCard(q, open) {
     <details class="iv-memo"${lsGet(memoK,'')?' open':''} onclick="event.stopPropagation()"><summary>🗒 구상 메모 (이 기기에만 저장)</summary><textarea class="pin" rows="5" placeholder="흐름·발문·판서를 키워드로" oninput="try{localStorage.setItem('${memoK}',JSON.stringify(this.value))}catch(e){}">${esc(lsGet(memoK,''))}</textarea></details>
     ${ph !== 'jd' && ph !== 'prep' && window.ivwVoiceBox ? ivwVoiceBox(vq) : ''}
     ${ph === 'jd' || ph === 'prep' || ph === 'demo' ? '' : gradeBox(q)}
+    ${planHtml(q)}
     ${hideHelp ? `<div class="iv-hide">🧭 흐름·발문·오류 분석은 연습이 끝나면 보여요</div>` : helpHtml(q)}
   </div></div>`;
 }
@@ -313,6 +332,7 @@ css.textContent = `
 .dm-jd{margin-top:10px;padding:8px 10px;border:1px solid #e0d4f0;border-radius:12px;background:#faf7fe}.dm-jd summary{cursor:pointer;font-size:13px;font-weight:700}
 .dm-jdi{margin-top:8px}.dm-jdh{font-size:12px;line-height:1.6;margin-bottom:3px}.dm-jdi textarea{width:100%;box-sizing:border-box;font-size:13px;line-height:1.6}
 .dm-tl{display:flex;gap:2px;margin:2px 0 8px}.dm-tl i{font-style:normal;background:#e6f1ea;color:#1a6b40;border-radius:5px;padding:4px 3px;font-size:10.5px;text-align:center;line-height:1.3;min-width:0;overflow:hidden}.dm-tl i b{display:block;font-size:11px}
+.dp-st{border-left:3px solid #1a6b40;padding:6px 0 6px 10px;margin:0 0 12px}.dp-h{font-size:14px;margin-bottom:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dp-min{font-size:11px;background:#e6f1ea;color:#1a6b40;border-radius:4px;padding:1px 6px}.dp-cd{font-size:11px;background:#eef0f6;color:#3a4a7a;border-radius:4px;padding:1px 6px}.dp-k{font-size:12.5px;line-height:1.7;color:var(--t2)}.dp-k b{color:#1a6b40;margin-right:2px}.dp-q{font-size:13px;line-height:1.75;margin-top:6px}.dp-tag{display:inline-block;font-size:10.5px;background:#fff3d6;color:#8a5a00;border-radius:4px;padding:0 5px;margin-right:5px}.dp-a{font-size:12.5px;line-height:1.7;margin:2px 0 0 18px;color:var(--t2)}.dp-wrong{color:#a33}.dp-r{color:#1a4a9f;margin-left:4px}
 .dm-ul{margin:0;padding-left:18px;line-height:1.8;font-size:13px}
 .dm-att{margin-top:8px;padding-top:6px;border-top:1px dashed var(--b1)}.dm-ar{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:3px 0}.dm-ar .ivm{padding:3px 7px;font-size:11px}
 .dm-run{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dm-run .pri{grid-column:1/-1}
