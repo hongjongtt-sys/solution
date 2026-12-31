@@ -17,7 +17,7 @@ const FBV = '10.12.2';
 const DIFF = {'현대대수학':95,'해석학':85,'복소해석학':82,'위상수학':80,'미분기하학':80,'수학교육론':75,'확률과 통계':72,'정수론':70,'이산수학':70,'교육학':70,'선형대수학':68,'미적분학':65};
 
 // ── 상태 ──
-let ST = {grades:{}, cards:{}, units:{}, ivw:{}, settings:{}};
+let ST = {grades:{}, cards:{}, units:{}, ivw:{}, settings:{}, week:{}, flags:{}, act:{}};
 try { const c = JSON.parse(localStorage.getItem(LS)||'null'); if (c) ST = Object.assign(ST, c); } catch(e){}
 function cache(){ try { localStorage.setItem(LS, JSON.stringify(ST)); } catch(e){} }
 let PT = 'today';
@@ -70,14 +70,14 @@ function fbInit() {
           FIRST = false;
           // 처음 로그인: 이 기기 기록 중 더 새로운 것을 서버에 올림
           const up = {};
-          ['grades','cards','units','ivw','demo'].forEach(sec => {
+          ['grades','cards','units','ivw','demo','week','flags','act'].forEach(sec => {
             const m = {}; Object.keys(ST[sec]||{}).forEach(k => { const x = ST[sec][k], y = (R[sec]||{})[k]; if (x && (!y || (x.t||0) > (y.t||0))) m[k] = x; });
             if (Object.keys(m).length) up[sec] = m;
           });
           if (ST.settings && ST.settings.t && (!R.settings || (R.settings.t||0) < ST.settings.t)) up.settings = ST.settings;
           if (Object.keys(up).length) F.setDoc(REF, up, {merge:true}).catch(()=>{});
         }
-        ['grades','cards','units','ivw','demo'].forEach(sec => { ST[sec] = mergeSec(ST[sec], R[sec]); });
+        ['grades','cards','units','ivw','demo','week','flags','act'].forEach(sec => { ST[sec] = mergeSec(ST[sec], R[sec]); });
         if (R.settings && (!ST.settings || (R.settings.t||0) >= (ST.settings.t||0))) ST.settings = R.settings;
         cache(); setStatus('ok'); rerender();
       }, e => setStatus('err', '불러오기 실패 — '+(e.code||e.message)));
@@ -132,6 +132,7 @@ window.planGrade = function(k, g) {
     nr = {r:g, d:td, w, s, done, due: w ? addDays(td, IV[s]) : null, n:(cur ? (cur.n||1) : 0) + 1, t:Date.now(), prev: strip(cur)};
   }
   save('grades', k, nr);
+  if (nr.r) markAct();
   refreshMarks();
   if (CUR_SUBJ === KEY) planRender(true);
 };
@@ -139,13 +140,13 @@ function statusText(r) {
   if (!r) return '';
   if (!r.w) return r.done ? '복습 완료' : '';
   const dd = diffDays(today(), r.due);
-  return dd < 0 ? `복습 ${-dd}일 밀림` : dd === 0 ? '오늘 복습' : `복습 D-${dd}`;
+  return dd <= 0 ? '복습 차례' : `복습 D-${dd}`;
 }
 function barInner(k) {
   const r = rec(k), v = r ? r.r : '';
   const b = (g, t) => `<button class="gb g-${g}${v===g?' on':''}" onclick="event.stopPropagation();planGrade(this.closest('.gbar').dataset.k,'${g}')" title="${g==='o'?'맞음':g==='t'?'애매함(절반)':'틀림'}">${t}</button>`;
   const st = statusText(r);
-  return b('o','○') + b('t','△') + b('x','×') + (st ? `<span class="gst${/밀림|오늘/.test(st)?' due':''}">${st}</span>` : '');
+  return b('o','○') + b('t','△') + b('x','×') + (st ? `<span class="gst${/차례/.test(st)?' due':''}">${st}</span>` : '');
 }
 window.gradeBar = function(k) { return `<div class="gbar" data-k="${esc(k)}" onclick="event.stopPropagation()">${barInner(k)}</div>`; };
 // 개념카드 익힘
@@ -324,6 +325,107 @@ function loginBox() {
   if (USER) return '';
   return `<div class="plan-login"><b>구글 로그인</b>하면 집·학교 컴퓨터와 폰의 기록이 자동으로 맞춰져요. 로그인하지 않아도 이 기기에는 저장돼요.<button class="pbtn pri" onclick="planLogin()">구글로 로그인</button></div>`;
 }
+
+// ── 이번 주 목표 (날짜별 할당 없음 · 못 한 것은 조용히 다음 주로) ──
+const MONTH_GOALS = {
+  1: ['주제노트 「군·환 기초부터 갈루아·실로우까지」 2~3절 (Part 0 → 실로우 순서)', '확률과 통계 기출 6문항', '수교론 암기노트 3번 이상'],
+  2: ['주제노트 갈루아 단계 1~2개 + 예제', '현대대수 기출 3문항', '확통 △·× 다시 풀기', '수교론 암기노트 3번 이상'],
+  3: ['선형대수 기출 5문항 (평일)', '주말: 갈루아 마무리 · 현대대수 △·× 다시', '수교론 2회독 (틈새)'],
+  4: ['선형대수 / 정수론 기출 5문항 (평일)', '주말: 해석학 1소단원', '교육학 답안 블록 반 영역'],
+  5: ['정수론 / 이산수학 기출 5문항 (평일)', '주말: 해석학 1소단원', '교육학 답안 블록 반 영역'],
+  6: ['복소해석 / 미적분 기출 5문항 (평일)', '주말: 해석학 1소단원', '교육학 답안 블록 반 영역'],
+  7: ['해석학 소단원 2개', '미분기하 계산형 소단원 1개', '교육학 1영역'],
+  8: ['△·× 문항 다시 풀기 20문항', '서술형 절반 확보 문장 써 보기 5문항', '수교론 · 교육학 반복'],
+  9: ['실전 세트 1회 (출력해서 시간 재기)', '위상 빈출 유형 1개', '틀린 문항 다시 풀기'],
+  10: ['실전 세트 1회', '× 문항 다시 풀기', '수교 키워드 · 교육학 블록 반복'],
+  11: ['× 문항만 다시 풀기', '수교 키워드 · 교육학 블록', '출력물로만 공부하기'],
+  12: ['작년 시험지 다시 풀어 ○△× 기록하기 (진단)', '주제노트 기호 사전 훑어보기', '수교론 암기노트 시작']
+};
+const POST_EXAM = ['2차 면접 3문항 녹음 연습', '수업실연 2문제 구상 · 실연', '지역 기출 경향 확인'];
+let GEDIT = false;
+function weekKey(s) { const d = new Date(s+'T00:00:00'); return addDays(s, -((d.getDay()+6)%7)); }
+function monthDefaults(wk) {
+  const e = sett().exam, m = +wk.slice(5,7);
+  if (m === 12 && e && today() > e && today().slice(0,4) === e.slice(0,4)) return POST_EXAM;
+  return MONTH_GOALS[m] || [];
+}
+function prevWeekEntry(wk) {
+  const ks = Object.keys(ST.week||{}).filter(k => k < wk && ST.week[k] && ST.week[k].items).sort();
+  return ks.length ? ST.week[ks[ks.length-1]] : null;
+}
+function weekGoals() {
+  const wk = weekKey(today());
+  let W = (ST.week||{})[wk];
+  if (!W || !W.items) {
+    const prev = prevWeekEntry(wk), items = [], seen = new Set();
+    (prev ? prev.items : []).filter(x => !x.done).forEach(x => { if (!seen.has(x.tx)) { seen.add(x.tx); items.push({id:'g'+items.length+Date.now(), tx:x.tx, done:false, carry:true}); } });
+    monthDefaults(wk).forEach(tx => { if (!seen.has(tx)) { seen.add(tx); items.push({id:'g'+items.length+Date.now(), tx, done:false}); } });
+    W = {items, t:Date.now()};
+    save('week', wk, W);
+  }
+  return {wk, W};
+}
+function saveWeek(fn) { const {wk, W} = weekGoals(); const nw = {items: W.items.map(x => Object.assign({}, x)), t: Date.now()}; fn(nw.items); save('week', wk, nw); }
+window.planGoal = function(op, id) {
+  if (op === 'toggle') { saveWeek(L => { const x = L.find(y => y.id === id); if (x) { x.done = !x.done; if (x.done) markAct(); } }); }
+  else if (op === 'del') saveWeek(L => { const i = L.findIndex(y => y.id === id); if (i >= 0) L.splice(i, 1); });
+  else if (op === 'add') { const el = document.getElementById('pg-new'); const tx = (el && el.value || '').trim(); if (!tx) return; saveWeek(L => L.push({id:'g'+Date.now(), tx, done:false})); }
+  else if (op === 'defaults') saveWeek(L => monthDefaults(weekKey(today())).forEach(tx => { if (!L.some(y => y.tx === tx)) L.push({id:'g'+Math.random().toString(36).slice(2,8), tx, done:false}); }));
+  else if (op === 'edit') GEDIT = !GEDIT;
+  planRender(true);
+};
+function markAct() { const td = today(); if (!(ST.act||{})[td]) save('act', td, {t:Date.now()}); }
+// 월말 한 번만: 지난달 마지막 목표 중 남은 것이 많으면 범위를 줄일지 묻기
+function monthAsk() {
+  const mk = 'ask' + today().slice(0,7);
+  if ((ST.flags||{})[mk]) return '';
+  const wk = weekKey(today()), first = today().slice(0,7) + '-01';
+  const ks = Object.keys(ST.week||{}).filter(k => k < first && k < wk).sort();
+  if (!ks.length) return '';
+  const left = (ST.week[ks[ks.length-1]].items||[]).filter(x => !x.done).length;
+  if (left < 3) return '';
+  return `<div class="pcard pask"><div class="pc-h">🌿 새 달이에요</div><div class="pc-note">지난달 목표 중 이어서 할 것이 ${left}개 있어요. 이번 달 범위를 조금 줄여 볼까요? 줄이는 건 실패가 아니라 조정이에요.</div>
+    <div class="bact"><button class="pbtn pri" onclick="planAsk('edit')">목표 고치기</button><button class="pbtn" onclick="planAsk('keep')">그대로 할게요</button></div></div>`;
+}
+window.planAsk = function(a) { save('flags', 'ask' + today().slice(0,7), {v:a, t:Date.now()}); if (a === 'edit') GEDIT = true; planRender(true); };
+function goalsHtml() {
+  const {wk, W} = weekGoals(), L = W.items, dn = L.filter(x => x.done).length;
+  const end = addDays(wk, 6);
+  let h = `<div class="pcard"><div class="pc-h">🎯 이번 주 목표 <span class="pc-n">${wk.slice(5).replace('-','/')} ~ ${end.slice(5).replace('-','/')} · 어느 요일에 해도 괜찮아요</span></div>`;
+  h += L.map(x => `<div class="pg${x.done?' on':''}"><button class="pg-c" onclick="planGoal('toggle','${x.id}')">${x.done?'✓':''}</button><div class="pg-t">${esc(x.tx)}${x.carry?' <span class="pg-carry">이어서</span>':''}</div>${GEDIT?`<button class="pbtn sm" onclick="planGoal('del','${x.id}')">삭제</button>`:''}</div>`).join('') || '<div class="pc-note">목표가 없어요. 아래에서 추가하거나 기본값을 넣어 보세요.</div>';
+  if (GEDIT) h += `<div class="sf" style="margin-top:8px"><input id="pg-new" class="pin" style="flex:1" placeholder="예: 정수론 기출 4문항" onkeydown="if(event.key==='Enter')planGoal('add')"><button class="pbtn" onclick="planGoal('add')">추가</button></div><div class="bact"><button class="pbtn" onclick="planGoal('defaults')">이달 기본 목표 넣기</button><button class="pbtn pri" onclick="planGoal('edit')">다 고쳤어요</button></div>`;
+  else h += `<div class="bact"><span class="pc-note" style="flex:1;margin:0">${dn ? `이번 주 ${dn}개 했어요 👏` : '하나씩 체크해 보세요'}</span><button class="pbtn sm" onclick="planGoal('edit')">목표 고치기</button></div>`;
+  h += `<div class="pc-note">못 한 목표는 다음 주에 '이어서'로 조용히 넘어가요. 기본 목표는 1년 커리큘럼의 그달 계획이에요.</div></div>`;
+  return h;
+}
+// 오늘 고를 거리 2~3개
+window.planMem = function(subj) { selSubj(subj, subjBtn(subj)); CUR_VIEW = 'theory'; viewOn('theory'); render(); window.scrollTo({top:0}); };
+const MONTH_SUBJ = {1:['현대대수학','확률과 통계'],2:['현대대수학','확률과 통계'],3:['선형대수학','현대대수학'],4:['선형대수학','정수론','해석학'],5:['정수론','이산수학','해석학'],6:['복소해석학','미적분학','해석학'],7:['해석학','미분기하학'],9:['위상수학'],12:['현대대수학','확률과 통계']};
+function focusPool() {
+  const all = newPool().filter(p => p.subj !== '수학교육론' && p.subj !== '교육학'), f = MONTH_SUBJ[+today().slice(5,7)];
+  if (!f) return all;
+  const a = all.filter(p => f.includes(p.subj)), b = all.filter(p => !f.includes(p.subj));
+  return a.concat(b);
+}
+function picksHtml() {
+  const pool = focusPool(), due = dueItems().filter(x => x.dd <= 0), picks = [];
+  if (pool[0]) picks.push(`<div class="pk"><div class="pk-h">📘 새로 풀기</div><div class="pk-t">${esc(pool[0].subj)} › ${esc(pool[0].name)}</div><button class="pbtn" onclick="planSub('${esc(pool[0].subj)}','${pool[0].cat}','${pool[0].sid}','freq')">기출 열기</button></div>`);
+  if (due[0]) picks.push(`<div class="pk"><div class="pk-h">🔁 복습 차례</div><div class="pk-t">${esc(due[0].label)} <span class="pi-s">${esc(due[0].subj)}</span></div><button class="pbtn" onclick="planGo('${esc(due[0].k)}')">문항 열기</button></div>`);
+  else if (pool[1]) picks.push(`<div class="pk"><div class="pk-h">📘 이것도 좋아요</div><div class="pk-t">${esc(pool[1].subj)} › ${esc(pool[1].name)}</div><button class="pbtn" onclick="planSub('${esc(pool[1].subj)}','${pool[1].cat}','${pool[1].sid}','freq')">기출 열기</button></div>`);
+  const m = +today().slice(5,7), d = +today().slice(8,10);
+  const mem = (m >= 4 && m <= 11 && d % 2 === 0) ? '교육학' : '수학교육론';
+  picks.push(`<div class="pk"><div class="pk-h">🧠 오늘의 암기</div><div class="pk-t">${mem === '교육학' ? '교육학 답안 블록' : '수학교육론 이론'} 한 쪽</div><button class="pbtn" onclick="planMem('${mem}')">이론서 열기</button></div>`);
+  return `<div class="pcard"><div class="pc-h">✨ 오늘 뭐 할까요? <span class="pc-n">하나만 골라도 충분해요</span></div><div class="pks">${picks.join('')}</div></div>`;
+}
+// 쌓인 것 (연속 기록은 넣지 않음)
+function growHtml() {
+  const wk = weekKey(today()), end = addDays(wk, 6), days = new Set();
+  Object.keys(ST.act||{}).forEach(d => { if (d >= wk && d <= end) days.add(d); });
+  Object.values(ST.grades||{}).forEach(r => { if (r && r.r && r.d >= wk && r.d <= end) days.add(r.d); });
+  const up = Object.values(ST.grades||{}).filter(r => r && r.r === 'o' && r.prev && r.prev.r && r.prev.r !== 'o');
+  const upW = up.filter(r => r.d >= wk && r.d <= end).length;
+  return `<div class="pcard grow"><div class="pc-h">🌱 쌓인 것</div><div class="d-stats"><div><b>${days.size}일</b><span>이번 주 공부한 날</span></div><div><b>${upW}</b><span>이번 주 ○로 바뀐 문항</span></div><div><b>${up.length}</b><span>지금까지 ○로 바뀐 문항</span></div></div></div>`;
+}
 function todayHtml() {
   const s = sett(), d = dday();
   const due = dueItems(), late = due.filter(x=>x.dd<0).length, now = due.filter(x=>x.dd===0).length, ud = unitDue().length;
@@ -333,20 +435,21 @@ function todayHtml() {
   let h = loginBox();
   h += `<div class="pcard dcard">${d===null ? `<div class="d-big">시험일을 입력해 주세요</div><div class="d-row"><input type="date" class="pin" onchange="planSet('exam',this.value)"></div>` :
     `<div class="d-big">${d>0?`D-${d}`:d===0?'D-DAY':`D+${-d}`}</div><div class="d-sub">시험일 ${s.exam.replace(/-/g,'.')} · <a onclick="planTab('set')">바꾸기</a></div>`}
-    <div class="d-stats"><div><b>${late+now}</b><span>오늘 복습할 문항${late?` (밀림 ${late})`:''}</span></div><div><b>${ud}</b><span>단원 복습</span></div><div><b>${all.length}</b><span>채점한 문항</span></div><div><b>${a===null?'-':a+'%'}</b><span>정답률 (△=절반)</span></div></div></div>`;
-  h += `<div class="pcard"><div class="pc-h">⏱ 오늘 시간표 만들기</div>
+    <div class="d-stats"><div><b>${late+now}</b><span>복습 차례 문항</span></div><div><b>${ud}</b><span>단원 복습</span></div><div><b>${all.length}</b><span>채점한 문항</span></div><div><b>${a===null?'-':a+'%'}</b><span>정답률 (△=절반)</span></div></div></div>`;
+  h += monthAsk() + goalsHtml() + picksHtml() + growHtml();
+  h += `<details class="pcard pd"${SCHED && SCHED.made === today() ? ' open' : ''}><summary><div class="pc-h" style="margin:0">⏱ 오늘 시간표 만들기 <span class="pc-n">선택 · 시간을 정해 두고 싶은 날만</span></div></summary>
     <div class="sf"><label>시작<input type="time" class="pin" value="${esc(s.start)}" onchange="planSet('start',this.value)"></label>
     <label>공부 시간<input type="number" class="pin" min="0.5" max="16" step="0.5" value="${esc(s.hours)}" onchange="planSet('hours',+this.value)"> 시간</label></div>
     <div class="sf"><label class="ck"><input type="checkbox" ${s.brk?'checked':''} onchange="planSet('brk',this.checked)"> 휴식</label>
     <label>시작<input type="time" class="pin" value="${esc(s.brkStart)}" onchange="planSet('brkStart',this.value)"></label>
     <label>길이<input type="number" class="pin" min="0" max="180" step="10" value="${esc(s.brkLen)}" onchange="planSet('brkLen',+this.value)"> 분</label></div>
     <button class="pbtn pri wide" onclick="planSchedule()">시간표 만들기</button>
-    <div class="pc-note">순서: 밀린 복습 → 오늘 복습 → 등록 단원 복습 → 빈출 소단원 새로 공부(같은 과목 연속은 피함). 과목 난이도에 따라 블록 길이가 달라요.</div></div>`;
+    <div class="pc-note">순서: 복습 차례 문항 → 등록 단원 복습 → 빈출 소단원 새로 공부(같은 과목 연속은 피함). 과목 난이도에 따라 블록 길이가 달라요.</div></details>`;
   if (SCHED && SCHED.made === today()) {
     h += `<div class="pcard"><div class="pc-h">오늘 시간표 <span class="pc-n">${mh(hm(s.start))} ~ ${mh(SCHED.end)} · 공부 ${fdur(SCHED.used)}</span></div>` + SCHED.blocks.map(b => {
       const tm = `<div class="bt">${mh(b.start)}<br><span>${fdur(b.end-b.start)}</span></div>`;
       if (b.kind === 'break') return `<div class="blk brk">${tm}<div class="bb"><div class="bh">☕ 휴식</div></div></div>`;
-      if (b.kind === 'rev') return `<div class="blk rev">${tm}<div class="bb"><div class="bh">🔁 ${esc(b.subj)} 문항 복습 ${b.items.length}개${b.late?' <span class="late">밀림 포함</span>':''}${b.cont?' (이어서)':''}</div>${b.items.map(it=>itemRow(it, stageTxt(it.r))).join('')}</div></div>`;
+      if (b.kind === 'rev') return `<div class="blk rev">${tm}<div class="bb"><div class="bh">🔁 ${esc(b.subj)} 문항 복습 ${b.items.length}개${b.cont?' (이어서)':''}</div>${b.items.map(it=>itemRow(it, stageTxt(it.r))).join('')}</div></div>`;
       if (b.kind === 'unit') return `<div class="blk unit">${tm}<div class="bb"><div class="bh">📌 단원 복습 — ${esc(b.subj)} · ${esc(b.x.u.name)}${b.cont?' (이어서)':''}</div><div class="pi-x">${IVL[b.x.i]} 복습 · 다 하면 <a onclick="planTab('units')">단원</a> 탭에서 체크</div></div></div>`;
       const p = b.p;
       return `<div class="blk new">${tm}<div class="bb"><div class="bh">📘 ${esc(p.subj)} › ${esc(p.name)}${b.cont?' (이어서)':''}</div>
@@ -361,8 +464,8 @@ function reviewHtml() {
   const late = due.filter(x=>x.dd<0), now = due.filter(x=>x.dd===0), soon = due.filter(x=>x.dd>0 && x.dd<=7), later = due.filter(x=>x.dd>7);
   const sec = (t, arr, cls) => arr.length ? `<div class="pcard"><div class="pc-h ${cls||''}">${t} <span class="pc-n">${arr.length}문항</span></div>${arr.map(it => itemRow(it, `${stageTxt(it.r)}${it.dd>0?` · ${it.r.due.slice(5).replace('-','/')} 예정`:''}`)).join('')}</div>` : '';
   let h = `<div class="th-intro">🔁 △·× 로 채점한 문항이 <b>1·3·7·14·30·60일</b> 간격으로 올라와요. 다시 풀고 ○를 누르면 다음 간격으로 넘어가고, 60일 복습까지 ○면 끝나요. × 는 처음(1일)부터, △ 는 같은 간격을 한 번 더 해요. 문항 이름을 누르면 그 문항으로 가요.</div>`;
-  h += sec('⚠ 밀린 복습', late, 'late') + sec('오늘 복습', now) + sec('앞으로 7일', soon) + sec('그 뒤', later);
-  if (ud.length) h += `<div class="pcard"><div class="pc-h">📌 등록 단원 복습 <span class="pc-n">${ud.length}</span></div>${ud.map(x => `<div class="pi"><div class="pi-m"><div class="pi-t">${esc(x.u.name)} <span class="pi-s">${esc(x.u.subj)}</span></div><div class="pi-x">${IVL[x.i]} 복습 · ${x.dd<0?`${-x.dd}일 밀림`:'오늘'}</div></div><button class="pbtn" onclick="planUnitRv('${x.u.id}',${x.i})">완료</button></div>`).join('')}</div>`;
+  h += sec('🔁 복습 차례', late.concat(now)) + sec('앞으로 7일', soon) + sec('그 뒤', later);
+  if (ud.length) h += `<div class="pcard"><div class="pc-h">📌 등록 단원 복습 <span class="pc-n">${ud.length}</span></div>${ud.map(x => `<div class="pi"><div class="pi-m"><div class="pi-t">${esc(x.u.name)} <span class="pi-s">${esc(x.u.subj)}</span></div><div class="pi-x">${IVL[x.i]} 복습 차례</div></div><button class="pbtn" onclick="planUnitRv('${x.u.id}',${x.i})">완료</button></div>`).join('')}</div>`;
   if (!due.length && !ud.length) h += `<div class="empty">복습할 문항이 없어요. 문항 카드나 '채점 입력'에서 △·× 를 누르면 여기에 올라와요.</div>`;
   return h;
 }
@@ -518,6 +621,14 @@ css.textContent = `
 .d-sub{font-size:12px;opacity:.85;margin-top:2px}.d-sub a{color:#ffd28a;text-decoration:underline;cursor:pointer}
 .d-row{margin-top:8px}
 .d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.grow .d-stats{grid-template-columns:repeat(3,1fr);margin-top:2px}.grow .d-stats b{color:#1a6b40}
+.pg{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--b1)}.pg:last-of-type{border-bottom:none}
+.pg-c{flex:0 0 24px;height:24px;border:1.5px solid var(--b2);border-radius:7px;background:#fff;color:#fff;font-weight:700;cursor:pointer;font-size:14px;line-height:1}
+.pg.on .pg-c{background:#1a6b40;border-color:#1a6b40}.pg.on .pg-t{color:var(--t3)}
+.pg-t{flex:1;font-size:13px;line-height:1.55}.pg-carry{font-size:10.5px;color:var(--t3);background:var(--s1);border-radius:8px;padding:0 6px;margin-left:4px}
+.pks{display:flex;flex-direction:column;gap:8px}.pk{border:1px solid var(--b1);border-radius:10px;padding:9px 11px;background:var(--s1)}
+.pk-h{font-size:11.5px;font-weight:700;color:var(--t2)}.pk-t{font-size:13.5px;font-weight:600;margin:2px 0 6px}
+.pask{border-color:#cfe3d5;background:#f3f9f5}
 .d-stats div{background:rgba(255,255,255,.1);border-radius:9px;padding:7px 4px}
 .d-stats b{display:block;font-size:17px;font-family:'DM Mono',monospace}.d-stats span{font-size:10px;opacity:.85;line-height:1.3;display:block}
 .sf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--t2)}
